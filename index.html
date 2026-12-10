@@ -99,6 +99,28 @@ a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
 </style>
 
 <style>
+.lock{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:rgba(15,20,24,.55)}
+.lock[hidden]{display:none}
+.lockbox{width:min(100%,360px);background:var(--bg);color:var(--ink);border-radius:18px;padding:24px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.lockbox h2{font-size:28px;margin-bottom:6px}.lockbox p{margin:0 0 16px;color:var(--mut)}
+.lockbox input{width:100%;min-height:52px;font-size:28px;letter-spacing:.4em;text-align:center;border:2px solid var(--line);border-radius:12px;background:var(--card)}
+.lockbox .err{color:var(--red);font-weight:600;min-height:1.5em;margin:8px 0 0}
+.lockbox .act{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.lockbox button{min-height:48px;border-radius:12px;font-weight:600;cursor:pointer;border:1.5px solid var(--line);background:var(--bg)}
+.lockbox button.ok{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+</style>
+<div class="lock" id="lock" hidden role="dialog" aria-modal="true" aria-labelledby="lockT">
+ <form class="lockbox" id="lockF" autocomplete="off">
+  <h2 id="lockT">Espace formateur</h2>
+  <p>Entrez le code à 6 chiffres.</p>
+  <input id="lockI" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" aria-label="Code à 6 chiffres">
+  <p class="err" id="lockE" role="alert"></p>
+  <div class="act"><button type="button" id="lockC">Annuler</button><button type="submit" class="ok">Valider</button></div>
+ </form>
+</div>
+
+<style>
 footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;text-align:center}
 </style>
 <footer class="band">© 2026 Auteur : Vandermeersch Christophe · Reproduction interdite (art. L122-4 du Code de la propriété intellectuelle)</footer>
@@ -148,7 +170,7 @@ const FILES=['Paquet SCORM chapeau de gendarme (scorm_chapeau_de_gendarme.zip)',
 const SEC={mod:'Modules de formation',anim:'Animations',jeu:'Jeux et quiz',doc:'Documents formateur'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-let mode=location.hash==='#formateur'?'F':'A',dip=ls.get('agc-dip',''),notes=ls.get('agc-notes',{});
+let mode='A',dip=ls.get('agc-dip',''),notes=ls.get('agc-notes',{});
 const app=document.getElementById('app'),q=document.getElementById('q'),chips=document.getElementById('chips'),svg=document.getElementById('coll');
 function drawColl(){
  const W=svg.clientWidth,H=svg.clientHeight,keys=Object.keys(DIP),n=keys.length,x0=W*.06,x1=W*.94,y=Math.min(H*.3,40),step=(x1-x0)/n;
@@ -191,9 +213,23 @@ chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){dip=b
 q.addEventListener('input',render);
 app.addEventListener('input',e=>{const t=e.target.closest('textarea[data-n]');if(t){notes[t.dataset.n]=t.value;ls.set('agc-notes',notes)}});
 app.addEventListener('click',async e=>{const b=e.target.closest('button[data-c]');if(!b)return;try{await navigator.clipboard.writeText(new URL(D[b.dataset.c].u,location.href).href);b.textContent='Lien copié'}catch(err){b.textContent='Copie refusée'}setTimeout(()=>b.textContent='Copier le lien',1600)});
-const go=m=>{mode=m;history.replaceState(null,'',m==='F'?'#formateur':'#apprenti');render()};
+const HASH='5640a81a10754bf17130f79d013d6b83f6e615da2c3336c0f01acdd7188f4f85',SALT='maison-gc-2026:';
+const ss={get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}};
+let unlocked=ss.get('agc-ok')==='1';
+const lock=document.getElementById('lock'),lockF=document.getElementById('lockF'),lockI=document.getElementById('lockI'),lockE=document.getElementById('lockE');
+async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function setMode(m){mode=m;history.replaceState(null,'',m==='F'?'#formateur':'#apprenti');render()}
+function askCode(){lockE.textContent='';lockI.value='';lock.hidden=false;setTimeout(()=>lockI.focus(),50)}
+const go=m=>{if(m==='F'&&!unlocked){askCode();return}setMode(m)};
+lockF.addEventListener('submit',async e=>{e.preventDefault();const v=lockI.value.trim();
+ let ok=false;try{ok=(await sha(SALT+v))===HASH}catch(err){lockE.textContent='Vérification impossible sur cet appareil.';return}
+ if(ok){unlocked=true;ss.set('agc-ok','1');lock.hidden=true;setMode('F')}
+ else{lockE.textContent='Code incorrect.';lockI.value='';lockF.classList.remove('shake');void lockF.offsetWidth;lockF.classList.add('shake');lockI.focus()}});
+document.getElementById('lockC').onclick=()=>{lock.hidden=true;setMode('A')};
+lock.addEventListener('keydown',e=>{if(e.key==='Escape'){lock.hidden=true;setMode('A')}});
 document.getElementById('bA').onclick=()=>go('A');document.getElementById('bF').onclick=()=>go('F');
-addEventListener('hashchange',()=>{mode=location.hash==='#formateur'?'F':'A';render()});
+addEventListener('hashchange',()=>{location.hash==='#formateur'?go('F'):setMode('A')});
+if(location.hash==='#formateur')setTimeout(()=>go('F'),0);
 const inst=document.getElementById('inst'),bI=document.getElementById('bI'),tip=document.getElementById('iosTip');
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
