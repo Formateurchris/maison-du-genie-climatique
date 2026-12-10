@@ -99,7 +99,7 @@ a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
 </style>
 
 <style>
-.lock{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:rgba(15,20,24,.55)}
+.lock{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;padding:16px;background:rgba(15,20,24,.55)}
 .lock[hidden]{display:none}
 .lockbox{width:min(100%,360px);background:var(--bg);color:var(--ink);border-radius:18px;padding:24px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
 .lockbox h2{font-size:28px;margin-bottom:6px}.lockbox p{margin:0 0 16px;color:var(--mut)}
@@ -221,9 +221,10 @@ async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncod
 function setMode(m){mode=m;history.replaceState(null,'',m==='F'?'#formateur':'#apprenti');render()}
 function askCode(){lockE.textContent='';lockI.value='';lock.hidden=false;setTimeout(()=>lockI.focus(),50)}
 const go=m=>{if(m==='F'&&!unlocked){askCode();return}setMode(m)};
+window.agcGoF=()=>go('F');
 lockF.addEventListener('submit',async e=>{e.preventDefault();const v=lockI.value.trim();
  let ok=false;try{ok=(await sha(SALT+v))===HASH}catch(err){lockE.textContent='Vérification impossible sur cet appareil.';return}
- if(ok){unlocked=true;ss.set('agc-ok','1');lock.hidden=true;setMode('F')}
+ if(ok){unlocked=true;ss.set('agc-ok','1');lock.hidden=true;setMode('F');window.agcTemps&&agcTemps.tic()}
  else{lockE.textContent='Code incorrect.';lockI.value='';lockF.classList.remove('shake');void lockF.offsetWidth;lockF.classList.add('shake');lockI.focus()}});
 document.getElementById('lockC').onclick=()=>{lock.hidden=true;setMode('A')};
 lock.addEventListener('keydown',e=>{if(e.key==='Escape'){lock.hidden=true;setMode('A')}});
@@ -242,5 +243,6 @@ if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWor
 render();
 }
 </script>
+<script src="timer.js"></script>
 </body>
 </html>

@@ -1,0 +1,113 @@
+/* La maison du génie climatique – temps de travail des apprentis
+   30 min à la première ouverture, puis demande au formateur (mail), qui choisit la durée. */
+(function () {
+  var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxfGrGKn3pDpGcE4f5NwjZq5X2fh1To8napj-B5i-joy-nC5hzX4-ayJjvJl7lVMQ1Lxw/exec';            // adresse du script Google (…/exec)
+  var PREMIER = 30;               // minutes accordées à la première ouverture
+  var K = 'agc-temps';
+
+  function lit() { try { return JSON.parse(localStorage.getItem(K)) || null; } catch (e) { return null; } }
+  function ecrit(o) { try { localStorage.setItem(K, JSON.stringify(o)); } catch (e) {} }
+  function formateur() { try { return sessionStorage.getItem('agc-ok') === '1'; } catch (e) { return false; } }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+  var st = lit();
+  if (!st) { st = { fin: Date.now() + PREMIER * 60000 }; ecrit(st); }
+
+  var css = document.createElement('style');
+  css.textContent =
+    '#agc-badge{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:2147483646;min-height:40px;padding:0 14px;display:flex;align-items:center;border-radius:999px;background:rgba(0,110,118,.92);color:#fff;font:600 14px/1 system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.25)}' +
+    '#agc-badge.bas{background:rgba(198,47,36,.95)}' +
+    '#agc-fin{position:fixed;inset:0;z-index:2147483600;display:grid;place-items:center;padding:16px;background:rgba(10,30,34,.82);font:16px/1.5 system-ui,sans-serif}' +
+    '#agc-fin .b{width:min(100%,400px);background:#fff;color:#1b2127;border-radius:18px;padding:24px;box-shadow:0 18px 50px rgba(0,0,0,.35)}' +
+    '#agc-fin h2{border:0;padding:0;margin:0 0 6px;font:700 26px/1.1 system-ui,sans-serif;color:#006e76}#agc-fin p{margin:0 0 14px;color:#4a545d}' +
+    '#agc-fin label{display:block;font-weight:600;margin:10px 0 4px}#agc-fin input{width:100%;box-sizing:border-box;min-height:48px;font-size:17px;padding:0 12px;border:2px solid #d6dbe0;border-radius:12px}' +
+    '#agc-fin button{width:100%;margin-top:16px;min-height:50px;border:0;border-radius:12px;background:#006e76;color:#fff;font:600 17px system-ui,sans-serif;cursor:pointer}' +
+    '#agc-fin .f{display:block;margin:14px auto 0;background:none;border:0;color:#5a636c;text-decoration:underline;font:14px system-ui,sans-serif;cursor:pointer;width:auto;min-height:44px}' +
+    '#agc-fin button[disabled]{opacity:.55}#agc-fin .m{margin-top:12px;font-weight:600;min-height:1.5em}#agc-fin .m.err{color:#c62f24}#agc-fin .m.ok{color:#006e76}';
+  document.head.appendChild(css);
+
+  var badge = document.createElement('div'); badge.id = 'agc-badge'; badge.setAttribute('aria-live', 'off');
+  var ecran = null, attente = null;
+
+  function libelle(ms) {
+    var m = Math.max(0, Math.ceil(ms / 60000));
+    return m >= 60 ? Math.floor(m / 60) + ' h ' + String(m % 60).padStart(2, '0') : m + ' min';
+  }
+
+  function tic() {
+    if (formateur()) { badge.remove(); if (ecran) { ecran.remove(); ecran = null; } return; }
+    var reste = st.fin - Date.now();
+    if (reste > 0) {
+      if (ecran) { ecran.remove(); ecran = null; }
+      badge.textContent = '⏱ ' + libelle(reste);
+      badge.className = reste < 5 * 60000 ? 'bas' : '';
+      if (!badge.isConnected) document.body.appendChild(badge);
+    } else {
+      badge.remove();
+      if (!ecran) montreFin();
+    }
+  }
+
+  function montreFin() {
+    var d = lit() || {};
+    ecran = document.createElement('div'); ecran.id = 'agc-fin';
+    ecran.setAttribute('role', 'dialog'); ecran.setAttribute('aria-modal', 'true');
+    ecran.innerHTML =
+      '<form class="b" autocomplete="off"><h2>Temps terminé</h2>' +
+      '<p>Pour continuer, demande du temps à ton formateur. Il reçoit ta demande par mail et choisit la durée.</p>' +
+      '<label for="agc-p">Prénom</label><input id="agc-p" required maxlength="40" value="' + esc(d.prenom || '') + '">' +
+      '<label for="agc-n">Nom</label><input id="agc-n" required maxlength="40" value="' + esc(d.nom || '') + '">' +
+      '<button type="submit">Demander du temps</button><div class="m" role="status"></div>' +
+      '<button type="button" class="f">Espace formateur</button></form>';
+    document.body.appendChild(ecran);
+    ecran.querySelector('.f').addEventListener('click', function () {
+      if (window.agcGoF) window.agcGoF(); else location.href = (location.pathname.indexOf('/m/') >= 0 ? '../../' : './') + '#formateur';
+    });
+    var f = ecran.querySelector('form'), msg = ecran.querySelector('.m'), btn = ecran.querySelector('button');
+    var info = function (t, k) { msg.textContent = t; msg.className = 'm ' + (k || ''); };
+    if (d.demande) { btn.disabled = true; info('Demande envoyée. Attends la réponse de ton formateur…', 'ok'); suivre(d.demande, info, btn); }
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var prenom = ecran.querySelector('#agc-p').value.trim(), nom = ecran.querySelector('#agc-n').value.trim();
+      if (!prenom || !nom) { info('Écris ton prénom et ton nom.', 'err'); return; }
+      if (!SCRIPT_URL) { info('Demande impossible pour l’instant : préviens ton formateur.', 'err'); return; }
+      btn.disabled = true; info('Envoi…');
+      var id = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2)).replace(/-/g, '');
+      fetch(SCRIPT_URL + '?action=demande&id=' + id + '&prenom=' + encodeURIComponent(prenom) + '&nom=' + encodeURIComponent(nom))
+        .then(function (r) { return r.json(); })
+        .then(function (r) {
+          if (!r.ok) throw new Error(r.erreur || 'erreur');
+          var s = lit() || st; s.prenom = prenom; s.nom = nom; s.demande = id; ecrit(s); st = s;
+          info('Demande envoyée. Attends la réponse de ton formateur…', 'ok'); suivre(id, info, btn);
+        })
+        .catch(function () { btn.disabled = false; info('Pas de connexion : réessaie dans un instant.', 'err'); });
+    });
+  }
+
+  function suivre(id, info, btn) {
+    clearInterval(attente);
+    var verifie = function () {
+      fetch(SCRIPT_URL + '?action=etat&id=' + id + '&t=' + Date.now())
+        .then(function (r) { return r.json(); })
+        .then(function (r) {
+          if (r.statut === 'accord') {
+            clearInterval(attente);
+            st = lit() || st; st.fin = Date.now() + r.minutes * 60000; delete st.demande; ecrit(st);
+            tic();
+          } else if (r.statut === 'refus' || r.statut === 'inconnue') {
+            clearInterval(attente);
+            st = lit() || st; delete st.demande; ecrit(st);
+            btn.disabled = false;
+            info(r.statut === 'refus' ? 'Ton formateur a refusé la demande pour l’instant.' : 'Demande expirée : renvoie-la.', 'err');
+          }
+        }).catch(function () {});
+    };
+    verifie(); attente = setInterval(verifie, 8000);
+  }
+
+  function demarre() { tic(); setInterval(tic, 5000); }
+  addEventListener('storage', function (e) { if (e.key === K) { st = lit() || st; tic(); } });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) { st = lit() || st; tic(); } });
+  window.agcTemps = { tic: tic };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', demarre); else demarre();
+})();
