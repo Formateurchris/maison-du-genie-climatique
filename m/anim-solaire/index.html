@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Circuit solaire animé</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: fiche mémento d'atelier, claire et technique, pour apprentis CAP
+   IDEA: la fiche papier du formateur qui prend vie : même schéma, l'eau circule
+   PICTURE: le schéma hydraulique complet, animé, au centre de tout
+   COLOUR and TYPE: feuille blanche, bleu eau froide, rouge eau chaude, rouge fiche ; Barlow Condensed + Barlow
+   LAYOUT: bandeau fiche, barre de temps, grand schéma, puis commandes / régulateur / explications */
+:root{color-scheme:light dark;--bg:light-dark(#eef0f2,#0e1319);--paper:light-dark(#ffffff,#161d26);--ink:light-dark(#1b2330,#e6ebf1);--mute:light-dark(#5b6676,#9aa6b5);--line:light-dark(#d5dae0,#2a3442);--red:#c0281c;--blue:#2a8ee8;--sun:#f5c518;--ok:#1f9d55}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+.band{padding:clamp(14px,2.4vw,28px) max(3vw,12px)}
+.wrap{max-width:1240px;margin:0 auto}
+button{font:600 15px Barlow,sans-serif;min-height:44px;padding:0 14px;border-radius:8px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.head{padding-bottom:0}
+.fiche{display:grid;grid-template-columns:150px minmax(0,1fr) 150px;border:1.5px solid var(--ink);background:var(--paper)}
+.fiche>div{padding:8px 12px;display:flex;flex-direction:column;justify-content:center}
+.fiche .l{border-right:1.5px solid var(--ink);padding:0}
+.fiche .l span{flex:1;display:grid;place-items:center;font-size:13px;font-weight:600}
+.fiche .l span+span{background:var(--red);color:#fff;border-top:1.5px solid var(--ink)}
+.fiche .c{text-align:center}
+.fiche h1{font-size:clamp(24px,3.4vw,38px)}
+.fiche .c p{margin:2px 0 0;color:var(--mute);font-size:15px}
+.fiche .r{border-left:1.5px solid var(--ink);font-size:13px;color:var(--mute);text-align:center}
+@media(max-width:600px){.fiche{grid-template-columns:1fr}.fiche .l{flex-direction:row;border-right:0;border-bottom:1.5px solid var(--ink)}.fiche .l span{padding:6px}.fiche .l span+span{border-top:0}.fiche .r{display:none}}
+</style>
+<header class="band head"><div class="wrap fiche">
+  <div class="l"><span>Fiche mémento</span><span>Solaire</span></div>
+  <div class="c"><h1>Circuit solaire thermique, appoint par chaudière au sol</h1><p>Schéma animé : suivez une journée, le régulateur décide, les organes se mettent en marche</p></div>
+  <div class="r">Support animé<br>CAP – chauffage</div>
+</div></header>
+
+<style>
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:12px}
+.clock{font:700 44px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;min-width:4.2ch}
+.daytxt{font-size:14px;color:var(--mute);line-height:1.3}
+.daytxt b{color:var(--ink);font-size:16px}
+.tl{flex:1 1 260px;display:flex;flex-direction:column;gap:2px}
+.tl input{width:100%;accent-color:var(--red);height:28px}
+.tl .ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+.bar select{font:600 15px Barlow,sans-serif;min-height:44px;border-radius:8px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);padding:0 8px}
+.figwrap{background:var(--paper);border:1.5px solid var(--ink);position:relative}
+.figwrap svg{display:block;width:100%;min-width:780px;height:auto}
+svg text{font-family:Barlow,sans-serif}
+.lbl{font-size:15px;fill:var(--ink);font-weight:600}
+.sm{font-size:13px;fill:var(--mute)}
+.tag rect{fill:var(--paper);stroke:var(--ink);stroke-width:1.2}
+.tag text{font:700 15px "Barlow Condensed",sans-serif;fill:var(--ink)}
+.sym{fill:var(--paper);stroke:var(--ink);stroke-width:1.6}
+.ink{fill:var(--ink)}
+.pipe{fill:none;stroke-linecap:round;stroke-linejoin:round;transition:stroke 1s}
+.flow{fill:none;stroke:#fff;stroke-linecap:round;stroke-dasharray:2 14;opacity:0;animation:fl .7s linear infinite}
+.flow.on{opacity:.95}
+@keyframes fl{to{stroke-dashoffset:-16}}
+.sig{fill:none;stroke:var(--mute);stroke-width:1.3;stroke-dasharray:4 4;opacity:.6}
+.sig.on{stroke:var(--ok);stroke-width:2.2;opacity:1;animation:fl 1s linear infinite}
+.pump .ring{fill:none;stroke:var(--ok);stroke-width:3;stroke-dasharray:6 6;opacity:0}
+.pump.on .ring{opacity:1;animation:spin 1.2s linear infinite}
+.pump.on circle.sym{stroke:var(--ok);stroke-width:2.4}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ring{transform-box:fill-box;transform-origin:center}
+.flame{opacity:0;transition:opacity .4s}
+.flame.on{opacity:1}
+.flame path{transform-box:fill-box;transform-origin:50% 100%;animation:fk .35s ease-in-out infinite alternate}
+.flame path+path{animation-duration:.27s}
+@keyframes fk{to{transform:scaleY(.82) scaleX(1.06)}}
+.waves{opacity:0;transition:opacity 1s}.waves.on{opacity:1}
+.waves path{animation:up 2.2s linear infinite}
+.waves path:nth-child(2){animation-delay:-.7s}.waves path:nth-child(3){animation-delay:-1.4s}
+@keyframes up{from{transform:translateY(8px);opacity:0}40%{opacity:.9}to{transform:translateY(-22px);opacity:0}}
+.drip{opacity:0}.drip.on{opacity:1;animation:dr .9s linear infinite}
+@keyframes dr{from{transform:translateY(-6px)}to{transform:translateY(10px)}}
+[data-o]{cursor:pointer}
+.sel{stroke:var(--red)!important;stroke-width:3!important}
+.mark{font:700 64px "Barlow Condensed",sans-serif;fill:var(--ink);opacity:.045;pointer-events:none}
+.hint{font-size:14px;color:var(--mute);margin:8px 0 0}
+</style>
+<section class="band" style="padding-top:12px"><div class="wrap">
+  <div class="bar">
+    <button id="play" aria-pressed="true" title="Lecture / pause">⏸ Pause</button>
+    <div class="clock" id="clock">06:00</div>
+    <div class="daytxt" id="daytxt"><b>Hiver</b><br>Extérieur 2 °C · soleil 0 W/m²</div>
+    <div class="tl"><input id="slider" type="range" min="0" max="1439" value="360" aria-label="Heure de la journée"><div class="ticks"><span>0 h</span><span>6 h</span><span>12 h</span><span>18 h</span><span>24 h</span></div></div>
+    <select id="speed" aria-label="Vitesse"><option value="2">Lent (2 min/s)</option><option value="8" selected>Normal (8 min/s)</option><option value="25">Rapide (25 min/s)</option></select>
+  </div>
+  <div class="figwrap scroll">
+<svg id="fig" viewBox="0 80 1170 745" role="img" aria-label="Schéma animé du circuit solaire thermique avec appoint chaudière">
+  <defs>
+    <g id="vv"><path class="sym" d="M-9,-7 L0,0 L-9,7Z M9,-7 L0,0 L9,7Z"/></g>
+    <g id="vb"><path class="ink" stroke="var(--ink)" d="M-9,-7 L0,0 L-9,7Z M9,-7 L0,0 L9,7Z"/></g>
+    <g id="sv"><path class="sym" d="M-7,0 L0,-11 L7,0Z M-7,-22 L0,-11 L7,-22Z" /><path d="M0,-22 l5,-4 l-10,-3 l10,-3 l-5,-3" fill="none" stroke="var(--ink)" stroke-width="1.4"/></g>
+    <g id="vase"><rect class="sym" x="-20" y="-20" width="40" height="40" rx="20"/><line x1="-20" y1="0" x2="20" y2="0" stroke="var(--ink)" stroke-width="2"/></g>
+    <linearGradient id="gB" x1="0" y1="0" x2="0" y2="1"><stop id="b0" offset="0"/><stop id="b1" offset=".38"/><stop id="b2" offset=".72"/><stop id="b3" offset="1"/></linearGradient>
+    <linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop id="k0" offset="0"/><stop id="k1" offset="1"/></linearGradient>
+    <linearGradient id="gCoil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2321f"/><stop offset="1" stop-color="#2a8ee8"/></linearGradient>
+  <clipPath id="vclip"><rect x="-19" y="-19" width="38" height="38" rx="19"/></clipPath>
+  <linearGradient id="gInox" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7f8892"/><stop offset=".45" stop-color="#f2f4f6"/><stop offset="1" stop-color="#8d959e"/></linearGradient>
+  </defs>
+
+  <!-- ciel -->
+  <rect x="688" y="84" width="476" height="190" rx="10" fill="url(#gSky)" id="sky"/>
+  <g id="stars" opacity="0" fill="#fff"><circle cx="1010" cy="110" r="1.6"/><circle cx="1060" cy="150" r="1.2"/><circle cx="1130" cy="105" r="1.5"/><circle cx="880" cy="120" r="1.2"/><circle cx="1110" cy="200" r="1.3"/><circle cx="790" cy="100" r="1"/></g>
+  <g id="sun" data-o="soleil">
+    <circle cx="1095" cy="135" r="44" fill="var(--sun)" opacity=".25" id="halo"/>
+    <circle cx="1095" cy="135" r="26" fill="var(--sun)"/>
+  </g>
+  <g id="rays" fill="#ffe44d" stroke="#d4a400" stroke-width="1">
+    <path d="M845,92 l-14,26 l-6,-6 l-10,12 l-4,-4 l10,-12 l-6,-6Z" transform="rotate(180 838 106)"/>
+    <path d="M902,112 l-14,26 l-6,-6 l-10,12 l-4,-4 l10,-12 l-6,-6Z" transform="rotate(180 895 126)"/>
+    <path d="M985,140 l-14,26 l-6,-6 l-10,12 l-4,-4 l10,-12 l-6,-6Z" transform="rotate(180 978 154)"/>
+  </g>
+  <g id="cloud" opacity="0"><g id="cloudMove">
+    <path d="M0,40 a22,22 0 0 1 20,-30 a30,30 0 0 1 55,-4 a22,22 0 0 1 35,20 a17,17 0 0 1 0,34 h-110 a17,17 0 0 1 0,-20Z" fill="#c9d1db" stroke="#9aa6b5"/>
+  </g></g>
+
+  <text class="mark" transform="translate(260,700) rotate(-22)">Vandermeersch Christophe</text>
+
+  <g id="pipes"></g>
+
+  <!-- capteur -->
+  <g data-o="capteur">
+    <polygon points="720,86 998,226 991,240 713,100" fill="#2b3340" stroke="#111" stroke-width="1.5"/>
+    <path id="panelIn" d="M733,103 L962,219" stroke="#555" stroke-width="5" fill="none"/>
+    <circle cx="965" cy="236" r="5" fill="var(--blue)" stroke="var(--ink)"/>
+  </g>
+  <text class="lbl" x="1000" y="262">Capteurs</text>
+  <g data-o="purgeur">
+    <use href="#vb" transform="translate(694,118) scale(.8)"/>
+    <rect x="669" y="88" width="14" height="17" rx="3" fill="url(#gInox)" stroke="var(--ink)" stroke-width="1.3"/>
+    <rect x="672" y="83" width="8" height="6" rx="1.5" fill="url(#gInox)" stroke="var(--ink)" stroke-width="1.1"/>
+    <line x1="671" y1="96" x2="681" y2="96" stroke="var(--ink)" stroke-width=".8"/>
+  </g>
+  <text class="sm" x="662" y="97" text-anchor="end" style="font-weight:600">Purgeur inox</text>
+  <text class="sm" x="662" y="112" text-anchor="end">+ vanne d'isolement</text>
+  <g data-o="s1"><rect class="sym" x="726" y="122" width="24" height="18" transform="rotate(25 738 131)"/><text x="738" y="136" text-anchor="middle" style="font-size:11px;font-weight:700" class="ink" transform="rotate(25 738 131)">S1</text></g>
+
+  <g class="tag" data-o="s1"><rect x="680" y="152" width="56" height="24" rx="4"/><text id="tS1" x="708" y="170" text-anchor="middle">S1 0°</text></g>
+  <!-- signaux régulation -->
+  <path class="sig" id="sigS1" d="M740,150 L740,325 L820,325"/>
+  <path class="sig" id="sigS2" d="M858,372 L858,730"/>
+  <path class="sig" id="sigS3" d="M842,372 L842,600 L792,600"/>
+  <path class="sig" id="sigSol" d="M876,372 L876,552 L947,552"/>
+  <path class="sig" id="sigBoil" d="M820,350 L612,350 L612,398 L447,398"/>
+  <path class="sig" id="sigChg" d="M612,398 L612,522 L575,522 L575,536"/>
+  <path class="sig" id="sigV3v" d="M262,398 L188,398 L188,404"/>
+
+  <!-- régulation -->
+  <g data-o="regul">
+    <rect class="sym" x="818" y="290" width="70" height="82" rx="4"/>
+    <rect x="826" y="300" width="54" height="26" rx="2" fill="#1f2a1f" id="lcd"/>
+    <text id="lcdTxt" x="853" y="318" text-anchor="middle" fill="#8df08d" style="font:700 13px 'Barlow Condensed'">ΔT 0 K</text>
+    <circle cx="836" cy="350" r="5" id="ledSol" fill="#555"/><circle cx="853" cy="350" r="5" id="ledApp" fill="#555"/><circle cx="870" cy="350" r="5" id="ledMax" fill="#555"/>
+  </g>
+  <text class="lbl" x="853" y="284" text-anchor="middle">Régulation</text>
+
+  <!-- circuit solaire organes -->
+  <use href="#vv" transform="translate(920,420) rotate(90)"/>
+  <use href="#vv" transform="translate(965,420) rotate(90)"/>
+  <g data-o="therm"><circle class="sym" cx="920" cy="465" r="10"/><text x="920" y="470" text-anchor="middle" class="ink" style="font-size:12px;font-weight:700">T</text>
+  <circle class="sym" cx="965" cy="465" r="10"/><text x="965" y="470" text-anchor="middle" class="ink" style="font-size:12px;font-weight:700">T</text></g>
+  <g data-o="clapet"><rect class="sym" x="912" y="492" width="16" height="34"/><path d="M913,523 L927,497" stroke="var(--ink)" stroke-width="1.5"/><circle cx="927" cy="497" r="3" class="ink"/>
+  <rect class="sym" x="957" y="492" width="16" height="34"/><path d="M958,497 L972,523" stroke="var(--ink)" stroke-width="1.5"/><circle cx="972" cy="523" r="3" class="ink"/></g>
+  <g class="pump" id="pSol" data-o="pSol" transform="translate(965,552)"><circle class="ring" r="23"/><circle class="sym" r="16"/><path class="ink" d="M0,-11 L10,7 L-10,7Z"/></g>
+  <use href="#vv" transform="translate(965,602) rotate(90)"/>
+  <g data-o="debit"><rect class="sym" x="955" y="632" width="20" height="36"/><path d="M959,636 q6,14 0,28 M971,636 q-6,14 0,28" fill="none" stroke="var(--ink)" stroke-width="1.5"/></g>
+  <g data-o="remplSol"><use href="#vv" transform="translate(895,712) rotate(90)"/><use href="#vv" transform="translate(916,700)"/><use href="#vv" transform="translate(916,724)"/></g>
+  <g data-o="mano"><line x1="1003" y1="385" x2="1003" y2="368" stroke="var(--ink)" stroke-width="2"/><circle class="sym" cx="1003" cy="357" r="11"/><text x="1003" y="362" text-anchor="middle" class="ink" style="font-size:12px;font-weight:700">P</text></g>
+  <g data-o="vaseSol" id="vxSol" transform="translate(1050,422)"></g>
+  <g data-o="soupSol"><use href="#sv" transform="translate(1050,385)"/><path d="M1057,352 L1075,352" stroke="var(--ink)" stroke-width="2"/></g>
+  <g data-o="bidon"><rect class="sym" x="1086" y="690" width="46" height="60" rx="8"/><rect class="sym" x="1098" y="682" width="14" height="10"/><path d="M1132,705 q14,0 14,16 q0,14 -14,14" fill="none" stroke="var(--ink)" stroke-width="1.6"/></g>
+  <circle id="dripSol" class="drip" cx="1105" cy="690" r="3" fill="var(--blue)"/>
+
+  <!-- ballon -->
+  <g data-o="ballon">
+    <rect x="645" y="395" width="162" height="420" rx="34" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/>
+    <rect x="647" y="397" width="158" height="416" rx="32" fill="url(#gB)" opacity=".55" id="tankFill"/>
+  </g>
+  <path id="coilApp" d="M652,552 L792,552 a8,8 0 0 0 0,-16 L670,536 a8,8 0 0 1 0,-16 L792,520 a8,8 0 0 0 0,-16 L670,504 a8,8 0 0 1 0,-16 L792,488 a8,8 0 0 0 0,-16 L652,472" fill="none" stroke="#2b2b2b" stroke-width="4"/>
+  <path class="flow" id="fCoilApp" d="M652,552 L792,552 a8,8 0 0 0 0,-16 L670,536 a8,8 0 0 1 0,-16 L792,520 a8,8 0 0 0 0,-16 L670,504 a8,8 0 0 1 0,-16 L792,488 a8,8 0 0 0 0,-16 L652,472" stroke-width="2"/>
+  <path id="coilSol" d="M802,660 L668,660 a8,8 0 0 0 0,16 L792,676 a8,8 0 0 1 0,16 L668,692 a8,8 0 0 0 0,16 L792,708 a8,8 0 0 1 0,16 L668,724 a8,8 0 0 0 0,16 L802,740" fill="none" stroke="url(#gCoil)" stroke-width="5"/>
+  <path class="flow" id="fCoilSol" d="M802,660 L668,660 a8,8 0 0 0 0,16 L792,676 a8,8 0 0 1 0,16 L668,692 a8,8 0 0 0 0,16 L792,708 a8,8 0 0 1 0,16 L668,724 a8,8 0 0 0 0,16 L802,740" stroke-width="2"/>
+  <rect x="760" y="596" width="36" height="7" rx="2" class="ink" data-o="s3"/>
+  <text x="778" y="590" text-anchor="middle" class="sm" style="font-weight:600">S3</text>
+  <g data-o="s2"><rect class="sym" x="846" y="732" width="24" height="18"/><text x="858" y="746" text-anchor="middle" class="ink" style="font-size:11px;font-weight:700">S2</text></g>
+  <g class="tag" data-o="s2"><rect x="830" y="757" width="56" height="24" rx="4"/><text id="tS2" x="858" y="775" text-anchor="middle">S2 0°</text></g>
+  <g class="tag"><rect x="690" y="410" width="72" height="24" rx="4"/><text id="tTop" x="726" y="428" text-anchor="middle">Haut 52°</text></g>
+  <g class="tag"><rect x="690" y="772" width="72" height="24" rx="4"/><text id="tBot" x="726" y="790" text-anchor="middle">Bas 30°</text></g>
+  <text class="lbl" x="726" y="838" text-anchor="middle" style="display:none">Ballon</text>
+  <text class="lbl" x="726" y="628" text-anchor="middle">Ballon solaire</text>
+
+  <!-- chaudière -->
+  <g data-o="chaud">
+    <rect x="262" y="355" width="185" height="235" rx="8" fill="#b9bdc2" stroke="var(--ink)" stroke-width="1.6" id="boilBody"/>
+    <rect x="272" y="408" width="164" height="38" rx="8" fill="#5d636b" stroke="#222"/>
+    <circle cx="295" cy="427" r="12" fill="#fff" stroke="#222"/><circle cx="325" cy="427" r="12" fill="#fff" stroke="#222"/><circle cx="355" cy="427" r="12" fill="#fff" stroke="#222"/>
+    <path id="needle" d="M295,427 L303,420" stroke="#c0281c" stroke-width="2"/>
+    <rect x="385" y="416" width="44" height="22" rx="2" fill="#1f2a1f"/>
+    <text id="boilTxt" x="407" y="432" text-anchor="middle" fill="#8df08d" style="font:700 14px 'Barlow Condensed'">60°</text>
+    <rect x="300" y="470" width="108" height="92" rx="6" fill="#2a2d31" stroke="#111"/>
+    <path d="M314,548 h80" stroke="#666" stroke-width="5" stroke-linecap="round"/>
+    <g class="flame" id="flame">
+      <path d="M330,548 q-12,-22 4,-40 q2,16 10,20 q4,-12 -2,-26 q22,18 14,46Z" fill="#ff7a1a"/>
+      <path d="M356,548 q-10,-18 4,-34 q3,14 9,16 q2,-10 -1,-20 q18,16 10,38Z" fill="#ffc93a"/>
+      <path d="M375,548 q-8,-14 3,-26 q4,10 8,12 q10,6 2,14Z" fill="#ff9a2a"/>
+    </g>
+    <rect x="271" y="590" width="24" height="10" rx="2" fill="#9aa0a7" stroke="var(--ink)"/>
+  </g>
+  <text class="lbl" x="354" y="390" text-anchor="middle" fill="#1b2330" style="fill:#1b2330">Chaudière</text>
+  <g fill="#ddd" stroke="var(--ink)" stroke-width="1.4"><rect x="240" y="457" width="12" height="20"/><rect x="240" y="540" width="12" height="20"/><rect x="447" y="457" width="12" height="20"/><rect x="447" y="542" width="12" height="20"/><rect x="633" y="420" width="12" height="20"/><rect x="633" y="457" width="12" height="20"/><rect x="633" y="542" width="12" height="20"/><rect x="633" y="735" width="12" height="20"/><rect x="807" y="650" width="12" height="20"/><rect x="807" y="732" width="12" height="20"/></g>
+
+  <!-- charge ballon -->
+  <g class="pump" id="pChg" data-o="pChg" transform="translate(575,552)"><circle class="ring" r="23"/><circle class="sym" r="16"/><path class="ink" d="M0,-11 L10,7 L-10,7Z" transform="rotate(90)"/></g>
+  <g data-o="vaseChg" id="vxChg" transform="translate(517,612)"></g>
+  <use href="#sv" transform="translate(517,552)"/>
+  <path d="M520,580 l40,0 l-6,-4 m6,4 l-6,4" stroke="var(--ink)" fill="none" stroke-width="1.4" transform="translate(30,0)"/>
+  <path d="M590,458 l-50,0 l6,-4 m-6,4 l6,4" stroke="var(--ink)" fill="none" stroke-width="1.4"/>
+
+  <!-- chauffage -->
+  <g data-o="radiat"><circle id="rad" cx="130" cy="175" r="33" fill="var(--paper)" stroke="var(--ink)" stroke-width="5"/></g>
+  <g class="waves" id="waves" stroke="#e2321f" stroke-width="2" fill="none"><path d="M110,140 q5,-6 0,-12 q-5,-6 0,-12"/><path d="M130,136 q5,-6 0,-12 q-5,-6 0,-12"/><path d="M150,140 q5,-6 0,-12 q-5,-6 0,-12"/></g>
+  <text class="lbl" x="130" y="112" text-anchor="middle" id="radLbl" style="display:none"></text>
+  <text class="lbl" x="180" y="168">Circuit de</text><text class="lbl" x="180" y="186">chauffage</text>
+  <g class="pump" id="pCh" data-o="pCh" transform="translate(163,345)"><circle class="ring" r="23"/><circle class="sym" r="16"/><path class="ink" d="M0,-11 L10,7 L-10,7Z"/></g>
+  <g data-o="v3v">
+    <path class="sym" d="M163,412 l-8,-14 h16Z M163,412 l-8,14 h16Z M163,412 l-14,-8 v16Z" id="v3vSym"/>
+    <rect class="sym" x="181" y="404" width="14" height="14" rx="2"/>
+    <line id="v3vNeedle" x1="188" y1="411" x2="188" y2="405" stroke="var(--red)" stroke-width="2"/>
+  </g>
+  <g data-o="vaseCh" id="vxCh" transform="translate(205,612)"></g>
+  <use href="#sv" transform="translate(205,550)"/>
+
+  <!-- eau froide / ECS -->
+  <text class="lbl" x="418" y="150" text-anchor="middle">Eau froide</text>
+  <text class="lbl" x="570" y="135" text-anchor="middle">Eau chaude sanitaire</text>
+  <text class="lbl" x="570" y="153" text-anchor="middle">mitigée</text>
+  <use href="#vv" transform="translate(418,235) rotate(90)"/>
+  <use href="#vv" transform="translate(572,240) rotate(90)"/>
+  <use href="#vv" transform="translate(490,297)"/>
+  <g data-o="mitig"><path class="sym" d="M572,297 l-8,-14 h16Z M572,297 l-8,14 h16Z M572,297 l-14,-8 v16Z"/><path class="sym" d="M580,297 l12,-8 l10,10 l-12,8Z"/></g>
+  <g data-o="compteur"><rect class="sym" x="104" y="722" width="34" height="44"/><text x="121" y="738" text-anchor="middle" class="ink" style="font-size:12px;font-weight:700">EF</text><rect x="110" y="748" width="22" height="10" fill="none" stroke="var(--ink)"/><circle id="meter" cx="121" cy="753" r="3" fill="var(--blue)" opacity=".3"/></g>
+  <use href="#vv" transform="translate(66,745)"/><use href="#vv" transform="translate(172,745)"/>
+  <g data-o="clapetEF"><rect x="208" y="733" width="24" height="24" fill="transparent"/><path class="sym" d="M211,737 v16 l14,-8Z"/><path d="M226,736 v18" stroke="var(--ink)" stroke-width="2.2"/></g>
+  <text class="sm" x="218" y="784" text-anchor="middle" style="font-weight:600">Clapet</text>
+  <text class="sm" x="218" y="799" text-anchor="middle" style="font-weight:600">anti-retour</text>
+  <g data-o="reduc">
+    <use href="#vv" transform="translate(290,745)"/>
+    <line x1="290" y1="745" x2="290" y2="728" stroke="var(--ink)" stroke-width="1.6"/>
+    <path class="sym" d="M278,728 h24 a12,9 0 0 0 -24,0Z"/>
+    <path d="M290,719 l5,-2 l-10,-3 l10,-3 l-10,-3 l5,-2" fill="none" stroke="var(--ink)" stroke-width="1.4"/>
+    <path d="M300,742 l9,-8" stroke="var(--ink)" stroke-width="1.4"/><path d="M309,734 l-5,0 m5,0 l0,5" stroke="var(--ink)" stroke-width="1.4" fill="none"/>
+  </g>
+  <text class="sm" x="296" y="784" text-anchor="middle" style="font-weight:600">Réducteur</text>
+  <text class="sm" x="296" y="799" text-anchor="middle" style="font-weight:600">de pression</text>
+  <text class="sm" x="121" y="784" text-anchor="middle" style="font-weight:600">Compteur</text>
+  <g data-o="gs"><rect class="sym" x="540" y="733" width="42" height="24"/><text x="561" y="750" text-anchor="middle" class="ink" style="font-size:12px;font-weight:700">GS</text><path d="M561,757 v12 l-5,6 l10,0 l-5,8 v6" stroke="var(--ink)" fill="none" stroke-width="1.5"/></g>
+  <g data-o="vaseEcs" id="vxEcs" transform="translate(612,682)"></g>
+  <g data-o="rempl"><use href="#vb" transform="translate(283,640) rotate(90)"/><use href="#vb" transform="translate(328,668)"/><rect class="sym" x="362" y="657" width="58" height="22"/><path class="sym" d="M370,661 l12,7 l-12,7Z M394,661 l12,7 l-12,7Z"/><use href="#vb" transform="translate(462,668)"/></g>
+</svg>
+  </div>
+  <p class="hint">Cliquez sur un organe du schéma (circulateur, vanne 3 voies, sonde, soupape…) pour afficher son rôle et son état.</p>
+</div></section>
+
+<style>
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr);gap:16px}
+.card{background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:16px}
+.card h2{font-size:22px;margin-bottom:10px}
+.card h3{font-size:16px;margin:12px 0 6px;color:var(--mute);font-family:Barlow,sans-serif;font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:6px}
+.scen{display:grid;gap:6px}
+.scen button{text-align:left;padding:8px 12px;line-height:1.25}
+.reg{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-variant-numeric:tabular-nums}
+.reg .v{text-align:right;font-weight:600;white-space:nowrap}
+.out{display:grid;gap:6px;margin-top:6px}
+.out div{display:flex;align-items:center;gap:10px}
+.led{width:14px;height:14px;border-radius:50%;background:#7a828c;flex:none;box-shadow:inset 0 0 0 2px rgba(0,0,0,.2)}
+.led.on{background:var(--ok);box-shadow:0 0 10px var(--ok)}
+.led.warn{background:#e8761c;box-shadow:0 0 10px #e8761c}
+.now{font-size:17px;margin:0 0 6px}
+.now li{margin-bottom:4px}
+.log{list-style:none;padding:0;margin:0;font-size:14px;max-height:260px;overflow:auto;border-top:1px solid var(--line)}
+.log li{padding:6px 0;border-bottom:1px solid var(--line)}
+.log time{font-weight:700;margin-right:6px;font-variant-numeric:tabular-nums}
+.info{margin-top:16px}
+.info p{margin:4px 0 0}
+#infoState{color:var(--red);font-weight:600}
+@media(max-width:900px){.cols{grid-template-columns:1fr}}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="card info" id="info" style="margin-top:0;margin-bottom:16px"><h2 id="infoName">Choisissez un organe</h2><p id="infoRole">Cliquez sur un élément du schéma : son rôle s'affiche ici avec son état en direct.</p><p id="infoState"></p></div>
+  <div class="cols">
+    <div class="card">
+      <h2>Commandes</h2>
+      <h3>Saison</h3>
+      <div class="row" id="season"><button data-v="hiver" aria-pressed="true">Hiver</button><button data-v="mi" aria-pressed="false">Mi-saison</button><button data-v="ete" aria-pressed="false">Été</button></div>
+      <h3>Ciel</h3>
+      <div class="row" id="sky2"><button data-v="auto" aria-pressed="true">Auto</button><button data-v="clair" aria-pressed="false">Dégagé</button><button data-v="nuage" aria-pressed="false">Nuageux</button></div>
+      <h3>Puisage d'eau chaude</h3>
+      <div class="row"><button id="tap" aria-pressed="false">🚿 Ouvrir le robinet</button></div>
+      <h3>Scénarios à montrer</h3>
+      <div class="scen" id="scen">
+        <button data-s="0">1. Nuit d'hiver : la chaudière fait tout</button>
+        <button data-s="1">2. Le soleil se lève : démarrage du solaire</button>
+        <button data-s="2">3. Un nuage passe : la chaudière prend le relais</button>
+        <button data-s="3">4. Douche du soir : puisage et appoint</button>
+        <button data-s="4">5. Été : ballon à 80 °C, arrêt de sécurité</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Régulateur</h2>
+      <div class="reg">
+        <span>S1 capteur</span><span class="v" id="rS1"></span>
+        <span>S2 bas du ballon</span><span class="v" id="rS2"></span>
+        <span>ΔT S1 – S2</span><span class="v" id="rDT"></span>
+        <span>S3 haut du ballon</span><span class="v" id="rS3"></span>
+        <span>Chaudière</span><span class="v" id="rK"></span>
+        <span>Départ chauffage</span><span class="v" id="rDep"></span>
+        <span>Consigne départ (loi d'eau)</span><span class="v" id="rCons"></span>
+        <span>Pression solaire</span><span class="v" id="rP"></span>
+        <span>Débit solaire</span><span class="v" id="rQ"></span>
+      </div>
+      <h3>Sorties</h3>
+      <div class="out">
+        <div><span class="led" id="oSol"></span>Circulateur solaire</div>
+        <div><span class="led" id="oReq"></span>Demande d'appoint ECS</div>
+        <div><span class="led" id="oBurn"></span>Brûleur chaudière</div>
+        <div><span class="led" id="oChg"></span>Circulateur de charge ballon</div>
+        <div><span class="led" id="oCh"></span>Circulateur chauffage</div>
+        <div><span class="led" id="oV3v"></span><span>Vanne 3 voies : <b id="v3vPct">0 %</b> voie chaudière</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Que se passe-t-il ?</h2>
+      <ul class="now" id="now"></ul>
+      <h3>Journal du régulateur</h3>
+      <ol class="log" id="log"></ol>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;color:var(--mute);align-items:center}
+.legend i{display:inline-block;width:28px;height:6px;border-radius:3px;margin-right:6px;vertical-align:middle}
+footer{border-top:1.5px solid var(--ink);margin-top:8px;padding:12px 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:14px}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="legend">
+    <span><i style="background:linear-gradient(90deg,#2a8ee8,#f2a33a,#e2321f)"></i>Couleur des tuyaux = température (10 °C → 75 °C)</span>
+    <span><i style="background:repeating-linear-gradient(90deg,#888 0 4px,transparent 4px 10px);height:3px"></i>Liaison électrique de régulation (verte = ordre actif)</span>
+    <span>Points blancs en mouvement = eau qui circule</span><span>Vases d'expansion : eau colorée, azote en pointillés, % = remplissage en eau</span>
+    <span>Températures simulées, valeurs pédagogiques</span>
+  </div>
+  <footer><span>© Vandermeersch Christophe</span><span>Fiche mémento – Circuit solaire thermique, appoint chaudière au sol</span></footer>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const NS='http://www.w3.org/2000/svg';
+const P=[
+ ['solHot','M724,104 C708,112 712,136 736,142 L920,238 L920,660 L807,660',4],
+ ['purge','M714,118 L676,118 L676,104',3],
+ ['solCold','M807,742 L895,742 L895,690 L965,690 L965,236',4],
+ ['chDepA','M250,467 L163,467 L163,412',4],
+ ['chMix','M163,412 L163,175',4],
+ ['radLoop','M163,175 A33,33 0 1 0 97,175',0],
+ ['chRet','M97,175 L97,550 L250,550',4],
+ ['bypass','M97,412 L163,412',4],
+ ['chgAller','M455,552 L640,552',4],
+ ['chgRetour','M640,467 L455,467',4],
+ ['ecsHot','M640,430 L572,430 L572,297',5],
+ ['ecsMix','M572,297 L572,198',5],
+ ['ecsDist','M525,198 L615,198 M535,198 L535,168 M555,198 L555,168 M575,198 L575,168 M595,198 L595,168 M615,198 L615,168',5],
+ ['efMain','M28,745 L345,745',6],
+ ['efToGS','M345,745 L640,745',6],
+ ['efRiser','M345,745 L345,700 L45,700 L45,268 L418,268 L418,198',6],
+ ['efDist','M372,198 L462,198 M380,198 L380,168 M400,198 L400,168 M420,198 L420,168 M440,198 L440,168 M460,198 L460,168',5],
+ ['efToMix','M395,268 L395,297 L572,297',3],
+ ['fill','M283,600 L283,668 L510,668 L510,745',3],
+ ['expSol','M965,385 L1050,385 L1050,402',3],
+ ['disch','M1075,352 L1105,352 L1105,684',2],
+ ['vChauf','M205,550 L205,592',3],['vChg','M517,552 L517,592',3],['vEcs','M612,745 L612,702',3]
+];
+const g=$('pipes'),pipe={},flow={};
+for(const [id,d,w] of P){
+  const b=document.createElementNS(NS,'path');b.setAttribute('d',d);b.setAttribute('class','pipe');b.setAttribute('stroke-width',w||0);
+  if(!w)b.setAttribute('stroke-width',0);
+  g.appendChild(b);pipe[id]=b;
+  const f=document.createElementNS(NS,'path');f.setAttribute('d',d);f.setAttribute('class','flow');f.setAttribute('stroke-width',Math.max(2,(w||4)-2));
+  g.appendChild(f);flow[id]=f;
+}
+pipe.fill.style.stroke='#222';
+// vases d'expansion : eau d'un côté de la membrane, gaz (azote) de l'autre
+const VX={Sol:{up:true,k:.2},Chg:{up:true,k:.2},Ch:{up:true,k:.2},Ecs:{up:false,k:.2}};
+for(const n in VX){const v=VX[n],el=$('vx'+n);
+  el.innerHTML=`<g clip-path="url(#vclip)"><rect x="-20" y="-20" width="40" height="40" fill="#e4e9ef"/><path class="gaz" d="" fill="none" stroke="#b6c0cc" stroke-width="1" stroke-dasharray="1 4"/><rect class="eau" x="-20" width="40" fill="#2a8ee8" opacity=".6"/></g><rect class="sym" x="-20" y="-20" width="40" height="40" rx="20" fill="none" style="fill:none"/><path class="mb" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round"/><text class="vt" y="34" text-anchor="middle" style="font:700 12px 'Barlow Condensed';fill:var(--mute)"></text>`;
+  v.eau=el.querySelector('.eau');v.mb=el.querySelector('.mb');v.vt=el.querySelector('.vt');v.gz=el.querySelector('.gaz');}
+// k : 0 = froid (membrane côté eau), 1 = chaud (eau dilatée, gaz comprimé)
+function drawVase(n,target,T){const v=VX[n];const prevK=v.k;v.k+=(target-v.k)*.06;const dk=v.k-prevK;
+  const off=-13+26*v.k;const y=v.up?off:-off;const b=Math.max(-6,Math.min(6,(v.up?1:-1)*(3+dk*900)));
+  v.mb.setAttribute('d',`M-17,${y} Q0,${y+b*2} 17,${y}`);
+  if(v.up){v.eau.setAttribute('y',-20);v.eau.setAttribute('height',Math.max(0,y+20+b));}
+  else{v.eau.setAttribute('y',y+b);v.eau.setAttribute('height',Math.max(0,20-y-b));}
+  v.eau.setAttribute('fill',col(T));
+  const g0=v.up?y+b+4:-19,g1=v.up?19:y+b-4;let d='';for(let yy=g0;yy<g1;yy+=4)d+=`M-18,${yy.toFixed(1)} H18 `;v.gz.setAttribute('d',d);
+  v.vt.textContent=Math.round(v.k*100)+' %';}
+const cl01=x=>Math.max(.04,Math.min(.92,x));pipe.disch.style.stroke='var(--ink)';
+
+const C=[[10,[42,142,232]],[38,[242,163,58]],[70,[226,50,31]],[95,[160,20,60]]];
+function col(T){if(T<=C[0][0])return rgb(C[0][1]);for(let i=1;i<C.length;i++){if(T<=C[i][0]){const a=C[i-1],b=C[i],k=(T-a[0])/(b[0]-a[0]);return rgb(a[1].map((v,j)=>v+(b[1][j]-v)*k))}}return rgb(C[C.length-1][1])}
+function rgb(a){return `rgb(${a.map(Math.round).join(',')})`}
+const f0=x=>Math.round(x)+' °C',hh=m=>{m=((m%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(Math.floor(m%60)).padStart(2,'0')};
+
+const SEA={hiver:{n:'Hiver',sr:8.2,ss:17.2,G:620,tMin:-1,tAmp:7,ef:9,heat:true},mi:{n:'Mi-saison',sr:7,ss:19,G:820,tMin:6,tAmp:10,ef:12,heat:true},ete:{n:'Été',sr:6.2,ss:21.4,G:950,tMin:17,tAmp:11,ef:16,heat:false}};
+const S={t:360,season:'hiver',sky:'auto',tap:false,cf:1,Tc:2,Tb:30,Th:52,Tk:60,Tdep:30,Tret:28,v3v:0,sol:false,req:false,chg:false,burn:false,heat:false,draw:0,max:false,Text:2,G:0,cons:40};
+let speed=8,playing=true,last=performance.now(),logArr=[];
+
+function env(){
+  const s=SEA[S.season],h=S.t/60;
+  S.Text=s.tMin+s.tAmp*Math.max(0,Math.sin(Math.PI*(h-7)/14));
+  let target=1;
+  if(S.sky==='nuage')target=.12;
+  else if(S.sky==='auto'){ if((h>13&&h<15.2)||(S.season!=='hiver'&&h>16.5&&h<17.3))target=.12 }
+  S.cfT=target;
+  const day=Math.max(0,Math.sin(Math.PI*(h-s.sr)/(s.ss-s.sr)));
+  S.day=(h>s.sr&&h<s.ss)?day:0;
+  S.G=s.G*S.day*S.cf;
+  // puisages programmés
+  let d=0;
+  if(h>=7&&h<7.25)d=1;else if(h>=12.5&&h<12.6)d=.5;else if(h>=19.5&&h<19.85)d=1;
+  S.draw=S.tap?1:d;
+  // chauffage : demande + loi d'eau, réduit la nuit
+  const night=h<6||h>=22;
+  S.heat=s.heat&&S.Text<16;
+  S.cons=Math.min(65,20+1.35*(20-S.Text)-(night?8:0));
+}
+
+function step(dt){
+  const s=SEA[S.season];
+  S.cf+=(S.cfT-S.cf)*Math.min(1,dt*.15);
+  // capteur
+  S.Tc+=dt*(S.G/1000*2.2-(S.Tc-S.Text)*.018);
+  // régulation solaire
+  const dT=S.Tc-S.Tb;
+  const prevSol=S.sol;
+  S.max=S.Tb>=80||(S.max&&S.Tb>76);
+  if(!S.sol&&dT>=7&&!S.max&&S.Tc<120)S.sol=true;
+  else if(S.sol&&(dT<=3||S.max||S.Tc>=120))S.sol=false;
+  if(S.sol){const q=(S.Tc-S.Tb)*.15*dt;S.Tc-=q;S.Tb+=q*.15}
+  // puisage : eau froide en bas, eau chaude en haut
+  if(S.draw>0){const k=Math.min(1,.05*S.draw*dt);S.Th+=(S.Tb-S.Th)*k;S.Tb+=(s.ef-S.Tb)*k}
+  // stratification
+  if(S.Tb>S.Th){const m=(S.Tb-S.Th)*Math.min(1,.5*dt);S.Th+=m/2;S.Tb-=m/2}
+  else{const m=(S.Th-S.Tb)*.0015*dt;S.Th-=m;S.Tb+=m}
+  S.Th-=(S.Th-19)*.0004*dt;S.Tb-=(S.Tb-19)*.0004*dt;
+  // appoint ECS
+  if(!S.req&&S.Th<50)S.req=true;else if(S.req&&S.Th>=55)S.req=false;
+  S.chg=S.req&&(S.Tk>S.Th+5||(S.chg&&S.Tk>S.Th+2));
+  if(S.chg){const q=(S.Tk-S.Th)*.06*dt;S.Th+=q*.5;S.Tk-=q*.35}
+  // chauffage + V3V
+  if(S.heat){
+    S.v3v=Math.max(0,Math.min(1,S.v3v+(S.cons-S.Tdep)*.012*dt));
+    S.Tdep=S.Tret+S.v3v*(S.Tk-S.Tret);
+    S.Tret+=((20+(S.Tdep-20)*.72)-S.Tret)*Math.min(1,.2*dt);
+    S.Tk-=S.v3v*(S.Tk-S.Tret)*.06*dt;
+  }else{
+    S.v3v=Math.max(0,S.v3v-.05*dt);
+    S.Tdep+=(19-S.Tdep)*.01*dt;S.Tret+=(19-S.Tret)*.01*dt;
+  }
+  // brûleur
+  const set=Math.min(80,Math.max(S.heat?S.cons+12:0,S.req?72:0));
+  const dem=S.heat||S.req;
+  if(!S.burn&&dem&&S.Tk<set-5)S.burn=true;else if(S.burn&&(!dem||S.Tk>set+3))S.burn=false;
+  if(S.burn)S.Tk+=2.4*dt;
+  S.Tk-=(S.Tk-18)*.004*dt;
+}
+
+const prev={};
+function events(){
+  const t=hh(S.t),dT=Math.round(S.Tc-S.Tb);
+  const ch=(k,on,off)=>{if(prev[k]!==undefined&&prev[k]!==S[k])push(t,S[k]?on():off());prev[k]=S[k]};
+  ch('sol',()=>`S1 = ${Math.round(S.Tc)} °C, S2 = ${Math.round(S.Tb)} °C : ΔT = ${dT} K ≥ 7 K, le régulateur met en marche le circulateur solaire.`,
+           ()=>S.max?`Bas du ballon à ${Math.round(S.Tb)} °C : température maxi atteinte, arrêt de sécurité du circulateur solaire.`:S.Tc>=120?`Capteur à ${Math.round(S.Tc)} °C : protection, le circulateur solaire reste à l'arrêt.`:`ΔT tombé à ${dT} K (≤ 3 K) : le capteur ne chauffe plus assez, arrêt du circulateur solaire.`);
+  ch('req',()=>S.G>80?`Le soleil ne suffit plus : S3 = ${S.Th.toFixed(1).replace('.',',')} °C, sous les 50 °C : la chaudière prend le relais (appoint).`:`S3 = ${S.Th.toFixed(1).replace('.',',')} °C, sous les 50 °C : demande d'appoint envoyée à la chaudière.`,()=>`S3 = ${Math.round(S.Th)} °C : consigne ECS 55 °C atteinte, fin de l'appoint.`);
+  ch('chg',()=>`Chaudière à ${Math.round(S.Tk)} °C, plus chaude que le ballon : le circulateur de charge démarre.`,()=>`Circulateur de charge à l'arrêt.`);
+  ch('burn',()=>`Brûleur allumé (chaudière à ${Math.round(S.Tk)} °C).`,()=>`Brûleur éteint (chaudière à ${Math.round(S.Tk)} °C).`);
+  ch('heat',()=>`Extérieur ${Math.round(S.Text)} °C : chauffage en route, circulateur chauffage en marche.`,()=>`Extérieur ${Math.round(S.Text)} °C : plus besoin de chauffer, arrêt du circuit chauffage.`);
+  const dr=S.draw>0;if(prev.dr!==undefined&&prev.dr!==dr)push(t,dr?`Puisage : l'eau froide entre en bas du ballon, l'eau chaude sort en haut vers le mitigeur.`:`Fin du puisage.`);prev.dr=dr;
+}
+function push(t,m){logArr.unshift([t,m]);logArr=logArr.slice(0,14);$('log').innerHTML=logArr.map(([a,b])=>`<li><time>${a}</time>${b}</li>`).join('')}
+
+function setFlow(id,on,op){const f=flow[id];f.classList.toggle('on',!!on);f.style.opacity=on?(op??.95):0}
+function render(){
+  const s=SEA[S.season],h=S.t/60;
+  $('clock').textContent=hh(S.t);
+  $('daytxt').innerHTML=`<b>${s.n}</b><br>Extérieur ${Math.round(S.Text)} °C · soleil ${Math.round(S.G)} W/m²`;
+  if(document.activeElement!==$('slider'))$('slider').value=Math.floor(S.t);
+  // ciel
+  const d=S.day,cl=1-S.cf;
+  const top=d>0?mix([20,40,90],[110,175,235],Math.min(1,d*1.6)):[14,22,48];
+  const bot=d>0?mix([60,70,110],[200,228,250],Math.min(1,d*1.6)):[30,40,70];
+  $('k0').setAttribute('stop-color',rgb(mix(top,[150,160,175],cl*.7)));$('k1').setAttribute('stop-color',rgb(mix(bot,[190,198,208],cl*.7)));
+  $('stars').setAttribute('opacity',d>0?0:.9);
+  $('sun').setAttribute('opacity',d>0?Math.min(1,.25+d)*(1-cl*.6):0);
+  $('halo').setAttribute('r',30+20*S.G/1000);
+  $('rays').setAttribute('opacity',Math.min(1,S.G/400));
+  $('cloud').setAttribute('opacity',Math.min(1,cl*1.3));
+  $('cloudMove').setAttribute('transform',`translate(${1000+Math.sin(performance.now()/6000)*30},${105})`);
+  // tuyaux
+  const ecsOut=Math.min(S.Th,45);
+  const T={purge:S.Tc,solHot:S.Tc,solCold:S.sol?S.Tb+3:S.Tb,chDepA:S.Tk,chMix:S.Tdep,chRet:S.Tret,bypass:S.Tret,chgAller:S.chg?S.Tk:(S.Tk+20)/2,chgRetour:S.chg?S.Th+4:22,ecsHot:S.Th,ecsMix:ecsOut,ecsDist:ecsOut,efMain:s.ef,efToGS:s.ef,efRiser:s.ef,efDist:s.ef,efToMix:s.ef,expSol:(S.Tb+20)/2,vChauf:S.Tret,vChg:30,vEcs:s.ef};
+  for(const k in T)pipe[k].style.stroke=col(T[k]);
+  $('rad').setAttribute('stroke',col(S.Tdep));
+  $('panelIn').setAttribute('stroke',col(S.Tc));
+  setFlow('solHot',S.sol);setFlow('solCold',S.sol);$('fCoilSol').classList.toggle('on',S.sol);
+  setFlow('chMix',S.heat);setFlow('chRet',S.heat);
+  setFlow('chDepA',S.heat&&S.v3v>.04,.3+.65*S.v3v);setFlow('bypass',S.heat&&S.v3v<.96,.3+.65*(1-S.v3v));
+  setFlow('chgAller',S.chg);setFlow('chgRetour',S.chg);$('fCoilApp').classList.toggle('on',S.chg);
+  const dr=S.draw>0;['efMain','efToGS','ecsHot','efToMix','ecsMix','ecsDist'].forEach(k=>setFlow(k,dr));
+  $('meter').setAttribute('opacity',dr?(Math.sin(performance.now()/120)>0?1:.3):.3);
+  // organes
+  $('pSol').classList.toggle('on',S.sol);$('pChg').classList.toggle('on',S.chg);$('pCh').classList.toggle('on',S.heat);
+  $('flame').classList.toggle('on',S.burn);
+  $('waves').classList.toggle('on',S.heat&&S.Tdep>28);
+  $('needle').setAttribute('transform',`rotate(${-60+Math.min(160,S.Tk*2)} 295 427)`);
+  $('boilTxt').textContent=Math.round(S.Tk)+'°';
+  $('v3vNeedle').setAttribute('transform',`rotate(${S.v3v*90} 188 411)`);
+  // vases
+  const tSol=(S.Tc+S.Tb)/2;drawVase('Sol',cl01((tSol-10)/95+(S.Tc>110?.15:0)),tSol);
+  drawVase('Ch',cl01(((S.Tk+S.Tret)/2-15)/65),S.Tret);
+  drawVase('Chg',cl01((S.Tk-15)/65),S.Tk);
+  drawVase('Ecs',cl01(((S.Th+S.Tb)/2-15)/75-(S.draw>0?.45:0)),s.ef);
+  // ballon
+  $('b0').setAttribute('stop-color',col(S.Th));$('b1').setAttribute('stop-color',col(S.Th));$('b2').setAttribute('stop-color',col((S.Th+S.Tb)/2));$('b3').setAttribute('stop-color',col(S.Tb));
+  $('tS1').textContent='S1 '+Math.round(S.Tc)+'°';$('tS2').textContent='S2 '+Math.round(S.Tb)+'°';$('tTop').textContent='Haut '+Math.round(S.Th)+'°';$('tBot').textContent='Bas '+Math.round(S.Tb)+'°';
+  // signaux
+  $('sigSol').classList.toggle('on',S.sol);$('sigBoil').classList.toggle('on',S.req);$('sigChg').classList.toggle('on',S.chg);$('sigV3v').classList.toggle('on',S.heat);
+  $('sigS1').classList.toggle('on',true);$('sigS2').classList.toggle('on',true);$('sigS3').classList.toggle('on',true);
+  const dT=S.Tc-S.Tb;
+  $('lcdTxt').textContent='ΔT '+Math.round(dT)+' K';
+  $('ledSol').setAttribute('fill',S.sol?'#2ee06d':'#555');$('ledApp').setAttribute('fill',S.req?'#ffb020':'#555');$('ledMax').setAttribute('fill',S.max?'#ff3b30':'#555');
+  // pression & débit
+  const Pbar=1.8+Math.max(0,(S.Tc+S.Tb)/2-20)*.008+(S.Tc>110?.6:0);
+  $('dripSol').classList.toggle('on',Pbar>3);
+  // panneau régulateur
+  $('rS1').textContent=f0(S.Tc);$('rS2').textContent=f0(S.Tb);$('rDT').textContent=Math.round(dT)+' K';$('rS3').textContent=f0(S.Th);
+  $('rK').textContent=f0(S.Tk);$('rDep').textContent=S.heat?f0(S.Tdep):'arrêt';$('rCons').textContent=S.heat?f0(S.cons):'–';
+  $('rP').textContent=Pbar.toFixed(1).replace('.',',')+' bar';$('rQ').textContent=S.sol?'3,0 l/min':'0 l/min';
+  led('oSol',S.sol);led('oReq',S.req,true);led('oBurn',S.burn,true);led('oChg',S.chg);led('oCh',S.heat);led('oV3v',S.heat&&S.v3v>.02);
+  $('v3vPct').textContent=Math.round(S.v3v*100)+' %';
+  now(dT);
+  if(sel)showInfo(sel);
+}
+function led(id,on,w){const e=$(id);e.className='led'+(on?(w?' warn':' on'):'')}
+function mix(a,b,k){return a.map((v,i)=>v+(b[i]-v)*k)}
+let nowCache='';
+function now(dT){
+  const L=[];
+  if(S.day<=0)L.push('Il fait nuit : le capteur ne produit rien, il refroidit.');
+  else if(S.cf<.5)L.push(`Un nuage cache le soleil : ${Math.round(S.G)} W/m² seulement, le capteur produit peu.`);
+  if(S.sol)L.push(`Le capteur (S1 ${Math.round(S.Tc)} °C) est plus chaud que le bas du ballon (S2 ${Math.round(S.Tb)} °C) : le circulateur solaire envoie le fluide chaud dans le serpentin du bas.`);
+  else if(S.max)L.push('Ballon à température maxi : le solaire est coupé pour la sécurité, le capteur monte en température.');
+  else if(S.day>0)L.push(`ΔT = ${Math.round(dT)} K : pas assez pour démarrer le solaire (il faut 7 K).`);
+  if(S.req&&S.chg)L.push('Le haut du ballon est trop froid : la chaudière chauffe le serpentin du haut (appoint).');
+  else if(S.req)L.push('Appoint demandé : la chaudière chauffe d\'abord son eau avant de lancer le circulateur de charge.');
+  else L.push(`Haut du ballon à ${Math.round(S.Th)} °C : pas besoin d'appoint${S.Th>=50&&S.sol?', le soleil suffit':''}.`);
+  if(S.heat)L.push(`Chauffage : la vanne 3 voies mélange l'eau de la chaudière (${Math.round(S.v3v*100)} %) et le retour pour obtenir ${Math.round(S.cons)} °C au départ.`);
+  else L.push('Pas de chauffage : seul l\'eau chaude sanitaire est assurée.');
+  if(S.draw>0)L.push('Quelqu\'un puise de l\'eau chaude : le mitigeur limite la sortie à 45 °C maxi.');
+  L.push(S.burn?'Brûleur allumé.':'Brûleur éteint.');
+  const html=L.map(x=>`<li>${x}</li>`).join('');
+  if(html!==nowCache){$('now').innerHTML=html;nowCache=html}
+}
+
+// infos organes
+const INFO={
+ soleil:['Soleil','Source d\'énergie gratuite. Le rayonnement (W/m²) chauffe le fluide caloporteur dans les capteurs.',()=>`Rayonnement : ${Math.round(S.G)} W/m²`],
+ capteur:['Capteurs solaires','Absorbent le rayonnement et chauffent le fluide caloporteur (eau + antigel).',()=>`Température capteur : ${f0(S.Tc)}`],
+ s1:['Sonde S1 (capteur)','Mesure la température en sortie de capteur, à l\'endroit le plus chaud.',()=>`S1 = ${f0(S.Tc)}`],
+ s2:['Sonde S2 (bas du ballon)','Mesure l\'eau froide du bas du ballon. Le régulateur compare S1 et S2.',()=>`S2 = ${f0(S.Tb)}`],
+ s3:['Sonde S3 (appoint)','Placée au niveau du serpentin haut : déclenche l\'appoint chaudière sous 50 °C, l\'arrête à 55 °C.',()=>`S3 = ${f0(S.Th)}`],
+ regul:['Régulation solaire différentielle','Met en marche le circulateur solaire quand S1 – S2 ≥ 7 K, l\'arrête sous 3 K ou si le ballon atteint 80 °C. Commande aussi l\'appoint.',()=>`ΔT = ${Math.round(S.Tc-S.Tb)} K · solaire ${S.sol?'EN MARCHE':'à l\'arrêt'}`],
+ pSol:['Circulateur solaire','Fait circuler le fluide entre capteurs et serpentin bas du ballon, sur ordre du régulateur.',()=>S.sol?'EN MARCHE':'À l\'arrêt'],
+ therm:['Thermomètres','Lecture directe des températures aller (rouge) et retour (bleu) du circuit solaire.',()=>`Aller ${f0(S.Tc)} · retour ${f0(S.Tb)}`],
+ clapet:['Clapets anti-thermosiphon','Empêchent la circulation naturelle inverse la nuit (le ballon se viderait de sa chaleur dans les capteurs).',()=>S.day>0?'Jour':'Nuit : les clapets bloquent le thermosiphon'],
+ debit:['Débitmètre','Permet de régler et contrôler le débit du circuit solaire.',()=>S.sol?'3,0 l/min':'0 l/min'],
+ remplSol:['Vannes de remplissage solaire','Servent à remplir, purger et mettre en pression le circuit solaire.',()=>'Fermées en fonctionnement'],
+ purgeur:['Purgeur automatique inox + vanne d\'isolement','Placé au point le plus haut du circuit solaire, là où l\'air s\'accumule. En inox car il doit tenir les fortes températures des capteurs (plus de 150 °C en stagnation). La vanne est ouverte au remplissage et au dégazage, puis refermée en fonctionnement : sinon la vapeur s\'échapperait par le purgeur et le circuit perdrait du fluide.',()=>`Vanne fermée (en service) · capteur à ${f0(S.Tc)}`],
+ mano:['Manomètre','Indique la pression du circuit solaire. Elle augmente quand le fluide chauffe.',()=>$('rP').textContent],
+ vaseSol:['Vase d\'expansion solaire','Absorbe la dilatation du fluide, même en cas de vaporisation dans les capteurs. Quand le fluide chauffe, il gonfle : il entre dans le vase, la membrane descend et comprime l\'azote.',()=>`${$('rP').textContent} · eau dans le vase : ${Math.round(VX.Sol.k*100)} %`],
+ soupSol:['Soupape de sécurité solaire (6 bar)','S\'ouvre en cas de surpression et rejette le fluide vers le bidon de récupération.',()=>'Fermée'],
+ bidon:['Bidon de récupération','Récupère le fluide antigel rejeté par la soupape (on ne le jette pas à l\'égout).',()=>''],
+ ballon:['Ballon solaire bi-énergie','Stocke l\'eau chaude. Serpentin bas : solaire. Serpentin haut : appoint chaudière. L\'eau chaude monte, l\'eau froide reste en bas (stratification).',()=>`Haut ${f0(S.Th)} · bas ${f0(S.Tb)}`],
+ chaud:['Chaudière au sol','Produit le chauffage et l\'appoint d\'eau chaude quand le soleil ne suffit pas.',()=>`${f0(S.Tk)} · brûleur ${S.burn?'ALLUMÉ':'éteint'}`],
+ pChg:['Circulateur de charge ballon','Envoie l\'eau de la chaudière dans le serpentin haut du ballon pendant l\'appoint.',()=>S.chg?'EN MARCHE':'À l\'arrêt'],
+ vaseChg:['Vase d\'expansion (circuit chaudière / ballon)','Absorbe la dilatation de l\'eau du circuit chaudière : quand la chaudière chauffe, l\'eau entre dans le vase et la membrane comprime le gaz.',()=>`Chaudière ${f0(S.Tk)} · eau dans le vase : ${Math.round(VX.Chg.k*100)} %`],
+ vaseCh:['Vase d\'expansion chauffage','Absorbe la dilatation de l\'eau du circuit de chauffage. Eau en haut (bleu → rouge), azote en bas (pointillés). Plus ça chauffe, plus la membrane descend.',()=>`Eau dans le vase : ${Math.round(VX.Ch.k*100)} %`],
+ pCh:['Circulateur chauffage','Fait circuler l\'eau vers les émetteurs.',()=>S.heat?'EN MARCHE':'À l\'arrêt'],
+ v3v:['Vanne 3 voies mélangeuse motorisée','Mélange l\'eau chaude de la chaudière avec l\'eau de retour pour obtenir la température de départ calculée par la loi d\'eau.',()=>S.heat?`${Math.round(S.v3v*100)} % voie chaudière · départ ${f0(S.Tdep)} pour ${f0(S.cons)} demandés`:'Fermée côté chaudière'],
+ radiat:['Émetteurs (radiateurs)','Cèdent la chaleur au logement.',()=>S.heat?`Départ ${f0(S.Tdep)} · retour ${f0(S.Tret)}`:'Froids'],
+ mitig:['Mitigeur thermostatique','Mélange l\'eau du ballon avec de l\'eau froide : protège des brûlures (eau mitigée à 45 °C maxi).',()=>S.draw>0?`Sortie ${f0(Math.min(S.Th,45))}`:'Pas de puisage'],
+ clapetEF:['Clapet anti-retour','Placé juste après la vanne d\'arrêt du compteur : l\'eau ne peut passer que dans un sens. Il empêche l\'eau de l\'installation de revenir dans le réseau public (protection de l\'eau potable).',()=>S.draw>0?'Ouvert : l\'eau passe vers l\'installation':'Fermé : pas de puisage'],
+ reduc:['Réducteur de pression','Abaisse et stabilise la pression du réseau (souvent 5 à 8 bar) à environ 3 bar pour l\'installation. Obligatoire au-dessus de 4 bar : il protège la robinetterie et évite que le groupe de sécurité (7 bar) ne s\'ouvre en permanence.',()=>S.draw>0?'Amont ≈ 5 bar → aval 3 bar, l\'eau passe':'Amont ≈ 5 bar → aval 3 bar, au repos'],
+ compteur:['Compteur d\'eau froide','Compte l\'eau consommée.',()=>S.draw>0?'Tourne':'À l\'arrêt'],
+ gs:['Groupe de sécurité','Protège le ballon : soupape 7 bar, clapet anti-retour, robinet d\'arrêt et vidange.',()=>''],
+ vaseEcs:['Vase d\'expansion sanitaire','Évite que le groupe de sécurité goutte à chaque chauffe du ballon : l\'eau qui se dilate entre dans le vase (par le bas). Pendant un puisage, la pression baisse et le vase se vide.',()=>`Eau dans le vase : ${Math.round(VX.Ecs.k*100)} %${S.draw>0?' · puisage en cours':''}`],
+ rempl:['Remplissage chaudière avec disconnecteur','Le disconnecteur empêche l\'eau de chauffage de revenir dans le réseau d\'eau potable.',()=>'Fermé']
+};
+let sel=null,selEl=null;
+function showInfo(k){const i=INFO[k];if(!i)return;$('infoName').textContent=i[0];$('infoRole').textContent=i[1];$('infoState').textContent=i[2]();}
+$('fig').addEventListener('click',e=>{const el=e.target.closest('[data-o]');if(!el)return;sel=el.dataset.o;showInfo(sel);
+  if(selEl)selEl.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));selEl=el;const sh=el.querySelector('circle.sym,rect.sym,path.sym,rect,circle,polygon');if(sh)sh.classList.add('sel');
+  if(innerWidth<900)$('info').scrollIntoView({behavior:'smooth',block:'nearest'})});
+
+// commandes
+function group(id,key,cb){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S[key]=b.dataset.v;[...$(id).children].forEach(x=>x.setAttribute('aria-pressed',x===b));cb&&cb()})}
+group('season','season',()=>{env()});group('sky2','sky');
+function syncBtns(){[...$('season').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===S.season));[...$('sky2').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===S.sky));$('tap').setAttribute('aria-pressed',S.tap);$('tap').textContent=S.tap?'🚿 Fermer le robinet':'🚿 Ouvrir le robinet'}
+$('tap').onclick=()=>{S.tap=!S.tap;syncBtns()};
+$('play').onclick=()=>{playing=!playing;$('play').setAttribute('aria-pressed',playing);$('play').textContent=playing?'⏸ Pause':'▶ Lecture'};
+$('speed').onchange=e=>speed=+e.target.value;
+$('slider').oninput=e=>{S.t=+e.target.value;env();render()};
+const SC=[
+ {season:'hiver',sky:'auto',t:300,Tc:-1,Tb:24,Th:51,Tk:45,Tdep:32,Tret:30,tap:false},
+ {season:'mi',sky:'clair',t:510,Tc:6,Tb:22,Th:52,Tk:40,Tdep:30,Tret:28,tap:false},
+ {season:'hiver',sky:'auto',t:770,Tc:38,Tb:31,Th:51,Tk:42,Tdep:36,Tret:32,tap:false},
+ {season:'mi',sky:'auto',t:1160,Tc:14,Tb:30,Th:54,Tk:35,Tdep:30,Tret:28,tap:false},
+ {season:'ete',sky:'clair',t:735,Tc:92,Tb:77,Th:79,Tk:30,Tdep:22,Tret:22,tap:false}
+];
+$('scen').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=SC[+b.dataset.s];Object.assign(S,c);S.cf=S.sky==='nuage'?.12:1;S.sol=false;S.req=false;S.chg=false;S.burn=false;S.max=false;S.v3v=.3;
+  for(const k in prev)delete prev[k];logArr=[];push(hh(S.t),'Scénario : '+b.textContent.replace(/^\d\.\s*/,''));env();syncBtns();
+  if(!playing)$('play').click();$('fig').scrollIntoView({behavior:'smooth',block:'start'})});
+
+function loop(n){
+  const dt=Math.min(.1,(n-last)/1000);last=n;
+  if(playing){let m=dt*speed;while(m>0){const d=Math.min(.25,m);S.t=(S.t+d)%1440;env();step(d);m-=d}events()}
+  render();requestAnimationFrame(loop);
+}
+env();for(let i=0;i<20;i++)step(.25);events();render();requestAnimationFrame(loop);
+}
+</script>
+<a href="../../" id="agc-home" aria-label="Retour à l'accueil" style="position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:2147483647;display:flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;background:rgba(27,33,39,.88);color:#fff;font:600 14px/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.3)">&#8592; Accueil</a></body>
+</html>

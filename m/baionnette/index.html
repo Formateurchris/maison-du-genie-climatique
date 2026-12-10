@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="author" content="Vandermeersch Christophe">
+<!-- Auteur : Vandermeersch Christophe - Reproduction interdite -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Réaliser une baïonnette en cuivre ou en multicouche</title>
+<style>
+:root{--bg:#f6f4ef;--fg:#1f2933;--card:#fff;--ac:#b5541c;--ac2:#fbe9dc;--ok:#1b7a43;--ko:#b3261e;--bd:#d9d4c9;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171a1d;--fg:#e8e6e1;--card:#22272b;--ac:#e8834a;--ac2:#3a2a20;--ok:#5fd08a;--ko:#ff8a80;--bd:#3a4047;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#171a1d;--fg:#e8e6e1;--card:#22272b;--ac:#e8834a;--ac2:#3a2a20;--ok:#5fd08a;--ko:#ff8a80;--bd:#3a4047;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{padding:16px;background:var(--ac);color:#fff}header h1{margin:0;font-size:1.2rem}header p{margin:4px 0 0;font-size:.85rem;opacity:.9}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;background:var(--card);border-bottom:1px solid var(--bd);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+nav button{flex:none;border:1px solid var(--bd);background:var(--bg);color:var(--fg);border-radius:20px;padding:6px 12px;font-size:.85rem;cursor:pointer}
+nav button.on{background:var(--ac);color:#fff;border-color:var(--ac)}nav button:disabled{opacity:.45}nav button.v::after{content:" ✓"}
+main{max-width:900px;margin:0 auto;padding:14px}
+section{display:none}section.on{display:block}
+h2{font-size:1.15rem;margin:.2rem 0 .6rem;color:var(--ac)}h3{font-size:1rem;margin:1rem 0 .4rem}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin:10px 0}
+.tag{display:inline-block;font-size:.72rem;background:var(--ac2);color:var(--ac);border-radius:10px;padding:2px 8px;margin-right:4px}
+ol.st{padding-left:0;list-style:none;counter-reset:s}ol.st li{counter-increment:s;margin:8px 0;padding:10px 10px 10px 46px;position:relative;background:var(--card);border:1px solid var(--bd);border-radius:10px}
+ol.st li::before{content:counter(s);position:absolute;left:10px;top:10px;width:26px;height:26px;border-radius:50%;background:var(--ac);color:#fff;text-align:center;line-height:26px;font-weight:700}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{border:1px solid var(--bd);padding:6px 8px;text-align:center}th{background:var(--ac2)}
+.q{margin:12px 0}.q p{margin:0 0 6px;font-weight:600}
+.o{display:block;width:100%;text-align:left;margin:4px 0;padding:9px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--fg);font:inherit;cursor:pointer}
+.o.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--card))}.o.bad{border-color:var(--ko);background:color-mix(in srgb,var(--ko) 18%,var(--card))}
+.fb{font-size:.85rem;margin-top:4px}
+.nx{margin:16px 0;padding:12px 18px;border:0;border-radius:10px;background:var(--ac);color:#fff;font:inherit;font-weight:700;cursor:pointer;width:100%}.nx:disabled{opacity:.4;cursor:not-allowed}
+.bt{margin:10px 0 0;padding:12px 18px;border:0;border-radius:10px;background:var(--ac);color:#fff;font:inherit;font-weight:700;cursor:pointer;width:100%}
+label{display:block;font-size:.85rem;margin-top:8px}select,input{width:100%;padding:8px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--fg);font:inherit}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.res div{background:var(--ac2);border-radius:10px;padding:8px;text-align:center;font-size:.85rem}.res b{display:block;font-size:1.2rem;color:var(--ac)}
+svg{width:100%;height:auto;background:var(--card);border:1px solid var(--bd);border-radius:10px}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;background-image:url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27520%27%20height=%27300%27%3E%3Ctext%20x=%27260%27%20y=%27150%27%20text-anchor=%27middle%27%20transform=%27rotate%28-25%20260%20150%29%27%20font-family=%27Arial%2CHelvetica%2Csans-serif%27%20font-size=%2721%27%20font-weight=%27700%27%20fill=%27%23808080%27%20fill-opacity=%270.17%27%3EAuteur%20%3A%20Vandermeersch%20Christophe%3C/text%3E%3C/svg%3E");background-repeat:repeat}
+.ft{margin-top:26px;padding-top:10px;border-top:1px solid var(--bd);font-size:.75rem;line-height:1.4;text-align:center;opacity:.85}
+.mo{display:grid;grid-template-columns:1.05fr 1fr;gap:16px;align-items:start}@media (max-width:720px){.mo{grid-template-columns:1fr}}
+.fg{margin:8px 0}.fg svg{background:transparent;border:0}.fg figcaption{font-size:.78rem;opacity:.8;text-align:center}.lg{list-style:none;padding:0;margin:8px 0 0;font-size:.82rem}.lg li{margin:3px 0}.lg b{display:inline-block;width:18px;height:18px;line-height:18px;text-align:center;border-radius:50%;background:var(--ac);color:#fff;margin-right:6px;font-size:.72rem}
+ol.st ul.ct{margin:6px 0 0;padding-left:16px;list-style:"* "}ol.st ul.ct li{counter-increment:none;margin:3px 0;padding:0;background:none;border:0;border-radius:0;position:static}ol.st ul.ct li::before{content:none}
+.rt{display:inline-block;width:42px;margin:2px;padding:6px 0;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit;cursor:pointer}.rt.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+svg#sv{touch-action:none;user-select:none}
+svg#sv{background:#ebe2d2;--hl:#ebe2d2}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) svg#sv{background:#34312c;--hl:#34312c}}:root[data-theme="dark"] svg#sv{background:#34312c;--hl:#34312c}
+.kl{font-size:.95rem;margin-bottom:6px}.kb{display:flex;flex-wrap:wrap;gap:8px}.kb button{border:1px solid var(--bd);background:var(--card);color:var(--fg);border-radius:10px;padding:10px 12px;font:inherit;cursor:pointer}.kb .p{background:var(--ac);color:#fff;border-color:var(--ac);font-weight:700}
+video{width:100%;border-radius:10px;background:#000}
+</style></head><body>
+<header><h1>Réaliser une baïonnette en cuivre ou en multicouche</h1><p>CAP MIT / MIS · cintrage à la main (cintreuse manuelle) · parcours guidé · Auteur : Vandermeersch Christophe</p></header>
+<nav id="nav"></nav>
+<main>
+<section id="t0"><h2>Objectifs et cadre</h2>
+<div class="card"><span class="tag">Qualiopi</span><b>À la fin du module, tu seras capable de :</b>
+<ul><li>mesurer l’écartement E entre l’axe du tube du haut et l’axe du tube du bas ;</li><li>choisir l’angle (30° ou 45°) selon l’écartement E ;</li><li>tracer le trait 1 sur le tube ;</li><li>régler avec la règle l’écart entre l’axe du tube et le bord de la cintrette ;</li><li>réaliser la baïonnette à la cintreuse manuelle, en cuivre ou en multicouche (même méthode) ;</li><li>contrôler le résultat.</li></ul></div>
+<div class="card"><span class="tag">Référentiel</span>Compétences visées du CAP monteur en installations thermiques (MIT) et sanitaires (MIS) : façonner des tubes (cintrage) et réaliser le cheminement d’un réseau en rejoignant deux tubes d’axes parallèles. <i>À rapprocher du référentiel en vigueur de ton centre de formation.</i></div>
+<div class="card"><span class="tag">Évaluation</span><b>Formative</b> : QCM corrigés après chaque onglet (tu peux recommencer). <b>Sommative</b> : évaluation finale de 10 questions, seuil de réussite 8/10.<br><small>Prérequis : lire une cote, connaître les diamètres de tubes courants, manipuler la cintreuse en sécurité.</small></div>
+<button class="nx" data-n="1">Suivant ›</button><div class="ft"><b>Auteur : Vandermeersch Christophe</b> · © 2026 · Reproduction interdite : toute reproduction ou représentation, même partielle, sans autorisation de l’auteur est illicite (Code de la propriété intellectuelle, art. L122-4 et L335-2).</div>
+</section>
+
+<section id="t1"><h2>Vidéo : le geste à l’atelier</h2>
+<div class="card"><video id="vp" controls playsinline preload="metadata" src="video.mp4"></video></div>
+<p><small>Observe : position du trait, sens de la cintreuse, retournement du tube entre les deux angles.</small></p>
+<button class="nx" data-n="2">Suivant ›</button><div class="ft"><b>Auteur : Vandermeersch Christophe</b> · © 2026 · Reproduction interdite : toute reproduction ou représentation, même partielle, sans autorisation de l’auteur est illicite (Code de la propriété intellectuelle, art. L122-4 et L335-2).</div>
+</section>
+
+<section id="t2"><h2>Mode opératoire</h2>
+<div class="mo"><ol class="st">
+<li><b>Mesurer l’écartement E</b> entre l’axe du tube du haut et l’axe du tube du bas.</li>
+<li><b>Choisir l’angle selon l’écartement E entre les deux axes :</b><br>E supérieur à 6,5 cm → angles de 45° · E inférieur à 6,5 cm → angles de 30°.</li>
+<li><b>Tracer le trait 1</b> sur le tube, à la cote voulue depuis l’extrémité.</li>
+<li><b>Cintrer le premier angle</b> (30° ou 45°), trait au milieu de la valeur du cintre total.</li>
+<li><b>Retourner le tube</b> d’un demi-tour, poser une règle contre la forme de la cintrette à l’angle désiré (parallèle au 1er tube), faire glisser le tube jusqu’à ce que l’écart entre la règle et l’axe du tube soit égal à E, puis cintrer le second angle, avec le même réglage. Faire attention aux gauches grâce à votre niveau à bulle.</li>
+<li><b>Contrôler</b> :<ul class="ct"><li>écartement E</li><li>les 2 axes de raccordement sont parallèles</li><li>tube dans un même plan</li><li>tube trop cintré : le recuire puis le décintrer un peu à la main</li></ul></li></ol><figure class="fg"><div class="card"><svg viewBox="0 0 460 290" role="img" aria-label="Schéma légendé d’une baïonnette : deux axes parallèles écartés de E, deux coudes de même angle"><line x1="8" y1="220" x2="452" y2="220" stroke="#1f4fa3" stroke-width="2" stroke-dasharray="18 4 3 4"/><line x1="8" y1="100" x2="452" y2="100" stroke="#1f4fa3" stroke-width="2" stroke-dasharray="18 4 3 4"/><polyline points="20,220 150,220 270,100 440,100" fill="none" stroke="#b9622c" stroke-width="14" stroke-linejoin="round"/><polyline points="20,220 150,220 270,100 440,100" fill="none" stroke="#e9a169" stroke-width="8.68" stroke-linejoin="round"/><polyline points="20,220 150,220 270,100 440,100" fill="none" stroke="#f7cfa6" stroke-width="2.8000000000000003" stroke-linejoin="round"/><line x1="270" y1="100" x2="316" y2="54" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3"/><line x1="360" y1="100" x2="360" y2="220" stroke="currentColor" stroke-width="1.8"/><polygon points="360,100 355,113 365,113" fill="currentColor"/><polygon points="360,220 355,207 365,207" fill="currentColor"/><line x1="150" y1="204" x2="150" y2="236" stroke="#111" stroke-width="3" stroke-dasharray="4 3"/><path d="M188 220 A38 38 0 0 0 176.9 193.1" fill="none" stroke="#c0392b" stroke-width="2"/><path d="M296.9 73.1 A38 38 0 0 1 308 100" fill="none" stroke="#c0392b" stroke-width="2"/><text x="194" y="210" font-size="17" font-weight="600" fill="#c0392b" text-anchor="start">α</text><text x="312" y="92" font-size="17" font-weight="600" fill="#c0392b" text-anchor="start">α</text><text x="368" y="158" font-size="16" font-weight="600" fill="currentColor" text-anchor="start">E</text><text x="368" y="176" font-size="12" font-weight="600" fill="currentColor" text-anchor="start">écartement</text><text x="10" y="92" font-size="12" font-weight="600" fill="#1f4fa3" text-anchor="start">axe du tube du haut</text><text x="10" y="246" font-size="12" font-weight="600" fill="#1f4fa3" text-anchor="start">axe du tube du bas</text><text x="160" y="262" font-size="12" font-weight="600" fill="currentColor" text-anchor="start">trait 1</text><text x="36" y="190" font-size="13" font-weight="600" fill="currentColor" text-anchor="start">1er coude</text><line x1="98" y1="187" x2="144" y2="214" stroke="currentColor" stroke-width="1"/><text x="186" y="66" font-size="13" font-weight="600" fill="currentColor" text-anchor="start">2e coude</text><line x1="244" y1="70" x2="266" y2="95" stroke="currentColor" stroke-width="1"/><text x="448" y="72" font-size="12" font-weight="600" fill="currentColor" text-anchor="end">parties droites</text><text x="448" y="86" font-size="12" font-weight="600" fill="currentColor" text-anchor="end">parallèles</text></svg></div><figcaption>Schéma de principe d’une baïonnette (les numéros correspondent aux étapes).</figcaption></figure></div>
+<h3>QCM formatif</h3><div class="qs" data-t="2"></div>
+<button class="nx" data-n="3">Suivant ›</button><div class="ft"><b>Auteur : Vandermeersch Christophe</b> · © 2026 · Reproduction interdite : toute reproduction ou représentation, même partielle, sans autorisation de l’auteur est illicite (Code de la propriété intellectuelle, art. L122-4 et L335-2).</div>
+</section>
+
+<section id="t3"><h2>Simulateur de cintrage</h2>
+<div class="card">
+<label>Écartement E entre l’axe du tube du haut et l’axe du tube du bas (mm)<input id="e" type="number" value="50" min="10" max="300"></label>
+<label>Angle α (choisi selon E : supérieur à 65 mm → 45°, sinon 30°)<select id="g" disabled><option value="30">30°<option value="45">45°</select></label>
+<label>Cote du trait 1 depuis l’extrémité gauche (mm)<input id="c" type="number" value="150" min="20" max="1000"></label>
+<label>Ø du tube et gabarit de la cintrette (mm)<select id="gd"><option>12<option>14<option selected>16</select></label>
+<div class="res"><div>Trait 1<b id="r1"></b></div><div>Écart règle ↔ axe<b id="r2"></b></div></div></div>
+<div class="card"><div id="ln" class="kl"></div>
+<svg id="sv" viewBox="0 0 760 440" role="img" aria-label="Cintrette Virax et tube de cuivre"></svg>
+<p id="st" class="fb" style="font-size:.95rem"></p>
+<div class="kb"><button id="k1" aria-label="Tube vers la gauche">◀</button><button id="k2" aria-label="Tube vers la droite">▶</button><button id="k3">↔ Bout pour bout</button><button id="k4">⟳ Face dessus/dessous</button><button id="k5">Recuire et décintrer (−5°)</button><button id="k6" class="p">Valider le cintrage</button><button id="k7">Recommencer</button></div></div>
+<h3>QCM formatif</h3><div class="qs" data-t="3"></div>
+<button class="nx" data-n="4">Suivant ›</button><div class="ft"><b>Auteur : Vandermeersch Christophe</b> · © 2026 · Reproduction interdite : toute reproduction ou représentation, même partielle, sans autorisation de l’auteur est illicite (Code de la propriété intellectuelle, art. L122-4 et L335-2).</div>
+</section>
+
+<section id="t4"><h2>Évaluation sommative</h2>
+<div class="card"><span class="tag">Évaluation sommative</span><b>Ce que l’on évalue</b> : les objectifs du module (principe de la baïonnette, réglage avec la règle et l’écart E, cintrage, contrôle).<br><b>Règles</b> : 10 questions, une seule tentative par question, environ 10 minutes. <b>Seuil de réussite : 8/10</b>.<br>À la fin, un bilan par compétence t’indique ce qui est acquis et ce qu’il faut revoir.</div>
+<div class="qs" data-t="4" data-final="1"></div><div id="sc" class="card" hidden></div><div class="ft"><b>Auteur : Vandermeersch Christophe</b> · © 2026 · Reproduction interdite : toute reproduction ou représentation, même partielle, sans autorisation de l’auteur est illicite (Code de la propriété intellectuelle, art. L122-4 et L335-2).</div>
+</section>
+<section id="t5"><h2>Qualiopi et référentiel</h2>
+<div class="card"><span class="tag">Qualiopi</span>Ce module s’inscrit dans la démarche qualité Qualiopi (référentiel national qualité). Voici comment il répond aux principaux indicateurs.</div>
+<div class="card tw"><table><tr><th>Indicateur</th><th>Ce qui est prévu dans ce module</th></tr>
+<tr><td>5 · Objectifs opérationnels et évaluables</td><td>Objectifs annoncés au début du module, mesurés par les QCM et l’évaluation sommative.</td></tr>
+<tr><td>6 · Contenus et modalités adaptés</td><td>Parcours en étapes : vidéo, mode opératoire, simulateur, QCM.</td></tr>
+<tr><td>8 · Positionnement et acquis à l’entrée</td><td>Prérequis annoncés en début de module ; le positionnement est fait par le formateur.</td></tr>
+<tr><td>11 · Évaluation de l’atteinte des objectifs</td><td>QCM formatifs après chaque étape, puis évaluation sommative (seuil 8/10) avec bilan par compétence.</td></tr>
+<tr><td>17 · Moyens techniques adaptés</td><td>Cintreuse manuelle Virax, tubes cuivre et multicouche, règle ; simulateur numérique avant la pratique à l’atelier.</td></tr>
+<tr><td>19 · Ressources pédagogiques et suivi</td><td>Ressources accessibles en ligne ; progression validée onglet par onglet, vérifiable par le formateur.</td></tr>
+<tr><td>30 · Recueil des appréciations</td><td>Fiche d’appréciation en fin de page.</td></tr>
+<tr><td>32 · Amélioration continue</td><td>Les résultats et les appréciations servent à améliorer le module.</td></tr></table>
+<small>Numérotation du référentiel en vigueur depuis le 1er novembre 2026. À valider avec le référent qualité de ton organisme de formation.</small></div>
+<div class="card"><span class="tag">Référentiel</span><b>CAP monteur en installations thermiques (MIT)</b> : activité « Façonner, poser et assembler les réseaux fluidiques ». Épreuve EP2 « Réalisation d’un ouvrage courant » : façonner à froid et à chaud les canalisations, assembler et monter les réseaux.<br><b>CAP monteur en installations sanitaires (MIS)</b> : tâche « Façonner, poser et raccorder les réseaux, raccorder les appareils ».<br><small>La baïonnette fait partie du façonnage des tubes. À rapprocher du référentiel en vigueur de ton centre de formation.</small></div>
+<div class="card"><span class="tag">Évaluation</span><b>Formative</b> : QCM corrigés après chaque étape (tu peux recommencer). <b>Sommative</b> : évaluation de 10 questions, seuil 8/10.</div>
+<div class="card"><span class="tag">Indicateur 30</span><b>Fiche d’appréciation</b> (1 = pas du tout d’accord, 5 = tout à fait d’accord)<div id="sat"></div><p id="satr" class="fb" style="font-weight:700"></p></div>
+<div class="ft"><b>Auteur : Vandermeersch Christophe</b> · © 2026 · Reproduction interdite : toute reproduction ou représentation, même partielle, sans autorisation de l’auteur est illicite (Code de la propriété intellectuelle, art. L122-4 et L335-2).</div>
+</section>
+</main>
+<script>
+var SC=(function(){var api=null,ok0=0;
+function find(w){var n=0;while(w&&!w.API&&w.parent&&w.parent!==w&&n<10){w=w.parent;n++}return w&&w.API?w.API:null}
+try{api=find(window)||(window.opener?find(window.opener):null)}catch(e){api=null}
+function g(k){try{return api.LMSGetValue(k)}catch(e){return""}}
+function s(k,v){try{api.LMSSetValue(k,String(v))}catch(e){}}
+function cm(){try{api.LMSCommit("")}catch(e){}}
+if(api){try{ok0=String(api.LMSInitialize(""))==="true"}catch(e){ok0=0}
+if(ok0){var st=g("cmi.core.lesson_status");if(!st||st==="not attempted"){s("cmi.core.lesson_status","incomplete")}cm()}}
+var o={ok:ok0,
+load:function(){if(!ok0)return 0;try{var d=JSON.parse(g("cmi.suspend_data")||"{}");if(d.ok)for(var i in d.ok)if(d.ok[i])ok[i]=1;return d.cur||0}catch(e){return 0}},
+save:function(){if(!ok0)return;s("cmi.core.exit","suspend");s("cmi.suspend_data",JSON.stringify({ok:ok,cur:cur}));cm()},
+eval:function(n){if(!ok0)return;s("cmi.core.score.min",0);s("cmi.core.score.max",100);s("cmi.core.score.raw",n*10);s("cmi.core.lesson_status",n>=8?"passed":"failed");cm()},
+comment:function(t){if(!ok0)return;s("cmi.comments",t);cm()},
+end:function(){if(!ok0)return;ok0=0;try{api.LMSCommit("");api.LMSFinish("")}catch(e){}}};
+window.addEventListener("beforeunload",o.end);window.addEventListener("pagehide",o.end);return o})();
+var T=["Objectifs","Vidéo","Mode opératoire","Simulateur","Évaluation sommative","Qualiopi"];
+var Q={2:[["Combien d’angles comporte une baïonnette ?",["Trois","Deux, égaux et de sens opposés","Un seul"],1],["Entre les deux cintrages, que fait-on du tube ?",["On le retourne d’un demi-tour sur son axe","On change de cintreuse","On le laisse dans la même position"],0],["L’écartement entre les deux axes est de 100 mm : quel angle choisit-on ?",["30°","45°","60°"],1],["L’écartement entre les deux axes est de 60 mm : quel angle choisit-on ?",["30°","45°","60°"],0],["Pour E = 50 mm, quel écart faut-il régler entre la règle et l’axe du tube ?",["50 mm","42 mm","58 mm"],0],["Pour E = 60 mm, quel écart faut-il régler entre la règle et l’axe du tube ?",["54 mm","66 mm","60 mm"],2]],
+3:[["Pour E = 40 mm, quel écart faut-il régler entre la règle et l’axe du tube ?",["47 mm","40 mm","33 mm"],1]],
+4:[["La méthode est-elle la même en cuivre et en multicouche ?",["Non, tout change","Oui, c’est la même méthode","Seulement en petit diamètre"],1],
+["Que représente E ?",["La longueur du tube","L’écartement entre les deux axes de raccordement de la baïonnette","Le diamètre du tube"],1],
+["Où pose-t-on la règle ?",["Contre la forme de la cintrette, parallèle au premier tube","Au milieu du coude n°1","Sur le crochet"],0],
+["Pour E = 80 mm, quel écart faut-il régler entre la règle et l’axe du tube ?",["88 mm","80 mm","72 mm"],1],
+["À quoi sert le trait d’axe du tube ?",["À couper le tube","À mesurer l’écartement","À marquer la graduation"],1],
+["Les deux axes sont écartés de 100 mm : quels angles fait-on ?",["30°","45°","60°"],1],
+["Après le premier angle, on…",["retourne le tube d’un demi-tour sur son axe","cintre dans le même sens","change le repère"],0],
+["Tube trop cintré : que faire ?",["Le recuire puis le décintrer un peu à la main","Forcer à froid","Le jeter"],0],
+["À quoi sert une baïonnette ?",["Rejoindre l’axe d’un autre tube ou, le plus souvent, l’axe de raccordement d’un appareil mis en place","Réduire le diamètre","Raccorder deux tubes bout à bout"],0],
+["Contrôle final : que vérifie-t-on ?",["La couleur du tube","Uniquement la longueur","L’écartement E, le parallélisme et la planéité"],2]]};
+var QD={},SD=0,ok={},cur=0,nav=document.getElementById("nav");
+function lock(i){return i>0&&i<5&&!ok[i-1]}
+function draw(){nav.innerHTML="";T.forEach(function(t,i){var b=document.createElement("button");b.textContent=(i+1)+". "+t;b.disabled=lock(i);b.className=(i==cur?"on ":"")+(ok[i]?"v":"");b.onclick=function(){go(i)};nav.appendChild(b)});
+document.querySelectorAll(".nx").forEach(function(b){b.disabled=!ok[+b.dataset.n-1]});if(window.SC)SC.save()}
+function go(i){cur=i;document.querySelectorAll("main section").forEach(function(s,k){s.className=k==i?"on":""});draw();scrollTo(0,0)}
+document.querySelectorAll(".nx").forEach(function(b){b.onclick=function(){go(+b.dataset.n)}});
+ok[0]=1;ok[1]=1;
+document.querySelectorAll(".qs").forEach(function(box){var t=+box.dataset.t,fin=box.dataset.final,sol={},sc=0,done=0,L=Q[t];
+L.forEach(function(q,k){var d=document.createElement("div");d.className="q";d.innerHTML="<p>"+(k+1)+". "+q[0]+"</p>";var fb=document.createElement("div");fb.className="fb";
+q[1].forEach(function(o,j){var b=document.createElement("button");b.className="o";b.textContent=o;b.onclick=function(){
+if(fin&&sol[k]!==undefined)return;
+if(j==q[2]){b.className="o good";fb.textContent="✔ Correct";sol[k]=1;if(fin){sc++}}else{b.className="o bad";fb.textContent=fin?"✘ Incorrect":"✘ Réessaie";if(fin)sol[k]=0}
+if(fin){done++;d.querySelectorAll(".o").forEach(function(x,y){if(y==q[2])x.className="o good"});if(done==L.length){var e=document.getElementById("sc");e.hidden=false;var G=[["Principe de la baïonnette",[0,1,8]],["Réglage : règle, écart, axe",[2,3,4]],["Cintrage et choix des angles",[5,6,7]],["Contrôle",[9]]],bl=G.map(function(g){var s=0;g[1].forEach(function(i){s+=sol[i]||0});return g[0]+" : "+s+"/"+g[1].length}).join("<br>");e.innerHTML="<b>Score : "+sc+"/10</b><br>"+bl+"<br>"+(sc>=8?"Évaluation réussie. Module validé ✓":"Seuil non atteint (8/10) : reprends les onglets puis recharge la page pour retenter.");if(sc>=8){ok[t]=1;draw()}SC.eval(sc)}}
+else{var n=0;for(var z in sol)n++;if(n==L.length){QD[t]=1;if(t!=3||SD)ok[t]=1;draw()}}};d.appendChild(b)});d.appendChild(fb);box.appendChild(d)})});
+function g(x){return document.getElementById(x).value}
+var D2R=Math.PI/180,CX=400,CY=250,K={},ST={},dg=null;
+function $(i){return document.getElementById(i)}
+function fm(x){return String(Math.round(x*10)/10).replace(".",",")}
+function sig(){return ST.f*(ST.rev?-1:1)}
+function tau(s){return ST.rev?K.Lt-s:s}
+function sref(){return ST.k?K.c+K.L:K.c}
+function tx(x,y,t,sz,c){return'<text x="'+x+'" y="'+y+'" fill="'+(c||"currentColor")+'" font-size="'+(sz||12)+'" font-weight="600" stroke="var(--hl)" stroke-width="3" paint-order="stroke">'+t+'</text>'}
+function ln2(a,b,c,d,col,w,x){return'<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="'+col+'" stroke-width="'+w+'" '+(x||"")+'/>'}
+function kpar(){var E=+g("e"),n=+g("g"),c=+g("c"),D=+g("gd"),L=E/Math.sin(n*D2R),kv=Math.min(1.6,300/(L+60));
+K={E:E,n:n,c:c,D:D,L:L,Lt:c+L+150,kv:kv,RR:3.5*D*kv,tw:D*kv,RT:3.5*D*kv,s0:3.5*D*Math.tan(n*D2R/2),ob:E};K.Y0=CY-K.RT;K.gt=fm(n/2)}
+function sim(){$("g").value=+g("e")>65?"45":"30";kpar();r1.textContent=K.c+" mm";r2.textContent=fm(K.ob)+" mm";reset()}
+function reset(){ST={k:0,f:1,rev:0,u:30,t:0,bends:[],res:0,msg:""};kdraw()}
+function pta(l,t){var a=t*D2R,RTm=3.5*K.D,ar=RTm*a;if(l<=0)return[CX+l*K.kv,K.Y0,0,-1];
+if(l<=ar){var f=l/RTm;return[CX+K.RT*Math.sin(f),CY-K.RT*Math.cos(f),Math.sin(f),-Math.cos(f)]}
+var ex=CX+K.RT*Math.sin(a),ey=CY-K.RT*Math.cos(a),d=(l-ar)*K.kv;return[ex+d*Math.cos(a),ey+d*Math.sin(a),Math.sin(a),-Math.cos(a)]}
+function rnd(V,h0,h1){var R=K.RT,tn=h1-h0,s=R*Math.tan(Math.abs(tn)*D2R/2),a=h0*D2R,Ps=[V[0]-s*Math.cos(a),V[1]-s*Math.sin(a)],sg=tn>=0?1:-1,C=[Ps[0]-sg*R*Math.sin(a),Ps[1]+sg*R*Math.cos(a)],o=[Ps],n=Math.max(2,Math.ceil(Math.abs(tn)/5)),i,hh;
+for(i=1;i<=n;i++){hh=(h0+tn*i/n)*D2R;o.push([C[0]+sg*R*Math.sin(hh),C[1]-sg*R*Math.cos(hh)])}return o}
+function geo(t){var sg=sig(),kv=K.kv,Y0=K.Y0,tT=tau(sref())-K.s0-ST.u,RTm=3.5*K.D,r={tT:tT},bl=null,i,q,LV=130,lf;
+if(ST.k){var b=ST.bends[0],ti=tau(b.sb);bl={ti:ti,turn:b.a*sg,lam:ti-tT}}
+if(bl&&bl.lam<0){var V=[CX+bl.lam*kv,Y0],pb=-bl.turn,ar=rnd(V,pb,0),Ps=ar[0],la=Math.min(bl.ti*kv,LV),EA=[Ps[0]-la*Math.cos(pb*D2R),Ps[1]-la*Math.sin(pb*D2R)];lf=[EA].concat(ar).concat([[CX,Y0]]);r.B1=V;r.hA=pb;r.behind=1;r.turn=bl.turn;r.cut=la<bl.ti*kv-1?[EA,pb]:null;r.sEl=K.RT*Math.tan(Math.abs(pb)*D2R/2)}
+else lf=[[CX-tT*kv,Y0],[CX,Y0]];
+var ah=[];for(i=1;i*4<t;i++){q=pta(RTm*i*4*D2R,t);ah.push([q[0],q[1]])}
+if(t>0){q=pta(RTm*t*D2R,t);ah.push([q[0],q[1]])}
+if(bl&&bl.lam>0){var W=pta(bl.lam,t),a2=rnd([W[0],W[1]],t,t+bl.turn),la2=Math.min((K.Lt-bl.ti)*kv,LV),h2=(t+bl.turn)*D2R,Pe=a2[a2.length-1];ah=ah.concat(a2);ah.push([Pe[0]+la2*Math.cos(h2),Pe[1]+la2*Math.sin(h2)]);r.B1=[W[0],W[1]];r.ahead=1}
+else{q=pta(K.Lt-tT,t);ah.push([q[0],q[1]])}
+r.pts=lf.concat(ah);return r}
+function hookHit(r){var w=K.tw/2,x1=CX-58,x2=CX-22,Yt=K.Y0-K.tw/2,y1=Yt-28,y2=Yt-4,P=r.pts,i,j,a,b,n,x,y,dx,dy;
+for(i=0;i<P.length-1;i++){a=P[i];b=P[i+1];n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/3));for(j=0;j<=n;j++){x=a[0]+(b[0]-a[0])*j/n;y=a[1]+(b[1]-a[1])*j/n;dx=Math.max(x1-x,0,x-x2);dy=Math.max(y1-y,0,y-y2);if(dx*dx+dy*dy<w*w-.5)return 1}}return 0}
+function setU(v){v=Math.max(-120,Math.min(120,Math.round(v*2)/2));var o=ST.u,d=v>o?-.5:.5,w=v,hit=0;
+while(1){ST.u=w;if(!hookHit(geo(ST.t))){hit=w!==v;break}if(w===o){hit=1;break}w+=d}
+ST.msg=hit?"Le tube ne peut pas être dans le crochet : le coude n°1 doit rester à gauche du crochet.":""}
+function initU(){var s=ST.k?-30:30,w;for(w=s;w>=-120;w-=.5){ST.u=w;if(!hookHit(geo(ST.t)))return w}return s}
+function pl(pts,w,col,x){return'<polyline '+(x||"")+' points="'+pts.map(function(q){return q[0].toFixed(1)+","+q[1].toFixed(1)}).join(" ")+'" fill="none" stroke="'+col+'" stroke-width="'+w+'" stroke-linejoin="round"/>'}
+function cu(pts,w){return pl(pts,w,"#b9622c")+pl(pts,w*.62,"#e9a169")+pl(pts,w*.2,"#f7cfa6")}
+function ar2(p,d,c){var a=Math.atan2(d[1],d[0]),L=11,W=4.5;return'<polygon points="'+p[0]+','+p[1]+' '+(p[0]-L*Math.cos(a)+W*Math.sin(a))+','+(p[1]-L*Math.sin(a)-W*Math.cos(a))+' '+(p[0]-L*Math.cos(a)-W*Math.sin(a))+','+(p[1]-L*Math.sin(a)+W*Math.cos(a))+'" fill="'+c+'"/>'}
+function kn0(){var R0=K.RT+K.tw/2+12,a=28*D2R,b=70*D2R;return[CX+R0*Math.sin(a)+190*Math.sin(b),CY-R0*Math.cos(a)-190*Math.cos(b)]}
+function kdraw(){if(ST.res){sv.innerHTML=kres();info();return}
+var t=ST.t,kv=K.kv,Y0=K.Y0,tw=K.tw,RR=K.RR,RT=K.RT,r=geo(t),s='',i,p,q,Yt=Y0-tw/2,xg=CX+K.s0*kv,a,r1,r2,rul='',axs='',dim='';K.ec=null;
+s+='<rect x="'+(CX-330)+'" y="'+(CY-17)+'" width="330" height="34" rx="17" fill="#98a3b2" stroke="#6b7686" stroke-width="3"/>'+ln2(CX-270,CY,CX-185,CY,"#111",5)+'<polygon points="'+(CX-165)+','+CY+' '+(CX-188)+','+(CY-10)+' '+(CX-188)+','+(CY+10)+'" fill="#111"/>'+tx(CX-330,CY+54,"manche fixe (parallèle au tube)");
+s+='<circle cx="'+CX+'" cy="'+CY+'" r="'+RR+'" fill="#aab3bf" stroke="#6b7686" stroke-width="5"/><circle cx="'+CX+'" cy="'+CY+'" r="'+(RR*.9)+'" fill="none" stroke="#8a95a3" stroke-width="2"/>';
+for(i=0;i<=120;i+=5){a=i*D2R;r1=RR*.86;r2=r1-(i%10?5:10);s+=ln2(CX+r1*Math.sin(a),CY-r1*Math.cos(a),CX+r2*Math.sin(a),CY-r2*Math.cos(a),"#222",1);if(i%30==0&&i>0)s+=tx(CX+(r1-24)*Math.sin(a)-8,CY-(r1-24)*Math.cos(a)+4,i,11,"#222")}
+s+='<text transform="rotate(-20 '+(CX-RR*.5)+' '+(CY+RR*.5)+')" x="'+(CX-RR*.5)+'" y="'+(CY+RR*.5)+'" fill="#7b8594" font-size="15" font-weight="700">VIRAX</text>'+tx(CX-52,CY+RR+30,"gabarit Ø"+K.D);
+if(!ST.k){a=(K.n/2)*D2R;s+=ln2(CX+RR*.5*Math.sin(a),CY-RR*.5*Math.cos(a),CX+RR*.9*Math.sin(a),CY-RR*.9*Math.cos(a),"#c0392b",3)+ln2(xg,Yt-62,xg,Y0+tw/2,"#e08a1e",2,'stroke-dasharray="5 4"')+tx(xg-42,Yt-68,"graduation "+K.gt+"°",12,"#a35d00")}
+s+='<rect x="'+(CX-58)+'" y="'+(Yt-28)+'" width="36" height="24" rx="3" fill="#98a3b2" stroke="#6b7686" stroke-width="2"/><circle cx="'+(CX-40)+'" cy="'+(Yt-16)+'" r="4" fill="#111"/>'+tx(CX-60,Yt-33,"crochet")+'<polygon points="'+CX+','+(Yt-1)+' '+(CX-7)+','+(Yt-13)+' '+(CX+7)+','+(Yt-13)+'" fill="#c0392b"/>'+tx(CX-16,Yt-50,"repère");
+if(ST.k&&r.behind&&r.turn<0){var hA=r.hA*D2R,cr=Math.cos(hA),sr=Math.sin(hA),A=K.n*D2R,fx0=CX+RR*Math.sin(A),fy0=CY-RR*Math.cos(A),B=r.B1,dd=(B[0]-fx0)*(-sr)+(B[1]-fy0)*cr,Pa=[B[0]-(r.sEl+55)*cr,B[1]-(r.sEl+55)*sr],Fa=[Pa[0]+dd*sr,Pa[1]-dd*cr],mx=(Pa[0]+Fa[0])/2,my=(Pa[1]+Fa[1])/2;K.ec=Math.abs(dd)/kv;
+rul=ln2(fx0+5*sr-500*cr,fy0-5*cr-500*sr,fx0+5*sr+500*cr,fy0-5*cr+500*sr,"#2f855a",10,'opacity=".9"')+'<circle cx="'+fx0+'" cy="'+fy0+'" r="5" fill="#1b5e3a"/>'+tx(fx0+5*sr+110*cr+8,fy0-5*cr+110*sr-14,"règle",12,"#1b5e3a");
+axs=ln2(B[0]-700*cr,B[1]-700*sr,B[0]+700*cr,B[1]+700*sr,"#1f4fa3",2,'stroke-dasharray="18 4 3 4"')+tx(Pa[0]-86*cr-6,Pa[1]-86*sr-12,"axe du tube",12,"#1f4fa3");
+dim=ln2(Pa[0],Pa[1],Fa[0],Fa[1],"#111",1.5)+ar2(Pa,[Fa[0]-Pa[0],Fa[1]-Pa[1]],"#111")+ar2(Fa,[Pa[0]-Fa[0],Pa[1]-Fa[1]],"#111")+tx(mx+10,my+4,"écart : "+fm(K.ec)+" mm",13,"#111")}
+if(!ST.k&&false){}
+s+=cu(r.pts,tw)+pl(r.pts,1.8,"#4a2208",'stroke-dasharray="14 3 2 3"');
+if(r.cut){q=r.cut[0];a=r.cut[1]*D2R;var c1=Math.cos(a),s1=Math.sin(a),w2=tw/2+5;for(i=-1;i<=1;i+=2){var cx=q[0]+i*4*c1,cy=q[1]+i*4*s1;s+=ln2(cx-w2*s1,cy+w2*c1,cx+w2*s1,cy-w2*c1,"currentColor",2.5)}}
+s+=pl(r.pts,tw+24,"transparent",'data-d="tube" pointer-events="stroke" style="cursor:grab"');
+if(!ST.k){q=pta(tau(K.c)-r.tT,t);var m=tw/2+10;s+=ln2(q[0]-q[2]*m,q[1]-q[3]*m,q[0]+q[2]*m,q[1]+q[3]*m,"#111",3,'stroke-dasharray="4 3"')+tx(q[0]-50,q[1]+tw/2+18,"trait 1",12)}
+var R0=RT+tw/2+12,a1=28*D2R,T0=[CX+R0*Math.sin(a1),CY-R0*Math.cos(a1)],K0=kn0(),Kt=[CX+(K0[0]-CX)*Math.cos(t*D2R)-(K0[1]-CY)*Math.sin(t*D2R),CY+(K0[0]-CX)*Math.sin(t*D2R)+(K0[1]-CY)*Math.cos(t*D2R)];
+var pK=t*D2R,okA=(t==K.n),sK=Math.sin(pK),cK=-Math.cos(pK);
+s+='<g transform="rotate('+t+' '+CX+' '+CY+')">'+ln2(CX,CY,T0[0],T0[1],"#7f8a99",9)+'<rect x="'+(T0[0]-24)+'" y="'+(T0[1]-12)+'" width="48" height="24" rx="3" transform="rotate(28 '+T0[0]+' '+T0[1]+')" fill="#8e98a6" stroke="#5f6b7a" stroke-width="2"/>'+ln2(T0[0],T0[1],K0[0],K0[1],"#5f6b7a",22,'stroke-linecap="round"')+ln2(T0[0],T0[1],K0[0],K0[1],"#98a3b2",16,'stroke-linecap="round"')+'<circle cx="'+K0[0]+'" cy="'+K0[1]+'" r="16" fill="#e0561b" stroke="#b13d0e" stroke-width="3"/>'+ln2(T0[0],T0[1],K0[0],K0[1],"transparent",46,'data-d="hdl" pointer-events="stroke" style="cursor:grab" stroke-linecap="round"')+'</g><circle cx="'+CX+'" cy="'+CY+'" r="6" fill="#111"/>'+tx(Kt[0]-60,Kt[1]-26,"manche mobile (à tirer)");s+='<g pointer-events="none">'+ln2(CX+6*sK,CY+6*cK,CX+RR*sK,CY+RR*cK,"#d62828",okA?5:3)+'</g><circle cx="'+CX+'" cy="'+CY+'" r="6" fill="#111"/>';
+sv.innerHTML=s+(rul?'<g pointer-events="none">'+rul+axs+dim+'</g>':"");info()}
+function info(){var u=ST.u,k=ST.k,t=ST.t,n=K.n,L=[],G=function(x,c){return'<div style="font-weight:700;'+(c?"color:var(--ok)":"")+'">'+x+'</div>'},g0="",okk;
+if(ST.res){ln.innerHTML=G("Tube retiré de la cintrette",0);st.textContent=K.rm;return}
+if(k){if(K.ec!=null){okk=Math.abs(K.ec-K.ob)<=1.5;L.push(G("Écart règle ↔ axe du tube : "+fm(K.ec)+" mm (objectif "+fm(K.ob)+" mm)"+(okk?" ✔":""),okk))}else{L.push(G("Règle : pas encore posée",0));g0=" Retourne le tube avec « Face dessus/dessous » : la règle se pose contre le bord de la cintrette, parallèle au 1er tube."}}
+else L.push(G("Trait 1 : graduation "+K.gt+"° et écart "+fm(Math.abs(u))+" mm",Math.abs(u)<=1));
+L.push(G("Angle : "+t+"° (objectif "+n+"°)"+(t==n?" ✔":""),t==n));
+L.push(G("Tube : "+(ST.rev?"bout inversé":"bout normal")+", "+(ST.f>0?"face dessus":"face dessous"),0));
+ln.innerHTML=L.join("");
+st.textContent=(k?"Étape 2 : premier angle fait ("+Math.abs(ST.bends[0].a)+"°). Retourne le tube : la règle verte se pose contre le bord de la cintrette (point vert), parallèle au 1er tube. Fais glisser le tube (souris ou ◀ ▶) jusqu’à ce que l’écart entre la règle et l’axe du tube soit de "+fm(K.ob)+" mm. Tire ensuite le manche mobile jusqu’à "+n+"° puis valide.":"Étape 1 : fais glisser le tube (souris ou ◀ ▶) pour mettre le trait 1, tracé à "+K.c+" mm de l’extrémité, en face de la graduation "+K.gt+"° (ligne orange). Tire le manche mobile (poignée orange) jusqu’à "+n+"° puis clique sur « Valider le cintrage ». Si tu dépasses : « Recuire et décintrer ».")+g0+(ST.msg?" "+ST.msg:"")}
+function kres(){var bs=ST.bends.slice().sort(function(a,b){return a.sb-b.sb}),b1=bs[0],b2=bs[1],a1=b1.a,a2=b2.a,sm=a1+a2,d=b2.sb-b1.sb,Eo=Math.abs(d*Math.sin(a1*D2R)),k=Math.min(1.6,640/K.Lt),x0=50,y0=190,P1=[x0+b1.sb*k,y0],h1=a1*D2R,h2=sm*D2R,P2=[P1[0]+d*k*Math.cos(h1),P1[1]+d*k*Math.sin(h1)],P3=[P2[0]+(K.Lt-b2.sb)*k*Math.cos(h2),P2[1]+(K.Lt-b2.sb)*k*Math.sin(h2)],ok=Math.abs(sm)<=1&&Math.abs(Eo-K.E)<=2,m="Écartement obtenu : "+fm(Eo)+" mm (attendu "+K.E+" mm). Angles : "+Math.abs(a1)+"° et "+Math.abs(a2)+"°. ";
+if(ok)m+="✔ Baïonnette réussie : les deux parties droites sont parallèles et l’écartement est bon.";else{if(Math.abs(sm)>1)m+=a1*a2>0?"✘ Les deux angles sont dans le même sens : il fallait retourner le tube entre les deux cintrages. ":"✘ Les deux angles ne sont pas égaux : les parties droites ne sont pas parallèles. ";if(Math.abs(Eo-K.E)>2)m+="✘ "+(Eo>K.E?"Écartement trop grand":"Écartement trop faible")+" : vérifie l’écart avec la règle et l’angle."}
+K.rm=m;var c2=Math.cos(h2),s2=Math.sin(h2),xm=P2[0]+60,o=ln2(0,y0,760,y0,"#1f4fa3",2,'stroke-dasharray="18 4 3 4"')+ln2(P2[0]-700*c2,P2[1]-700*s2,P2[0]+700*c2,P2[1]+700*s2,"#1f4fa3",2,'stroke-dasharray="18 4 3 4"')+cu([[x0,y0],P1,P2,P3],K.D*k);
+if(Math.abs(sm)<=3)o+=ln2(xm,y0,xm,P2[1],"currentColor",2)+tx(xm+8,(y0+P2[1])/2+4,"E obtenu : "+fm(Eo)+" mm",13)+tx(30,y0-18,"axe du tube du bas",12)+tx(30,P2[1]+(P2[1]>y0?-10:24),"axe du tube du haut",12);
+return o+tx(30,400,"Tube retiré de la cintrette (schéma indicatif)",12)}
+function xy(e){var r=sv.getBoundingClientRect();return[(e.clientX-r.left)*760/r.width,(e.clientY-r.top)*440/r.height]}
+function ang(p){return Math.atan2(p[0]-CX,CY-p[1])/D2R}
+sv.onpointerdown=function(e){if(ST.res)return;var d=e.target.getAttribute&&e.target.getAttribute("data-d");if(d=="tube")dg={k:"t",x:xy(e)[0],u:ST.u};else if(d=="hdl")dg={k:"h"};else return;sv.setPointerCapture(e.pointerId);e.preventDefault()};
+sv.onpointermove=function(e){if(!dg)return;var q=xy(e);if(dg.k=="t")setU(dg.u+(q[0]-dg.x)/K.kv);else{ST.t=Math.max(0,Math.min(80,Math.round(ang(q)-ang(kn0()))));ST.msg=""}kdraw()};
+sv.onpointerup=sv.onpointercancel=function(){dg=null};
+function stp(d){if(ST.res)return;setU(ST.u+d);kdraw()}
+function rep(b,d){var iv;b.onpointerdown=function(e){e.preventDefault();stp(d);iv=setTimeout(function(){iv=setInterval(function(){stp(d)},80)},350)};b.onpointerup=b.onpointerleave=b.onpointercancel=function(){clearTimeout(iv);clearInterval(iv)}}
+rep($("k1"),-.5);rep($("k2"),.5);
+function flip(w){if(ST.res)return;if(ST.t>0){ST.msg="Décintre d’abord le tube (ou valide le cintrage) avant de le retourner.";kdraw();return}if(w)ST.rev^=1;else ST.f=-ST.f;ST.u=initU();ST.msg="";kdraw()}
+$("k3").onclick=function(){flip(1)};$("k4").onclick=function(){flip(0)};
+$("k5").onclick=function(){if(ST.res)return;ST.t=Math.max(0,ST.t-5);ST.msg="";kdraw()};
+$("k6").onclick=function(){if(ST.res)return;if(ST.t<=0){ST.msg="Tire d’abord le manche mobile pour cintrer.";kdraw();return}
+ST.bends.push({sb:sref()-ST.u*(ST.rev?-1:1),a:sig()*ST.t});if(ST.bends.length==2){ST.res=1;SD=1;if(QD[3]){ok[3]=1;draw()}}else{ST.k=1;ST.t=0;ST.u=initU();ST.msg=""}kdraw()};
+$("k7").onclick=reset;
+["e","c","g","gd"].forEach(function(i){document.getElementById(i).oninput=sim});sim();
+(function(){var S=["Les objectifs du module étaient clairs","Le simulateur m’a aidé à comprendre le geste","Les explications étaient faciles à comprendre","Je me sens capable de réaliser une baïonnette à l’atelier"],box=document.getElementById("sat"),v={};
+S.forEach(function(q,k){var d=document.createElement("div");d.className="q";d.innerHTML="<p>"+q+"</p>";for(var i=1;i<=5;i++){(function(i){var b=document.createElement("button");b.className="rt";b.textContent=i;b.onclick=function(){v[k]=i;d.querySelectorAll(".rt").forEach(function(x,y){x.className="rt"+(y+1==i?" on":"")});if(Object.keys(v).length==S.length){var s=0;for(var z in v)s+=v[z];document.getElementById("satr").textContent="Merci ! Note moyenne : "+(s/S.length).toFixed(1).replace(".",",")+"/5. Montre-la à ton formateur.";SC.comment("Appréciation moyenne : "+(s/S.length).toFixed(1)+"/5")}};d.appendChild(b)})(i)}box.appendChild(d)})})();
+go(SC.load());
+</script><a href="../../" id="agc-home" aria-label="Retour à l'accueil" style="position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:2147483647;display:flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;background:rgba(27,33,39,.88);color:#fff;font:600 14px/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.3)">&#8592; Accueil</a></body></html>

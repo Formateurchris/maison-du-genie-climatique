@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Installer une VMC simple flux dans un pavillon</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f2f6f7;--card:#fff;--ink:#17262e;--mute:#53656e;--line:#cfdadf;--acc:#0b6e8a;--accbg:#e0f0f5;--warn:#a8481a;--warnbg:#fbeee6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a20;--card:#16252d;--ink:#e6eef1;--mute:#9bb0b9;--line:#2b3f49;--acc:#56bcd9;--accbg:#12313d;--warn:#f0a070;--warnbg:#33211a}}
+:root[data-theme="dark"]{--bg:#0f1a20;--card:#16252d;--ink:#e6eef1;--mute:#9bb0b9;--line:#2b3f49;--acc:#56bcd9;--accbg:#12313d;--warn:#f0a070;--warnbg:#33211a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:20px 18px 60px}
+h1{font:700 clamp(1.7rem,5vw,2.4rem)/1.15 Georgia,"Times New Roman",serif;margin:.4em 0 .3em}
+h2{font:700 1.35rem/1.25 Georgia,serif;margin:2em 0 .5em;padding-bottom:.3em;border-bottom:2px solid var(--acc)}
+h3{font-size:1.02rem;margin:1.2em 0 .3em}
+p,li{max-width:72ch}
+.lead{color:var(--mute);font-size:1.05rem}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.meta span{background:var(--accbg);color:var(--acc);padding:4px 12px;border-radius:99px;font-size:.88rem;font-weight:600}
+.box{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:6px;padding:12px 16px;margin:14px 0}
+.box.warn{border-left-color:var(--warn);background:var(--warnbg)}
+.box b:first-child{display:block;margin-bottom:2px}
+.tw{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;min-width:560px;background:var(--card);font-size:.93rem}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--accbg);color:var(--ink)}
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:14px 0}
+ol.steps>li{counter-increment:s;position:relative;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 14px 12px 56px;margin:10px 0}
+ol.steps>li::before{content:counter(s);position:absolute;left:12px;top:12px;width:32px;height:32px;border-radius:50%;background:var(--acc);color:var(--card);display:grid;place-items:center;font-weight:700}
+ol.steps ul{margin:.3em 0 0;padding-left:1.1em}
+ul{padding-left:1.2em}
+details{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:8px 0}
+summary{cursor:pointer;font-weight:600}
+summary:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+details p{margin:.5em 0 0;color:var(--mute)}
+figure{margin:16px 0;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:.9rem;color:var(--mute);margin-top:6px}
+svg .t{fill:var(--ink);font:13px "Segoe UI",system-ui,sans-serif}
+svg .ln{fill:none;stroke:var(--ink);stroke-width:2.5}
+svg .fl{fill:var(--card);stroke:var(--ink);stroke-width:2.5}
+svg .ga{fill:none;stroke:var(--mute);stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+svg .ab{fill:none;stroke:var(--acc);stroke-width:3}
+svg .ao{fill:none;stroke:var(--warn);stroke-width:3}
+svg .bl{fill:var(--acc)}
+.foot{color:var(--mute);font-size:.88rem;margin-top:2.5em}
+@media print{body{background:#fff;color:#000}details{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<h1>Installer une VMC simple flux dans un pavillon</h1>
+<p class="lead">Fiche d'apprentissage pour l'installateur sanitaire : de l'étude du logement à la remise de l'installation au client.</p>
+<div class="meta"><span>Maison individuelle</span><span>VMC simple flux</span><span>Comble perdu</span></div>
+
+<div class="box"><b>À rapprocher du référentiel</b>Cette fiche couvre les grandes familles de compétences du référentiel (analyser le dossier, préparer le chantier, réaliser l'installation, mettre en service et contrôler, communiquer avec le client). Associez chaque étape aux codes de compétences précis de votre diplôme (CAP installateur sanitaire, Bac Pro TISEC ou équivalent) avec votre formateur.</div>
+
+<h2>1. Objectifs</h2>
+<ul>
+<li>Expliquer le rôle de la ventilation : évacuer humidité, polluants et odeurs, renouveler l'air.</li>
+<li>Identifier les pièces <b>sèches</b> (entrée d'air) et <b>humides</b> (extraction), et le chemin de l'air.</li>
+<li>Choisir, implanter et raccorder les composants d'une VMC simple flux selon les règles de l'art.</li>
+<li>Régler, contrôler les débits et remettre l'installation avec les documents d'entretien.</li>
+</ul>
+
+<h2>2. Principe et vocabulaire</h2>
+<p>Le caisson d'extraction aspire l'air vicié dans les pièces humides par des <b>bouches d'extraction</b>. L'air neuf entre dans les pièces sèches par des <b>entrées d'air</b> placées dans les menuiseries ou les murs. L'air circule ensuite des pièces sèches vers les pièces humides en passant sous les portes (<b>détalonnage</b>, environ 1,5 cm). L'air vicié est rejeté à l'extérieur par la <b>sortie de toiture</b> ou une sortie en façade.</p>
+<figure><svg viewBox="0 0 700 385" role="img" aria-label="Coupe d'un pavillon : entrées d'air dans les pièces sèches, bouches d'extraction dans les pièces humides, caisson en comble et rejet en toiture">
+<defs><marker id="mb" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0L8,4L0,8z" fill="var(--acc)"/></marker><marker id="mo" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0L8,4L0,8z" fill="var(--warn)"/></marker></defs>
+<polygon points="40,130 350,15 660,130" class="ln"/>
+<rect x="60" y="130" width="580" height="190" class="fl"/>
+<path class="ln" d="M220 130V298M400 130V298M520 130V320M580 130V320"/>
+<text class="t" x="140" y="215" text-anchor="middle">Chambre</text><text class="t" x="310" y="215" text-anchor="middle">Séjour</text><text class="t" x="460" y="215" text-anchor="middle">Cuisine</text><text class="t" x="550" y="215" text-anchor="middle">SdB</text><text class="t" x="610" y="215" text-anchor="middle">WC</text>
+<rect class="bl" x="52" y="170" width="16" height="30"/><path class="ab" d="M8 185H48" marker-end="url(#mb)"/><text class="t" x="6" y="162">Entrée d'air</text>
+<rect class="bl" x="295" y="312" width="30" height="16"/><path class="ab" d="M310 366V332" marker-end="url(#mb)"/><text class="t" x="326" y="362">Entrée d'air</text>
+<path class="ab" d="M110 308H470" marker-end="url(#mb)"/><text class="t" x="310" y="290" text-anchor="middle">Passage sous les portes</text>
+<rect class="bl" x="454" y="130" width="12" height="8" style="fill:var(--warn)"/><rect x="544" y="130" width="12" height="8" style="fill:var(--warn)"/><rect x="604" y="130" width="12" height="8" style="fill:var(--warn)"/>
+<path class="ao" d="M460 168V142M550 168V142M610 168V142" marker-end="url(#mo)"/><text class="t" x="500" y="186" text-anchor="middle">Bouche d'extraction</text>
+<path class="ga" d="M460 130V112H610V130M550 112V130M460 112V92H450"/>
+<text class="t" x="540" y="102" text-anchor="middle">Gaines</text>
+<rect class="fl" x="380" y="72" width="70" height="36" rx="4"/><circle class="ln" cx="415" cy="90" r="10"/><text class="t" x="372" y="94" text-anchor="end">Caisson</text>
+<path class="ao" d="M415 72V26" marker-end="url(#mo)"/><text class="t" x="430" y="24">Rejet de l'air vicié</text>
+</svg>
+<figcaption>Coupe de principe. Bleu : l'air neuf entre par les pièces sèches et traverse le logement. Orange : l'air vicié est aspiré dans les pièces humides, puis rejeté par la toiture.</figcaption></figure>
+<div class="tw"><table>
+<tr><th>Terme</th><th>Définition</th></tr>
+<tr><td>Pièces principales</td><td>Séjour, chambres, bureau : elles servent à déterminer les débits.</td></tr>
+<tr><td>Pièces de service</td><td>Cuisine, salle de bains, salle d'eau, WC, cellier : pièces d'extraction.</td></tr>
+<tr><td>Débit</td><td>Volume d'air déplacé, en m³/h.</td></tr>
+<tr><td>Perte de charge</td><td>Résistance du réseau au passage de l'air (longueur, coudes, diamètre).</td></tr>
+<tr><td>Condensat</td><td>Eau issue de la condensation de l'air chaud et humide dans une gaine froide.</td></tr>
+</table></div>
+
+<h2>3. Cadre réglementaire et normatif</h2>
+<ul>
+<li><b>Arrêté du 24 mars 1982 modifié</b> : aération des logements, débits minimaux, principe de balayage.</li>
+<li><b>NF DTU 68.3</b> : règles de mise en œuvre des installations de ventilation mécanique (version en vigueur à consulter).</li>
+<li><b>Réglementation environnementale applicable au logement</b> (RE2020 en construction neuve) : exigences d'étanchéité à l'air et de performance.</li>
+<li><b>Notice du fabricant</b> : prime pour les cotes de fixation, la section des gaines et le réglage.</li>
+</ul>
+<div class="box"><b>Débits : repères à vérifier</b>
+Le débit total minimal d'extraction dépend du nombre de pièces principales : environ 35 m³/h pour 1 pièce, 60 pour 2, 75 pour 3, 90 pour 4, puis +15 m³/h par pièce supplémentaire. Les débits par pièce de service (cuisine surtout, salle de bains, WC) se lisent dans le tableau de l'arrêté. Vérifiez toujours ces valeurs dans le texte en vigueur avant tout calcul.</div>
+
+<h2>4. Choisir le type de VMC</h2>
+<div class="tw"><table>
+<tr><th>Système</th><th>Principe</th><th>Points d'attention</th></tr>
+<tr><td>Simple flux autoréglable</td><td>Débits fixes, entrées d'air fixes</td><td>Économique, consommation d'énergie de chauffage plus élevée</td></tr>
+<tr><td>Simple flux hygroréglable A</td><td>Entrées d'air fixes, bouches hygro</td><td>Débit adapté à l'humidité des pièces de service</td></tr>
+<tr><td>Simple flux hygroréglable B</td><td>Entrées d'air et bouches hygro</td><td>Meilleure régulation, choix usuel en rénovation soignée</td></tr>
+<tr><td>Double flux</td><td>Insufflation et extraction, échangeur de chaleur</td><td>Exige une maison très étanche, deux réseaux, entretien des filtres</td></tr>
+</table></div>
+<p>Cette fiche détaille la <b>simple flux</b>, la plus courante en pavillon. La double flux suit la même logique avec un second réseau.</p>
+
+<h2>5. Matériel et outillage</h2>
+<h3>Composants</h3>
+<ul>
+<li>Caisson d'extraction, support de fixation et plots antivibratiles.</li>
+<li>Gaines (souples isolées ou rigides), manchettes, coudes, réductions, colliers.</li>
+<li>Bouches d'extraction (cuisine, salle de bains, WC) et entrées d'air.</li>
+<li>Sortie de toiture ou grille de façade, collerette d'étanchéité.</li>
+<li>Adhésif aluminium, mastic ou joints, câble d'alimentation si prévu au lot.</li>
+</ul>
+<figure><svg viewBox="0 0 700 150" role="img" aria-label="Quatre composants : caisson, bouche d'extraction, entrée d'air, sortie de toiture">
+<rect class="fl" x="40" y="30" width="100" height="60" rx="6"/><circle class="ln" cx="90" cy="60" r="18"/><rect class="fl" x="28" y="45" width="12" height="30"/><rect class="fl" x="140" y="45" width="12" height="30"/><text class="t" x="90" y="120" text-anchor="middle">Caisson d'extraction</text>
+<circle class="fl" cx="260" cy="60" r="32"/><circle class="ln" cx="260" cy="60" r="18"/><circle class="bl" cx="260" cy="60" r="5"/><text class="t" x="260" y="120" text-anchor="middle">Bouche d'extraction</text>
+<rect class="fl" x="380" y="45" width="100" height="30" rx="4"/><rect class="bl" x="395" y="55" width="70" height="10"/><text class="t" x="430" y="120" text-anchor="middle">Entrée d'air</text>
+<polygon class="fl" points="572,90 582,28 618,28 628,90"/><rect class="fl" x="562" y="90" width="76" height="8"/><text class="t" x="600" y="120" text-anchor="middle">Sortie de toiture</text>
+</svg>
+<figcaption>Les quatre composants à reconnaître sur un chantier, dessinés de façon simplifiée.</figcaption></figure>
+<h3>Outillage et mesure</h3>
+<ul>
+<li>Mètre, niveau, crayon, scie cloche ou scie sauteuse, perceuse-visseuse, cisailles pour conduits.</li>
+<li>Anémomètre ou débitmètre pour contrôler les débits, multimètre si vous contrôlez l'alimentation.</li>
+<li>EPI : lunettes, gants, masque FFP2, combinaison, casque léger, lampe frontale.</li>
+</ul>
+
+<h2>6. Étapes de l'installation</h2>
+<ol class="steps">
+<li><b>Analyser le logement et préparer le chantier</b>
+<ul><li>Relever les pièces principales et de service, l'état des menuiseries, la nature du comble.</li><li>Repérer l'emplacement du caisson, le passage des gaines et la sortie de toiture.</li><li>Calculer les débits, choisir les sections de gaines et établir la liste de matériel.</li></ul></li>
+<li><b>Implanter le caisson</b>
+<ul><li>Le placer en comble perdu, accessible pour l'entretien, à proximité des pièces humides pour réduire la longueur des gaines.</li><li>Le fixer sur un support rigide avec plots antivibratiles, de niveau, hors des zones de passage de poutres fragiles.</li><li>Ne pas le poser directement sur le plafond en plaque de plâtre sans répartition de charge.</li></ul></li>
+<li><b>Poser le réseau de gaines</b>
+<ul><li>Tracer des parcours courts et rectilignes, limiter les coudes et les écrasements.</li><li>Utiliser des gaines isolées en volume non chauffé afin d'éviter la condensation.</li><li>Soutenir la gaine pour éviter les flèches qui piègent l'eau, prévoir une pente vers la sortie ou un point de collecte selon la notice.</li></ul></li>
+<li><b>Installer les bouches d'extraction</b>
+<ul><li>Cuisine, salle de bains, WC : bouches en partie haute, loin des portes pour favoriser le balayage de la pièce.</li><li>Découper proprement le plafond ou le mur, raccorder la manchette et rendre étanche à l'air.</li><li>Choisir la bouche adaptée au débit calculé.</li></ul></li>
+<li><b>Placer les entrées d'air</b>
+<ul><li>Une par pièce principale, en partie haute de la menuiserie ou dans le mur, selon le modèle.</li><li>Contrôler leur module (débit) et vérifier que le détalonnage des portes intérieures permet le passage de l'air.</li></ul></li>
+<li><b>Réaliser les raccordements</b>
+<ul><li>Emboîter les gaines sur les manchettes, serrer les colliers, protéger les joints avec de l'adhésif aluminium.</li><li>Isoler les gaines traversant un volume froid, supprimer toute fuite visible.</li></ul></li>
+<li><b>Évacuer l'air vicié</b>
+<ul><li>Raccorder la sortie de toiture ou la grille de façade avec la collerette d'étanchéité.</li><li>La positionner à l'écart des entrées d'air, des ouvrants et des sorties de combustion.</li></ul></li>
+<li><b>Alimenter électriquement</b>
+<ul><li>Raccorder le caisson sur un circuit protégé, avec un interrupteur ou une commande accessible.</li><li>La liaison à l'installation fixe relève d'une personne habilitée : consignation avant toute intervention.</li></ul></li>
+<li><b>Mettre en service et régler</b>
+<ul><li>Mesurer les débits aux bouches, ajuster selon la notice, comparer aux valeurs calculées.</li><li>Écouter les bruits et vibrations, contrôler le sens du flux et le rejet.</li></ul></li>
+<li><b>Remettre l'installation</b>
+<ul><li>Expliquer l'entretien : nettoyage des bouches, remplacement des filtres si présents, contrôle du caisson.</li><li>Remettre notice, schéma du réseau et relevé de débits, faire signer le procès-verbal de réception.</li></ul></li>
+</ol>
+
+<h2>7. Sécurité sur chantier</h2>
+<div class="box warn"><b>Combles perdus : risques à maîtriser</b>
+<ul>
+<li><b>Chute</b> : marcher uniquement sur les solives ou sur un platelage, jamais sur la plaque de plâtre.</li>
+<li><b>Chaleur et malaise</b> : limiter la durée en période chaude, prévoir de l'eau et un binôme.</li>
+<li><b>Poussières et fibres</b> : masque FFP2, gants, vêtements couvrants face aux laines minérales. Pas d'intervention sans diagnostic si le comble contient de l'amiante possible (bâti ancien).</li>
+<li><b>Électricité</b> : coupure et vérification d'absence de tension avant tout raccordement.</li>
+<li><b>Travail en hauteur</b> : échelle ou escabeau stable, trappe d'accès dégagée.</li>
+</ul></div>
+
+<h2>8. Erreurs fréquentes</h2>
+<figure><svg viewBox="0 0 700 170" role="img" aria-label="Gaine tendue et soutenue (bon) contre gaine affaissée avec poche d'eau (mauvais)">
+<path class="ln" d="M80 20V56M180 20V56M280 20V56M440 20V56M640 20V56"/>
+<path class="ga" d="M30 60H330"/>
+<path class="ga" d="M390 60Q540 140 690 60" style="stroke:var(--warn)"/>
+<path class="bl" d="M540 108c-7 9-7 15 0 15s7-6 0-15z" transform="translate(0,-4)"/>
+<text class="t" x="30" y="125">Bon : gaine tendue, soutenue tous les mètres</text>
+<text class="t" x="390" y="155">Mauvais : gaine affaissée, l'eau s'accumule</text>
+</svg>
+<figcaption>Une gaine qui s'affaisse crée une poche où la condensation s'accumule : bruit, perte de débit et risque d'eau au plafond.</figcaption></figure>
+<ul>
+<li>Gaine écrasée ou trop longue, qui augmente les pertes de charge et réduit les débits.</li>
+<li>Gaine non isolée en comble froid : condensation, gouttes sur le plafond.</li>
+<li>Bouche mal raccordée : fuite d'air et bruit.</li>
+<li>Oubli du détalonnage : l'air ne circule plus entre pièces sèches et pièces humides.</li>
+<li>Rejet placé trop près d'une entrée d'air ou d'une fenêtre : l'air vicié revient dans le logement.</li>
+<li>Entrées d'air obstruées par le client après peinture ou pose de rideaux.</li>
+</ul>
+
+<h2>9. Auto-évaluation</h2>
+<p>Répondez d'abord de mémoire, puis ouvrez la réponse.</p>
+<details><summary>Dans quelles pièces place-t-on les entrées d'air et les bouches d'extraction ?</summary><p>Entrées d'air : pièces principales (séjour, chambres). Bouches d'extraction : pièces de service (cuisine, salle de bains, salle d'eau, WC).</p></details>
+<details><summary>Pourquoi détalonner les portes intérieures ?</summary><p>Pour laisser passer l'air neuf des pièces sèches vers les pièces humides où il est extrait.</p></details>
+<details><summary>Pourquoi isoler les gaines en comble perdu ?</summary><p>Pour éviter que l'air chaud et humide ne condense dans une gaine froide, ce qui produit de l'eau et des désordres.</p></details>
+<details><summary>Quel outil utilise-t-on pour vérifier le réglage final ?</summary><p>Un anémomètre ou un débitmètre aux bouches, avec comparaison aux débits calculés.</p></details>
+<details><summary>Quels sont les trois principaux risques d'une intervention en comble ?</summary><p>Chute (marcher sur plaque de plâtre), chaleur et malaise, fibres et poussières. Ajoutez le risque électrique lors du raccordement.</p></details>
+<details><summary>Où implanter le caisson ?</summary><p>En comble accessible, près des pièces humides, sur support rigide avec plots antivibratiles, de niveau.</p></details>
+
+<h2>10. Grille d'évaluation en atelier</h2>
+<div class="tw"><table>
+<tr><th>Critère</th><th>Attendu</th></tr>
+<tr><td>Analyse</td><td>Débits calculés, matériel listé, schéma du réseau</td></tr>
+<tr><td>Implantation</td><td>Caisson fixé, accessible, de niveau</td></tr>
+<tr><td>Réseau</td><td>Gaines courtes, isolées, sans écrasement, colliers serrés</td></tr>
+<tr><td>Étanchéité</td><td>Raccords étanches, rejet correctement positionné</td></tr>
+<tr><td>Sécurité</td><td>EPI portés, consignation électrique, travail en hauteur maîtrisé</td></tr>
+<tr><td>Mise en service</td><td>Débits mesurés et conformes, fonctionnement silencieux</td></tr>
+<tr><td>Communication</td><td>Notice remise, explications d'entretien, PV de réception</td></tr>
+</table></div>
+
+<p class="foot">Document pédagogique. Les valeurs réglementaires et les prescriptions de pose évoluent : vérifiez toujours l'arrêté, le NF DTU 68.3 en vigueur et la notice du fabricant avant intervention.</p>
+</main>
+<a href="../../" id="agc-home" aria-label="Retour à l'accueil" style="position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:2147483647;display:flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;background:rgba(27,33,39,.88);color:#fff;font:600 14px/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.3)">&#8592; Accueil</a></body>
+</html>

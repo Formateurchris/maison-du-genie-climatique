@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Développé d'un piquage par pénétration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE : atelier de traçage, didactique et sobre, ton de formateur.
+   IDEA : la feuille de traçage du chaudronnier-tuyauteur, posée sur l'établi.
+   PICTURE : l'épure vivante (vue de face + section rabattue + développé) qui se construit étape par étape.
+   COLOUR and TYPE : bandeau beige / marron clair, trait graphite, courbe cuivre, points rouges ; Barlow Condensed + Barlow.
+   LAYOUT : bandeau titre + onglets, une colonne de contenu, l'épure à côté des étapes au-dessus de 900px. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf8f3,#1b1712);--panel:light-dark(#ffffff,#241f19);--ink:light-dark(#2a241d,#efe7dc);--soft:light-dark(#6b5f52,#b9ab99);
+--band:light-dark(#e6d5bb,#3a2f22);--band2:light-dark(#d4bc98,#4a3c2b);--brown:light-dark(#7a5230,#e0b98d);
+--cu:light-dark(#b35a1f,#e98b4c);--red:light-dark(#c62828,#ff6b6b);--ok:light-dark(#2e7d32,#7ccf80);--line:light-dark(#d9cdbd,#4a4035);
+--grid:light-dark(#efe6d8,#2c261f);--hl:light-dark(#1565c0,#64b5f6);--draw:light-dark(#2a241d,#e6dccd)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.1;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(28px,4.4vw,46px)}h2{font-size:30px;color:var(--brown)}h3{font-size:21px}
+header{background:var(--band);border-bottom:3px solid var(--band2);padding:22px max(5vw,16px) 0}
+.sub{color:var(--soft);margin:0 0 14px;font-weight:500}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+nav button{font:600 15px Barlow,sans-serif;border:0;border-radius:8px 8px 0 0;padding:11px 14px;min-height:44px;background:var(--band2);color:var(--ink);cursor:pointer}
+nav button[aria-selected=true]{background:var(--bg);color:var(--brown)}
+nav button:disabled{opacity:.45;cursor:not-allowed}
+nav button .ck{color:var(--ok);margin-left:4px}
+main{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,40px) max(4vw,16px)}
+section[hidden]{display:none}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:0 0 18px}
+.two{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.two{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+.fig{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.fig svg{display:block;width:100%;height:auto}
+ol.steps{padding-left:1.3em;margin:0}ol.steps li{margin:0 0 12px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--soft);padding:10px 14px;border-top:1px solid var(--line)}
+.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px}
+.q{border-top:1px solid var(--line);padding:12px 0}.q:first-of-type{border-top:0}
+.q p{margin:0 0 8px;font-weight:600}
+.q label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:8px;cursor:pointer;min-height:40px}
+.q label:hover{background:var(--grid)}
+.q input{width:18px;height:18px;margin-top:3px;accent-color:var(--brown)}
+.q .fb{font-size:15px;margin-top:6px}.good{color:var(--ok)}.bad{color:var(--red)}
+.btn{font:600 16px Barlow,sans-serif;border:0;border-radius:10px;padding:11px 18px;min-height:44px;background:var(--brown);color:var(--bg);cursor:pointer}
+.btn.alt{background:var(--band);color:var(--ink)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn:focus-visible,nav button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--cu);outline-offset:2px}
+@media(min-width:900px){#t2 .two>div:last-child{position:sticky;top:12px;align-self:start}}
+.ov{position:absolute;left:10px;right:10px;top:10px;background:color-mix(in srgb,var(--band) 92%,transparent);border:1px solid var(--band2);border-radius:10px;padding:8px 12px;z-index:2}
+.ovc{margin:0;font-size:14px;font-weight:600;color:var(--brown)}.ovt{margin:2px 0 6px;font-size:15px;line-height:1.35;min-height:2.7em}
+.ovb{display:flex;flex-wrap:wrap;gap:6px}.ovb .btn{padding:8px 12px;min-height:40px;font-size:15px}
+#f3 .cur line,#f3 .cur path,#f3 .cur circle:not(.pt){stroke:var(--hl)!important;stroke-width:3!important}#f3 .cur .pt{fill:var(--hl)}#f3 .cur text{fill:var(--hl)}
+#t3 .two{grid-template-columns:minmax(0,1fr)!important}#t3 .two>div:last-child{order:-1}
+.next{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin:22px 0 0;flex-wrap:wrap}
+.next span{color:var(--soft);font-size:14px}
+.ctrls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ctrls label{font-size:14px;color:var(--soft);font-weight:600}
+input[type=number],select,textarea,input[type=text]{width:100%;font:16px Barlow,sans-serif;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.stepbox{background:var(--grid);border-radius:10px;padding:12px 14px;margin:12px 0;min-height:96px}
+.stepbox b{color:var(--brown)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}
+.scroll{overflow-x:auto}
+.tip{border-left:4px solid var(--cu);background:var(--grid);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0}
+.score{font:700 44px "Barlow Condensed",sans-serif;color:var(--brown)}
+.bar{height:10px;background:var(--grid);border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--brown)}
+footer.foot{margin-top:26px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
+.wm{position:fixed;inset:-50%;pointer-events:none;z-index:50;display:flex;flex-wrap:wrap;gap:90px 120px;align-content:flex-start;transform:rotate(-30deg);opacity:.07;font:700 26px Barlow,sans-serif;color:var(--ink);overflow:hidden}
+.wm span{white-space:nowrap}
+.stars{display:flex;gap:6px;flex-wrap:wrap}
+.stars label{border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer;min-height:40px;display:flex;align-items:center;gap:6px}
+ul.chk{list-style:none;padding:0;margin:0}ul.chk li{padding:4px 0 4px 1.4em;text-indent:-1.4em}ul.chk li::before{content:"✔ ";color:var(--ok)}
+@media(max-width:600px){.ctrls{grid-template-columns:minmax(0,1fr)}nav button{font-size:14px;padding:10px}h2{font-size:26px}}
+@media(prefers-reduced-motion:no-preference){.fig svg .anim{animation:fade .5s ease}@keyframes fade{from{opacity:0}to{opacity:1}}}
+</style>
+</head>
+<body>
+<div class="wm" aria-hidden="true" id="wm"></div>
+<header>
+  <h1>Tracer le développé d'un piquage Ø80 sur un collecteur Ø130 par pénétration</h1>
+  <p class="sub">Brevet professionnel Monteur en installations du génie climatique et sanitaire (BP MIGCS) · module numérique · durée indicative 2 h</p>
+  <nav id="tabs" role="tablist"></nav>
+</header>
+<main>
+
+<!-- ONGLET 1 -->
+<section id="t0">
+  <h2>1. Objectifs et prérequis</h2>
+  <div class="two">
+    <div class="card">
+      <h3>Ce que tu sauras faire à la fin du module</h3>
+      <p>À partir d'un plan coté, tracer le <b>développé d'un piquage à 90°</b> (tube Ø80) sur un <b>collecteur Ø130</b> par la <b>méthode des génératrices (pénétration)</b>, réaliser le gabarit, puis contrôler qu'il épouse le collecteur.</p>
+      <ul class="chk">
+        <li>décoder les données : Ø du collecteur, Ø du piquage, hauteur H ;</li>
+        <li>tracer la vue de face et la section rabattue divisée en 16 ;</li>
+        <li>trouver les points de pénétration ;</li>
+        <li>tracer et reporter le développé, puis relier la courbe ;</li>
+        <li>contrôler le gabarit sur le tube.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Matériel</h3>
+      <p>Feuille A3 ou papier kraft, réglet, équerre, compas, crayon dur (H), calculatrice. À l'atelier : tube, pointe à tracer, ruban adhésif, scie ou meuleuse, lime.</p>
+      <h3>Tu dois déjà savoir</h3>
+      <p>Calculer le périmètre d'un cercle, diviser un cercle en parties égales au compas, lire un diamètre sur un plan. Vérifie-le avec ce test de positionnement.</p>
+    </div>
+  </div>
+  <div class="card"><h3>Test de positionnement</h3><div id="q0"></div></div>
+  <div class="next"><span id="n0s">Réponds juste à toutes les questions pour continuer.</span><button class="btn" id="n0">Suivant ▶</button></div>
+  <footer class="foot"></footer>
+</section>
+
+<!-- ONGLET 2 -->
+<section id="t1" hidden>
+  <h2>2. Le vocabulaire du traçage</h2>
+  <div class="two">
+    <div class="card">
+      <p><b>Collecteur</b> : le tube principal (ici Ø130), sur lequel on vient se raccorder.</p>
+      <p><b>Piquage</b> : le tube qui se branche sur le collecteur (ici Ø80, à 90°, axes concourants).</p>
+      <p><b>Ligne de pénétration</b> : la ligne où les deux tubes se rencontrent. C'est elle que l'on doit découper sur le piquage.</p>
+      <p><b>Génératrice</b> : droite tracée sur la surface du piquage, parallèle à son axe. On en trace 16, régulièrement espacées.</p>
+      <p><b>Section rabattue</b> : le cercle du piquage dessiné « couché » dans le plan de la feuille, pour le diviser en 16.</p>
+      <p><b>Développé</b> : la surface du piquage déroulée à plat. Sa longueur vaut <b>π × d</b>.</p>
+      <div class="tip">Vue de face, on regarde <b>dans l'axe du collecteur</b> : il apparaît comme un cercle, et la ligne de pénétration se confond avec l'arc de ce cercle. C'est ce qui rend la méthode si simple.</div>
+    </div>
+    <div class="fig" id="f1"></div>
+  </div>
+  <div class="card"><h3>QCM formatif</h3><div id="q1"></div></div>
+  <div class="next"><span>Toutes les réponses doivent être justes.</span><button class="btn" id="n1">Suivant ▶</button></div>
+  <footer class="foot"></footer>
+</section>
+
+<!-- ONGLET 3 -->
+<section id="t2" hidden>
+  <h2>3. Mode opératoire</h2>
+  <div class="two">
+    <div class="card">
+      <h3>A. Développé du piquage</h3>
+      <ol class="steps">
+        <li><b>Relever les données</b> : Ø du collecteur D = 130 mm, Ø du piquage d = 80 mm, hauteur H entre l'axe du collecteur et l'extrémité du piquage (ex. 150 mm).</li>
+        <li><b>Tracer les deux vues</b> : la vue de face (on regarde dans l'axe du collecteur, il apparaît en cercle Ø130) et, à côté, la vue de côté (collecteur en long). Dans les deux vues, dessiner le piquage (deux traits écartés de 80 mm) et son extrémité à H de l'axe du collecteur.</li>
+        <li><b>Rabattre la section du piquage</b> au-dessus de chaque vue (cercle Ø80) et la diviser en <b>16 parties égales</b> au compas (axes, puis bissectrices deux fois), avec la <b>même numérotation</b> de 0 à 15.</li>
+        <li><b>Trouver les points de pénétration</b> : vue de face, descendre chaque point jusqu'au cercle du collecteur. Renvoyer ces points par des lignes de rappel horizontales dans la vue de côté : ils croisent les génératrices de même numéro et donnent la courbe de pénétration vue de côté.</li>
+        <li><b>Tracer la longueur développée</b> dans le prolongement de l'extrémité du piquage : <b>π × 80 = 251 mm</b>. La diviser en 16 (≈ 15,7 mm) et numéroter de 0 à 16.</li>
+        <li><b>Reporter les hauteurs</b> : de chaque point de pénétration de la vue de face, tirer une <b>ligne de rappel horizontale</b> jusqu'à la génératrice de même numéro du développé.</li>
+        <li><b>Relier les points</b> par une courbe régulière (à main levée ou au pistolet) : c'est le gabarit du piquage.</li>
+      </ol>
+      <h3 style="margin-top:14px">B. Développé du trou sur le collecteur</h3>
+      <ol class="steps" start="8">
+        <li><b>Mesurer les longueurs d'arc</b> : vue de face, mesurer <b>le long du cercle du collecteur</b> l'arc entre le haut du collecteur et chaque point de pénétration (au compas en petites cordes, ou arc = π × D × α ÷ 360).</li>
+        <li><b>Tracer le développé du collecteur</b> sous la vue de côté : tracer l'axe « haut du collecteur » et porter les longueurs d'arc de part et d'autre.</li>
+        <li><b>Descendre les génératrices</b> de la vue de côté jusqu'aux traits d'arc de même numéro : chaque croisement est un point du contour du trou.</li>
+        <li><b>Relier les points</b> par une courbe régulière : c'est le gabarit du trou. Dans l'axe du collecteur il mesure d (80 mm) ; en travers il est un peu plus large (≈ 86 mm), car il suit l'arc du collecteur.</li>
+        <li><b>Contrôler</b> :
+          <br>* le gabarit du piquage, enroulé, se rejoint bout à bout et son trait 0 est aligné sur l'axe du collecteur ;
+          <br>* le gabarit du trou, enroulé sur le collecteur, est centré sur le haut du collecteur et sur l'axe du piquage ;
+          <br>* après découpe, le piquage se pose sur le collecteur sans jour.</li>
+      </ol>
+      <div class="tip">Gabarit papier enroulé sur le tube : prendre π × <b>diamètre extérieur</b>. Pour une tôle roulée, on prend π × <b>diamètre moyen</b> (Ø extérieur − épaisseur).</div>
+    </div>
+    <div>
+      <div class="fig" id="f2"></div>
+      <div class="legend"><span><i style="background:var(--draw)"></i>contours</span><span><i style="background:var(--soft)"></i>génératrices et rappels</span><span><i style="background:var(--red)"></i>points de pénétration</span><span><i style="background:var(--cu)"></i>courbe de découpe</span></div>
+    </div>
+  </div>
+  <div class="card"><h3>QCM formatif</h3><div id="q2"></div></div>
+  <div class="next"><span>Toutes les réponses doivent être justes.</span><button class="btn" id="n2">Suivant ▶</button></div>
+  <footer class="foot"></footer>
+</section>
+
+<!-- ONGLET 4 -->
+<section id="t3" hidden>
+  <h2>4. Simulateur de traçage</h2>
+  <div class="two">
+    <div>
+      <div class="card">
+        <div class="ctrls">
+          <div><label for="pD">Collecteur</label><select id="pD"></select></div>
+          <div><label for="pd">Tube de piquage</label><select id="pd"></select></div>
+          <div><label for="pH">Hauteur H : axe du collecteur → extrémité du piquage (mm)</label><input type="number" id="pH" value="100" min="30" max="400"></div>
+          <div><label for="pC">Longueur du collecteur (mm)</label><input type="number" id="pC" value="100" min="40" max="300"></div>
+        </div>
+        <div class="row">
+          <button class="btn alt" data-p="88.9,60.3">3″ / 2″</button>
+          <button class="btn alt" data-p="88.9,33.7">3″ / 1″</button>
+          <button class="btn alt" data-p="60.3,60.3">2″ / 2″</button>
+        </div>
+        <p style="font-size:14px;color:var(--soft);margin:0">Tubes acier en pouces, diamètres extérieurs (NF EN 10255) : 3/4″ = 26,9 · 1″ = 33,7 · 1 1/4″ = 42,4 · 1 1/2″ = 48,3 · 2″ = 60,3 · 2 1/2″ = 76,1 · 3″ = 88,9 mm.</p>
+        <div>
+        </div>
+        <p id="perr" class="bad" style="margin:0"></p>
+
+      </div>
+      <div class="card">
+        <h3>À toi de calculer</h3>
+        <p style="margin-top:0">Avec les valeurs ci-dessus (tolérance ± 1 mm) :</p>
+        <label for="aL">Longueur développée π × d (mm)</label>
+        <input type="number" id="aL" step="0.1">
+        <label for="aG" style="display:block;margin-top:10px">Longueur de la génératrice la plus longue (n°4 et n°12), mesurée sur l'épure (mm)</label>
+        <input type="number" id="aG" step="0.1">
+        <label for="aS" style="display:block;margin-top:10px">Trou sur le collecteur : longueur de l'arc entre le haut du collecteur (point 0) et le point de pénétration n°4 (mm)</label>
+        <input type="number" id="aS" step="0.1">
+        <div class="row"><button class="btn" id="aChk">Vérifier</button><span id="aFb"></span></div>
+        <p style="font-size:14px;color:var(--soft);margin:0">Astuces : génératrice n°0 = H − R ; génératrice n°4 = H − hauteur du point de pénétration n°4 au-dessus de l'axe du collecteur. Pour l'arc : sin α = r ÷ R, puis arc = π × D × α ÷ 360 (α en degrés, lu en vue de face).</p>
+      </div>
+    </div>
+    <div>
+      <div class="fig" id="f3w"><div id="f3"></div>
+        <div class="ov" id="ov">
+          <p class="ovc" id="cnt"></p>
+          <p class="ovt" id="stxt"></p>
+          <div class="ovb">
+            <button class="btn alt" id="sPrev" aria-label="Trait précédent">◀</button>
+            <button class="btn" id="sNext">Trait suivant ▶</button>
+            <button class="btn alt" id="sSkip">Fin de l'étape ⏭</button>
+            <button class="btn alt" id="sAll">Tout afficher</button>
+            <button class="btn alt" id="sZero">Recommencer</button>
+          </div>
+        </div>
+      </div>
+      <div class="legend"><span><i style="background:var(--red)"></i>points de pénétration</span><span><i style="background:var(--cu)"></i>courbe de découpe</span><span><i style="background:var(--brown)"></i>longueurs d'arc</span></div>
+      <div class="card" id="tabW" hidden style="margin-top:14px"><h3>Tableau de traçage</h3><div class="scroll" id="tab"></div></div>
+    </div>
+  </div>
+  <div class="card"><h3>QCM formatif</h3><div id="q3"></div></div>
+  <div class="next"><span id="n3s">Trace la feuille jusqu'au dernier trait, réponds juste aux calculs et au QCM.</span><button class="btn" id="n3">Suivant ▶</button></div>
+  <footer class="foot"></footer>
+</section>
+
+<!-- ONGLET 5 -->
+<section id="t4" hidden>
+  <h2>5. Évaluation sommative</h2>
+  <p>10 questions, une seule tentative validée à la fois. Seuil de réussite : <b>8/10</b>. Données : collecteur Ø130, piquage Ø80, H = 150 mm.</p>
+  <div class="card" id="q4"></div>
+  <div class="row"><button class="btn" id="sumBtn">Valider l'évaluation</button><button class="btn alt" id="sumAgain" hidden>Recommencer</button></div>
+  <div class="card" id="sumRes" hidden></div>
+  <div class="next"><span>Disponible après la validation de l'évaluation.</span><button class="btn" id="n4">Suivant ▶</button></div>
+  <footer class="foot"></footer>
+</section>
+
+<!-- ONGLET 6 -->
+<section id="t5" hidden>
+  <h2>6. Qualiopi et référentiel</h2>
+  <div class="two">
+    <div class="card">
+      <h3>Lien avec le référentiel BP MIGCS</h3>
+      <p>Brevet professionnel Monteur en installations du génie climatique et sanitaire (arrêté du 24 avril 2014, fiche RNCP38726), niveau 4. Le module mobilise les capacités :</p>
+      <table class="stack"><thead><tr><th>Capacité</th><th>Dans le module</th></tr></thead><tbody>
+        <tr><td>S'informer, décoder</td><td style="text-align:left;white-space:normal">Lire D, d, H sur le plan ; vocabulaire du traçage</td></tr>
+        <tr><td>Préparer, organiser</td><td style="text-align:left;white-space:normal">Choisir les vues, diviser la section en 16</td></tr>
+        <tr><td>Réaliser</td><td style="text-align:left;white-space:normal">Tracer le développé, reporter les hauteurs, découper</td></tr>
+        <tr><td>Contrôler</td><td style="text-align:left;white-space:normal">Contrôler le gabarit et l'emboîtement sur le collecteur</td></tr>
+      </tbody></table>
+    </div>
+    <div class="card">
+      <h3>Indicateurs Qualiopi couverts</h3>
+      <table class="stack"><thead><tr><th>Indicateur</th><th>Preuve dans le module</th></tr></thead><tbody>
+        <tr><td>5 · Objectifs</td><td style="text-align:left;white-space:normal">Objectifs opérationnels, onglet 1</td></tr>
+        <tr><td>6 · Contenus et modalités</td><td style="text-align:left;white-space:normal">Onglets 2 à 4, durée, matériel</td></tr>
+        <tr><td>8 · Positionnement</td><td style="text-align:left;white-space:normal">Test de prérequis</td></tr>
+        <tr><td>11 · Atteinte des objectifs</td><td style="text-align:left;white-space:normal">QCM formatifs, évaluation sommative 8/10, bilan par capacité</td></tr>
+        <tr><td>19 · Ressources pédagogiques</td><td style="text-align:left;white-space:normal">Simulateur, épure, mode opératoire</td></tr>
+        <tr><td>30 · Appréciations</td><td style="text-align:left;white-space:normal">Questionnaire de satisfaction ci-dessous</td></tr>
+        <tr><td>32 · Amélioration continue</td><td style="text-align:left;white-space:normal">Fiche formateur et alertes terrain</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Questionnaire de satisfaction (apprenant)</h3>
+    <div id="sat"></div>
+    <label for="satC"><b>Ton commentaire libre</b></label>
+    <textarea id="satC" rows="3" placeholder="Ce qui t'a aidé, ce qui t'a manqué…"></textarea>
+  </div>
+  <div class="card">
+    <h3>Fiche formateur</h3>
+    <div class="ctrls">
+      <div><label for="fA">Apprenant</label><input type="text" id="fA"></div>
+      <div><label for="fD">Date</label><input type="text" id="fD"></div>
+      <div><label for="fE">Entreprise / maître d'apprentissage</label><input type="text" id="fE"></div>
+    </div>
+    <p style="margin:14px 0 4px"><b>Alertes terrain</b></p>
+    <div id="alerts"></div>
+    <label for="fO"><b>Observations du formateur</b></label>
+    <textarea id="fO" rows="3"></textarea>
+    <div class="row"><button class="btn" id="synB">Générer la synthèse</button><button class="btn alt" id="cpB">Copier</button><span id="cpF"></span></div>
+    <textarea id="syn" rows="9" readonly></textarea>
+    <p style="font-size:14px;color:var(--soft)">La page ne conserve pas les réponses : copie la synthèse dans ton dossier de suivi.</p>
+  </div>
+  <footer class="foot"></footer>
+</section>
+</main>
+
+<script>
+{
+const AUT='Vandermeersch Christophe';
+const fmt=(v,n=1)=>v.toFixed(n).replace('.',',');
+document.getElementById('wm').innerHTML=Array(120).fill('<span>Auteur : '+AUT+'</span>').join('');
+document.querySelectorAll('footer.foot').forEach(f=>f.textContent='© 2026 Auteur : '+AUT+' — Reproduction interdite sans autorisation de l\'auteur (article L122-4 du Code de la propriété intellectuelle).');
+
+/* ---------- onglets ---------- */
+const NAMES=['Objectifs et prérequis','Vocabulaire','Mode opératoire','Simulateur','Évaluation','Qualiopi'];
+const LOCK=false; /* passer à true pour verrouiller les onglets */
+const valid=[false,false,false,false,false,false];
+let cur=0;
+const nav=document.getElementById('tabs');
+function renderTabs(){
+  nav.innerHTML=NAMES.map((n,i)=>{const lock=LOCK&&valid.slice(0,i).some(v=>!v);return `<button role="tab" id="tb${i}" aria-selected="${i===cur}" ${lock?'disabled':''}>${i+1}. ${n}${valid[i]?'<span class="ck">✔</span>':''}</button>`}).join('');
+  NAMES.forEach((n,i)=>document.getElementById('tb'+i).onclick=()=>show(i));
+  for(let i=0;i<5;i++)document.getElementById('n'+i).disabled=LOCK&&!valid[i];
+}
+function show(i){cur=i;NAMES.forEach((n,k)=>document.getElementById('t'+k).hidden=k!==i);renderTabs();window.scrollTo({top:0,behavior:'smooth'});if(i===1)drawFig('f1',P0,1,{vocab:true});}
+function setValid(i){valid[i]=true;renderTabs();}
+for(let i=0;i<5;i++)document.getElementById('n'+i).onclick=()=>show(i+1);
+
+/* ---------- QCM ---------- */
+function qcm(id,list,onOk){
+  const box=document.getElementById(id);
+  box.innerHTML=list.map((q,k)=>`<div class="q"><p>${k+1}. ${q.q}</p>${q.o.map((o,j)=>`<label><input type="radio" name="${id}_${k}" value="${j}"><span>${o}</span></label>`).join('')}<div class="fb" id="${id}_fb${k}"></div></div>`).join('')+`<div class="row"><button class="btn" id="${id}_b">Vérifier mes réponses</button><span id="${id}_r"></span></div>`;
+  document.getElementById(id+'_b').onclick=()=>{
+    let ok=0;
+    list.forEach((q,k)=>{const s=box.querySelector(`input[name="${id}_${k}"]:checked`);const fb=document.getElementById(`${id}_fb${k}`);
+      if(s&&+s.value===q.a){ok++;fb.className='fb good';fb.textContent='Juste. '+q.e;}
+      else{fb.className='fb bad';fb.textContent=s?'Pas tout à fait : relis le cours et réessaie.':'Choisis une réponse.';}});
+    const r=document.getElementById(id+'_r');r.textContent=ok+' / '+list.length;r.className=ok===list.length?'good':'bad';
+    if(ok===list.length)onOk();
+  };
+}
+qcm('q0',[
+ {q:'Le périmètre d\'un cercle de diamètre d se calcule par :',o:['π × r²','π × d','2 × d','d × 3'],a:1,e:'Périmètre = π × d (π ≈ 3,1416).'},
+ {q:'Pour diviser un cercle en 16 parties égales au compas, on :',o:['reporte le rayon 16 fois sur le cercle','trace deux axes perpendiculaires, puis les bissectrices, puis à nouveau les bissectrices','trace 16 cordes au hasard puis on corrige','mesure 16 mm entre chaque point'],a:1,e:'4 quarts → 8 parts avec les bissectrices → 16 parts avec les nouvelles bissectrices (22,5° chacune).'},
+ {q:'Sur un plan, « tube Ø80 » indique en général :',o:['le diamètre intérieur','l\'épaisseur','le diamètre extérieur','le rayon'],a:2,e:'Le diamètre nominal coté sur le plan est ici le diamètre extérieur.'}
+],()=>{setValid(0);document.getElementById('n0s').textContent='Prérequis validés.';});
+
+qcm('q1',[
+ {q:'La ligne de pénétration, c\'est :',o:['l\'axe du piquage','la ligne d\'intersection entre le piquage et le collecteur','le bord de la feuille de traçage','la soudure terminée'],a:1,e:'C\'est la ligne de rencontre des deux tubes, à découper sur le piquage.'},
+ {q:'Une génératrice est :',o:['un cercle tracé autour du piquage','une droite sur la surface du piquage, parallèle à son axe','la diagonale du développé','le rayon du collecteur'],a:1,e:'On en trace 16, régulièrement réparties autour du piquage.'},
+ {q:'Vu dans l\'axe du collecteur, la ligne de pénétration :',o:['se confond avec l\'arc du cercle du collecteur','forme une droite horizontale','forme un V','est invisible'],a:0,e:'Le collecteur est vu en cercle : chaque génératrice le touche sur cet arc.'}
+],()=>setValid(1));
+
+qcm('q2',[
+ {q:'En combien de parties divise-t-on la section rabattue du piquage dans ce module ?',o:['4','8','16','20'],a:2,e:'16 parties (22,5° chacune) donnent une courbe précise et se tracent facilement avec les bissectrices.'},
+ {q:'Pour un piquage Ø80, la longueur développée vaut environ :',o:['126 mm','160 mm','251 mm','408 mm'],a:2,e:'π × 80 = 251,3 mm.'},
+ {q:'Pour reporter une hauteur sur le développé, on trace :',o:['une ligne de rappel horizontale depuis le point de pénétration','un arc de compas depuis le centre du collecteur','une diagonale entre deux génératrices','une perpendiculaire à l\'axe du collecteur depuis le point 0'],a:0,e:'La ligne de rappel transporte la hauteur sans la mesurer.'},
+ {q:'Pour tracer le trou, que porte-t-on de part et d\'autre de l\'axe « haut du collecteur » ?',o:['Les hauteurs des génératrices du piquage','Les longueurs d\'arc mesurées le long du cercle du collecteur','La longueur π × D divisée en 12','Le diamètre du piquage'],a:1,e:'Le trou s\'enroule sur le collecteur : on reporte les longueurs d\'arc, pas des hauteurs.'},
+ {q:'Au contrôle, le gabarit enroulé autour du piquage doit :',o:['se recouvrir d\'au moins 1 cm','se rejoindre bout à bout','laisser un jour de 5 mm','être collé à la colle forte'],a:1,e:'Bout à bout : la longueur π × d est juste.'}
+],()=>setValid(2));
+
+/* ---------- géométrie ---------- */
+const P0={D:130,d:80,H:150};
+const NB=16; /* nombre de divisions de la section */
+const SIZES=[['3/4″',26.9],['1″',33.7],['1 1/4″',42.4],['1 1/2″',48.3],['2″',60.3],['2 1/2″',76.1],['3″',88.9]];
+const nm=v=>{const f=SIZES.find(z=>z[1]===v);return f?f[0]+' (Ø'+fmt(v)+')':'Ø'+v;};
+function geo(p){
+  const R=p.D/2,r=p.d/2,m=18,g=12;
+  const cx=m+R+44,cRy=m+r,topY=m+2*r+g,cy=topY+p.H,xd0=cx+R+32,Lp=Math.PI*p.d;
+  const pts=[];for(let k=0;k<=NB;k++){const t=k*2*Math.PI/NB,x=r*Math.sin(t),y=Math.sqrt(Math.max(0,R*R-x*x));pts.push({k,t,x,y,L:p.H-y});}
+  return {R,r,cx,cRy,topY,cy,xd0,Lp,pts,W:xd0+Lp+m+6,Ht:cy+R+30};
+}
+function drawFig(id,p,step,o={}){
+  const G=geo(p),{R,r,cx,cRy,topY,cy,xd0,Lp,pts}=G,fs=Math.max(6,G.W/62),sw='vector-effect="non-scaling-stroke"';
+  let s=`<svg viewBox="0 0 ${G.W.toFixed(1)} ${G.Ht.toFixed(1)}" role="img" aria-label="Épure du piquage, étape ${step}" font-family="Barlow,sans-serif" font-size="${fs}">`;
+  s+=`<rect width="100%" height="100%" fill="var(--panel)"/>`;
+  const L=(x1,y1,x2,y2,c,w,d)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" ${d?`stroke-dasharray="${d}"`:''} ${sw}/>`;
+  const T=(x,y,t,a='middle',c='var(--soft)',w=500)=>`<text x="${x}" y="${y}" text-anchor="${a}" fill="${c}" font-weight="${w}">${t}</text>`;
+  const yInt=cy-Math.sqrt(Math.max(0,R*R-r*r));
+  if(step>=1){
+    s+=L(cx-R-10,cy,cx+R+10,cy,'var(--soft)',1,'8 3 2 3')+L(cx,topY-6,cx,cy+R+8,'var(--soft)',1,'8 3 2 3');
+    s+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="var(--draw)" stroke-width="2" ${sw}/>`;
+    s+=L(cx-r,topY,cx-r,yInt,'var(--draw)',2)+L(cx+r,topY,cx+r,yInt,'var(--draw)',2)+L(cx-r,topY,cx+r,topY,'var(--draw)',2);
+    s+=T(cx,cy+R+fs*1.5,'Collecteur Ø'+p.D,'middle','var(--draw)',600);
+    const hx=cx-R-6;s+=L(hx,topY,hx,cy,'var(--brown)',1)+T(hx-3,(topY+cy)/2,'H = '+p.H,'end','var(--brown)',600);
+    if(o.vocab){s+=T(cx,topY-fs*.6,'Piquage Ø'+p.d,'middle','var(--draw)',600);}
+  }
+  if(step>=2){
+    s+=`<g class="anim"><circle cx="${cx}" cy="${cRy}" r="${r}" fill="none" stroke="var(--draw)" stroke-width="1.2" ${sw}/>`+L(cx-r-5,cRy,cx+r+5,cRy,'var(--soft)',.8,'6 3 2 3')+L(cx,cRy-r-5,cx,cRy+r+5,'var(--soft)',.8,'6 3 2 3');
+    pts.slice(0,NB).forEach(q=>{const px=cx+q.x,py=cRy-r*Math.cos(q.t);s+=`<circle cx="${px}" cy="${py}" r="${fs*.22}" fill="var(--draw)"/>`;
+      const lx=cx+(r+fs*.9)*Math.sin(q.t),ly=cRy-(r+fs*.9)*Math.cos(q.t)+fs*.35;s+=T(lx,ly,q.k,'middle','var(--draw)',600);});
+    s+=T(cx+r+fs*2.6,cRy+fs*.3,'Section rabattue ('+NB+' parts)','start','var(--soft)',500)+'</g>';
+  }
+  if(step>=3){
+    s+='<g class="anim">';
+    pts.slice(0,NB).forEach(q=>{const px=cx+q.x,py=cRy-r*Math.cos(q.t);s+=L(px,py,px,cy-q.y,'var(--soft)',.8,'4 3');});
+    const a1=Math.atan2(-(yInt-cy),-r),a2=Math.atan2(-(yInt-cy),r);
+    s+=`<path d="M ${cx-r} ${yInt} A ${R} ${R} 0 0 1 ${cx+r} ${yInt}" fill="none" stroke="var(--red)" stroke-width="3" ${sw}/>`;
+    pts.slice(0,NB).forEach(q=>{s+=`<circle cx="${cx+q.x}" cy="${cy-q.y}" r="${fs*.3}" fill="var(--red)"/>`;});
+    s+='</g>';
+  }
+  if(step>=4){
+    s+='<g class="anim">'+L(xd0,topY,xd0+Lp,topY,'var(--draw)',2);
+    const Lmax=Math.max(...pts.map(q=>q.L));
+    pts.forEach(q=>{const x=xd0+q.k*Lp/NB;s+=L(x,topY,x,topY+Lmax+6,'var(--soft)',.8)+T(x,topY-fs*.5,q.k,'middle','var(--draw)',600);});
+    const dy=cy+R-fs*.2;s+=L(xd0,dy,xd0+Lp,dy,'var(--brown)',1)+L(xd0,dy-4,xd0,dy+4,'var(--brown)',1)+L(xd0+Lp,dy-4,xd0+Lp,dy+4,'var(--brown)',1)+T(xd0+Lp/2,dy-fs*.5,'π × d = '+fmt(Lp)+' mm','middle','var(--brown)',600);
+    s+=T(xd0+Lp/2,dy+fs*1.4,'Développé du piquage','middle','var(--draw)',600)+'</g>';
+  }
+  if(step>=5){
+    s+='<g class="anim">';
+    pts.forEach(q=>{const x=xd0+q.k*Lp/NB,y=cy-q.y;s+=L(cx+q.x,y,x,y,'var(--soft)',.6,'2 3')+`<circle cx="${x}" cy="${y}" r="${fs*.3}" fill="var(--red)"/>`;});
+    s+='</g>';
+  }
+  if(step>=6){
+    let d=`M ${xd0} ${topY} `;for(let i=0;i<=144;i++){const t=i/144*2*Math.PI,x=r*Math.sin(t),y=Math.sqrt(Math.max(0,R*R-x*x));d+=`L ${(xd0+i/144*Lp).toFixed(2)} ${(cy-y).toFixed(2)} `;}d+=`L ${xd0+Lp} ${topY} Z`;
+    s+=`<path class="anim" d="${d}" fill="color-mix(in srgb,var(--cu) 14%,transparent)" stroke="var(--cu)" stroke-width="3" stroke-linejoin="round" ${sw}/>`;
+  }
+  s+='</svg>';document.getElementById(id).innerHTML=s;
+}
+drawFig('f1',P0,1,{vocab:true});drawSheet('f2',{...P0,Lc:100});
+
+/* développé du trou sur le collecteur */
+function buildSheet(p){
+  const R=p.D/2,r=p.d/2,m=18,g=12,Lc=p.Lc||100,xs1=m,xs2=m+Lc,x0=m+Lc/2,h=p.H-R;
+  const cx=xs2+70+R,cRy=m+r,topY=m+2*r+g,cy=topY+p.H,xd0=cx+R+32,Lp=Math.PI*p.d;
+  const smax=R*Math.asin(r/R),dTop=cy+R+40,yc=dTop+smax+16,dBot=yc+smax+16,W=xd0+Lp+m+6,Ht=dBot+30;
+  const fs=Math.max(6,W/70),sw='vector-effect="non-scaling-stroke"';
+  const L=(x1,y1,x2,y2,c,w,d)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" ${d?`stroke-dasharray="${d}"`:''} ${sw}/>`;
+  const T=(x,y,t,a='middle',c='var(--soft)',w=500)=>`<text x="${x}" y="${y}" text-anchor="${a}" fill="${c}" font-weight="${w}">${t}</text>`;
+  const dot=(x,y,c='var(--red)',k=.3)=>`<circle class="pt" cx="${x}" cy="${y}" r="${fs*k}" fill="${c}"/>`;
+  const P=[];for(let k=0;k<=NB;k++){const t=k*2*Math.PI/NB,x=r*Math.sin(t),z=r*Math.cos(t),y=Math.sqrt(Math.max(0,R*R-x*x));P.push({k,t,x,z,y,L:p.H-y,s:R*Math.asin(x/R)});}
+  const P12=P.slice(0,NB),yInt=cy-Math.sqrt(Math.max(0,R*R-r*r));
+  const fx=q=>[cx+q.x,cRy-r*Math.cos(q.t)],sx=q=>[x0+q.z,cRy-r*Math.sin(q.t)];
+  const it=[];const add=(g,t,v)=>it.push({g,t,v});
+  const G1='Les deux vues',G2='Sections rabattues',G3='Points de pénétration',G4='Développé du piquage',G5='Longueurs d\'arc',G6='Développé du trou';
+  // 1. vues
+  add(G1,'Vue de face : tracer les axes du collecteur (horizontal et vertical).',L(cx-R-10,cy,cx+R+10,cy,'var(--soft)',1,'8 3 2 3')+L(cx,topY-6,cx,cy+R+8,'var(--soft)',1,'8 3 2 3'));
+  add(G1,`Tracer le cercle du collecteur Ø${fmt(p.D)} (rayon ${fmt(R)} mm).`,`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="var(--draw)" stroke-width="2" ${sw}/>`+T(cx,cy+R+fs*1.5,'Vue de face','middle','var(--draw)',600));
+  add(G1,`Tracer le contour gauche du piquage, à ${fmt(r)} mm à gauche de l'axe.`,L(cx-r,topY,cx-r,yInt,'var(--draw)',2));
+  add(G1,`Tracer le contour droit du piquage, à ${fmt(r)} mm à droite de l'axe.`,L(cx+r,topY,cx+r,yInt,'var(--draw)',2));
+  add(G1,`Tracer l'extrémité du piquage à H = ${fmt(p.H,0)} mm de l'axe du collecteur.`,L(cx-r,topY,cx+r,topY,'var(--draw)',2)+L(cx-R-8,topY,cx-R-8,cy,'var(--brown)',1)+L(cx-R-12,topY,cx-r,topY,'var(--brown)',.6,'2 2')+T(cx-R-11,(topY+cy)/2,'H = '+fmt(p.H,0),'end','var(--brown)',600));
+  add(G1,`Vue de côté : tracer le collecteur en long sur ${Lc} mm (deux traits écartés de ${fmt(p.D)} mm) et son axe.`,L(xs1,cy-R,xs2,cy-R,'var(--draw)',2)+L(xs1,cy+R,xs2,cy+R,'var(--draw)',2)+L(xs1-4,cy,xs2+4,cy,'var(--soft)',1,'8 3 2 3')+L(xs1,cy-R,xs1,cy+R,'var(--soft)',1,'3 3')+L(xs2,cy-R,xs2,cy+R,'var(--soft)',1,'3 3')+T(x0,cy+R+fs*1.5,'Vue de côté','middle','var(--draw)',600));
+  add(G1,`Vue de côté : tracer le piquage Ø${fmt(p.d)} au milieu du collecteur, à la même hauteur.`,L(x0-r,topY,x0-r,cy-R,'var(--draw)',2)+L(x0+r,topY,x0+r,cy-R,'var(--draw)',2)+L(x0-r,topY,x0+r,topY,'var(--draw)',2)+L(x0,topY-6,x0,cy+R+8,'var(--soft)',1,'8 3 2 3'));
+  // 2. sections rabattues
+  const circ=(c,f,lab)=>{let v=`<circle cx="${c}" cy="${cRy}" r="${r}" fill="none" stroke="var(--draw)" stroke-width="1.2" ${sw}/>`+L(c-r-5,cRy,c+r+5,cRy,'var(--soft)',.8,'6 3 2 3')+L(c,cRy-r-5,c,cRy+r+5,'var(--soft)',.8,'6 3 2 3');return v;};
+  const nums=(c,f)=>P12.map(q=>{const [px,py]=f(q),dx=px-c,dy=py-cRy,n=Math.hypot(dx,dy)||1;return dot(px,py,'var(--draw)',.22)+T(c+dx/n*(r+fs*.9),cRy+dy/n*(r+fs*.9)+fs*.35,q.k,'middle','var(--draw)',600);}).join('');
+  add(G2,`Au-dessus de la vue de face, tracer la section rabattue du piquage (cercle Ø${fmt(p.d)}) et ses axes.`,circ(cx));
+  add(G2,'La diviser en 16 au compas (axes, puis bissectrices, puis à nouveau bissectrices) et numéroter de 0 à 15.',nums(cx,fx));
+  add(G2,'Au-dessus de la vue de côté, tracer la même section rabattue et ses axes.',circ(x0));
+  add(G2,'La diviser en 16 avec la même numérotation de 0 à 15.',nums(x0,sx));
+  // 3. points de pénétration
+  P12.forEach(q=>{const [px,py]=fx(q),tw=q.k>NB/2?` (même trait que la n°${NB-q.k})`:'';
+    add(G3,`Vue de face : descendre la génératrice n°${q.k}${tw} jusqu'au cercle du collecteur → point de pénétration ${q.k}.`,L(px,py,px,cy-q.y,'var(--soft)',.8,'4 3')+dot(cx+q.x,cy-q.y));});
+  P12.forEach(q=>{const [px,py]=sx(q);
+    add(G3,`Vue de côté : descendre la génératrice n°${q.k} et tirer la ligne de rappel horizontale depuis le point ${q.k} de la vue de face → point ${q.k}.`,L(px,py,px,cy-q.y,'var(--soft)',.8,'4 3')+L(x0+q.z,cy-q.y,cx+q.x,cy-q.y,'var(--soft)',.6,'2 3')+dot(x0+q.z,cy-q.y));});
+  {let d='';for(let i=0;i<=120;i++){const t=i/120*2*Math.PI,x=r*Math.sin(t);d+=(i?'L':'M')+` ${(x0+r*Math.cos(t)).toFixed(2)} ${(cy-Math.sqrt(Math.max(0,R*R-x*x))).toFixed(2)} `;}
+  add(G3,'Relier les points : courbe de pénétration en vue de côté. En vue de face, elle se confond avec l\'arc du collecteur.',`<path d="${d}" fill="none" stroke="var(--red)" stroke-width="2.5" ${sw}/><path d="M ${cx-r} ${yInt} A ${R} ${R} 0 0 1 ${cx+r} ${yInt}" fill="none" stroke="var(--red)" stroke-width="3" ${sw}/>`);}
+  // 4. développé du piquage
+  const Lmax=Math.max(...P.map(q=>q.L)),dy=Math.max(cy+R-fs*.2,topY+Lmax+6+fs*1.4);
+  add(G4,`Dans le prolongement de l'extrémité du piquage, tracer la longueur développée π × d = ${fmt(Lp)} mm.`,L(xd0,topY,xd0+Lp,topY,'var(--draw)',2)+L(xd0,dy,xd0+Lp,dy,'var(--brown)',1)+L(xd0,dy-4,xd0,dy+4,'var(--brown)',1)+L(xd0+Lp,dy-4,xd0+Lp,dy+4,'var(--brown)',1)+T(xd0+Lp/2,dy-fs*.5,'π × d = '+fmt(Lp)+' mm','middle','var(--brown)',600)+T(xd0+Lp/2,dy+fs*1.4,'Développé du piquage','middle','var(--draw)',600));
+  add(G4,`Diviser en ${NB} parts de ${fmt(Lp/NB)} mm et tracer les ${NB+1} génératrices, numérotées de 0 à ${NB}.`,P.map(q=>{const x=xd0+q.k*Lp/NB;return L(x,topY,x,topY+Lmax+6,'var(--soft)',.8)+T(x,topY-fs*.5,q.k,'middle','var(--draw)',600);}).join(''));
+  P.forEach(q=>{const x=xd0+q.k*Lp/NB,y=cy-q.y;
+    add(G4,`Ligne de rappel horizontale depuis le point de pénétration ${q.k%NB} jusqu'à la génératrice n°${q.k} → longueur ${fmt(q.L)} mm.`,L(cx+q.x,y,x,y,'var(--soft)',.6,'2 3')+dot(x,y));});
+  {let d=`M ${xd0} ${topY} `;for(let i=0;i<=144;i++){const t=i/144*2*Math.PI,x=r*Math.sin(t);d+=`L ${(xd0+i/144*Lp).toFixed(2)} ${(cy-Math.sqrt(Math.max(0,R*R-x*x))).toFixed(2)} `;}
+  add(G4,'Relier les points par une courbe régulière : c\'est le gabarit du piquage.',`<path d="${d}L ${xd0+Lp} ${topY} Z" fill="color-mix(in srgb,var(--cu) 14%,transparent)" stroke="var(--cu)" stroke-width="3" stroke-linejoin="round" ${sw}/>`);}
+  // 5. longueurs d'arc
+  [1,2,3,4].forEach(k=>{const q=P[k],o=k===4?'12':`${8-k}, ${8+k} et ${16-k}`;
+    add(G5,`Vue de face : mesurer sur le cercle l'arc s${k} entre le haut du collecteur et le point ${k} : ${fmt(q.s)} mm (même arc pour les points ${o}).`,`<path d="M ${cx} ${cy-R} A ${R} ${R} 0 0 1 ${cx+q.x} ${cy-q.y}" fill="none" stroke="var(--brown)" stroke-width="${6-k}" stroke-opacity=".75" ${sw}/>`+dot(cx,cy-R,'var(--brown)',.35)+T(cx+q.x+fs*.6,cy-q.y-fs*.6*(k===4?-1.4:k===3?0:1),'s'+k,'start','var(--brown)',700));});
+  // 6. développé du trou
+  add(G6,`Sous la vue de côté, tracer le développé du collecteur (${Lc} mm de long) et l'axe « haut du collecteur ».`,`<rect x="${xs1}" y="${dTop}" width="${Lc}" height="${dBot-dTop}" fill="none" stroke="var(--draw)" stroke-width="1.5" ${sw}/>`+L(xs1-4,yc,xs2+fs*5,yc,'var(--soft)',1,'8 3 2 3')+L(x0,dTop-4,x0,dBot+4,'var(--soft)',1,'8 3 2 3')+T(xs2+fs*.6,yc-fs*.4,'haut du collecteur','start','var(--soft)',500)+T(xs1,dBot+fs*1.5,'Développé du trou sur le collecteur','start','var(--draw)',600));
+  [1,2,3,4].forEach(k=>{const v=P[k].s;add(G6,`Porter l'arc s${k} = ${fmt(v)} mm de part et d'autre de l'axe « haut du collecteur ».`,L(xs1,yc+v,xs2,yc+v,'var(--brown)',.8,'5 3')+L(xs1,yc-v,xs2,yc-v,'var(--brown)',.8,'5 3')+[v,-v].map(w=>k%2?T(xs1-3,yc+w+fs*.35,'s'+k,'end','var(--brown)',600):T(xs2+3,yc+w+fs*.35,'s'+k,'start','var(--brown)',600)).join(''));});
+  P12.forEach(q=>{add(G6,`Descendre la génératrice n°${q.k} de la vue de côté jusqu'au trait d'arc qui lui correspond → point ${q.k} du trou.`,L(x0+q.z,cy+R,x0+q.z,yc+q.s,'var(--soft)',.6,'2 3')+dot(x0+q.z,yc+q.s)+T(x0+q.z+(q.z>=0?fs*.8:-fs*.8),yc+q.s+fs*.35,q.k,q.z>=0?'start':'end','var(--draw)',600));});
+  {let d='';for(let i=0;i<=144;i++){const t=i/144*2*Math.PI;d+=(i?'L':'M')+` ${(x0+r*Math.cos(t)).toFixed(2)} ${(yc+R*Math.asin(r*Math.sin(t)/R)).toFixed(2)} `;}
+  add(G6,`Relier les points : c'est le gabarit du trou à découper dans le collecteur (${fmt(p.d)} mm dans l'axe, ${fmt(2*smax)} mm en travers).`,`<path d="${d}Z" fill="color-mix(in srgb,var(--cu) 18%,transparent)" stroke="var(--cu)" stroke-width="3" stroke-linejoin="round" ${sw}/>`);}
+  return {W,Ht,fs,it};
+}
+function renderSheet(id,B,n,resPx){
+  const el=document.getElementById(id),cw=el.clientWidth||900,res=resPx?resPx*B.W/cw:0;
+  let s=`<svg viewBox="0 ${(-res).toFixed(1)} ${B.W.toFixed(1)} ${(B.Ht+res).toFixed(1)}" role="img" aria-label="Feuille de traçage" font-family="Barlow,sans-serif" font-size="${B.fs}"><rect x="0" y="${(-res).toFixed(1)}" width="${B.W.toFixed(1)}" height="${(B.Ht+res).toFixed(1)}" fill="var(--panel)"/>`;
+  B.it.slice(0,n).forEach((x,i)=>{s+=`<g${i===n-1&&resPx?' class="cur"':''}>${x.v}</g>`;});
+  el.innerHTML=s+'</svg>';
+}
+function drawSheet(id,p){const B=buildSheet(p);renderSheet(id,B,B.it.length,0);}
+
+/* ---------- simulateur ---------- */
+
+let st=0,maxSt=0,simCalc=false,simQ=false,p={D:88.9,d:60.3,H:100,Lc:100},B=null;
+['pD','pd'].forEach(i=>{document.getElementById(i).innerHTML=SIZES.map(([n,v])=>`<option value="${v}">${n} — Ø ext. ${fmt(v)} mm</option>`).join('');});
+document.getElementById('pD').value='88.9';document.getElementById('pd').value='60.3';
+const $=i=>document.getElementById(i);
+function readP(){
+  const D=+$('pD').value,d=+$('pd').value,H=+$('pH').value,Lc=+$('pC').value;let e='';
+  if(d>D)e='Le tube de piquage doit être plus petit que le collecteur (ou égal).';
+  else if(!(H>=D/2+20&&H<=400))e=`H doit dépasser le rayon du collecteur (${fmt(D/2)} mm) d'au moins 20 mm (max 400 mm).`;
+  else if(!(Lc>=d+10&&Lc<=300))e='Le collecteur doit dépasser le piquage d\'au moins 10 mm (max 300 mm).';
+  $('perr').textContent=e;if(!e){p={D,d,H,Lc};simCalc=false;$('aFb').textContent='';st=0;}return !e;
+}
+function sim(){
+  B=buildSheet(p);const N=B.it.length;st=Math.min(st,N);
+  if(st===N)maxSt=N;
+  renderSheet('f3',B,st,$('ov').offsetHeight+20);
+  const cur=B.it[st-1];
+  $('cnt').textContent=`Trait ${st} / ${N}`+(cur?' · '+cur.g:'');
+  $('stxt').textContent=cur?cur.t:'Feuille vierge : clique sur « Trait suivant » pour tracer le premier trait.';
+  $('sPrev').disabled=st===0;$('sNext').disabled=$('sSkip').disabled=$('sAll').disabled=st===N;
+  checkSim();
+}
+['pD','pd','pH','pC'].forEach(i=>$(i).addEventListener(i==='pD'||i==='pd'?'change':'input',()=>{if(readP())sim();}));
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const [D,d]=b.dataset.p.split(',');$('pD').value=D;$('pd').value=d;if(readP())sim();});
+$('sPrev').onclick=()=>{st=Math.max(0,st-1);sim();};
+$('sNext').onclick=()=>{st++;sim();};
+$('sSkip').onclick=()=>{const g=(B.it[st]||{}).g;while(st<B.it.length&&B.it[st].g===g)st++;sim();};
+$('sAll').onclick=()=>{st=B.it.length;sim();};
+$('sZero').onclick=()=>{st=0;sim();};
+document.addEventListener('keydown',e=>{if(cur!==3||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='ArrowRight'){$('sNext').click();}else if(e.key==='ArrowLeft'){$('sPrev').click();}});
+const roF=new ResizeObserver(()=>{if(B)renderSheet('f3',B,st,$('ov').offsetHeight+20);});roF.observe($('f3w'));
+$('aChk').onclick=()=>{
+  const G=geo(p),Lp=G.Lp,Lg=G.pts[NB/4].L,Sa=p.D/2*Math.asin(p.d/p.D);const v=i=>parseFloat($(i).value.replace(',','.'));
+  const okA=Math.abs(v('aL')-Lp)<=1,okB=Math.abs(v('aG')-Lg)<=1,okC=Math.abs(v('aS')-Sa)<=1.5,all=okA&&okB&&okC;
+  $('aFb').className=all?'good':'bad';
+  $('aFb').textContent=all?`Juste : ${fmt(Lp)} mm, ${fmt(Lg)} mm et ${fmt(Sa)} mm.`:(!okA?'Longueur développée incorrecte (π × d). ':'')+(!okB?'Génératrice n°4 incorrecte. ':'')+(!okC?'Arc incorrect (sin α = r ÷ R, arc = π × D × α ÷ 360).':'');
+  if(all){simCalc=true;table();}checkSim();
+};
+function table(){
+  const G=geo(p);$('tabW').hidden=false;
+  $('tab').innerHTML='<table><thead><tr><th>Point</th><th>Piquage : position (mm)</th><th>Piquage : longueur (mm)</th><th>Trou : dans l\'axe du collecteur (mm)</th><th>Trou : arc depuis le haut (mm)</th></tr></thead><tbody>'+G.pts.map(q=>{const R=p.D/2,r=p.d/2,t=q.k*2*Math.PI/NB;return `<tr><td>n° ${q.k}</td><td>${fmt(q.k*G.Lp/12)}</td><td>${fmt(q.L)}</td><td>${q.k<NB?fmt(r*Math.cos(t)+0):'—'}</td><td>${q.k<NB?fmt(R*Math.asin(r*Math.sin(t)/R)+0):'—'}</td></tr>`}).join('')+'</tbody></table>';
+}
+function checkSim(){
+  const ok=B&&maxSt>=B.it.length&&simCalc&&simQ;
+  $('n3s').textContent=ok?'Simulateur validé.':`Feuille ${B&&maxSt>=B.it.length?'terminée ✔':'à terminer'} · calculs ${simCalc?'✔':'à faire'} · QCM ${simQ?'✔':'à faire'}`;
+  if(ok&&!valid[3])setValid(3);
+}
+qcm('q3',[
+ {q:'Collecteur 3″ (Ø88,9), piquage 2″ (Ø60,3), H = 100 mm entre l\'axe du collecteur et l\'extrémité du piquage : quelle est la longueur de la génératrice n°0 ?',o:['44,5 mm','55,6 mm','67,3 mm','100 mm'],a:1,e:'Génératrice 0 : elle touche le dessus du collecteur, donc H − R = 100 − 44,45 = 55,6 mm.'},
+ {q:'Sur le développé du collecteur 3″, combien mesure le trou d\'un piquage 2″ dans le sens de l\'axe du collecteur ?',o:['44,5 mm','60,3 mm','66,3 mm','88,9 mm'],a:1,e:'Dans l\'axe du collecteur, le trou mesure exactement d = 60,3 mm. En travers, il mesure environ 66,3 mm car il suit l\'arc du collecteur.'}
+],()=>{simQ=true;checkSim();});
+sim();
+
+/* ---------- évaluation sommative ---------- */
+const SUM=[
+ {c:'S\'informer, décoder',q:'Dans « piquage Ø80 sur collecteur Ø130 », Ø130 désigne :',o:['le diamètre extérieur du piquage','le diamètre extérieur du collecteur','la hauteur du piquage','la longueur développée'],a:1},
+ {c:'S\'informer, décoder',q:'La ligne de pénétration est :',o:['l\'axe du collecteur','la ligne d\'intersection des deux tubes','la ligne de soudure longitudinale du gabarit','le trait 0 du développé'],a:1},
+ {c:'Préparer, organiser',q:'Dans quelle vue les points de pénétration se trouvent-ils directement ?',o:['La vue où le collecteur apparaît en cercle (vue dans son axe)','La vue de dessus du piquage seule','Le développé','Aucune, il faut tout calculer'],a:0},
+ {c:'Préparer, organiser',q:'En combien de parties divise-t-on la section rabattue dans ce module ?',o:['4','8','16','36'],a:2},
+ {c:'Réaliser',q:'Longueur du développé du piquage Ø80 (gabarit enroulé sur le tube) :',o:['125,7 mm','251,3 mm','408,4 mm','160 mm'],a:1},
+ {c:'Réaliser',q:'Avec H = 150 mm, la génératrice n°0 (qui touche le dessus du collecteur) mesure :',o:['65 mm','85 mm','150 mm','215 mm'],a:1},
+ {c:'Réaliser',q:'Les génératrices les plus longues sont :',o:['n°0 et n°8','n°4 et n°12, sur les contours en vue de face','n°1 et n°15','toutes les génératrices ont la même longueur'],a:1},
+ {c:'Réaliser',q:'Pour reporter les hauteurs sur le développé, on utilise :',o:['des lignes de rappel horizontales','un rapporteur','la règle des 3-4-5','une ficelle'],a:0},
+ {c:'Contrôler',q:'La courbe de découpe d\'un piquage plus petit que le collecteur présente :',o:['un seul creux au milieu','deux points hauts et deux points bas, symétriques','une droite inclinée','une forme en V très pointue'],a:1},
+ {c:'Contrôler',q:'Quel contrôle valide le gabarit avant la découpe ?',o:['Il se recouvre de 2 cm une fois enroulé','Enroulé sur le piquage, ses bords se rejoignent bout à bout et le trait 0 est aligné sur l\'axe du collecteur','Il est plus long que π × D','La courbe touche le bord de la feuille'],a:1}
+];
+$('q4').innerHTML=SUM.map((q,k)=>`<div class="q"><p>${k+1}. ${q.q}</p>${q.o.map((o,j)=>`<label><input type="radio" name="s_${k}" value="${j}"><span>${o}</span></label>`).join('')}<div class="fb" id="s_fb${k}"></div></div>`).join('');
+let lastScore=null;
+$('sumBtn').onclick=()=>{
+  const ans=SUM.map((q,k)=>{const s=document.querySelector(`input[name="s_${k}"]:checked`);return s?+s.value:-1;});
+  if(ans.includes(-1)){$('sumRes').hidden=false;$('sumRes').innerHTML='<p class="bad">Réponds aux 10 questions avant de valider.</p>';return;}
+  let sc=0;const per={};
+  SUM.forEach((q,k)=>{const ok=ans[k]===q.a;if(ok)sc++;per[q.c]=per[q.c]||[0,0];per[q.c][1]++;if(ok)per[q.c][0]++;
+    const f=$('s_fb'+k);f.className='fb '+(ok?'good':'bad');f.textContent=ok?'Juste.':'Réponse attendue : '+q.o[q.a];});
+  lastScore=sc;const pass=sc>=8;
+  $('sumRes').hidden=false;
+  $('sumRes').innerHTML=`<div class="score">${sc}/10</div><p class="${pass?'good':'bad'}"><b>${pass?'Objectif atteint.':'Objectif non atteint (seuil 8/10) : reprends le mode opératoire et le simulateur, puis recommence.'}</b></p><h3>Bilan par capacité</h3>`+
+    Object.entries(per).map(([c,[a,t]])=>`<p style="margin:8px 0 4px">${c} : ${a}/${t}</p><div class="bar"><i style="width:${a/t*100}%"></i></div>`).join('');
+  $('sumBtn').disabled=true;$('sumAgain').hidden=false;setValid(4);
+};
+$('sumAgain').onclick=()=>{document.querySelectorAll('#q4 input').forEach(i=>i.checked=false);document.querySelectorAll('#q4 .fb').forEach(f=>f.textContent='');$('sumRes').hidden=true;$('sumBtn').disabled=false;$('sumAgain').hidden=true;};
+
+/* ---------- Qualiopi ---------- */
+const SAT=['Les objectifs étaient clairs','Le simulateur m\'a aidé à comprendre la méthode','Le niveau de difficulté était adapté','Je me sens capable de tracer ce piquage à l\'atelier','Je recommanderais ce module'];
+const SC=['Pas du tout','Plutôt non','Plutôt oui','Tout à fait'];
+$('sat').innerHTML=SAT.map((q,k)=>`<div class="q"><p>${q}</p><div class="stars">${SC.map((l,j)=>`<label><input type="radio" name="sat${k}" value="${j}">${l}</label>`).join('')}</div></div>`).join('');
+const AL=['Difficulté sur le tracé de la section rabattue','Difficulté sur le report des hauteurs','Erreur de calcul de π × d','Outillage de traçage manquant en entreprise','Pas de mise en situation possible en entreprise','Besoin d\'une séance de remédiation'];
+$('alerts').innerHTML=AL.map((a,k)=>`<label style="display:flex;gap:8px;align-items:center;min-height:36px"><input type="checkbox" id="al${k}" style="width:18px;height:18px">${a}</label>`).join('');
+$('synB').onclick=()=>{
+  const sat=SAT.map((q,k)=>{const s=document.querySelector(`input[name="sat${k}"]:checked`);return '- '+q+' : '+(s?SC[+s.value]:'non renseigné');}).join('\n');
+  const al=AL.filter((a,k)=>$('al'+k).checked);
+  $('syn').value=`Module : Tracer le développé d'un piquage Ø80 sur collecteur Ø130 par pénétration (BP MIGCS)
+Apprenant : ${$('fA').value||'—'} · Date : ${$('fD').value||'—'} · Entreprise : ${$('fE').value||'—'}
+Évaluation sommative : ${lastScore===null?'non passée':lastScore+'/10 ('+(lastScore>=8?'objectif atteint':'objectif non atteint')+')'}
+Satisfaction :
+${sat}
+Commentaire apprenant : ${$('satC').value||'—'}
+Alertes terrain : ${al.length?al.join(' ; '):'aucune'}
+Observations formateur : ${$('fO').value||'—'}
+© 2026 Auteur : ${AUT}`;
+};
+$('cpB').onclick=async()=>{if(!$('syn').value)$('synB').click();try{await navigator.clipboard.writeText($('syn').value);$('cpF').textContent='Copié.';}catch(e){$('syn').select();$('cpF').textContent='Sélectionné : fais Ctrl+C.';}};
+
+renderTabs();
+}
+</script>
+<a href="../../" id="agc-home" aria-label="Retour à l'accueil" style="position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:2147483647;display:flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;background:rgba(27,33,39,.88);color:#fff;font:600 14px/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.3)">&#8592; Accueil</a></body>
+</html>

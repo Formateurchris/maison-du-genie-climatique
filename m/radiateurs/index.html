@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dimensionner les radiateurs à eau chaude – CAP MIT</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--tx:#1c2430;--mu:#5b6675;--ac:#c2410c;--ac2:#fde8dc;--ok:#15803d;--ko:#b91c1c;--bd:#d9dee6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12161c;--card:#1b222b;--tx:#e8ecf1;--mu:#9aa6b5;--ac:#fb923c;--ac2:#3a2316;--ok:#4ade80;--ko:#f87171;--bd:#2f3946;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12161c;--card:#1b222b;--tx:#e8ecf1;--mu:#9aa6b5;--ac:#fb923c;--ac2:#3a2316;--ok:#4ade80;--ko:#f87171;--bd:#2f3946;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:16px 16px 8px;max-width:820px;margin:auto}
+h1{font-size:1.3rem;margin:0 0 2px}h2{font-size:1.1rem;margin:18px 0 6px;color:var(--ac)}.sub{color:var(--mu);font-size:.9rem}
+nav{display:flex;gap:6px;overflow-x:auto;padding:8px 16px;max-width:820px;margin:auto}
+nav button{flex:none;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:20px;padding:6px 12px;font-size:.85rem}
+nav button.on{background:var(--ac);color:#fff;border-color:var(--ac)}nav button:disabled{opacity:.45}nav button.done::after{content:" ✓";color:var(--ok)}nav button.on.done::after{color:#fff}
+main{max-width:820px;margin:auto;padding:8px 16px 40px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 16px;margin:10px 0}
+.box{background:var(--ac2);border-left:4px solid var(--ac);border-radius:6px;padding:8px 12px;margin:10px 0}
+.q{margin:14px 0}.q p{margin:0 0 6px;font-weight:600}.q label{display:block;padding:6px 8px;border:1px solid var(--bd);border-radius:8px;margin:4px 0;cursor:pointer}
+.q .fb{font-size:.88rem;margin-top:4px}.good{color:var(--ok)}.bad{color:var(--ko)}
+button.btn{background:var(--ac);color:#fff;border:0;border-radius:8px;padding:10px 16px;font-size:1rem;margin:6px 6px 0 0}button.btn:disabled{opacity:.4}
+.svgw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{border:1px solid var(--bd);padding:5px 8px;text-align:left}
+.sim{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.sim label{font-size:.85rem;color:var(--mu);display:block}.sim input,.sim select{width:100%;padding:8px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--tx);font-size:1rem}
+.res{font-size:1.6rem;font-weight:700;color:var(--ac)}
+</style></head><body>
+<header><h1>Dimensionner les radiateurs à eau chaude</h1><div class="sub">CAP Monteur en installations thermiques (MIT) · module numérique · ≈ 1 h 30</div></header>
+<nav id="nav"></nav><main id="main"></main>
+<script>
+const svgHouse=`<svg viewBox="0 0 440 250" width="100%" style="max-width:440px" role="img" aria-label="Plan de maison">
+<rect x="10" y="10" width="270" height="170" fill="none" stroke="currentColor" stroke-width="4"/>
+<rect x="280" y="10" width="150" height="170" fill="none" stroke="currentColor" stroke-width="4"/>
+<line x1="280" y1="95" x2="430" y2="95" stroke="currentColor" stroke-width="2"/>
+<text x="145" y="85" text-anchor="middle" font-size="15" fill="currentColor" font-weight="700">SÉJOUR</text><text x="145" y="106" text-anchor="middle" font-size="13" fill="currentColor">5 m × 4 m</text>
+<text x="355" y="48" text-anchor="middle" font-size="15" fill="currentColor" font-weight="700">CHAMBRE</text><text x="355" y="68" text-anchor="middle" font-size="13" fill="currentColor">3 m × 3 m</text>
+<text x="355" y="138" text-anchor="middle" font-size="15" fill="currentColor" font-weight="700">SDB</text><text x="355" y="158" text-anchor="middle" font-size="13" fill="currentColor">3 m × 2,5 m</text>
+<rect x="60" y="6" width="80" height="8" fill="#38bdf8"/><rect x="100" y="176" width="70" height="8" fill="#38bdf8"/><rect x="326" y="6" width="60" height="8" fill="#38bdf8"/>
+<rect x="16" y="130" width="8" height="40" fill="#ea580c"/><rect x="286" y="20" width="8" height="40" fill="#ea580c"/>
+<text x="10" y="205" font-size="12" fill="currentColor">▮ fenêtre (bleu)   ▮ radiateur (orange)   hauteur sous plafond : 2,5 m</text>
+<text x="10" y="225" font-size="12" fill="currentColor">Le radiateur se place de préférence sous la fenêtre, côté paroi froide.</text></svg>`;
+const svgReg=`<svg viewBox="0 0 440 120" width="100%" style="max-width:440px" role="img" aria-label="Schéma de principe">
+<rect x="10" y="30" width="80" height="60" rx="8" fill="none" stroke="currentColor" stroke-width="3"/><text x="50" y="65" text-anchor="middle" font-size="13" fill="currentColor">Chaudière</text>
+<rect x="320" y="30" width="100" height="60" rx="6" fill="none" stroke="currentColor" stroke-width="3"/><text x="370" y="65" text-anchor="middle" font-size="13" fill="currentColor">Radiateur</text>
+<path d="M90 45H320" stroke="#dc2626" stroke-width="4"/><path d="M90 80H320" stroke="#2563eb" stroke-width="4"/>
+<text x="205" y="38" text-anchor="middle" font-size="12" fill="#dc2626">Départ (ex. 70 °C)</text><text x="205" y="102" text-anchor="middle" font-size="12" fill="#2563eb">Retour (ex. 50 °C)</text></svg>`;
+const TABS=[
+{t:"1. Objectifs & prérequis",h:`<div class="card"><h2>Objectifs opérationnels</h2><p>À l’issue du module, vous serez capable de :</p><ul><li>calculer le besoin en chaleur d’une pièce (en W) ;</li><li>choisir la puissance d’un radiateur selon le régime de température ;</li><li>vérifier votre résultat avec un simulateur.</li></ul>
+<h2>Lien avec le référentiel CAP MIT</h2><ul><li>Collecter et exploiter les données techniques (plans, notices, catalogues).</li><li>Réaliser les calculs nécessaires à la préparation d’une installation de chauffage.</li><li>Choisir et justifier les matériels (émetteurs) à installer.</li></ul><div class="sub">À rapprocher des compétences et savoirs associés du référentiel en vigueur (codes à reporter par le formateur).</div>
+<h2>Modalités d’évaluation</h2><p>QCM formatif à la fin de chaque onglet (validation requise pour poursuivre), puis évaluation sommative finale : seuil de réussite 70 %.</p>
+<h2>Prérequis</h2><ul><li>Unités : watt (W), kilowatt (kW) : 1 kW = 1 000 W.</li><li>Calcul d’un volume : V = longueur × largeur × hauteur (en m³).</li><li>Lecture d’un plan coté.</li></ul></div>`,
+q:[{q:"Quelle est l’unité de la puissance ?",o:["Le joule (J)","Le watt (W)","Le pascal (Pa)"],a:1,e:"La puissance s’exprime en watts."},{q:"1,8 kW équivaut à :",o:["18 W","180 W","1 800 W"],a:2,e:"1 kW = 1 000 W donc 1,8 kW = 1 800 W."},{q:"Volume d’une pièce de 4 m × 5 m, hauteur 2,5 m :",o:["50 m³","20 m³","11,5 m³"],a:0,e:"4 × 5 × 2,5 = 50 m³."}]},
+{t:"2. Principe du chauffage",h:`<div class="card"><h2>Le rôle du radiateur</h2><p>Un bâtiment perd de la chaleur par ses parois (murs, toiture, plancher, vitrages) et par le renouvellement d’air : ce sont les <b>déperditions</b>. Le radiateur doit fournir une puissance égale à ces déperditions pour maintenir la température de consigne.</p><div class="svgw">${svgReg}</div>
+<div class="box"><b>Notions clés</b><br>• <b>Température intérieure (Ti)</b> : consigne, 19 °C en général (séjour 20 °C, salle de bains 22 °C).<br>• <b>Température extérieure de base (Te)</b> : température la plus basse habituelle du lieu, selon la région et l’altitude (de –4 °C à –15 °C environ).<br>• <b>Régime de température</b> : températures de départ / retour de l’eau.</div></div>`,
+q:[{q:"Que doit compenser un radiateur ?",o:["Les déperditions de la pièce","Le prix de l’énergie","La pression du réseau"],a:0,e:"La puissance émise doit égaler les déperditions."},{q:"La température extérieure de base dépend :",o:["De la marque du radiateur","De la région et de l’altitude","De la couleur du mur"],a:1,e:"Elle est fixée selon la zone géographique et l’altitude."}]},
+{t:"3. Calcul du besoin (W)",h:`<div class="card"><h2>Plan de la maison</h2><div class="svgw">${svgHouse}</div>
+<h2>Méthode par le volume</h2><div class="box"><b>P (W) = V (m³) × G (W/m³·°C) × (Ti – Te)</b></div>
+<p>G est le coefficient volumique selon l’isolation :</p><table><tr><th>Isolation</th><th>G (W/m³·°C)</th></tr><tr><td>Bonne (maison récente)</td><td>≈ 0,5 à 0,8</td></tr><tr><td>Moyenne</td><td>≈ 1,0</td></tr><tr><td>Faible (ancien, non isolé)</td><td>≈ 1,5 et plus</td></tr></table>
+<h2>Exemple : le séjour</h2><p>V = 5 × 4 × 2,5 = 50 m³ · G = 1,0 · Ti = 20 °C · Te = –7 °C, soit ΔT = 27 °C.<br><b>P = 50 × 1,0 × 27 = 1 350 W</b></p><div class="sub">Valeurs indicatives de formation : en situation réelle, se référer à la note de calcul des déperditions du bureau d’études.</div></div>`,
+q:[{q:"Séjour de 6 m × 4 m × 2,5 m, G = 1,0, Ti = 20 °C, Te = –7 °C. Besoin ?",o:["1 620 W","1 350 W","2 430 W"],a:0,e:"V = 60 m³ ; P = 60 × 1,0 × 27 = 1 620 W."},{q:"Si l’isolation est faible, le coefficient G est :",o:["Plus petit","Inchangé","Plus grand"],a:2,e:"Plus la pièce perd de chaleur, plus G est élevé."}]},
+{t:"4. Choisir le radiateur",h:`<div class="card"><h2>Puissance catalogue</h2><p>Les fabricants annoncent la puissance d’un radiateur pour un écart de température <b>ΔT = 50 °C</b> (régime 75/65, ambiance 20 °C).</p><div class="box"><b>ΔT = (Tdépart + Tretour) / 2 – Tambiance</b><br>Régime 75/65/20 : (75+65)/2 – 20 = 50 °C</div>
+<p>Avec un régime plus bas (chaudière à condensation, pompe à chaleur), le radiateur émet moins. On applique le coefficient :</p><div class="box"><b>Coefficient = (ΔT / 50)<sup>1,3</sup></b> (exposant courant des radiateurs)<br><b>Puissance à choisir au catalogue (ΔT 50) = Besoin ÷ Coefficient</b></div>
+<p>Exemple : régime 70/50, ambiance 20 °C → ΔT = 40 °C ; coefficient ≈ 0,75. Pour 1 350 W : 1 350 ÷ 0,75 ≈ 1 800 W au catalogue.</p></div>`,
+q:[{q:"Régime 75/65, ambiance 20 °C : ΔT =",o:["50 °C","70 °C","20 °C"],a:0,e:"(75+65)/2 – 20 = 50 °C."},{q:"Avec un régime de température plus bas, la puissance émise par le radiateur :",o:["Augmente","Diminue","Ne change pas"],a:1,e:"ΔT plus faible, donc moins de puissance émise : il faut un radiateur plus grand."}]},
+{t:"5. Simulateur",h:`<div class="card"><h2>Simulateur de puissance (en watts)</h2><div class="sim">
+<div><label>Longueur (m)</label><input id="L" type="number" value="5" step="0.1" min="1"></div><div><label>Largeur (m)</label><input id="W" type="number" value="4" step="0.1" min="1"></div><div><label>Hauteur (m)</label><input id="H" type="number" value="2.5" step="0.1" min="2"></div>
+<div><label>Isolation (G)</label><select id="G"><option value="0.6">Bonne (0,6)</option><option value="1" selected>Moyenne (1,0)</option><option value="1.5">Faible (1,5)</option></select></div>
+<div><label>Ti consigne (°C)</label><input id="Ti" type="number" value="20"></div><div><label>Te de base (°C)</label><input id="Te" type="number" value="-7"></div>
+<div><label>Départ (°C)</label><input id="Td" type="number" value="70"></div><div><label>Retour (°C)</label><input id="Tr" type="number" value="50"></div></div>
+<div class="box" id="out"></div></div>`,
+q:[{q:"Dans le simulateur, passez du régime 70/50 à 50/40 : la puissance à choisir au catalogue (ΔT 50) :",o:["Diminue","Augmente","Reste identique"],a:1,e:"ΔT baisse, le coefficient baisse, donc le radiateur doit être plus puissant au catalogue."}]},
+{t:"6. Évaluation sommative",final:1,h:`<div class="card"><h2>Évaluation finale</h2><p>8 questions · seuil de réussite 70 % · répondez à toutes les questions puis validez.</p></div>`,
+q:[{q:"Formule du besoin par le volume :",o:["P = V × G × (Ti – Te)","P = S × Ti","P = V ÷ G"],a:0},{q:"Chambre de 3 m × 3 m × 2,5 m, G = 1,0, ΔT = 27 °C. Besoin ?",o:["608 W","675 W","900 W"],a:0,e:"V = 22,5 m³ ; 22,5 × 27 = 607,5 W (≈ 608 W)."},{q:"Le radiateur se place de préférence :",o:["Contre une cloison intérieure","Sous la fenêtre ou côté paroi froide","Derrière un canapé"],a:1},{q:"Régime 55/45, ambiance 20 °C : ΔT =",o:["50 °C","35 °C","30 °C"],a:2,e:"(55+45)/2 – 20 = 30 °C."},{q:"Les puissances catalogue sont données pour :",o:["ΔT = 30 °C","ΔT = 50 °C","ΔT = 70 °C"],a:1},{q:"Le coefficient G augmente quand :",o:["L’isolation est meilleure","L’isolation est plus faible","La pièce est plus petite"],a:1},{q:"1 450 W équivaut à :",o:["14,5 kW","1,45 kW","0,145 kW"],a:1},{q:"Pour un besoin de 1 000 W avec un régime bas (coefficient 0,75), la puissance catalogue minimale est :",o:["750 W","1 000 W","environ 1 330 W"],a:2,e:"1 000 ÷ 0,75 ≈ 1 333 W."}]},
+{t:"7. Qualiopi",info:1,h:`<div class="card"><h2>Fiche de synthèse de l’action de formation</h2><table><tr><th>Intitulé</th><td>Dimensionner les radiateurs à eau chaude</td></tr><tr><th>Public</th><td>Apprentis de CAP Monteur en installations thermiques (MIT)</td></tr><tr><th>Prérequis</th><td>Unités de puissance, calcul de volume, lecture d’un plan coté</td></tr><tr><th>Durée</th><td>≈ 1 h 30 (formation numérique, à votre rythme)</td></tr><tr><th>Modalités pédagogiques</th><td>Apports théoriques, schémas, simulateur, QCM corrigés</td></tr><tr><th>Accessibilité</th><td>Contacter le référent handicap de l’établissement pour toute adaptation</td></tr></table>
+<h2>Objectifs évaluables</h2><ul><li>Calculer le besoin en chaleur d’une pièce en watts.</li><li>Déterminer la puissance catalogue d’un radiateur selon le régime de température.</li><li>Utiliser un outil de simulation pour vérifier un résultat.</li></ul>
+<h2>Repères Qualiopi</h2><table><tr><th>Critère</th><th>Dans ce module</th></tr><tr><td>1 – Information du public</td><td>Objectifs, prérequis, durée et modalités annoncés dès l’onglet 1</td></tr><tr><td>2 – Objectifs et adaptation à la prestation</td><td>Objectifs opérationnels et évaluables, prérequis rappelés</td></tr><tr><td>3 – Adaptation aux publics</td><td>Parcours progressif, QCM formatifs avec explications, retour possible sur les onglets</td></tr><tr><td>3 – Évaluation de l’atteinte des objectifs</td><td>QCM formatifs (onglets 1 à 5) et évaluation sommative (onglet 6, seuil 70 %)</td></tr><tr><td>7 – Appréciations des apprenants</td><td>Questionnaire de satisfaction ci-dessous</td></tr></table><div class="sub">Repères indicatifs : à confronter au guide de lecture du référentiel national qualité en vigueur et aux procédures de votre organisme.</div>
+<h2>Questionnaire de satisfaction (1 = pas du tout, 5 = tout à fait)</h2>
+<div class="sim"><div><label>Les objectifs étaient clairs</label><select class="sat"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></div><div><label>Le contenu était adapté à mon niveau</label><select class="sat"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></div><div><label>Le simulateur m’a aidé à comprendre</label><select class="sat"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></div><div><label>Je me sens capable de refaire un calcul seul</label><select class="sat"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></div></div>
+<p><button class="btn" onclick="qsend()">Envoyer</button></p><div id="satout"></div><div class="sub">Exemple de formulaire : les réponses ne sont pas enregistrées dans cette version. Pour une collecte réelle, utilisez l’outil de recueil de votre organisme (ou le suivi de la plateforme en SCORM).</div></div>`,q:[]}
+];
+let cur=0;const ok=TABS.map(()=>false);
+const nav=document.getElementById("nav"),main=document.getElementById("main");
+function drawNav(){nav.innerHTML="";TABS.forEach((t,i)=>{const b=document.createElement("button");b.textContent=t.t;b.className=(i==cur?"on ":"")+(ok[i]?"done":"");b.disabled=i>0&&!ok[i-1]&&i!=cur;b.onclick=()=>{cur=i;render()};nav.appendChild(b)})}
+function calc(){const g=id=>parseFloat(document.getElementById(id).value);const V=g("L")*g("W")*g("H"),dT=g("Ti")-g("Te"),P=V*g("G")*dT,dt=(g("Td")+g("Tr"))/2-g("Ti");const o=document.getElementById("out");
+if(!(P>0)||!(dt>0)){o.innerHTML="Vérifiez les valeurs saisies (ΔT doit être positif).";return}
+const c=Math.pow(dt/50,1.3);o.innerHTML=`Volume : <b>${V.toFixed(1)} m³</b> · Ti – Te = <b>${dT} °C</b><br>Besoin de la pièce : <span class="res">${Math.round(P)} W</span><br>ΔT radiateur = ${dt.toFixed(0)} °C · coefficient = ${c.toFixed(2)}<br>Puissance à choisir au catalogue (ΔT 50) : <span class="res">${Math.round(P/c)} W</span>`}
+function qsend(){const v=[...document.querySelectorAll(".sat")].map(s=>+s.value),m=v.reduce((a,b)=>a+b,0)/v.length;document.getElementById("satout").innerHTML=`<div class="box good"><b>Merci pour votre retour.</b> Moyenne : ${m.toFixed(1)} / 5</div>`}
+function render(){const T0=TABS[cur];if(T0.info){ok[cur]=true;drawNav();main.innerHTML=T0.h;window.scrollTo(0,0);return}drawNav();const T=TABS[cur];let h=T.h+`<div class="card"><h2>${T.final?"Questions":"QCM formatif"}</h2>`;
+T.q.forEach((q,i)=>{h+=`<div class="q"><p>${i+1}. ${q.q}</p>`+q.o.map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${o}</label>`).join("")+`<div class="fb" id="fb${i}"></div></div>`});
+h+=`<button class="btn" id="val">Valider mes réponses</button><button class="btn" id="next" disabled>${T.final?"Recommencer":"Suivant →"}</button><div id="score"></div></div>`;main.innerHTML=h;window.scrollTo(0,0);
+if(cur==4){document.querySelectorAll(".sim input,.sim select").forEach(e=>e.oninput=calc);calc()}
+document.getElementById("val").onclick=()=>{let n=0,all=true;T.q.forEach((q,i)=>{const s=document.querySelector(`input[name=q${i}]:checked`),f=document.getElementById("fb"+i);if(!s){all=false;f.innerHTML=`<span class="bad">Sans réponse.</span>`;return}
+if(+s.value==q.a){n++;f.innerHTML=T.final?"":`<span class="good">✓ Correct. ${q.e||""}</span>`}else{f.innerHTML=T.final?"":`<span class="bad">✗ Incorrect, réessayez.</span>`}});
+const sc=document.getElementById("score");
+if(T.final){if(!all){sc.innerHTML=`<p class="bad">Répondez à toutes les questions.</p>`;return}const p=Math.round(n/T.q.length*100);ok[cur]=p>=70;
+sc.innerHTML=`<div class="box"><b>Score : ${n}/${T.q.length} (${p} %)</b> — ${p>=70?"Évaluation réussie ✓":"Seuil non atteint : reprenez les onglets puis réessayez."}</div>`+T.q.map((q,i)=>`<div class="fb ${+document.querySelector(`input[name=q${i}]:checked`).value==q.a?"good":"bad"}">${i+1}. Réponse attendue : ${q.o[q.a]}${q.e?" — "+q.e:""}</div>`).join("");
+document.getElementById("next").disabled=false;document.getElementById("next").textContent=ok[cur]?"Suivant →":"Recommencer";drawNav();return}
+if(n==T.q.length){ok[cur]=true;sc.innerHTML=`<div class="box good"><b>Onglet validé ✓</b></div>`;document.getElementById("next").disabled=false;drawNav()}else{sc.innerHTML=`<div class="box">${n}/${T.q.length} bonnes réponses : corrigez pour valider l’onglet.</div>`}};
+document.getElementById("next").onclick=()=>{if(T.final&&!ok[cur])cur=0;else cur++;render()}}
+render();
+</script><a href="../../" id="agc-home" aria-label="Retour à l'accueil" style="position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:2147483647;display:flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;background:rgba(27,33,39,.88);color:#fff;font:600 14px/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.3)">&#8592; Accueil</a></body></html>

@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 3 · C2.2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE : professionnel et didactique, ton d'atelier, phrases courtes.
+   IDEA : le classeur de préparation de chantier du monteur, onglet par onglet.
+   PICTURE : chaque activité (planning, plan coté, bon de livraison) est le visuel de son onglet.
+   COLOUR and TYPE : bandeau beige / marron clair, encre brun foncé, accent cuivre ; Barlow Condensed + Barlow.
+   LAYOUT : bandeau titre + onglets, une colonne de contenu de 1100 px, activités pleine largeur. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf8f2,#1b1712);--ink:light-dark(#2b2117,#efe6d8);--mut:light-dark(#6d5d4b,#b9a990);
+--band:light-dark(#e9dcc3,#3a2f22);--band2:light-dark(#dccaa6,#4a3c2b);--card:light-dark(#ffffff,#251f18);
+--line:light-dark(#dccfb8,#4a3f31);--cu:light-dark(#a8541f,#e08a50);--ok:light-dark(#2f7a3e,#6fc283);--ko:light-dark(#b3261e,#ff8a80);
+--okbg:light-dark(#e6f3e8,#1f3324);--kobg:light-dark(#fbe6e4,#3b2220);--soft:light-dark(#f4ecdd,#2c241b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.08;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(30px,4.6vw,46px)}h2{font-size:clamp(26px,3.2vw,34px);margin-top:.2em}h3{font-size:22px;margin-top:1.4em}
+p{max-width:72ch}
+.wm{position:fixed;inset:0;pointer-events:none;z-index:50;display:grid;place-items:center;overflow:hidden}
+.wm span{transform:rotate(-30deg);font:700 clamp(28px,6vw,72px) "Barlow Condensed",sans-serif;color:var(--ink);opacity:.06;white-space:nowrap}
+header{background:var(--band);border-bottom:3px solid var(--band2);padding:22px max(4vw,16px) 0}
+.kick{color:var(--mut);font-weight:600;margin:0 0 4px}
+.sub{margin:0 0 16px;color:var(--mut)}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+nav button{font:600 15px Barlow,sans-serif;border:1px solid var(--band2);border-bottom:0;background:var(--soft);color:var(--ink);
+padding:10px 14px;border-radius:10px 10px 0 0;cursor:pointer;min-height:44px}
+nav button[aria-selected=true]{background:var(--bg);border-color:var(--cu);box-shadow:inset 0 3px 0 var(--cu)}
+nav button:disabled{opacity:.45;cursor:not-allowed}
+nav button .ck{color:var(--ok);margin-left:4px}
+main{max-width:1100px;margin:0 auto;padding:28px max(4vw,16px) 40px}
+section[hidden]{display:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:16px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.note{background:var(--soft);border-left:4px solid var(--cu);padding:12px 16px;border-radius:0 10px 10px 0;margin:14px 0}
+.tag{display:inline-block;font-size:13px;font-weight:600;background:var(--band);border-radius:20px;padding:2px 10px;margin:2px 4px 2px 0}
+ul,ol{padding-left:1.3em}li{margin:4px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:8px 8px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:600}
+td.n,th.n{text-align:right;white-space:nowrap}
+button.b,.b{font:600 16px Barlow,sans-serif;background:var(--cu);color:#fff;border:0;border-radius:10px;padding:10px 18px;min-height:44px;cursor:pointer}
+button.b2{font:600 15px Barlow,sans-serif;background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--cu);outline-offset:2px}
+select,input,textarea{font:16px Barlow,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:44px}
+input[type=number]{width:7.5em}
+textarea{width:100%;min-height:90px}
+.q{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0;background:var(--card)}
+.q p{margin:0 0 10px;font-weight:600}
+.opts{display:grid;gap:6px}
+.opts button{text-align:left;font:16px Barlow,sans-serif;background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px 12px;min-height:44px;cursor:pointer}
+.opts button.good{background:var(--okbg);border-color:var(--ok)}
+.opts button.bad{background:var(--kobg);border-color:var(--ko)}
+.fb{margin-top:8px;font-size:15px}
+.fb.good{color:var(--ok)}.fb.bad{color:var(--ko)}
+.q.done{border-color:var(--ok)}
+.prog{font-weight:600;color:var(--mut)}
+.next{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:26px;padding-top:16px;border-top:1px dashed var(--line)}
+.status{font-weight:600}.status.good{color:var(--ok)}
+.ord{list-style:none;padding:0;margin:10px 0}
+.ord li{display:flex;align-items:center;gap:8px;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:6px 8px;margin:6px 0}
+.ord li span{flex:1}
+.ord li.good{background:var(--okbg);border-color:var(--ok)}.ord li.bad{background:var(--kobg);border-color:var(--ko)}
+.ord button{width:44px;height:40px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer;font-size:16px}
+tr.good td{background:var(--okbg)}tr.bad td{background:var(--kobg)}
+input.good,select.good{border-color:var(--ok);background:var(--okbg)}input.bad,select.bad{border-color:var(--ko);background:var(--kobg)}
+.scroll{overflow-x:auto}
+.gantt{min-width:760px}
+.grow{display:grid;grid-template-columns:230px 70px 120px minmax(0,1fr);align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:5px 0;font-size:15px}
+.grow.head{font-weight:600;color:var(--mut)}
+.bars{display:grid;grid-template-columns:repeat(20,1fr);height:34px;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),var(--line) calc(10% - 1px) 10%);border-radius:4px}
+.bar{background:var(--cu);color:#fff;border-radius:6px;font-size:13px;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden}
+.bar.bad{background:var(--ko)}.bar.crit{background:#7a2e0e;box-shadow:0 0 0 2px var(--ok)}
+.days{display:grid;grid-template-columns:repeat(10,1fr);font-size:12px;color:var(--mut);text-align:center}
+.ctl{display:flex;gap:4px;align-items:center}
+.ctl button{width:36px;height:34px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);cursor:pointer}
+.fig{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
+.fig svg{width:100%;height:auto;display:block}
+.res{font:700 clamp(24px,4vw,34px) "Barlow Condensed",sans-serif;color:var(--cu)}
+.big{font:700 clamp(36px,6vw,56px) "Barlow Condensed",sans-serif}
+.stars{display:flex;gap:4px;flex-wrap:wrap}
+.stars button{width:44px;height:44px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer;font-weight:600}
+.stars button.on{background:var(--cu);color:#fff;border-color:var(--cu)}
+.meter{height:14px;background:var(--soft);border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.meter i{display:block;height:100%;background:var(--ok)}
+footer.legal{margin-top:26px;font-size:13px;color:var(--mut);border-top:1px solid var(--line);padding-top:10px}
+.small{font-size:14px;color:var(--mut)}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;z-index:60;display:none}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}
+nav button{padding:8px 10px;font-size:14px}}
+@media(prefers-reduced-motion:no-preference){.q.done,.ord li.good{transition:background .3s}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wm" aria-hidden="true"><span>Auteur : Vandermeersch Christophe</span></div>
+<header>
+<p class="kick">BP MIGCS · Préparer son chantier · Module 3 / 6 · Compétence C2.2</p>
+<h1>Établir le quantitatif des matériels et matériaux</h1>
+<p class="sub">Établir le quantitatif des tubes, supports et raccords d'un réseau et le convertir en unités de vente.</p>
+<nav id="nav" role="tablist" aria-label="Onglets du module"></nav>
+</header>
+<main id="main">
+<!-- 0 ACCUEIL -->
+<section id="t0" role="tabpanel">
+<h2>Accueil et prérequis</h2>
+<div class="grid2">
+<div class="card"><h3 style="margin-top:0">Objectif</h3>
+<p>À la fin de ce module, vous serez capable de <b>établir le quantitatif des tubes, supports et raccords d'un réseau et le convertir en unités de vente</b>.</p>
+<p class="small">Durée estimée : 40 min · Module 3 sur 6 du parcours « Préparer son chantier » · Formation numérique individuelle.</p></div>
+<div class="card"><h3 style="margin-top:0">Compétence du référentiel</h3>
+<span class="tag">C2.2 Inventorier les matériels et matériaux</span>
+<p class="small">Évaluée à l'épreuve E1 « Étude et préparation d'une réalisation » (U10, coefficient 4).</p>
+<p><b>Déroulé :</b> apport et activités (Quantitatif sur plan · calculateur · QCM), puis évaluation finale de 5 questions.</p></div>
+</div>
+<div class="card">
+<h3 style="margin-top:0">Le chantier fil rouge</h3>
+<p>Votre entreprise, <b>Thermi-Nord</b>, est titulaire du lot « Chauffage – Plomberie – Sanitaire » pour la rénovation du rez-de-chaussée de la <b>Maison de santé des Tilleuls</b>. Le bâtiment reste partiellement occupé pendant les travaux.</p>
+<ul>
+<li>Remplacement de la chaudière par une chaudière gaz à condensation de 45 kW et pose d'un ballon d'eau chaude sanitaire de 300 L en chaufferie.</li>
+<li>Création d'un réseau de radiateurs en cuivre (aller et retour).</li>
+<li>Alimentation eau froide / eau chaude en multicouche et évacuations en PVC pour 4 sanitaires.</li>
+</ul>
+<p>Votre chef d'entreprise vous confie la <b>préparation du chantier</b>. Vous la mènerez onglet par onglet.</p>
+<p class="small">Cas fictif créé pour la formation : noms, données et références sont inventés.</p>
+</div>
+<div class="note"><b>Comment avancer :</b> faites les activités et le QCM. Le bouton <b>Suivant</b> s'active quand toutes les réponses de l'onglet sont correctes. Vous pouvez recommencer autant de fois que nécessaire.</div>
+<h3>Test de positionnement (prérequis)</h3>
+<p>Ces 4 questions vérifient les bases du CAP MIT / MIS utiles pour ce module.</p>
+<div id="quiz-q0"></div>
+</section>
+
+<!-- 1 APPORT -->
+<section id="t1" role="tabpanel" hidden>
+<h2>Inventorier les matériels et matériaux</h2>
+<span class="tag">C2.2 Inventorier les matériels et matériaux</span>
+<div class="grid2">
+<div class="card"><h3 style="margin-top:0">La méthode du quantitatif</h3>
+<ol><li>Découper le réseau en <b>tronçons</b>, par matériau et par diamètre.</li>
+<li>Relever les longueurs (cotes, ou mesure × échelle du plan).</li>
+<li>Doubler si le réseau est en aller + retour.</li>
+<li>Majorer pour les chutes (consigne de l'entreprise).</li>
+<li>Convertir en <b>unités de vente</b> : barres, couronnes, boîtes, en arrondissant au-dessus.</li>
+<li>Compter les raccords, supports et accessoires.</li></ol></div>
+<div class="card"><h3 style="margin-top:0">Données du chantier fil rouge</h3>
+<ul><li>Cuivre écroui en <b>barres de 4 m</b> (catalogue du fournisseur).</li>
+<li>Majoration chutes : <b>10 %</b>.</li>
+<li>Colliers simples : par tube et par tronçon, nombre = arrondi supérieur (L ÷ 1,20 m) + 1.</li>
+<li>Réseau radiateurs en <b>aller + retour</b> (2 tubes identiques côte à côte).</li></ul>
+<p class="small">L'espacement des supports est une donnée de l'exercice : sur un vrai chantier, il est donné par le CCTP ou le fabricant.</p></div>
+</div>
+<h3>Plan du réseau radiateurs (longueurs cotées, un seul tube représenté)</h3>
+<div class="fig"><svg viewBox="0 0 760 300" role="img" aria-label="Plan du réseau radiateurs : chaufferie, tronçons T1 à T5 et radiateurs R1 à R3">
+<rect x="20" y="170" width="110" height="90" rx="6" fill="none" stroke="currentColor" stroke-width="2"/>
+<text x="75" y="210" text-anchor="middle" font-size="15" fill="currentColor">Chaufferie</text>
+<text x="75" y="230" text-anchor="middle" font-size="13" fill="currentColor">chaudière 45 kW</text>
+<g stroke="#a8541f" stroke-width="6" stroke-linecap="round" fill="none">
+<path d="M130 215 H430"/><path d="M430 215 H620"/></g>
+<g stroke="#c98a56" stroke-width="4" stroke-linecap="round" fill="none">
+<path d="M430 215 V80"/><path d="M620 215 V80"/><path d="M620 215 H735 V150"/></g>
+<circle cx="430" cy="215" r="7" fill="currentColor"/><circle cx="620" cy="215" r="7" fill="currentColor"/>
+<g font-size="14" fill="currentColor">
+<text x="280" y="205" text-anchor="middle">T1 · cuivre 18×1 · 6,40 m</text>
+<text x="525" y="245" text-anchor="middle">T2 · 18×1 · 3,80 m</text>
+<text x="440" y="150">T3 · 14×1</text><text x="440" y="168">2,60 m</text>
+<text x="560" y="150" text-anchor="end">T4 · 14×1</text><text x="560" y="168" text-anchor="end">2,10 m</text>
+<text x="680" y="245" text-anchor="middle">T5 · 14×1 · 3,30 m</text>
+<text x="440" y="236">té N1</text><text x="628" y="198">té N2</text></g>
+<g fill="none" stroke="currentColor" stroke-width="2"><rect x="395" y="40" width="70" height="40" rx="4"/><rect x="585" y="40" width="70" height="40" rx="4"/><rect x="700" y="110" width="50" height="40" rx="4"/></g>
+<g font-size="14" fill="currentColor" text-anchor="middle"><text x="430" y="65">R1</text><text x="620" y="65">R2</text><text x="725" y="135">R3</text></g>
+</svg><p class="small" style="margin:4px 8px">Plan sans échelle, longueurs cotées. Le retour suit le même tracé que l'aller.</p></div>
+<h3>Activité : établir le quantitatif</h3>
+<div id="num-n3"></div>
+<h3>Outil : calculateur de quantitatif</h3>
+<p>Pour vos propres chantiers : saisissez les tronçons, le calcul se met à jour.</p>
+<div class="card">
+<div class="scroll"><table id="qtTable"><thead><tr><th>Tronçon</th><th>Diamètre</th><th class="n">Longueur (m)</th><th>Aller + retour</th><th></th></tr></thead><tbody></tbody></table></div>
+<p><button class="b2" id="qtAdd">+ Ajouter un tronçon</button></p>
+<div class="grid2">
+<label>Majoration chutes (%)<br><input type="number" id="qtChute" value="10" min="0" step="1"></label>
+<label>Longueur d'une barre (m)<br><input type="number" id="qtBarre" value="4" min="1" step="0.5"></label>
+<label>Espacement des colliers (m)<br><input type="number" id="qtEsp" value="1.2" min="0.3" step="0.05"></label>
+</div>
+<div id="qtRes" style="margin-top:14px"></div>
+</div>
+</section>
+<!-- 2 QCM -->
+<section id="t2" role="tabpanel" hidden>
+<h2>QCM formatif</h2>
+<span class="tag">C2.2 Inventorier les matériels et matériaux</span>
+<p>Une explication s'affiche après chaque bonne réponse.</p>
+<div id="quiz-q3"></div>
+</section>
+
+<!-- 7 EVALUATION -->
+<section id="t3" role="tabpanel" hidden>
+<h2>Évaluation finale</h2>
+<p>5 questions sur la compétence C2.2. Répondez à toutes les questions, puis validez. Seuil de réussite : <b>4/5</b>.</p>
+<div id="sum"></div>
+<p><button class="b" id="sumBtn">Valider l'évaluation</button> <button class="b2" id="sumReset">Recommencer</button></p>
+<div id="sumRes" aria-live="polite"></div>
+</section>
+<!-- 8 QUALIOPI -->
+<section id="t4" role="tabpanel" hidden>
+<h2>Qualiopi : traçabilité, satisfaction et suivi</h2>
+<div class="card"><h3 style="margin-top:0">Indicateurs du Référentiel national qualité couverts par ce module</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Indicateur</th><th>Preuve dans le module</th></tr></thead><tbody>
+<tr><td>Ind. 5 : objectifs opérationnels et évaluables</td><td>Objectif et compétence C2.2 en page d'accueil</td></tr>
+<tr><td>Ind. 6 : contenus et modalités</td><td>Apports, activités et QCM par onglet ; durée estimée</td></tr>
+<tr><td>Ind. 8 : positionnement à l'entrée</td><td>Test de prérequis de l'onglet Accueil</td></tr>
+<tr><td>Ind. 10 : adaptation et suivi</td><td>Progression onglet par onglet, nouvelles tentatives possibles, fiche formateur</td></tr>
+<tr><td>Ind. 11 : évaluation de l'atteinte des objectifs</td><td>QCM formatifs et évaluation sommative avec bilan par compétence</td></tr>
+<tr><td>Ind. 19 : ressources pédagogiques</td><td>Module numérique, simulateurs et outils de calcul</td></tr>
+<tr><td>Ind. 30 : recueil des appréciations</td><td>Questionnaire de satisfaction ci-dessous</td></tr>
+<tr><td>Ind. 32 : amélioration continue</td><td>Commentaires libres et alertes de la fiche formateur</td></tr>
+</tbody></table></div></div>
+<div class="card"><h3 style="margin-top:0">Lien avec le référentiel du BP MIGCS</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Compétence</th><th>Onglet</th><th>Évaluation certificative</th></tr></thead><tbody>
+<tr><td>C2.2 Inventorier les matériels et matériaux</td><td>Apport, QCM, évaluation</td><td>E1 – U10, coefficient 4</td></tr>
+</tbody></table></div>
+<p class="small">E1 : épreuve écrite de 4 h en ponctuel, ou deux situations de CCF en 2e année.</p></div>
+<div class="card"><h3 style="margin-top:0">Questionnaire de satisfaction de l'apprenant</h3>
+<p class="small">1 = pas du tout d'accord · 5 = tout à fait d'accord</p>
+<div id="sat"></div>
+<label>Vos commentaires libres<br><textarea id="satCom" placeholder="Ce qui vous a aidé, ce qui manque, ce qui était difficile…"></textarea></label>
+</div>
+<div class="card"><h3 style="margin-top:0">Fiche formateur</h3>
+<div class="grid2">
+<label>Apprenant<br><input id="ffNom" style="width:100%"></label>
+<label>Date<br><input id="ffDate" type="date" style="width:100%"></label></div>
+<p style="margin-top:12px"><b>Compétences acquises sur le terrain (retour du tuteur)</b></p>
+<div id="ffComp"></div>
+<label>Alerte terrain : ce qui nous alerte en entreprise (sécurité, retards, erreurs de commande…)<br><textarea id="ffAlerte"></textarea></label>
+<label>Actions de remédiation prévues<br><textarea id="ffAct"></textarea></label>
+<p><button class="b" id="copyBtn">Copier la synthèse</button></p>
+<p class="small">La synthèse (résultats, satisfaction, fiche formateur) est copiée pour être collée dans votre dossier de suivi.</p>
+</div>
+</section>
+
+
+<div class="next"><button class="b2" id="prevBtn">◀ Précédent</button><span class="status" id="tabStatus" aria-live="polite"></span><button class="b" id="nextBtn">Suivant ▶</button></div>
+<footer class="legal">© 2026 Auteur : Vandermeersch Christophe. Reproduction interdite sans autorisation de l'auteur (article L122-4 du Code de la propriété intellectuelle). <button class="b2" id="unlock" style="min-height:32px;padding:4px 10px;font-size:13px;margin-left:6px">Déverrouiller (formateur)</button></footer>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>const CFG={"title": "Établir le quantitatif des matériels et matériaux", "tabs": ["Accueil", "Apport et activités", "QCM formatif", "Évaluation", "Qualiopi"], "req": [["q0"], ["n3"], ["q3"], ["sum"], []], "sum": [["C2.2", "Total majoré : 22,4 m de cuivre 18×1 en barres de 4 m. Combien de barres commander ?", ["5", "5,6", "6"], 2], ["C2.2", "Un tronçon de 3,80 m en aller + retour, colliers : arrondi supérieur (L ÷ 1,20) + 1 par tube. Combien de colliers ?", ["5", "8", "10"], 2], ["C2.2", "Les longueurs d'un réseau aller + retour relevées sur le plan (un seul tube dessiné) sont :", ["à doubler", "à diviser par 2", "à garder telles quelles"], 0], ["C2.2", "Il faut 64 m de multicouche (majoration comprise), vendu en couronnes de 50 m. Combien de couronnes ?", ["1", "1,28", "2"], 2], ["C2.2", "30 m de tube nets, majoration de 10 % pour les chutes. Quelle longueur prévoir ?", ["30,3 m", "33 m", "40 m"], 1]], "pass": 4, "fc": ["C2.2 Inventorier les matériels et matériaux"]};</script>
+<script>
+{
+const TABS=CFG.tabs;
+const REQ=CFG.req;
+const flags={};let cur=0,unlocked=false;
+const SC={api:null,n:0,done:0,
+find(w){let t=0;try{while(w&&!w.API&&w.parent&&w.parent!==w&&t<10){w=w.parent;t++}return w&&w.API||null}catch(e){return null}},
+init(){this.api=this.find(window)||(window.opener?this.find(window.opener):null);if(!this.api)return;
+ try{this.api.LMSInitialize("");const st=this.api.LMSGetValue("cmi.core.lesson_status");if(!st||st==="not attempted")this.api.LMSSetValue("cmi.core.lesson_status","incomplete");
+ const d=JSON.parse(this.api.LMSGetValue("cmi.suspend_data")||"{}");Object.assign(flags,d.f||{});
+ const c=parseInt(this.api.LMSGetValue("cmi.interactions._count"),10);this.n=isNaN(c)?(d.n||0):c}catch(e){}
+ addEventListener("pagehide",()=>this.fin());addEventListener("beforeunload",()=>this.fin())},
+set(k,v){try{if(this.api)this.api.LMSSetValue(k,String(v))}catch(e){}},
+save(){if(!this.api)return;this.set("cmi.suspend_data",JSON.stringify({f:flags,n:this.n}));try{this.api.LMSCommit("")}catch(e){}},
+loc(i){this.set("cmi.core.lesson_location",i)},
+result(sc,tot,pass,rows){if(!this.api)return;rows.forEach(r=>{const p="cmi.interactions."+this.n+".";this.set(p+"id",r.id);this.set(p+"type","choice");this.set(p+"student_response",r.r);this.set(p+"correct_responses.0.pattern",r.c);this.set(p+"result",r.ok?"correct":"wrong");this.n++});
+ this.set("cmi.core.score.min",0);this.set("cmi.core.score.max",100);this.set("cmi.core.score.raw",Math.round(sc/tot*100));this.set("cmi.core.lesson_status",pass?"passed":"failed");this.save()},
+fin(){if(this.api&&!this.done){this.done=1;this.save();try{this.api.LMSFinish("")}catch(e){}}}};
+const done=i=>REQ[i].every(k=>flags[k]);
+const reach=i=>unlocked||i===0||done(i-1)&&reach(i-1);
+const $=id=>document.getElementById(id);
+const toast=t=>{const e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(e._t);e._t=setTimeout(()=>e.style.display="none",2200)};
+
+function nav(){ $("nav").innerHTML=TABS.map((t,i)=>`<button role="tab" id="tab${i}" aria-selected="${i===cur}" ${reach(i)?"":"disabled"}>${t}${done(i)&&REQ[i].length?'<span class="ck">✓</span>':""}</button>`).join("");
+ TABS.forEach((t,i)=>$("tab"+i).onclick=()=>go(i));
+ $("prevBtn").disabled=cur===0;
+ $("nextBtn").disabled=cur===TABS.length-1||!(unlocked||done(cur));
+ const s=$("tabStatus");
+ if(!REQ[cur].length){s.textContent="";s.className="status"}
+ else if(done(cur)){s.textContent="Onglet validé";s.className="status good"}
+ else{const n=REQ[cur].filter(k=>flags[k]).length;s.textContent=`Activités validées : ${n} / ${REQ[cur].length}`;s.className="status"}}
+function go(i){if(!reach(i))return;cur=i;document.querySelectorAll("main>section").forEach((s,j)=>s.hidden=j!==i);SC.loc(i);nav();window.scrollTo({top:0})}
+function flag(k){if(flags[k])return;flags[k]=true;SC.save();nav();if(done(cur)&&REQ[cur].length)toast("Onglet validé : le bouton Suivant est actif")}
+$("prevBtn").onclick=()=>go(cur-1);$("nextBtn").onclick=()=>go(cur+1);
+$("unlock").onclick=()=>{unlocked=!unlocked;$("unlock").textContent=unlocked?"Reverrouiller":"Déverrouiller (formateur)";nav()};
+
+/* ---------- QCM ---------- */
+const QUIZ={
+q0:[{q:"Dans « tube cuivre 18×1 », que représente 18 ?",o:["Le diamètre intérieur en mm","Le diamètre extérieur en mm","La longueur de la barre en dm"],a:1,e:"Cuivre : diamètre extérieur × épaisseur, en mm."},
+{q:"2 650 mm, c'est :",o:["26,5 m","2,65 m","0,265 m"],a:1,e:"1 m = 1 000 mm, donc 2 650 mm = 2,65 m."},
+{q:"Le multicouche s'assemble principalement :",o:["par brasage","par sertissage","par collage"],a:1,e:"Raccords à sertir (ou à glissement / compression selon les systèmes)."},
+{q:"Avant de percer un mur, je dois d'abord :",o:["vérifier l'absence de réseaux et porter mes EPI","demander au client de sortir","mouiller le mur"],a:0,e:"Repérer les réseaux encastrés (électricité, eau, gaz) et se protéger."}],
+q1:[{q:"Quel document décrit les prescriptions techniques de votre lot ?",o:["Le CCAP","Le CCTP","Le PPSPS"],a:1,e:"Le CCTP (cahier des clauses techniques particulières)."},
+{q:"Qui rédige le PPSPS ?",o:["Le coordonnateur SPS","Chaque entreprise intervenante","Le maître d'ouvrage"],a:1,e:"Le coordonnateur SPS rédige le PGC ; chaque entreprise rédige son PPSPS."},
+{q:"Dalle à 2,70 m, faux plafond à 2,40 m : une gaine Ø 315 mm peut-elle passer dans le plénum ?",o:["Oui","Non"],a:1,e:"Plénum = 300 mm, inférieur à 315 mm : il faut alerter."},
+{q:"Le plan et le CCTP ne donnent pas le même diamètre. Que faites-vous ?",o:["Je prends le plus gros","Je signale l'écart à mon responsable (ordre de priorité fixé par le CCAP)","Je prends celui du plan"],a:1,e:"On ne tranche pas seul : on fait remonter l'information."},
+{q:"Le ballon mesure Ø 0,70 m × 1,85 m. La porte de la chaufferie offre un passage de 0,83 m × 2,04 m. Passe-t-il debout ?",o:["Oui","Non"],a:0,e:"0,70 m < 0,83 m et 1,85 m < 2,04 m : il passe, en gardant de la marge pour les mains et le diable."}],
+q2:[{q:"Pourquoi fait-on les essais d'étanchéité avant le calorifuge ?",o:["Pour voir les fuites éventuelles sur les assemblages","Parce que le calorifuge coûte cher","Ce n'est pas obligatoire"],a:0,e:"Un calorifuge posé cacherait les fuites."},
+{q:"Qu'est-ce qu'une antériorité ?",o:["Une tâche qui peut se faire en même temps","Une tâche qui doit être terminée avant d'en commencer une autre","La dernière tâche du chantier"],a:1,e:"Exemple : les supports avant les réseaux."},
+{q:"Dans le planning fil rouge, quelle est la durée minimale du chantier ?",o:["6 jours","8,5 jours","11 jours"],a:1,e:"17 demi-journées par le chemin critique A-B-C-E-H-I-J-K."},
+{q:"Un retard sur une tâche du chemin critique :",o:["retarde la fin du chantier","n'a aucun effet","retarde seulement la tâche suivante"],a:0,e:"Les tâches critiques n'ont aucune marge."},
+{q:"La pose des évacuations PVC (G) peut-elle prendre 1 jour de retard sans retarder la fin ?",o:["Oui, elle a de la marge","Non, elle est critique"],a:0,e:"G finit au plus tôt à la demi-journée 7 et J commence à 14 : 3,5 jours de marge."}],
+q3:[{q:"Pourquoi majorer les longueurs de tube ?",o:["Pour les chutes et les erreurs de coupe","Pour payer moins cher","Parce que le plan est faux"],a:0,e:"Chaque coupe laisse des chutes."},
+{q:"Il faut 17,6 m de cuivre 14×1, vendu en barres de 4 m. Combien de barres ?",o:["4","4,4","5"],a:2,e:"17,6 ÷ 4 = 4,4 : on arrondit toujours au-dessus, soit 5 barres."},
+{q:"Le réseau radiateurs est en aller + retour. Les longueurs relevées sur le plan :",o:["sont à doubler","sont à diviser par 2","restent les mêmes"],a:0,e:"Deux tubes suivent le même tracé."},
+{q:"T1 mesure 6,40 m, colliers tous les 1,20 m maxi. Combien de colliers sur un tube ?",o:["5","6","7"],a:2,e:"6,40 ÷ 1,20 = 5,33 → 6, + 1 = 7 colliers."},
+{q:"Au nœud N2, une conduite 18 arrive et repart en deux 14. Quel raccord faut-il ?",o:["Un té réduit 18-14-14","Un manchon 18","Un coude 18"],a:0,e:"Un té réduit, sur l'aller et sur le retour."}],
+q4:[{q:"Que doit-on prévoir avant un brasage dans un bâtiment occupé ?",o:["Un permis de feu et un extincteur","Une simple autorisation orale","Rien de spécial"],a:0,e:"Le permis de feu encadre tout travail par point chaud."},
+{q:"Pour travailler 2 jours sous un plafond à 2,80 m, on choisit :",o:["Un escabeau","Une échelle appuyée","Une PIRL ou un échafaudage roulant"],a:2,e:"L'échelle est un moyen d'accès, pas un poste de travail."},
+{q:"Pour sertir un raccord multicouche, la mâchoire doit :",o:["être de n'importe quel profil","avoir le profil et le diamètre du raccord (ex. TH 16)","être la plus grande possible"],a:1,e:"Un mauvais profil donne un sertissage non étanche."},
+{q:"Les EPC sont prioritaires sur les EPI car :",o:["ils protègent tout le monde sans dépendre du comportement de chacun","ils coûtent moins cher","ils sont obligatoires seulement en hiver"],a:0,e:"Principe général de prévention : protection collective d'abord."},
+{q:"Que signifie la lettre B d'un titre d'habilitation électrique ?",o:["Bâtiment","Basse tension","Brasage"],a:1,e:"B : domaine basse tension (H : haute tension)."}],
+q5:[{q:"Le colis du ballon est enfoncé à la livraison. Que faites-vous ?",o:["Je signe sans rien écrire et j'appelle plus tard","J'écris des réserves précises sur le bon de livraison, je signe et je préviens mon responsable","Je refuse de parler au livreur"],a:1,e:"Des réserves précises, puis confirmation au transporteur sous 3 jours."},
+{q:"« Sous réserve de déballage » sur un bon de livraison :",o:["protège bien l'entreprise","n'a pas de valeur, il faut décrire le dommage","est obligatoire"],a:1,e:"Une réserve doit décrire le dommage constaté."},
+{q:"Le délai pour confirmer les réserves au transporteur est de :",o:["3 jours (hors jours fériés)","15 jours","1 mois"],a:0,e:"Article L133-3 du Code de commerce."},
+{q:"Comment stocker les couronnes de multicouche ?",o:["Au soleil pour qu'elles se ramollissent","À l'abri du soleil, à plat, extrémités bouchées","Dans la boue, sous la benne"],a:1,e:"Les UV abîment la couche extérieure."},
+{q:"Un pot de peinture glycérophtalique entamé va dans :",o:["les déchets inertes","les déchets non dangereux","les déchets dangereux"],a:2,e:"Les peintures solvantées sont des déchets dangereux."}],
+q6:[{q:"Au 1/50, 5,2 cm sur le plan représentent :",o:["0,26 m","2,60 m","26 m"],a:1,e:"5,2 × 50 = 260 cm = 2,60 m."},
+{q:"Dans une perspective isométrique, les horizontales sont tracées :",o:["à 45°","à 30°","à 60°"],a:1,e:"Les verticales restent verticales, les horizontales sont à 30°."},
+{q:"Quel document montre le fonctionnement hydraulique sans échelle ?",o:["Le plan de masse","Le schéma de principe","La coupe"],a:1,e:"Il utilise des symboles normalisés."},
+{q:"En plomberie-chauffage, on cote les tubes :",o:["à l'axe","au bord extérieur","au bord intérieur"],a:0,e:"La cote à l'axe est la référence de traçage."},
+{q:"Sur un croquis de relevé, il faut au minimum :",o:["des couleurs","toutes les cotes utiles, le matériau et le diamètre","l'échelle exacte"],a:1,e:"Le croquis est à main levée mais complet."}]};
+function quiz(k){const box=$("quiz-"+k),Q=QUIZ[k],ok=new Set();
+ box.innerHTML=Q.map((x,i)=>`<div class="q" id="${k}-${i}"><p>${i+1}. ${x.q}</p><div class="opts">${x.o.map((o,j)=>`<button data-i="${i}" data-j="${j}">${o}</button>`).join("")}</div><div class="fb"></div></div>`).join("")+`<p class="prog" id="${k}-p">0 / ${Q.length} bonnes réponses</p>`;
+ box.querySelectorAll(".opts button").forEach(b=>b.onclick=()=>{const i=+b.dataset.i,j=+b.dataset.j,q=$(k+"-"+i),fb=q.querySelector(".fb");
+  if(ok.has(i))return;q.querySelectorAll("button").forEach(x=>x.classList.remove("bad"));
+  if(j===Q[i].a){b.classList.add("good");q.classList.add("done");ok.add(i);fb.className="fb good";fb.textContent="Bonne réponse. "+Q[i].e}
+  else{b.classList.add("bad");fb.className="fb bad";fb.textContent="Ce n'est pas la bonne réponse. Relisez l'apport et réessayez."}
+  $(k+"-p").textContent=`${ok.size} / ${Q.length} bonnes réponses`;if(ok.size===Q.length)flag(k)})}
+Object.keys(QUIZ).filter(k=>$("quiz-"+k)).forEach(quiz);
+
+/* ---------- Associations ---------- */
+const MATCH={
+m1:{h:["Sigle","Signification"],opts:["Cahier des clauses techniques particulières","Cahier des clauses administratives particulières","Décomposition du prix global et forfaitaire","Plan particulier de sécurité et de protection de la santé","Plan général de coordination","Dossier des ouvrages exécutés","Hauteur sous plafond","Chauffage, ventilation, climatisation"],
+ rows:[["CCTP",0],["CCAP",1],["DPGF",2],["PPSPS",3],["PGC",4],["DOE",5],["HSP",6],["CVC",7]]},
+m4:{h:["Tâche","Protections à prévoir"],opts:["Lunettes, gants cuir, permis de feu, extincteur","Lunettes, masque FFP3, protections auditives, aspiration","Chaussures de sécurité, gants, diable, aide d'un collègue","PIRL ou échafaudage roulant avec garde-corps","Gants adaptés, ventilation du local, lunettes"],
+ rows:[["Braser des raccords cuivre",0],["Percer un mur en béton",1],["Manutentionner le ballon de 300 L",2],["Poser des colliers sous un plafond à 2,80 m",3],["Coller des évacuations PVC (décapant, colle)",4]]},
+m5:{h:["Article","Commandé","Livré","Constat"],opts:["Conforme","Quantité manquante","Erreur de référence","Produit endommagé"],
+ rows:[["Chaudière condensation 45 kW, réf. CG45|1|1, colis intact",0],["Tube cuivre 18×1, barre 4 m|6|4",1],["Tube cuivre 14×1, barre 4 m|5|5",0],["Coude cuivre 90° FF Ø 18|20|20, marqués Ø 16",2],["Multicouche 16×2, couronne 50 m|2|2",0],["Ballon ECS 300 L|1|1, emballage enfoncé, jaquette rayée",3],["Collier simple Ø 18, boîte de 50|1|1",0],["Té à sertir 16 profil TH|10|10, profil U",2]]},
+m5b:{h:["Déchet","Benne"],opts:["Déchets inertes","Déchets non dangereux","Déchets dangereux"],
+ rows:[["Gravats de béton (percements)",0],["Carrelage cassé",0],["Chutes de tube cuivre",1],["Cartons d'emballage",1],["Palette en bois",1],["Chutes de tube PVC",1],["Morceaux de plaque de plâtre",1],["Pot de peinture glycérophtalique entamé",2],["Bidon vide d'huile de coupe",2],["Tube fluorescent déposé (collecte spécifique)",2]]}};
+function match(k){const M=MATCH[k],box=$("match-"+k);
+ const sel=`<select><option value="">— choisir —</option>${M.opts.map((o,j)=>`<option value="${j}">${o}</option>`).join("")}</select>`;
+ box.innerHTML=`<div class="scroll"><table class="stack"><thead><tr>${M.h.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${M.rows.map((r,i)=>`<tr id="${k}r${i}">${r[0].split("|").map(c=>`<td>${c}</td>`).join("")}<td>${sel}</td></tr>`).join("")}</tbody></table></div><p><button class="b" id="${k}b">Vérifier</button> <span class="status" id="${k}s" aria-live="polite"></span></p>`;
+ $(k+"b").onclick=()=>{let n=0;M.rows.forEach((r,i)=>{const tr=$(k+"r"+i),v=tr.querySelector("select").value,g=v!==""&&+v===r[1];tr.className=g?"good":"bad";n+=g});
+  const s=$(k+"s");if(n===M.rows.length){s.textContent="Tout est juste.";s.className="status good";flag(k)}else{s.textContent=`${n} / ${M.rows.length} justes : corrigez les lignes en rouge.`;s.className="status"}}}
+Object.keys(MATCH).filter(k=>$("match-"+k)).forEach(match);
+
+/* ---------- Mise en ordre ---------- */
+const ORD={o2:["Prendre possession du chantier, vérifier les accès et le support","Tracer le parcours des réseaux","Réaliser les percements ou exploiter les réservations","Poser les supports et colliers","Poser et assembler les canalisations","Faire les essais d'étanchéité","Calorifuger et repérer les canalisations","Mettre en service et régler","Nettoyer, replier et remettre le DOE"],
+o4:["Séparer : ouvrir le circuit (disjoncteur, sectionneur)","Condamner : cadenasser l'organe de séparation et signaler","Identifier l'ouvrage sur lequel on va travailler","Vérifier l'absence de tension (VAT) sur chaque conducteur","Mettre à la terre et en court-circuit si nécessaire"]};
+function ord(k){const C=ORD[k];let L=C.map((t,i)=>i);for(let s=0;s<20;s++){const a=s%C.length,b=(s*7+3)%C.length;[L[a],L[b]]=[L[b],L[a]]}if(L.every((v,i)=>v===i))L.reverse();
+ const box=$("ord-"+k);
+ const draw=(chk)=>{box.innerHTML=`<ol class="ord">${L.map((v,p)=>`<li class="${chk?(v===p?"good":"bad"):""}"><b>${p+1}.</b><span>${C[v]}</span><button aria-label="Monter" data-p="${p}" data-d="-1">▲</button><button aria-label="Descendre" data-p="${p}" data-d="1">▼</button></li>`).join("")}</ol><p><button class="b" id="${k}b">Vérifier l'ordre</button> <span class="status" id="${k}s"></span></p>`;
+  box.querySelectorAll(".ord button").forEach(b=>b.onclick=()=>{const p=+b.dataset.p,q=p+ +b.dataset.d;if(q<0||q>=L.length)return;[L[p],L[q]]=[L[q],L[p]];draw(false)});
+  $(k+"b").onclick=()=>{draw(true);const n=L.filter((v,p)=>v===p).length,s=$(k+"s");if(n===L.length){s.textContent="Ordre correct.";s.className="status good";flag(k)}else s.textContent=`${n} / ${L.length} bien placées.`}};
+ draw(false)}
+Object.keys(ORD).filter(k=>$("ord-"+k)).forEach(ord);
+
+/* ---------- Exercices numériques ---------- */
+const NUM={n3:[["Longueur totale de cuivre 18×1 (aller + retour, sans majoration)",20.4,0.01,"m"],["Nombre de barres de 4 m de cuivre 18×1 (majoration 10 %)",6,0,"barres"],["Longueur totale de cuivre 14×1 (aller + retour, sans majoration)",16,0.01,"m"],["Nombre de barres de 4 m de cuivre 14×1 (majoration 10 %)",5,0,"barres"],["Nombre de colliers Ø 18 (aller + retour)",24,0,"colliers"],["Nombre de colliers Ø 14 (aller + retour)",22,0,"colliers"],["Nombre de tés réduits (aller + retour)",4,0,"tés"]],
+n6:[["Au 1/50, 8,4 cm sur le plan",4.2,0.01,"m"],["Au 1/100, 6,3 cm sur le plan",6.3,0.01,"m"],["Au 1/20, 12,5 cm sur le plan",2.5,0.01,"m"],["Au 1/50, quelle mesure (en cm) tracer pour 3,30 m ?",6.6,0.01,"cm"]]};
+function num(k){const N=NUM[k],box=$("num-"+k);
+ box.innerHTML=`<div class="card"><div class="scroll"><table class="stack"><thead><tr><th>À calculer</th><th>Votre réponse</th></tr></thead><tbody>${N.map((r,i)=>`<tr><td>${r[0]}</td><td><input type="number" step="any" inputmode="decimal" id="${k}i${i}" aria-label="${r[0]}"> ${r[3]}</td></tr>`).join("")}</tbody></table></div>
+ <p><button class="b" id="${k}b">Vérifier</button> <span class="status" id="${k}s" aria-live="polite"></span></p></div>`;
+ $(k+"b").onclick=()=>{let n=0;N.forEach((r,i)=>{const e=$(k+"i"+i),v=parseFloat(String(e.value).replace(",",".")),g=!isNaN(v)&&Math.abs(v-r[1])<=r[2]+1e-9;e.className=g?"good":"bad";n+=g});
+  const s=$(k+"s");if(n===N.length){s.textContent="Tous les résultats sont justes.";s.className="status good";flag(k)}else{s.textContent=`${n} / ${N.length} justes. Aide : posez le calcul tronçon par tronçon.`;s.className="status"}}}
+Object.keys(NUM).filter(k=>$("num-"+k)).forEach(num);
+
+if($("gantt")){
+/* ---------- Simulateur de planning ---------- */
+const G=[["A","Prise de possession, implantation",1,[]],["B","Traçage et percements",2,["A"]],["C","Pose des supports",2,["B"]],["D","Pose chaudière et ballon",4,["B"]],["E","Réseau radiateurs cuivre",6,["C"]],["F","Réseau EF / ECS multicouche",4,["C"]],["G","Évacuations PVC",2,["C"]],["H","Essais d'étanchéité",1,["D","E","F"]],["I","Calorifuge et repérage",2,["H"]],["J","Mise en service, réglages",2,["I","G"]],["K","Nettoyage, repli, DOE",1,["J"]]];
+const CRIT=["A","B","C","E","H","I","J","K"];let st=G.map(()=>0),showCrit=false;
+const idx=c=>G.findIndex(g=>g[0]===c);
+const okRow=i=>G[i][3].every(p=>st[i]>=st[idx(p)]+G[idx(p)][2]);
+const dj=h=>(h/2).toLocaleString("fr-FR")+" j";
+function gDraw(){ $("gantt").innerHTML=`<div class="grow head"><span>Tâche</span><span>Durée</span><span>Début</span><div class="days">${Array.from({length:10},(_,d)=>`<span>J${d+1}</span>`).join("")}</div></div>`+
+ G.map((g,i)=>`<div class="grow"><span><b>${g[0]}</b> ${g[1]}<br><span class="small">${g[3].length?"après "+g[3].join(", "):"aucune antériorité"}</span></span><span>${dj(g[2])}</span><span class="ctl"><button data-i="${i}" data-d="-1" aria-label="Avancer ${g[0]}">−</button><span>${dj(st[i])}</span><button data-i="${i}" data-d="1" aria-label="Retarder ${g[0]}">+</button></span><div class="bars"><div class="bar ${okRow(i)?(showCrit&&CRIT.includes(g[0])?"crit":""):"bad"}" style="grid-column:${Math.min(st[i],20-g[2])+1}/span ${g[2]}">${g[0]}</div></div></div>`).join("");
+ $("gantt").querySelectorAll(".ctl button").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;st[i]=Math.max(0,Math.min(20-G[i][2],st[i]+ +b.dataset.d));showCrit=false;$("gMsg").textContent="";gDraw()})}
+$("gCheck").onclick=()=>{const bad=G.filter((g,i)=>!okRow(i)).map(g=>g[0]),end=Math.max(...G.map((g,i)=>st[i]+g[2])),m=$("gMsg");
+ if(bad.length){m.className="status";m.textContent=`Antériorités non respectées pour : ${bad.join(", ")} (barres rouges).`}
+ else if(end>17){m.className="status";m.textContent=`Planning cohérent, mais il finit en ${dj(end)}. Démarrez chaque tâche au plus tôt pour gagner du temps.`}
+ else{showCrit=true;m.className="status good";m.textContent="Planning validé : 8,5 jours. Les barres foncées forment le chemin critique A-B-C-E-H-I-J-K.";flag("gantt")}gDraw()};
+$("gReset").onclick=()=>{st=G.map(()=>0);showCrit=false;$("gMsg").textContent="";gDraw()};
+gDraw();
+
+}
+if($("qtTable")){
+/* ---------- Calculateur quantitatif ---------- */
+let QT=[["T1","Cuivre 18×1",6.4,true],["T2","Cuivre 18×1",3.8,true],["T3","Cuivre 14×1",2.6,true],["T4","Cuivre 14×1",2.1,true],["T5","Cuivre 14×1",3.3,true]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function qtDraw(){const tb=$("qtTable").tBodies[0];
+ tb.innerHTML=QT.map((r,i)=>`<tr><td><input data-i="${i}" data-c="0" value="${esc(r[0])}" style="width:5em" aria-label="Nom du tronçon"></td><td><input data-i="${i}" data-c="1" value="${esc(r[1])}" style="width:9em" aria-label="Diamètre"></td><td class="n"><input type="number" step="0.01" data-i="${i}" data-c="2" value="${r[2]}" aria-label="Longueur"></td><td><input type="checkbox" data-i="${i}" data-c="3" ${r[3]?"checked":""} style="min-height:auto;width:22px;height:22px" aria-label="Aller et retour"></td><td><button class="b2" data-del="${i}" aria-label="Supprimer">✕</button></td></tr>`).join("");
+ tb.querySelectorAll("input").forEach(e=>e.oninput=()=>{const i=+e.dataset.i,c=+e.dataset.c;QT[i][c]=c===3?e.checked:c===2?parseFloat(e.value)||0:e.value;qtCalc()});
+ tb.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{QT.splice(+b.dataset.del,1);qtDraw()});qtCalc()}
+function qtCalc(){const ch=(parseFloat($("qtChute").value)||0)/100,bl=parseFloat($("qtBarre").value)||4,es=parseFloat($("qtEsp").value)||1.2,by={};
+ QT.forEach(r=>{const k=r[1].trim()||"(sans nom)",n=r[3]?2:1;by[k]=by[k]||{L:0,c:0};by[k].L+=r[2]*n;by[k].c+=r[2]>0?(Math.ceil(r[2]/es-1e-9)+1)*n:0});
+ $("qtRes").innerHTML=`<div class="scroll"><table class="stack"><thead><tr><th>Diamètre</th><th class="n">Longueur nette</th><th class="n">Avec chutes</th><th class="n">Barres</th><th class="n">Colliers</th></tr></thead><tbody>${Object.entries(by).map(([k,v])=>{const m=v.L*(1+ch);return `<tr><td>${esc(k)}</td><td class="n">${v.L.toFixed(2).replace(".",",")} m</td><td class="n">${m.toFixed(2).replace(".",",")} m</td><td class="n"><b>${Math.ceil(m/bl-1e-9)}</b></td><td class="n">${v.c}</td></tr>`}).join("")}</tbody></table></div>`}
+$("qtAdd").onclick=()=>{QT.push(["T"+(QT.length+1),"Cuivre 18×1",1,true]);qtDraw()};
+["qtChute","qtBarre","qtEsp"].forEach(id=>$(id).oninput=qtCalc);qtDraw();
+
+}
+if($("scD")){
+/* ---------- Échelle ---------- */
+const sc=()=>{const d=parseFloat($("scD").value)||0,m=parseFloat($("scM").value)||0;$("scR").textContent=(d*m/100).toLocaleString("fr-FR",{maximumFractionDigits:3})+" m"};
+$("scD").oninput=sc;$("scM").oninput=sc;sc();
+
+}
+/* ---------- Évaluation sommative ---------- */
+const SUM=CFG.sum;
+const ans=SUM.map(()=>null);
+function sumDraw(lock){ $("sum").innerHTML=SUM.map((s,i)=>`<div class="q" id="s${i}"><p>${i+1}. ${s[1]} <span class="tag">${s[0]}</span></p><div class="opts">${s[2].map((o,j)=>`<button data-i="${i}" data-j="${j}" aria-pressed="${ans[i]===j}" style="${ans[i]===j?"border-color:var(--cu);box-shadow:inset 0 0 0 2px var(--cu)":""}" ${lock?"disabled":""}>${o}</button>`).join("")}</div></div>`).join("");
+ if(!lock)$("sum").querySelectorAll("button").forEach(b=>b.onclick=()=>{ans[+b.dataset.i]=+b.dataset.j;sumDraw(false)})}
+let sumScore=null,sumDetail={};
+$("sumBtn").onclick=()=>{if(ans.some(a=>a===null)){toast("Répondez à toutes les questions");return}
+ let sc=0;const by={};SUM.forEach((s,i)=>{const g=ans[i]===s[3];sc+=g;by[s[0]]=by[s[0]]||[0,0];by[s[0]][1]++;by[s[0]][0]+=g});
+ sumScore=sc;sumDetail=by;sumDraw(true);
+ SUM.forEach((s,i)=>{const q=$("s"+i),bs=q.querySelectorAll("button");bs[s[3]].classList.add("good");if(ans[i]!==s[3])bs[ans[i]].classList.add("bad")});
+ const pass=sc>=CFG.pass;
+ SC.result(sc,SUM.length,pass,SUM.map((q,i)=>({id:"Q"+(i+1)+"_"+q[0].replace(".","_"),r:"abcd"[ans[i]],c:"abcd"[q[3]],ok:ans[i]===q[3]})));
+ $("sumRes").innerHTML=`<div class="card"><div class="big" style="color:${pass?"var(--ok)":"var(--ko)"}">${sc} / ${SUM.length}</div><p><b>${pass?"Évaluation réussie : les compétences de préparation de chantier sont validées.":"Seuil non atteint (${CFG.pass}/${SUM.length}) : revoyez les onglets des compétences en orange, puis recommencez."}</b></p>
+ <table><thead><tr><th>Compétence</th><th class="n">Résultat</th><th style="width:40%">Niveau</th></tr></thead><tbody>${Object.entries(by).map(([c,v])=>`<tr><td>${c}</td><td class="n">${v[0]} / ${v[1]}</td><td><div class="meter"><i style="width:${v[0]/v[1]*100}%;background:${v[0]===v[1]?"var(--ok)":"var(--cu)"}"></i></div></td></tr>`).join("")}</tbody></table></div>`;
+ if(pass)flag("sum")};
+$("sumReset").onclick=()=>{ans.fill(null);$("sumRes").innerHTML="";sumDraw(false)};
+sumDraw(false);
+
+/* ---------- Qualiopi ---------- */
+const SAT=["Les objectifs du module étaient clairs","Le chantier fil rouge ressemble à mes chantiers en entreprise","Les simulateurs et activités m'ont aidé à comprendre","Le niveau de difficulté était adapté","Je me sens capable de préparer un chantier"];const satV=SAT.map(()=>0);
+function satDraw(){ $("sat").innerHTML=SAT.map((s,i)=>`<div style="margin:10px 0"><div>${s}</div><div class="stars">${[1,2,3,4,5].map(n=>`<button class="${satV[i]===n?"on":""}" data-i="${i}" data-n="${n}" aria-label="${n} sur 5">${n}</button>`).join("")}</div></div>`).join("");
+ $("sat").querySelectorAll("button").forEach(b=>b.onclick=()=>{satV[+b.dataset.i]=+b.dataset.n;satDraw()})}
+satDraw();
+const FC=CFG.fc;
+$("ffComp").innerHTML=`<div class="scroll"><table class="stack"><thead><tr><th>Compétence</th><th>Observation en entreprise</th></tr></thead><tbody>${FC.map((c,i)=>`<tr><td>${c}</td><td><select id="fc${i}"><option value="">—</option><option>Acquis</option><option>En cours</option><option>Non acquis</option><option>Non observé</option></select></td></tr>`).join("")}</tbody></table></div>`;
+$("copyBtn").onclick=async()=>{const t=[`Module « ${CFG.title} » — BP MIGCS`,`Apprenant : ${$("ffNom").value||"—"}   Date : ${$("ffDate").value||"—"}`,
+ `Évaluation sommative : ${sumScore===null?"non passée":sumScore+" / "+SUM.length}`,...Object.entries(sumDetail).map(([c,v])=>`  ${c} : ${v[0]}/${v[1]}`),
+ `Satisfaction :`,...SAT.map((s,i)=>`  ${s} : ${satV[i]||"—"}/5`),`Commentaires : ${$("satCom").value||"—"}`,
+ `Fiche formateur :`,...FC.map((c,i)=>`  ${c} : ${$("fc"+i).value||"—"}`),`Alerte terrain : ${$("ffAlerte").value||"—"}`,`Remédiation : ${$("ffAct").value||"—"}`,
+ `© 2026 Auteur : Vandermeersch Christophe`].join("\n");
+ try{await navigator.clipboard.writeText(t);toast("Synthèse copiée")}catch(e){toast("Copie refusée par le navigateur")}};
+
+SC.init();go(0);
+}
+</script>
+<a href="../../" id="agc-home" aria-label="Retour à l'accueil" style="position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:2147483647;display:flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;background:rgba(27,33,39,.88);color:#fff;font:600 14px/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.3)">&#8592; Accueil</a></body>
+</html>

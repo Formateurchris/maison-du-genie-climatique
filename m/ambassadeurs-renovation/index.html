@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ambassadeurs de la rénovation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE : professionnel et didactique, pour apprentis CAP MIT / MIS
+   IDEA : l'étiquette DPE et la maison qu'on fait passer de G à A
+   PICTURE : maison en coupe avec ses pertes, simulateur de travaux avec étiquette vivante
+   COLOUR and TYPE : bandeau beige / marron clair, encre brune, échelle DPE vert→rouge ; Archivo + Source Sans 3
+   LAYOUT : bandeau titre + onglets, un panneau par onglet, bouton Suivant verrouillé */
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f3,#1a1613);--ink:light-dark(#2b211a,#f1e8de);--soft:light-dark(#6b5a4c,#c4b3a3);
+--band:light-dark(#e6d6bf,#3a2e24);--card:light-dark(#fff,#241e19);--line:light-dark(#e2d6c6,#3d332b);--brown:light-dark(#8a5a2b,#e0a86a);
+--ok:light-dark(#1d7a3e,#5fd08a);--ko:light-dark(#b3261e,#ff8a80);--okbg:light-dark(#e6f4ea,#173222);--kobg:light-dark(#fdecea,#3a1c1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(26px,4vw,40px);font-weight:800}h2{font-size:clamp(22px,3vw,30px)}h3{font-size:19px;margin-top:1.2em}
+.wm{position:fixed;inset:-50%;pointer-events:none;z-index:50;display:flex;flex-wrap:wrap;gap:90px 120px;transform:rotate(-30deg);opacity:.07;font:700 22px Archivo,sans-serif;color:var(--ink);align-content:center;justify-content:center}
+header{background:var(--band);padding:22px max(5vw,16px) 0}
+header p{margin:.2em 0 14px;color:var(--soft)}
+nav{display:flex;flex-wrap:wrap;gap:4px}
+nav button{font:600 15px "Source Sans 3",sans-serif;border:0;background:transparent;color:var(--ink);padding:10px 14px;min-height:44px;border-radius:10px 10px 0 0;cursor:pointer}
+nav button[aria-selected=true]{background:var(--bg)}
+nav button:disabled{opacity:.45;cursor:not-allowed}
+nav button .n{display:inline-block;width:22px;height:22px;border-radius:50%;background:var(--brown);color:var(--bg);font-size:13px;line-height:22px;text-align:center;margin-right:6px}
+nav button.done .n{background:var(--ok)}
+main{max-width:1100px;margin:0 auto;padding:clamp(20px,3vw,40px) max(4vw,16px)}
+section[hidden]{display:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.big{font:800 clamp(28px,4vw,40px) Archivo,sans-serif;color:var(--brown);display:block;line-height:1}
+.note{font-size:14px;color:var(--soft)}
+.q{border-top:1px solid var(--line);padding:14px 0}
+.q:first-of-type{border-top:0}
+.q p{font-weight:600;margin:0 0 8px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:8px;cursor:pointer;min-height:44px}
+.opt:hover{background:var(--band)}
+.opt input{width:20px;height:20px;margin-top:2px;accent-color:var(--brown);flex:none}
+.fb{margin-top:6px;padding:8px 12px;border-radius:8px;font-size:15px}
+.fb.ok{background:var(--okbg);color:var(--ok)}.fb.ko{background:var(--kobg);color:var(--ko)}
+.btn{font:700 16px "Source Sans 3",sans-serif;border:0;border-radius:10px;padding:11px 20px;min-height:44px;cursor:pointer;background:var(--brown);color:var(--bg)}
+.btn.sec{background:var(--band);color:var(--ink)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--brown);outline-offset:2px}
+.next{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin-top:20px;flex-wrap:wrap}
+.foot{margin-top:30px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--soft);text-align:center}
+.dpe{display:grid;gap:4px}
+.dpe div{display:flex;align-items:center;gap:8px;font-weight:700;color:#fff;border-radius:0 20px 20px 0;padding:4px 12px;font-size:14px}
+.dpe div b{font:800 18px Archivo,sans-serif;width:20px}
+.dpe div.on{outline:3px solid var(--ink);outline-offset:2px}
+.zone{cursor:pointer;transition:opacity .2s}.zone:hover{opacity:.8}
+.zone.sel{stroke:var(--ink);stroke-width:3}
+.fig{position:relative}.fig svg{width:100%;height:auto;display:block}
+.steps{display:grid;gap:8px}
+.steps button{text-align:left;font:600 15px "Source Sans 3",sans-serif;padding:10px 14px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.steps button.placed{background:var(--okbg);border-color:var(--ok)}
+.order{counter-reset:o;list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.order li{counter-increment:o;padding:8px 12px;border-radius:8px;background:var(--band)}
+.order li::before{content:counter(o) ". ";font-weight:800}
+.geste{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--line)}
+.geste .b{display:flex;gap:6px}
+.geste .b button{min-width:96px}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:8px 6px;border-bottom:1px solid var(--line);cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--brown);flex:none;margin-top:2px}
+.chk small{display:block;color:var(--soft)}
+.res{position:sticky;top:12px}
+.alert{padding:10px 12px;border-radius:8px;margin:8px 0;font-size:15px;background:var(--kobg);color:var(--ko)}
+.alert.okk{background:var(--okbg);color:var(--ok)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+th{background:var(--band)}
+textarea,select{width:100%;font:16px "Source Sans 3",sans-serif;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.stars button{background:none;border:0;font-size:26px;cursor:pointer;color:var(--line);min-width:36px;min-height:44px}
+.stars button.on{color:var(--brown)}
+.meter{height:12px;border-radius:6px;background:var(--line);overflow:hidden}.meter i{display:block;height:100%;background:var(--brown)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wm" aria-hidden="true" id="wm"></div>
+<header>
+  <h1>Devenir ambassadeur de la rénovation énergétique</h1>
+  <p>CAP Monteur en installations thermiques (MIT) · CAP Monteur en installations sanitaires (MIS) — Acculturer, outiller, former · durée indicative 2 h 30</p>
+  <nav id="tabs" role="tablist"></nav>
+</header>
+<main>
+
+<!-- 0 ACCUEIL -->
+<section id="p0">
+  <h2>Accueil et prérequis</h2>
+  <div class="two">
+    <div>
+      <p>Les logements mal isolés consomment beaucoup d'énergie et coûtent cher à chauffer. Pour les rénover, il faut des professionnels qui comprennent <b>le logement dans son ensemble</b>, pas seulement leur propre lot. Ce module fait de vous un <b>ambassadeur de la rénovation</b> sur vos chantiers de chauffage et de sanitaire.</p>
+      <h3>À la fin du module, vous serez capable de :</h3>
+      <ul>
+        <li><b>C1 — Acculturer :</b> expliquer pourquoi la France doit rénover ses logements et ce qu'est le programme des Ambassadeurs de la rénovation ;</li>
+        <li><b>C2 — Comprendre :</b> lire une étiquette DPE et repérer où un logement perd sa chaleur ;</li>
+        <li><b>C3 — Agir :</b> appliquer les bons gestes du plombier-chauffagiste pour ne pas abîmer la performance du logement et conseiller le client.</li>
+      </ul>
+      <p class="note">Déroulé : chaque onglet se termine par un QCM formatif. Le bouton « Suivant » s'active quand toutes les réponses sont justes. Un simulateur, une évaluation sommative (10 questions, seuil 8/10) et un onglet Qualiopi terminent le module.</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Test de positionnement</h3>
+      <div id="q0"></div>
+    </div>
+  </div>
+  <div class="next"><button class="btn" data-next="1" disabled>Suivant ▶</button></div>
+</section>
+
+<!-- 1 ACCULTURER -->
+<section id="p1" hidden>
+  <h2>Acculturer : pourquoi rénover ?</h2>
+  <div class="grid">
+    <div class="card"><span class="big">28 M</span>logements à rénover de façon performante d'ici 2050 : c'est l'objectif de la Stratégie nationale bas carbone.</div>
+    <div class="card"><span class="big">750 000 à 1 M</span>rénovations performantes par an seraient nécessaires pour y arriver. On en est encore loin.</div>
+    <div class="card"><span class="big">60 000</span>entreprises seulement sur environ 650 000 dans le BTP ont le label RGE.</div>
+  </div>
+  <div class="two">
+    <div>
+      <h3>Les passoires thermiques</h3>
+      <p>Un logement classé <b>F ou G</b> au DPE est appelé « passoire thermique ». La loi Climat et Résilience interdit progressivement de les louer :</p>
+      <table class="stack"><thead><tr><th>Date</th><th>Logements interdits à la location</th></tr></thead><tbody>
+        <tr><td>1er janvier 2025</td><td>Classe G</td></tr>
+        <tr><td>1er janvier 2028</td><td>Classe F</td></tr>
+        <tr><td>1er janvier 2034</td><td>Classe E</td></tr>
+      </tbody></table>
+      <p class="note">Calendrier pour la métropole (adapté en Outre-mer). Un projet de loi examiné en 2026 pourrait l'assouplir : votre formateur vous dira où en est la règle.</p>
+      <h3>Le programme des Ambassadeurs de la rénovation</h3>
+      <p>Porté par <b>Action 21</b> et expérimenté auprès d’environ 600 apprentis, il complète le programme <b>FEEBAT</b> qui forme les formateurs. Il comprend :</p>
+      <ul>
+        <li>un <b>socle commun de compétences</b> sur la performance énergétique, pour tous les métiers du bâtiment ;</li>
+        <li>la <b>Fresque de la rénovation</b> : un atelier collaboratif de 3 h pour comprendre les enjeux, les étapes et les bénéfices d'une rénovation ;</li>
+        <li>une <b>application pédagogique</b> libre pour comprendre le DPE et l'audit énergétique ;</li>
+        <li>à terme, une mention <b>« Ambassadeur Rénov' »</b> et des passerelles vers le label RGE.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Ce que ça change pour vous</h3>
+      <p>La rénovation énergétique n'est pas un métier à part : ce sont des compétences à ajouter à <b>votre</b> métier. Le plombier-chauffagiste doit :</p>
+      <ul>
+        <li>améliorer la performance du logement ;</li>
+        <li>penser aux travaux qui viendront après ;</li>
+        <li>ne pas détériorer les travaux déjà faits (isolation, étanchéité à l'air).</li>
+      </ul>
+      <p><b>Le label RGE</b> (Reconnu garant de l'environnement) permet aux clients de l'entreprise d'obtenir les aides de l'État. Aujourd'hui, une entreprise désigne un <b>référent technique</b> formé. Le programme vise à ce que l'apprenti puisse, demain, devenir ce référent.</p>
+    </div>
+  </div>
+  <div class="card"><h3 style="margin-top:0">QCM formatif</h3><div id="q1"></div></div>
+  <div class="next"><button class="btn" data-next="2" disabled>Suivant ▶</button></div>
+</section>
+
+<!-- 2 COMPRENDRE -->
+<section id="p2" hidden>
+  <h2>Comprendre le logement : DPE et pertes de chaleur</h2>
+  <div class="two">
+    <div>
+      <h3 style="margin-top:0">Où part la chaleur d'une maison non isolée ?</h3>
+      <p class="note">Cliquez sur chaque partie de la maison.</p>
+      <div class="fig">
+      <svg viewBox="0 0 420 300" role="img" aria-label="Maison en coupe et ses pertes de chaleur">
+        <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe3f2"/><stop offset="1" stop-color="#f3efe6"/></linearGradient></defs>
+        <rect width="420" height="300" fill="url(#sky)" rx="12"/>
+        <rect x="0" y="262" width="420" height="38" fill="#9b7b5a"/>
+        <polygon class="zone" data-z="toit" points="60,120 210,30 360,120" fill="#c0392b"/>
+        <rect class="zone" data-z="murs" x="80" y="120" width="260" height="130" fill="#e8b76d"/>
+        <rect class="zone" data-z="fen" x="110" y="150" width="60" height="50" fill="#7fb3d5"/>
+        <rect class="zone" data-z="fen" x="250" y="150" width="60" height="50" fill="#7fb3d5"/>
+        <rect class="zone" data-z="air" x="190" y="190" width="40" height="60" fill="#8e5b34"/>
+        <rect class="zone" data-z="sol" x="80" y="250" width="260" height="12" fill="#5d4632"/>
+        <circle class="zone" data-z="pont" cx="80" cy="120" r="10" fill="#6c3483"/>
+        <circle class="zone" data-z="pont" cx="340" cy="120" r="10" fill="#6c3483"/>
+        <g font-family="Source Sans 3,sans-serif" font-size="13" font-weight="700" fill="#2b211a">
+          <text x="210" y="95" text-anchor="middle" fill="#fff">Toiture</text>
+          <text x="210" y="140" text-anchor="middle">Murs</text>
+          <text x="140" y="218" text-anchor="middle">Fenêtres</text>
+          <text x="262" y="240" text-anchor="middle">Air / fuites</text>
+          <text x="370" y="282" text-anchor="end" fill="#fff">Plancher bas</text>
+          <text x="352" y="108">Ponts</text>
+        </g>
+      </svg>
+      </div>
+      <div class="card" id="zinfo" aria-live="polite"><b>Toiture : 25 à 30 %</b><br>La chaleur monte : c'est la première chose à isoler (combles).</div>
+      <p class="note">Ordres de grandeur couramment donnés pour une maison individuelle non isolée ; ils varient selon chaque logement.</p>
+    </div>
+    <div>
+      <h3 style="margin-top:0">L'étiquette DPE</h3>
+      <p>Le DPE classe le logement de A à G selon sa consommation en <b>énergie primaire</b> (kWh/m²/an), pour 5 usages : chauffage, eau chaude sanitaire, refroidissement, éclairage et auxiliaires (pompes, ventilateurs). Il tient compte aussi des émissions de CO<sub>2</sub> (double seuil).</p>
+      <div class="dpe" id="dpe"></div>
+      <h3>Énergie finale et énergie primaire</h3>
+      <p><b>Énergie finale</b> : ce que le compteur du client mesure. <b>Énergie primaire</b> : ce qu'il a fallu produire en amont. Pour le gaz, le fioul ou le bois, 1 kWh final = 1 kWh primaire. Pour l'électricité, on multiplie par <b>1,9</b> depuis le 1er janvier 2026 (2,3 avant) ; ce coefficient passera à <b>1,7</b> au 1er janvier 2027.</p>
+    </div>
+  </div>
+  <div class="card"><h3 style="margin-top:0">QCM formatif</h3><div id="q2"></div></div>
+  <div class="next"><button class="btn" data-next="3" disabled>Suivant ▶</button></div>
+</section>
+
+<!-- 3 OUTILLER -->
+<section id="p3" hidden>
+  <h2>Outiller : les bons gestes du monteur MIT / MIS</h2>
+  <div class="two">
+    <div class="card">
+      <h3 style="margin-top:0">Activité 1 — Remettre les travaux dans l'ordre</h3>
+      <p class="note">Cliquez sur les étapes dans le bon ordre. Une erreur remet la liste à zéro.</p>
+      <div class="steps" id="steps"></div>
+      <ol class="order" id="order" style="margin-top:12px"></ol>
+      <div id="ordfb" aria-live="polite"></div>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Pourquoi cet ordre ?</h3>
+      <p><b>On isole d'abord, on dimensionne ensuite.</b> Une chaudière ou une pompe à chaleur choisie pour une maison non isolée sera trop puissante après l'isolation : elle fera des cycles courts, s'usera vite et consommera plus.</p>
+      <p><b>Isoler sans ventiler, c'est créer de l'humidité.</b> Une maison étanche à l'air doit avoir une ventilation (VMC) qui fonctionne, sinon condensation et moisissures apparaissent.</p>
+      <p><b>Régler, c'est gagner sans travaux lourds :</b> équilibrer les radiateurs, régler la loi d'eau, poser des robinets thermostatiques et calorifuger les tuyaux dans les locaux non chauffés.</p>
+    </div>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">Activité 2 — Bon geste ou mauvais geste ?</h3>
+    <div id="gestes"></div>
+  </div>
+  <div class="card"><h3 style="margin-top:0">QCM formatif</h3><div id="q3"></div></div>
+  <div class="next"><span class="note" id="n3">Terminez les deux activités et le QCM.</span><button class="btn" data-next="4" disabled>Suivant ▶</button></div>
+</section>
+
+<!-- 4 SIMULATEUR -->
+<section id="p4" hidden>
+  <h2>Simulateur : sortir une maison de la classe G</h2>
+  <p>Maison de 100 m² construite en 1975, jamais isolée, chauffée par une vieille chaudière fioul qui produit aussi l'eau chaude. <b>Mission :</b> choisir un bouquet de travaux cohérent qui amène la maison au moins en <b>classe C</b>.</p>
+  <div class="two">
+    <div class="card">
+      <h3 style="margin-top:0">Enveloppe et ventilation</h3>
+      <div id="env"></div>
+      <h3>Chauffage</h3>
+      <select id="gen" aria-label="Générateur de chauffage">
+        <option value="fioul">Garder la chaudière fioul ancienne</option>
+        <option value="gaz">Chaudière gaz à condensation</option>
+        <option value="pac">Pompe à chaleur air / eau</option>
+      </select>
+      <h3>Eau chaude sanitaire</h3>
+      <select id="ecs" aria-label="Production d'eau chaude">
+        <option value="gen">Produite par le générateur de chauffage</option>
+        <option value="joule">Ballon électrique classique</option>
+        <option value="cet">Chauffe-eau thermodynamique</option>
+      </select>
+      <p class="note">Simulateur pédagogique simplifié : il ne remplace pas un DPE ou un audit réalisé par un diagnostiqueur. Il ne calcule que l'énergie primaire, pas le seuil CO<sub>2</sub>.</p>
+    </div>
+    <div class="res">
+      <div class="card">
+        <span class="note">Consommation estimée</span>
+        <span class="big" id="cons">—</span>
+        <span class="note">kWh d'énergie primaire / m² / an</span>
+        <div class="dpe" id="dpe2" style="margin-top:12px"></div>
+        <div id="warn" aria-live="polite"></div>
+        <div class="next" style="justify-content:flex-start"><button class="btn" id="valSim">Valider mon bouquet</button><button class="btn sec" id="rstSim">Recommencer</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="next"><button class="btn" data-next="5" disabled>Suivant ▶</button></div>
+</section>
+
+<!-- 5 EVALUATION -->
+<section id="p5" hidden>
+  <h2>Évaluation sommative</h2>
+  <p>10 questions. Seuil de réussite : <b>8/10</b>. Répondez à toutes les questions, puis validez.</p>
+  <div class="card"><div id="qs"></div>
+    <div class="next" style="justify-content:flex-start"><button class="btn" id="valEval">Valider l'évaluation</button><button class="btn sec" id="rstEval" hidden>Repasser l'évaluation</button></div>
+  </div>
+  <div id="bilan" aria-live="polite"></div>
+  <div class="next"><button class="btn" data-next="6" disabled>Suivant ▶</button></div>
+</section>
+
+<!-- 6 QUALIOPI -->
+<section id="p6" hidden>
+  <h2>Qualiopi et référentiel</h2>
+  <h3>Indicateurs du Référentiel national qualité mobilisés</h3>
+  <table class="stack"><thead><tr><th>Indicateur</th><th>Intitulé</th><th>Dans ce module</th></tr></thead><tbody id="qual"></tbody></table>
+  <h3>Lien avec le référentiel CAP MIT / MIS</h3>
+  <table class="stack"><thead><tr><th>Activité du référentiel</th><th>Contribution du module</th></tr></thead><tbody>
+    <tr><td>Prendre connaissance du dossier, s'informer sur le chantier</td><td>Lire une étiquette DPE, repérer les points faibles du logement (C2)</td></tr>
+    <tr><td>Préparer et organiser l'intervention</td><td>Placer son intervention dans l'ordre logique d'une rénovation (C3)</td></tr>
+    <tr><td>Réaliser l'installation</td><td>Traversées de parois rebouchées, calorifugeage, respect de la ventilation (C3)</td></tr>
+    <tr><td>Mettre en service, régler, contrôler</td><td>Équilibrage, loi d'eau, robinets thermostatiques (C3)</td></tr>
+    <tr><td>Communiquer avec le client et l'équipe</td><td>Expliquer les enjeux de la rénovation et du label RGE (C1)</td></tr>
+  </tbody></table>
+  <p class="note">Les intitulés sont à aligner sur les pôles et compétences de votre référentiel CAP MIT / MIS en vigueur.</p>
+
+  <div class="card">
+    <h3 style="margin-top:0">Questionnaire de satisfaction (apprenant)</h3>
+    <div id="sat"></div>
+    <label for="satc"><b>Vos commentaires libres</b></label>
+    <textarea id="satc" rows="3" placeholder="Ce qui m'a plu, ce qui manque, ce que je vais utiliser sur le chantier…"></textarea>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">Fiche formateur</h3>
+    <label for="ff1"><b>Observations sur le groupe</b></label>
+    <textarea id="ff1" rows="3"></textarea>
+    <label for="ff2"><b>Alerte terrain : ce qui nous alerte sur les chantiers (mauvaises pratiques vues en entreprise)</b></label>
+    <textarea id="ff2" rows="3"></textarea>
+    <label for="ff3"><b>Action d'amélioration prévue</b></label>
+    <textarea id="ff3" rows="2"></textarea>
+    <div class="next" style="justify-content:flex-start"><button class="btn" id="copy">Copier la synthèse</button><span class="note" id="copyfb" aria-live="polite"></span></div>
+  </div>
+</section>
+
+</main>
+<script>
+{
+const AUTH='Auteur : Vandermeersch Christophe';
+document.getElementById('wm').innerHTML=Array(80).fill(`<span>${AUTH}</span>`).join('');
+const FOOT=`<div class="foot">© 2026 ${AUTH} — Reproduction interdite (article L122-4 du Code de la propriété intellectuelle)</div>`;
+document.querySelectorAll('main section').forEach(s=>s.insertAdjacentHTML('beforeend',FOOT));
+
+const TABS=['Accueil','Acculturer','Comprendre','Outiller','Simulateur','Évaluation','Qualiopi'];
+const unlocked=[true,false,false,false,false,false,false];
+const done=new Set();
+const nav=document.getElementById('tabs');
+function drawTabs(cur){nav.innerHTML=TABS.map((t,i)=>`<button role="tab" aria-selected="${i===cur}" ${unlocked[i]?'':'disabled'} class="${done.has(i)?'done':''}" data-t="${i}"><span class="n">${i}</span>${t}</button>`).join('')}
+let current=0;
+function show(i){if(!unlocked[i])return;current=i;document.querySelectorAll('main section').forEach((s,k)=>s.hidden=k!==i);drawTabs(i);window.scrollTo({top:0,behavior:'smooth'})}
+nav.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.t)});
+function validate(i){done.add(i);unlocked[i+1]=true;const b=document.querySelector(`[data-next="${i+1}"]`);if(b)b.disabled=false;drawTabs(current)}
+document.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',()=>show(+b.dataset.next)));
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* QCM formatif : correction immédiate */
+function quiz(id,qs,onOk){
+  const el=document.getElementById(id);const good=new Set();
+  el.innerHTML=qs.map((q,i)=>`<div class="q"><p>${i+1}. ${q.q}</p>${q.o.map((o,k)=>`<label class="opt"><input type="radio" name="${id}_${i}" value="${k}"><span>${o}</span></label>`).join('')}<div class="fbx"></div></div>`).join('');
+  el.addEventListener('change',e=>{
+    const [,i]=e.target.name.split('_');const q=qs[+i];const ok=+e.target.value===q.a;
+    const fb=e.target.closest('.q').querySelector('.fbx');
+    fb.innerHTML=`<div class="fb ${ok?'ok':'ko'}">${ok?'✔ Juste. ':'✘ Pas tout à fait. '}${ok?q.e:(q.h||'Relisez l’onglet et réessayez.')}</div>`;
+    ok?good.add(+i):good.delete(+i);
+    if(good.size===qs.length)onOk();
+  });
+}
+
+quiz('q0',[
+ {q:'Le kWh (kilowattheure) est une unité…',o:['de puissance','d’énergie','de température'],a:1,e:'Le kW mesure une puissance, le kWh une énergie consommée.'},
+ {q:'Calorifuger une tuyauterie, c’est…',o:['la peindre contre la rouille','l’isoler pour limiter les pertes de chaleur','la purger'],a:1,e:'On pose un isolant (manchon) autour du tube.'},
+ {q:'Que veut dire VMC ?',o:['Ventilation mécanique contrôlée','Vanne mélangeuse centrale','Valeur moyenne de chauffage'],a:0,e:'La VMC renouvelle l’air du logement.'}
+],()=>validate(0));
+
+quiz('q1',[
+ {q:'Combien de logements la France vise-t-elle à rénover de façon performante d’ici 2050 ?',o:['2,8 millions','28 millions','280 000'],a:1,e:'C’est l’objectif de la Stratégie nationale bas carbone.'},
+ {q:'Une « passoire thermique » est un logement classé…',o:['A ou B','D ou E','F ou G'],a:2,e:'F et G sont les classes les plus énergivores.'},
+ {q:'La Fresque de la rénovation, c’est…',o:['un atelier collaboratif de 3 h sur les enjeux, les étapes et les bénéfices de la rénovation','une peinture murale sur le centre de formation','un logiciel de calcul de DPE'],a:0,e:'Elle est animée par un formateur formé (« fresqueur »).'},
+ {q:'Pourquoi le label RGE est-il important pour le client ?',o:['Il rend les travaux obligatoires','Il permet au client d’obtenir les aides de l’État','Il remplace le DPE'],a:1,e:'Sans entreprise RGE, pas d’aides publiques pour le client.'}
+],()=>validate(1));
+
+/* DPE */
+const CL=[['A',70,'#009c6d'],['B',110,'#52b153'],['C',180,'#a5cc74'],['D',250,'#f4e70f'],['E',330,'#f0b50f'],['F',420,'#eb8235'],['G',1e9,'#d7221f']];
+function dpeHTML(v){let lo=0;return CL.map(([c,m,col],i)=>{const lab=i===6?'plus de 420':`${lo?lo+1:0} à ${m}`;lo=m;const on=v!=null&&v<=m&&(i===0||v>CL[i-1][1]);return `<div style="background:${col};width:${40+i*9}%;${i>2&&i<5?'color:#2b211a':''}" class="${on?'on':''}"><b>${c}</b>${lab}</div>`}).join('')}
+const cls=v=>CL.find(c=>v<=c[1])[0];
+document.getElementById('dpe').innerHTML=dpeHTML(null);
+
+const Z={toit:['Toiture : 25 à 30 %','La chaleur monte : c’est la première chose à isoler (combles).'],murs:['Murs : 20 à 25 %','Isolation par l’intérieur ou par l’extérieur.'],fen:['Fenêtres : 10 à 15 %','Double vitrage récent, menuiseries bien posées.'],air:['Air renouvelé et fuites : 20 à 25 %','Portes, coffres de volets, traversées de tuyaux mal rebouchées… et ventilation mal maîtrisée.'],sol:['Plancher bas : 7 à 10 %','Isolation sous dalle ou plafond de cave / vide sanitaire.'],pont:['Ponts thermiques : 5 à 10 %','Jonctions mur / plancher / toiture où l’isolant est interrompu.']};
+document.querySelector('#p2 svg').addEventListener('click',e=>{const z=e.target.closest('.zone');if(!z)return;document.querySelectorAll('.zone').forEach(x=>x.classList.toggle('sel',x.dataset.z===z.dataset.z));const [t,d]=Z[z.dataset.z];document.getElementById('zinfo').innerHTML=`<b>${t}</b><br>${d}`});
+
+quiz('q2',[
+ {q:'Un logement consomme 200 kWh d’énergie primaire / m² / an. Quelle est sa classe (énergie) ?',o:['C','D','E'],a:1,e:'D va de 181 à 250 kWh/m²/an.'},
+ {q:'Dans une maison non isolée, la plus grosse perte de chaleur se fait en général par…',o:['le plancher bas','les fenêtres','la toiture'],a:2,e:'25 à 30 % par la toiture.'},
+ {q:'Depuis le 1er janvier 2026, 1 kWh d’électricité consommé compte dans le DPE pour…',o:['1 kWh d’énergie primaire','1,9 kWh d’énergie primaire','2,58 kWh d’énergie primaire'],a:1,e:'Le coefficient est passé de 2,3 à 1,9 (et passera à 1,7 en 2027).'},
+ {q:'Lequel de ces usages n’est PAS compté dans le DPE ?',o:['L’eau chaude sanitaire','Les auxiliaires (circulateur, ventilateur)','L’électroménager (lave-linge, télévision)'],a:2,e:'Le DPE compte chauffage, ECS, refroidissement, éclairage et auxiliaires.'}
+],()=>validate(2));
+
+/* Outiller */
+let ordOk=false,gesOk=false,qOk3=false;
+function check3(){if(ordOk&&gesOk&&qOk3){validate(3);document.getElementById('n3').textContent='Onglet validé.'}}
+const ORD=['Faire un diagnostic / audit énergétique du logement','Isoler la toiture, les murs, les fenêtres et le plancher','Installer ou remettre en état la ventilation (VMC)','Dimensionner et poser le nouveau générateur de chauffage','Équilibrer, régler et expliquer l’installation au client'];
+const shuffled=[3,1,4,0,2];let pos=0;
+function drawOrd(){document.getElementById('steps').innerHTML=shuffled.map(i=>`<button data-i="${i}" ${i<pos?'disabled class="placed"':''}>${ORD[i]}</button>`).join('');document.getElementById('order').innerHTML=ORD.slice(0,pos).map(t=>`<li>${t}</li>`).join('')}
+document.getElementById('steps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const fb=document.getElementById('ordfb');
+ if(+b.dataset.i===pos){pos++;fb.innerHTML='';if(pos===ORD.length){fb.innerHTML='<div class="fb ok">✔ Bravo : diagnostic, enveloppe, ventilation, générateur, réglages.</div>';ordOk=true;check3()}}
+ else{pos=0;fb.innerHTML='<div class="fb ko">✘ Ce n’est pas la bonne étape. On recommence : par quoi commence toute rénovation ?</div>'}drawOrd()});
+drawOrd();
+
+const G=[
+ ['Je perce le pare-vapeur pour passer un tube et je ne rebouche rien.',0,'Chaque trou non rebouché est une fuite d’air et un risque de condensation : manchon, mastic ou adhésif adapté.'],
+ ['Je calorifuge les tuyaux de chauffage qui passent dans le garage.',1,'Un local non chauffé fait perdre de la chaleur aux tuyaux nus.'],
+ ['J’équilibre les radiateurs avec les tés de réglage à la mise en service.',1,'Chaque radiateur reçoit le bon débit : confort et économies.'],
+ ['Je bouche une entrée d’air de fenêtre parce que le client a froid.',0,'Sans entrée d’air, la VMC ne renouvelle plus l’air : humidité et moisissures.'],
+ ['Je pose des mousseurs et un mitigeur thermostatique sur le lavabo et la douche.',1,'Moins d’eau chaude puisée, donc moins d’énergie pour la produire (geste MIS).'],
+ ['Je remplace la chaudière par une PAC de même puissance avant que la maison soit isolée, sans en parler.',0,'Après isolation, la PAC sera surdimensionnée. Il faut conseiller le client sur l’ordre des travaux.']
+];
+const gAns={};
+document.getElementById('gestes').innerHTML=G.map((g,i)=>`<div class="geste"><span style="flex:1 1 280px">${g[0]}</span><span class="b"><button class="btn sec" data-g="${i}" data-v="1">✔ Bon</button><button class="btn sec" data-g="${i}" data-v="0">✘ Mauvais</button></span><div class="gfb" style="flex-basis:100%"></div></div>`).join('');
+document.getElementById('gestes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.g,ok=+b.dataset.v===G[i][1];gAns[i]=ok;
+ b.closest('.geste').querySelector('.gfb').innerHTML=`<div class="fb ${ok?'ok':'ko'}">${ok?'✔ ':'✘ Réfléchissez encore : '}${ok?G[i][2]:'que se passe-t-il pour le logement après ce geste ?'}</div>`;
+ gesOk=G.every((_,k)=>gAns[k]===true);check3()});
+
+quiz('q3',[
+ {q:'Pourquoi isoler AVANT de changer le générateur de chauffage ?',o:['Parce que c’est moins cher','Pour dimensionner le générateur sur les besoins réels, plus faibles après isolation','Parce que la loi l’impose dans tous les cas'],a:1,e:'Un générateur surdimensionné fait des cycles courts et consomme plus.'},
+ {q:'Après avoir isolé et changé les fenêtres, il est indispensable de…',o:['boucher les bouches de VMC','assurer une ventilation efficace','augmenter la température de départ'],a:1,e:'Une maison plus étanche doit être bien ventilée.'},
+ {q:'Le client vous demande à quoi sert l’équilibrage. Vous répondez :',o:['À faire tourner le circulateur plus vite','À donner à chaque radiateur le débit dont il a besoin','À vidanger l’installation'],a:1,e:'Confort homogène et consommation maîtrisée.'}
+],()=>{qOk3=true;check3()});
+
+/* Simulateur */
+const ENV=[
+ ['combles','Isoler les combles',0.75,'Toiture'],
+ ['murs','Isoler les murs',0.78,'Murs'],
+ ['fen','Remplacer les fenêtres',0.90,'Fenêtres'],
+ ['sol','Isoler le plancher bas',0.92,'Plancher bas'],
+ ['vmc','Poser une VMC hygroréglable',0.92,'Ventilation'],
+ ['reg','Calorifuger, équilibrer, régler (loi d’eau, robinets thermostatiques)',0.90,'Réglages']
+];
+document.getElementById('env').innerHTML=ENV.map(([k,t,f,s])=>`<label class="chk"><input type="checkbox" id="w_${k}"><span>${t}<small>${s}</small></span></label>`).join('');
+const gen=document.getElementById('gen'),ecs=document.getElementById('ecs');
+const isOn=k=>document.getElementById('w_'+k).checked;
+function sim(){
+  let besoin=290;ENV.forEach(([k,,f])=>{if(isOn(k))besoin*=f});
+  const g=gen.value;
+  const ch=g==='fioul'?besoin/0.75:g==='gaz'?besoin/0.95:besoin/3*1.9;
+  const e=ecs.value,ne=30;
+  const ec=e==='joule'?ne/0.9*1.9:e==='cet'?ne/2.5*1.9:(g==='fioul'?ne/0.6:g==='gaz'?ne/0.85:ne/2*1.9);
+  const tot=Math.round(ch+ec+5+(isOn('vmc')?3:0));
+  const nEnv=['combles','murs','fen','sol'].filter(isOn).length;
+  const w=[];
+  if(g==='pac'&&nEnv<2)w.push('Pompe à chaleur sur une maison encore peu isolée : elle sera surdimensionnée après l’isolation. Isolez d’abord.');
+  if(nEnv>=2&&!isOn('vmc'))w.push('Enveloppe isolée sans ventilation maîtrisée : risque d’humidité et de moisissures. Prévoyez la VMC.');
+  if(g==='fioul')w.push('La chaudière fioul reste : énergie fossile, le DPE vérifie aussi un seuil d’émissions de CO₂.');
+  return {tot,w,c:cls(tot)};
+}
+function drawSim(){const r=sim();document.getElementById('cons').textContent=r.tot;document.getElementById('dpe2').innerHTML=dpeHTML(r.tot);
+ document.getElementById('warn').innerHTML=r.w.map(t=>`<div class="alert">⚠ ${t}</div>`).join('')}
+document.getElementById('p4').addEventListener('change',drawSim);
+document.getElementById('valSim').addEventListener('click',()=>{const r=sim();const ok='ABC'.includes(r.c)&&!r.w.some(t=>t.startsWith('Pompe')||t.startsWith('Enveloppe'));
+ document.getElementById('warn').insertAdjacentHTML('beforeend',ok?`<div class="alert okk">✔ Bouquet validé : classe ${r.c}. Vous avez respecté l’ordre logique et la ventilation.</div>`:`<div class="alert">✘ Pas encore : il faut au moins la classe C et aucune alerte « pompe à chaleur » ou « ventilation ».</div>`);
+ if(ok)validate(4)});
+document.getElementById('rstSim').addEventListener('click',()=>{document.querySelectorAll('#env input').forEach(i=>i.checked=false);gen.value='fioul';ecs.value='gen';drawSim()});
+drawSim();
+
+/* Évaluation sommative */
+const EV=[
+ ['C1','Quel est l’objectif de la Stratégie nationale bas carbone pour les logements ?',['Rénover 28 millions de logements de façon performante d’ici 2050','Construire 28 millions de logements neufs','Supprimer le DPE d’ici 2050'],0],
+ ['C1','Qui porte le programme des Ambassadeurs de la rénovation ?',['Action 21','Le fabricant de chaudières de l’entreprise','Uniquement les diagnostiqueurs immobiliers'],0],
+ ['C1','Depuis le 1er janvier 2025, un logement classé G…',['peut toujours être loué sans condition','ne peut plus être mis en location','doit être démoli'],1],
+ ['C2','Un logement consomme 160 kWh d’énergie primaire / m² / an. Sa classe énergie est…',['B','C','D'],1],
+ ['C2','Par où une maison non isolée perd-elle le plus de chaleur ?',['La toiture','Le plancher bas','Les ponts thermiques'],0],
+ ['C2','Quel coefficient d’énergie primaire s’applique à l’électricité dans le DPE en 2026 ?',['1','1,9','2,3'],1],
+ ['C3','Dans une rénovation, on change le générateur de chauffage…',['avant d’isoler, pour gagner du temps','après avoir isolé, pour le dimensionner sur les vrais besoins','jamais'],1],
+ ['C3','Après isolation et changement des fenêtres, il faut surtout…',['boucher les entrées d’air','assurer une ventilation efficace (VMC)','monter la température de départ'],1],
+ ['C3','Vous traversez une paroi isolée avec un tube. Que faites-vous ?',['Rien, le trou est petit','Je rebouche pour garder l’étanchéité à l’air (manchon, mastic, adhésif adapté)','Je laisse le trou pour ventiler'],1],
+ ['C3','Pourquoi calorifuger les tuyaux dans un local non chauffé ?',['Pour limiter les pertes de chaleur','Pour faire joli','Pour éviter l’équilibrage'],0]
+];
+const qs=document.getElementById('qs');
+function drawEval(){qs.innerHTML=EV.map(([c,q,o],i)=>`<div class="q"><p>${i+1}. ${q} <span class="note">(${c})</span></p>${o.map((t,k)=>`<label class="opt"><input type="radio" name="ev_${i}" value="${k}"><span>${t}</span></label>`).join('')}<div class="fbx"></div></div>`).join('');document.getElementById('bilan').innerHTML=''}
+drawEval();
+const CN={C1:'C1 — Acculturer : enjeux et programme',C2:'C2 — Comprendre : DPE et pertes de chaleur',C3:'C3 — Agir : gestes professionnels'};
+document.getElementById('valEval').addEventListener('click',()=>{
+  const ans=EV.map((_,i)=>{const r=qs.querySelector(`input[name="ev_${i}"]:checked`);return r?+r.value:null});
+  if(ans.includes(null)){document.getElementById('bilan').innerHTML='<div class="alert">Répondez à toutes les questions avant de valider.</div>';return}
+  let score=0;const per={C1:[0,0],C2:[0,0],C3:[0,0]};
+  EV.forEach(([c,,o,a],i)=>{const ok=ans[i]===a;if(ok)score++;per[c][1]++;if(ok)per[c][0]++;
+    qs.querySelectorAll('.fbx')[i].innerHTML=`<div class="fb ${ok?'ok':'ko'}">${ok?'✔ Juste':'✘ Bonne réponse : '+esc(o[a])}</div>`});
+  qs.querySelectorAll('input').forEach(x=>x.disabled=true);
+  const pass=score>=8;
+  document.getElementById('bilan').innerHTML=`<div class="card"><span class="big">${score}/10</span><p><b>${pass?'Objectif atteint : vous êtes prêt à jouer votre rôle d’ambassadeur de la rénovation.':'Objectif non atteint (seuil 8/10) : revoyez les compétences en dessous de 100 % puis repassez l’évaluation.'}</b></p>
+  ${Object.keys(per).map(c=>{const [g,t]=per[c],p=Math.round(g/t*100);return `<p style="margin:10px 0 4px">${CN[c]} : ${g}/${t} ${p===100?'✔ acquis':p>=50?'— en cours d’acquisition':'— non acquis'}</p><div class="meter"><i style="width:${p}%"></i></div>`}).join('')}</div>`;
+  document.getElementById('valEval').hidden=true;document.getElementById('rstEval').hidden=false;
+  validate(5);
+});
+document.getElementById('rstEval').addEventListener('click',()=>{drawEval();document.getElementById('valEval').hidden=false;document.getElementById('rstEval').hidden=true});
+
+/* Qualiopi */
+const QI=[
+ ['Ind. 1','Information du public','Objectifs, public, durée et déroulé affichés dans l’onglet Accueil'],
+ ['Ind. 5','Objectifs opérationnels et évaluables','3 compétences C1, C2, C3 formulées avec des verbes d’action'],
+ ['Ind. 6','Contenus et modalités','Onglets progressifs, activités, simulateur'],
+ ['Ind. 8','Positionnement à l’entrée','Test de positionnement de l’onglet Accueil'],
+ ['Ind. 11','Évaluation de l’atteinte des objectifs','QCM formatifs, simulateur, évaluation sommative 8/10 avec bilan par compétence'],
+ ['Ind. 19','Ressources pédagogiques','Module numérique accessible sur la plateforme du centre de formation'],
+ ['Ind. 23','Veille légale et réglementaire','Calendrier DPE / location, coefficient électricité 1,9 puis 1,7 (2027)'],
+ ['Ind. 24','Veille sur les compétences et les métiers','Programme Ambassadeurs de la rénovation, FEEBAT, label RGE'],
+ ['Ind. 30','Recueil des appréciations','Questionnaire de satisfaction et commentaires libres'],
+ ['Ind. 32','Amélioration continue','Fiche formateur : alertes terrain et action d’amélioration']
+];
+document.getElementById('qual').innerHTML=QI.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+const SAT=['Le contenu est clair','Les activités et le simulateur m’ont aidé à comprendre','Je vois le lien avec mon métier','Je saurai expliquer les enjeux à un client','Je recommande ce module'];
+const sat={};
+document.getElementById('sat').innerHTML=SAT.map((t,i)=>`<div class="geste"><span style="flex:1 1 240px">${t}</span><span class="stars" data-s="${i}">${[1,2,3,4,5].map(n=>`<button data-n="${n}" aria-label="${n} sur 5">★</button>`).join('')}</span></div>`).join('');
+document.getElementById('sat').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const g=b.parentElement,n=+b.dataset.n;sat[g.dataset.s]=n;g.querySelectorAll('button').forEach((x,k)=>x.classList.toggle('on',k<n))});
+document.getElementById('copy').addEventListener('click',async()=>{
+  const v=id=>document.getElementById(id).value.trim()||'—';
+  const txt=`Module « Devenir ambassadeur de la rénovation énergétique » — CAP MIT / MIS\n\nSatisfaction :\n${SAT.map((t,i)=>`- ${t} : ${sat[i]||'—'}/5`).join('\n')}\nCommentaires : ${v('satc')}\n\nFiche formateur\nObservations : ${v('ff1')}\nAlerte terrain : ${v('ff2')}\nAction d’amélioration : ${v('ff3')}\n\n© 2026 ${AUTH}`;
+  try{await navigator.clipboard.writeText(txt);document.getElementById('copyfb').textContent='Synthèse copiée.'}catch(err){document.getElementById('copyfb').textContent='Copie refusée par le navigateur : sélectionnez le texte à la main.'}
+});
+
+drawTabs(0);
+}
+</script>
+<a href="../../" id="agc-home" aria-label="Retour à l'accueil" style="position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:2147483647;display:flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;background:rgba(27,33,39,.88);color:#fff;font:600 14px/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.3)">&#8592; Accueil</a></body>
+</html>

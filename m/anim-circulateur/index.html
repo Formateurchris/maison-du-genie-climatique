@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Le circulateur en action : schéma de chauffage animé</title>
+<style>
+:root{--ink:#12252f;--bg:#eef3f6;--card:#fff;--soft:#dfe8ed;--line:#c9d6dd;--eau:#1f6f8b;--cu:#a8581e;--mute:#4b6573;--ok:#1c7a4d;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--ink:#e6eef2;--bg:#0f1b21;--card:#16262e;--soft:#22363f;--line:#2f4652;--eau:#7cc3dc;--cu:#e3a56f;--mute:#9db3bf;--ok:#5fd29a;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 "Segoe UI","Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);
+ padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+body::before{content:"Vandermeersch Christophe";position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-size:min(9vw,4.5rem);font-weight:700;opacity:.045;transform:rotate(-24deg);pointer-events:none;z-index:0;white-space:nowrap}
+main,footer{position:relative;z-index:1;max-width:56rem;margin:0 auto;padding:0 16px}
+main{padding-top:18px}
+h1{font-size:1.3rem;margin:0 0 4px;color:var(--eau)}
+.sub{margin:0 0 14px;color:var(--mute);font-size:.95rem}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card)}
+.seg button{border:0;border-right:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;padding:9px 16px;cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--eau);color:#fff;font-weight:600}
+.seg button:hover:not([aria-pressed=true]){background:var(--soft)}
+.pause{border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;padding:9px 14px;cursor:pointer}
+button:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px}
+svg{display:block;width:100%;height:auto}
+svg text{fill:var(--ink);font-family:inherit}
+.msg{margin:12px 0;padding:10px 14px;border-left:4px solid var(--cu);background:var(--card);border-radius:0 8px 8px 0;min-height:3.2em}
+.bars{display:grid;gap:8px;margin:0}
+.row{display:grid;grid-template-columns:minmax(9rem,14rem) 1fr 3.2rem;gap:10px;align-items:center;font-size:.92rem}
+.track{height:14px;background:var(--soft);border-radius:7px;overflow:hidden}
+.fill{height:100%;background:var(--eau);border-radius:7px;transition:width .35s}
+.row:nth-child(2) .fill{background:var(--cu)}.row:nth-child(3) .fill{background:#8a5fb0}
+.row b{text-align:right}
+.note{font-size:.84rem;color:var(--mute);margin:10px 0 0}
+footer{padding-top:6px;padding-bottom:24px;font-size:.82rem;color:var(--mute);text-align:center}
+@media (max-width:520px){.row{grid-template-columns:1fr 3.2rem}.row .track{grid-column:1/-1;order:3}}
+</style></head><body>
+<main>
+<h1>Le circulateur en action</h1>
+<p class="sub">Changez la vitesse du circulateur : regardez le rotor tourner et l’eau circuler dans le réseau.</p>
+
+<div class="ctrl">
+ <div class="seg" role="group" aria-label="Vitesse du circulateur">
+  <button type="button" data-l="0" aria-pressed="false">Arrêt</button>
+  <button type="button" data-l="1" aria-pressed="false">Vitesse 1</button>
+  <button type="button" data-l="2" aria-pressed="true">Vitesse 2</button>
+  <button type="button" data-l="3" aria-pressed="false">Vitesse 3</button>
+ </div>
+ <button type="button" class="pause" id="pause" aria-pressed="false">Mettre en pause</button>
+</div>
+
+<div class="card">
+<svg viewBox="0 0 760 480" role="img" aria-labelledby="st sd">
+ <title id="st">Schéma d’une installation de chauffage central avec circulateur</title>
+ <desc id="sd">Une chaudière, un circulateur entre deux vannes d’isolement, trois radiateurs en parallèle avec robinet thermostatique et té de réglage, un filtre, un vase d’expansion, une soupape de sécurité et un purgeur. L’eau chaude part de la chaudière par le haut et revient refroidie par le bas.</desc>
+ <defs>
+  <linearGradient id="gr" gradientUnits="userSpaceOnUse" x1="0" y1="110" x2="0" y2="390">
+   <stop offset="0" stop-color="#e2573a"/><stop offset=".32" stop-color="#e2573a"/><stop id="gEnd" offset="1" stop-color="#3f8fc7"/>
+  </linearGradient>
+  <clipPath id="vclip"><circle cx="190" cy="448" r="26"/></clipPath>
+ </defs>
+
+ <!-- Chaudière -->
+ <rect x="40" y="200" width="110" height="150" rx="8" fill="var(--soft)" stroke="#5b6b75" stroke-width="3"/>
+ <text x="95" y="236" text-anchor="middle" font-size="14" font-weight="700">Chaudière</text>
+ <path d="M95,334 C79,322 81,306 92,292 C93,301 99,303 101,297 C112,311 114,326 95,334 Z" fill="#f08a2d"/>
+
+ <!-- Radiateurs -->
+ <g id="rads"></g>
+
+ <!-- Tuyauteries -->
+ <g fill="none" stroke-width="9" stroke-linejoin="round">
+  <path d="M95,200 V110 H600" stroke="#e2573a"/>
+  <path d="M600,390 H95 V350" stroke="#3f8fc7"/>
+  <path d="M360,110 V390" stroke="url(#gr)"/>
+  <path d="M480,110 V390" stroke="url(#gr)"/>
+  <path d="M600,110 V390" stroke="url(#gr)"/>
+ </g>
+ <g fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 15" id="flows">
+  <path class="flow" d="M95,200 V110 H600"/>
+  <path class="flow" d="M360,110 V390"/>
+  <path class="flow" d="M480,110 V390"/>
+  <path class="flow" d="M600,110 V390"/>
+  <path class="flow" d="M600,390 H95 V350"/>
+ </g>
+
+ <!-- Robinets thermostatiques et tés de réglage -->
+ <g id="acc"></g>
+ <text font-size="11"><tspan x="388" y="134">robinet</tspan><tspan x="388" y="146">thermostatique</tspan></text>
+ <text font-size="11"><tspan x="382" y="362">té de</tspan><tspan x="382" y="374">réglage</tspan></text>
+
+ <!-- Soupape de sécurité -->
+ <path d="M95,170 H122" fill="none" stroke="#5b6b75" stroke-width="5"/>
+ <rect x="122" y="161" width="16" height="18" rx="3" fill="#c9a227" stroke="#5b6b75" stroke-width="2"/>
+ <text font-size="11"><tspan x="144" y="166">Soupape</tspan><tspan x="144" y="179">de sécurité</tspan></text>
+
+ <!-- Purgeur -->
+ <path d="M600,110 V90" fill="none" stroke="#5b6b75" stroke-width="5"/>
+ <rect x="592" y="77" width="16" height="13" rx="3" fill="#8aa0ad" stroke="#5b6b75" stroke-width="2"/>
+ <text x="600" y="68" text-anchor="middle" font-size="11">Purgeur</text>
+
+ <!-- Vase d'expansion -->
+ <path d="M190,390 V422" fill="none" stroke="#5b6b75" stroke-width="5"/>
+ <circle cx="190" cy="448" r="26" fill="var(--soft)" stroke="#5b6b75" stroke-width="3"/>
+ <rect x="164" y="448" width="52" height="26" fill="#3f8fc7" opacity=".55" clip-path="url(#vclip)"/>
+ <circle cx="190" cy="448" r="26" fill="none" stroke="#5b6b75" stroke-width="3"/>
+ <text font-size="11"><tspan x="222" y="445">Vase d’</tspan><tspan x="222" y="458">expansion</tspan></text>
+
+ <!-- Filtre -->
+ <rect x="316" y="379" width="28" height="22" rx="4" fill="var(--soft)" stroke="#5b6b75" stroke-width="2"/>
+ <path d="M322,383 L338,397 M322,397 L338,383" stroke="#5b6b75" stroke-width="1.5"/>
+ <text font-size="11" text-anchor="middle"><tspan x="330" y="418">Filtre</tspan><tspan x="330" y="431">(désemboueur)</tspan></text>
+
+ <!-- Circulateur -->
+ <rect x="212" y="58" width="36" height="32" rx="5" fill="#5b6b75"/>
+ <rect x="218" y="64" width="24" height="5" rx="2" fill="#8aa0ad"/>
+ <g>
+  <polygon points="161,103 179,117 179,103 161,117" fill="#5b6b75"/>
+  <path d="M170,110 V98 M165,98 H175" stroke="#5b6b75" stroke-width="3" fill="none"/>
+  <polygon points="281,103 299,117 299,103 281,117" fill="#5b6b75"/>
+  <path d="M290,110 V98 M285,98 H295" stroke="#5b6b75" stroke-width="3" fill="none"/>
+ </g>
+ <circle cx="230" cy="110" r="25" fill="var(--card)" stroke="#5b6b75" stroke-width="3"/>
+ <g transform="translate(230,110)"><g id="rotor"></g><circle r="4.5" fill="var(--cu)"/></g>
+ <text x="230" y="48" text-anchor="middle" font-size="14" font-weight="700">Circulateur</text>
+ <text x="230" y="150" text-anchor="middle" font-size="11">vannes d’isolement</text>
+
+ <!-- Repères -->
+ <text x="430" y="98" font-size="12" fill="#e2573a" style="fill:#e2573a" font-weight="600" text-anchor="middle">Départ : eau chaude</text>
+ <text x="470" y="412" font-size="12" style="fill:#3f8fc7" font-weight="600" text-anchor="middle">Retour : eau refroidie</text>
+</svg>
+</div>
+
+<p class="msg" id="msg" aria-live="polite"></p>
+
+<div class="card">
+ <div class="bars">
+  <div class="row"><span>Débit d’eau</span><div class="track"><div class="fill" id="b1"></div></div><b id="v1"></b></div>
+  <div class="row"><span>Pertes de charge à vaincre</span><div class="track"><div class="fill" id="b2"></div></div><b id="v2"></b></div>
+  <div class="row"><span>Puissance électrique</span><div class="track"><div class="fill" id="b3"></div></div><b id="v3"></b></div>
+ </div>
+ <p class="note">Valeurs relatives à la vitesse 3 (100 %), à titre d’ordre de grandeur. Règle du cours : si le débit est divisé par 2, les pertes de charge sont divisées par 4 et la puissance électrique par 8 environ. On choisit la vitesse la plus proche du point de fonctionnement calculé (débit ; HMT).</p>
+</div>
+</main>
+<footer>© Vandermeersch Christophe · Animation pédagogique : le circulateur · CAP MIT</footer>
+
+<script>
+var NS="http://www.w3.org/2000/svg",$=function(i){return document.getElementById(i)};
+function el(tag,attrs,parent){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+
+/* Rotor : 6 pales courbes */
+var rotor=$("rotor");
+for(var k=0;k<6;k++)el("path",{d:"M4,0 Q13,-9 20,-3",fill:"none",stroke:"#1f6f8b","stroke-width":4,"stroke-linecap":"round",transform:"rotate("+(k*60)+")"},rotor);
+
+/* Radiateurs et accessoires */
+[360,480,600].forEach(function(cx,i){
+ var g=el("g",{transform:"translate("+(cx-32)+",170)"},$("rads"));
+ el("rect",{width:64,height:170,rx:7,fill:"var(--card)",stroke:"#5b6b75","stroke-width":3},g);
+ el("rect",{class:"warm",width:64,height:170,rx:7,fill:"#f08a5d",opacity:0},g);
+ [42,52].forEach(function(x){el("path",{d:"M"+x+",14 V156",stroke:"#8aa0ad","stroke-width":3,"stroke-linecap":"round"},g)});
+ var t=el("text",{transform:"translate(18,85) rotate(-90)","text-anchor":"middle","font-size":12},g);t.textContent="Radiateur "+(i+1);
+ /* robinet thermostatique */
+ el("rect",{x:cx-10,y:131,width:20,height:15,rx:3,fill:"#5b6b75"},$("acc"));
+ el("circle",{cx:cx+16,cy:138,r:6,fill:"#8aa0ad",stroke:"#5b6b75","stroke-width":2},$("acc"));
+ el("path",{d:"M"+(cx+10)+",138 H"+(cx+12),stroke:"#5b6b75","stroke-width":3},$("acc"));
+ /* té de réglage */
+ el("rect",{x:cx-9,y:356,width:18,height:18,rx:3,fill:"#c9a227",stroke:"#5b6b75","stroke-width":2},$("acc"));
+ el("path",{d:"M"+(cx-9)+",374 L"+(cx+9)+",356",stroke:"#5b6b75","stroke-width":2},$("acc"));
+});
+
+/* Animation */
+var F=[0,.4,.7,1],DOT=[0,40,75,115],RPM=[0,110,250,420];
+var MSG=["Circulateur à l’arrêt : l’eau ne circule plus. Les radiateurs se refroidissent.",
+"Vitesse 1 : débit faible. L’eau se refroidit beaucoup dans les radiateurs ; les radiateurs éloignés risquent d’être mal alimentés.",
+"Vitesse 2 : dans cet exemple, le débit couvre les besoins sans excès. C’est le réglage visé.",
+"Vitesse 3 : débit fort. L’eau passe vite et se refroidit peu ; risque de bruits de circulation et d’électricité consommée pour rien."];
+var level=2,paused=false,off=0,ang=0,last=null,flows=[].slice.call(document.querySelectorAll(".flow"));
+try{paused=window.matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
+function mix(a,b,t){var p=function(h,i){return parseInt(h.substr(1+i*2,2),16)};var o="#";for(var i=0;i<3;i++){var v=Math.round(p(a,i)+(p(b,i)-p(a,i))*t);o+=("0"+v.toString(16)).slice(-2)}return o}
+function setLevel(l){level=l;var f=F[l];
+ [].forEach.call(document.querySelectorAll(".seg button"),function(b){b.setAttribute("aria-pressed",+b.dataset.l===l)});
+ $("gEnd").setAttribute("stop-color",mix("#3f8fc7","#e2573a",f*.8));
+ [].forEach.call(document.querySelectorAll(".warm"),function(r){r.setAttribute("opacity",(f*.5).toFixed(2))});
+ $("flows").style.opacity=l?1:0;
+ var v=[f,f*f,f*f*f].map(function(x){return Math.round(x*100)});
+ for(var i=0;i<3;i++){$("b"+(i+1)).style.width=v[i]+"%";$("v"+(i+1)).textContent=v[i]+" %"}
+ $("msg").textContent=MSG[l]}
+function frame(t){if(last===null)last=t;var dt=Math.min(.05,(t-last)/1000);last=t;
+ if(!paused&&level){off=(off-DOT[level]*dt)%16;ang=(ang+RPM[level]*dt)%360;
+  for(var i=0;i<flows.length;i++)flows[i].style.strokeDashoffset=off;
+  rotor.setAttribute("transform","rotate("+ang.toFixed(1)+")")}
+ requestAnimationFrame(frame)}
+[].forEach.call(document.querySelectorAll(".seg button"),function(b){b.onclick=function(){setLevel(+b.dataset.l)}});
+$("pause").onclick=function(){paused=!paused;this.setAttribute("aria-pressed",paused);this.textContent=paused?"Reprendre":"Mettre en pause"};
+if(paused){$("pause").setAttribute("aria-pressed","true");$("pause").textContent="Reprendre"}
+setLevel(2);requestAnimationFrame(frame);
+</script><a href="../../" id="agc-home" aria-label="Retour à l'accueil" style="position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:2147483647;display:flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;background:rgba(27,33,39,.88);color:#fff;font:600 14px/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.3)">&#8592; Accueil</a></body></html>

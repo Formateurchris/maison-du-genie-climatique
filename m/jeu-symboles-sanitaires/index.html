@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Symboles sanitaires</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: atelier, bienveillant et rigolard, mais précis sur les symboles
+   IDEA: le carnet de chantier de l'apprenti, posé sur l'établi
+   PICTURE: les symboles de la fiche, redessinés et manipulables (cartes, schéma, chrono)
+   COLOUR and TYPE: bandeau beige/marron clair, cuivre, bleu eau froide, rouge eau chaude ; Barlow Condensed + Barlow
+   LAYOUT: titre + onglets dans le bandeau beige, une activité par onglet, bouton Suivant en bas */
+:root{color-scheme:light dark;
+--bg:light-dark(#faf7f1,#1d1a16);--card:light-dark(#ffffff,#2a2621);--ink:light-dark(#22201c,#efe9df);
+--muted:light-dark(#6b6358,#b5ab9c);--band:light-dark(#e6d6bb,#3a3127);--line:light-dark(#d8ccb6,#4a4136);
+--cu:light-dark(#a9562a,#e0905e);--ef:light-dark(#1b6fb3,#6fb4ec);--ec:light-dark(#c2332b,#f07a72);
+--ok:light-dark(#2f7d3a,#7fcf8a);--ko:light-dark(#b3261e,#f28b82);--okbg:light-dark(#e6f3e7,#21352a);--kobg:light-dark(#fbe7e5,#3d2523)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",sans-serif;line-height:1.08;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(30px,4.5vw,46px)}h2{font-size:clamp(26px,3.4vw,34px)}h3{font-size:21px}
+header{background:var(--band);padding:20px max(4vw,16px) 0;border-bottom:3px solid var(--cu)}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;max-width:1240px;margin:auto}
+.sub{color:var(--muted);margin:0 0 6px;font-weight:500}
+.score{display:flex;align-items:center;gap:8px;background:var(--card);border:2px solid var(--cu);border-radius:999px;padding:6px 16px;font-weight:600;white-space:nowrap}
+.score b{font:700 24px "Barlow Condensed",sans-serif;color:var(--cu)}
+nav{display:flex;gap:4px;overflow-x:auto;max-width:1240px;margin:16px auto 0}
+nav button{flex:none;font:600 16px Barlow,sans-serif;border:0;border-radius:10px 10px 0 0;padding:10px 16px;min-height:44px;background:transparent;color:var(--ink);cursor:pointer}
+nav button[aria-selected=true]{background:var(--bg);color:var(--cu)}
+nav button:disabled{opacity:.4;cursor:not-allowed}
+nav button .ck{color:var(--ok);margin-left:4px}
+main{max-width:1240px;margin:auto;padding:clamp(20px,3vw,40px) max(4vw,16px)}
+section[hidden]{display:none}
+.lead{font-size:17px;max-width:70ch}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:16px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+ul.clean{padding-left:1.1em;margin:.3em 0}
+.sym{width:100%;height:auto;display:block;stroke:var(--ink);fill:var(--card);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+.sym text{stroke:none;fill:var(--ink);font:600 13px Barlow,sans-serif;text-anchor:middle}
+.sym .solid{fill:var(--ink)}
+.sym .thick{stroke-width:3.6;fill:none}
+.sym .nofill{fill:none}
+/* cartes mémo */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.flip{perspective:800px;border:0;padding:0;background:none;height:190px;cursor:pointer;font:inherit;color:inherit}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;border-radius:14px;border:2px solid var(--line);background:var(--card);backface-visibility:hidden;display:grid;place-items:center;padding:12px}
+.flip .f .sym{max-width:140px}
+.flip .b{transform:rotateY(180deg);border-color:var(--cu);text-align:center;align-content:center;gap:6px}
+.flip .b strong{font:700 19px "Barlow Condensed",sans-serif;color:var(--cu);line-height:1.1}
+.flip .b span{font-size:14px;color:var(--muted)}
+.flip.seen .f{border-color:var(--ok)}
+.prog{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:8px 0 16px}.prog i{display:block;height:100%;background:var(--cu);transition:width .3s}
+/* choix */
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:0 0 18px}
+.q .num{font:700 15px "Barlow Condensed",sans-serif;color:var(--cu)}
+.q p.t{font-size:18px;font-weight:600;margin:.2em 0 .8em;max-width:70ch}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.opts.txt{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:600px){.opts.txt{grid-template-columns:1fr}}
+.opt{font:500 16px Barlow,sans-serif;min-height:48px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);cursor:pointer;text-align:left}
+.opt .sym{max-width:120px;margin:auto}
+.opt:hover{border-color:var(--cu)}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.ko{border-color:var(--ko);background:var(--kobg)}
+.opt:disabled{cursor:default}
+.fb{margin-top:10px;font-weight:500;min-height:1.5em}.fb.ok{color:var(--ok)}.fb.ko{color:var(--ko)}
+.qsym{max-width:190px;margin:0 0 10px}
+button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--ef);outline-offset:2px}
+.btn{font:600 17px Barlow,sans-serif;min-height:48px;padding:10px 22px;border-radius:12px;border:0;background:var(--cu);color:#fff;cursor:pointer}
+.btn.alt{background:transparent;color:var(--cu);border:2px solid var(--cu)}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.nextbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);margin-top:28px;padding-top:18px}
+.nextbar .msg{color:var(--muted)}
+/* schéma */
+.schema{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;overflow-x:auto}
+.schema svg{min-width:720px;width:100%;height:auto;display:block}
+.pipe{fill:none;stroke-width:3}.pef{stroke:var(--ef)}.pec{stroke:var(--ec)}
+.badge circle{fill:var(--cu);stroke:none}.badge text{fill:#fff;font:700 15px Barlow,sans-serif;text-anchor:middle;stroke:none}
+.lbl{font:600 13px Barlow,sans-serif;fill:var(--muted);stroke:none}
+.sel{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px 18px;margin:16px 0}
+.sel label{display:flex;gap:10px;align-items:center;font-weight:600}
+.sel label b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--cu);color:#fff;display:grid;place-items:center}
+select,textarea{font:16px Barlow,sans-serif;padding:9px 10px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+select.ok{border-color:var(--ok);background:var(--okbg)}select.ko{border-color:var(--ko);background:var(--kobg)}
+/* chrono */
+.arena{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px;align-items:center}
+.clock{font:700 clamp(44px,7vw,72px)/1 "Barlow Condensed",sans-serif;color:var(--cu)}
+.bigsym{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:20px;max-width:340px}
+.rank{font:700 26px "Barlow Condensed",sans-serif;color:var(--cu)}
+@media(max-width:700px){.arena{grid-template-columns:1fr}}
+.smile{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.smile button{min-height:44px}
+.diploma{border:3px double var(--cu);border-radius:16px;padding:20px;text-align:center;background:var(--card)}
+footer.legal{font-size:13px;color:var(--muted);border-top:1px solid var(--line);margin-top:26px;padding-top:10px}
+.wm{position:fixed;inset:-50%;pointer-events:none;z-index:50;display:flex;flex-wrap:wrap;align-content:center;gap:120px 80px;transform:rotate(-30deg);opacity:.06;font:700 26px "Barlow Condensed",sans-serif;color:var(--ink);overflow:hidden}
+.formateur{font-size:13px;background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;min-height:44px}
+@media (prefers-reduced-motion:reduce){.flip .in{transition:none}}
+</style>
+</head>
+<body>
+<div class="wm" id="wm" aria-hidden="true"></div>
+<header>
+  <div class="top">
+    <div>
+      <p class="sub">CAP Monteur en installations sanitaires · Module numérique</p>
+      <h1>Identifier les symboles d’une installation sanitaire</h1>
+    </div>
+    <div class="score" aria-live="polite">
+      <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M14.5 3.5a5 5 0 0 0-5.6 6.7L3.5 15.6a2 2 0 0 0 2.9 2.9l5.4-5.4a5 5 0 0 0 6.7-5.6l-3 3-2.5-.5-.5-2.5z"/></svg>
+      Clés à molette : <b id="pts">0</b>
+    </div>
+  </div>
+  <nav role="tablist" id="tabs"></nav>
+</header>
+
+<main>
+<!-- 0 Accueil -->
+<section data-t="0">
+  <h2>Bienvenue sur le chantier !</h2>
+  <p class="lead">Sur un schéma de plomberie, personne ne dessine un vrai robinet avec sa poignée chromée : on utilise des <strong>symboles</strong>. Si tu sais les lire, tu sais lire le plan. Si tu ne sais pas… tu risques de poser un siphon là où il fallait un robinet. Et ça, le chef s’en souviendra longtemps.</p>
+  <div class="grid2">
+    <div class="box">
+      <h3>Ce que tu sauras faire à la fin</h3>
+      <ul class="clean">
+        <li>Reconnaître les 20 symboles de ta fiche « Symboles sanitaire ».</li>
+        <li>Donner le nom exact de chaque appareil (robinetterie, sécurité, évacuation).</li>
+        <li>Retrouver ces symboles sur un schéma d’installation.</li>
+      </ul>
+      <p style="margin:.6em 0 0;color:var(--muted)">Lien avec le référentiel du CAP MIS : prendre connaissance d’un dossier technique et décoder un schéma de principe d’une installation sanitaire.</p>
+    </div>
+    <div class="box">
+      <h3>Règles du jeu</h3>
+      <ul class="clean">
+        <li><strong>1. Mémo</strong> : retourne toutes les cartes.</li>
+        <li><strong>2. Qui suis-je ?</strong> : 8 devinettes un peu loufoques.</li>
+        <li><strong>3. Le schéma de Tonton Gégé</strong> : remets les étiquettes.</li>
+        <li><strong>4. Le chrono du compagnon</strong> : 60 secondes, un max de symboles.</li>
+        <li><strong>5. Évaluation finale</strong> : 10 questions, 8 bonnes pour décrocher ton diplôme.</li>
+      </ul>
+      <p style="margin:.6em 0 0">Chaque bonne réponse rapporte des <strong>clés à molette</strong>. Le bouton <strong>Suivant</strong> s’allume quand l’onglet est réussi.</p>
+    </div>
+  </div>
+  <div class="box"><strong>Prérequis :</strong> savoir ce qu’est l’eau froide (EF), l’eau chaude (EC), un chauffe-eau et une évacuation. Garde ta fiche « Symboles sanitaire » à portée de main… ou pas, si tu aimes le défi.</div>
+  <div class="nextbar"><span class="msg">Prêt ? Clé de 17 en poche ?</span><button class="btn" data-next="0">C’est parti !</button></div>
+</section>
+
+<!-- 1 Mémo -->
+<section data-t="1" hidden>
+  <h2>Le mémo des symboles</h2>
+  <p class="lead">Clique sur chaque carte pour la retourner : le nom et une astuce pour t’en souvenir apparaissent. Retourne les 20 cartes pour débloquer la suite.</p>
+  <div class="prog"><i id="memoBar" style="width:0"></i></div>
+  <p id="memoTxt" class="sub">0 / 20 cartes retournées</p>
+  <div class="cards" id="cards"></div>
+  <div class="nextbar"><span class="msg" id="msg1">Retourne toutes les cartes.</span><button class="btn" data-next="1" disabled>Suivant</button></div>
+</section>
+
+<!-- 2 Qui suis-je -->
+<section data-t="2" hidden>
+  <h2>Qui suis-je ?</h2>
+  <p class="lead">Chaque appareil se présente à sa façon. Lis la devinette, puis clique sur le bon symbole. Tu peux te tromper : tu réessaies (mais seule la première réponse rapporte des clés).</p>
+  <div id="riddles"></div>
+  <div class="nextbar"><span class="msg" id="msg2">Trouve les 8 appareils.</span><button class="btn" data-next="2" disabled>Suivant</button></div>
+</section>
+
+<!-- 3 Schéma -->
+<section data-t="3" hidden>
+  <h2>Le schéma de Tonton Gégé</h2>
+  <p class="lead">Tonton Gégé, plombier depuis 1987, avait fait un superbe schéma de l’installation d’une maison. Puis le chat a renversé le café dessus : toutes les étiquettes ont disparu. Remets le bon nom en face de chaque repère.</p>
+  <div class="schema" id="schema"></div>
+  <div class="sel" id="sel"></div>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><button class="btn" id="chkSchema">Vérifier mes étiquettes</button><span class="fb" id="fbSchema"></span></div>
+  <div class="nextbar"><span class="msg" id="msg3">Les 8 repères doivent être justes.</span><button class="btn" data-next="3" disabled>Suivant</button></div>
+</section>
+
+<!-- 4 Chrono -->
+<section data-t="4" hidden>
+  <h2>Le chrono du compagnon</h2>
+  <p class="lead">60 secondes. Un symbole s’affiche, tu cliques sur son nom. Le plus vite possible. Il faut au moins <strong>8 bonnes réponses</strong> dans une partie pour valider. Une erreur ? Pas grave, le symbole suivant arrive.</p>
+  <div class="arena">
+    <div>
+      <div class="clock" id="clock">60</div>
+      <p class="sub">secondes · <span id="cScore">0</span> bonne(s) réponse(s)</p>
+      <div class="bigsym" id="cSym"><p style="margin:0;color:var(--muted)">Appuie sur « Lancer le chrono ».</p></div>
+    </div>
+    <div>
+      <div class="opts txt" id="cOpts"></div>
+      <p class="fb" id="cFb"></p>
+      <button class="btn" id="cGo">Lancer le chrono</button>
+      <p id="cRank"></p>
+    </div>
+  </div>
+  <div class="nextbar"><span class="msg" id="msg4">Score à battre : 8.</span><button class="btn" data-next="4" disabled>Suivant</button></div>
+</section>
+
+<!-- 5 Évaluation -->
+<section data-t="5" hidden>
+  <h2>Évaluation finale</h2>
+  <p class="lead">10 questions, une seule réponse par question, pas de deuxième chance cette fois. Il faut <strong>8 bonnes réponses sur 10</strong> pour obtenir le diplôme de « Roi du symbole ».</p>
+  <div id="evalQ"></div>
+  <div id="evalRes"></div>
+</section>
+</main>
+
+<script>
+{
+const AUT='Auteur : Vandermeersch Christophe';
+document.getElementById('wm').innerHTML=Array(60).fill(`<span>${AUT}</span>`).join('');
+
+/* ---------- Symboles (d’après la fiche) ---------- */
+const BT=(x1,y1,x2,y2)=>`<path d="M${x1} ${y1}L${x2} ${y2}L${x2} ${y1}L${x1} ${y2}Z"/>`;
+const VB=(x,y1,y2,w)=>`<path d="M${x-w} ${y1}L${x+w} ${y1}L${x-w} ${y2}L${x+w} ${y2}Z"/>`;
+const D=`<path d="M50 18A22 22 0 0 1 50 62Z"/>`;
+const S={
+ arret:{n:"Robinet d’arrêt",a:"Un nœud papillon : très chic, et l’eau ne passe plus.",d:BT(30,25,90,55)},
+ puisage:{n:"Robinet de puisage / lave-linge / lave-vaisselle",a:"Un petit pied planté : c’est là qu’on puise l’eau ou qu’on branche la machine.",d:`<path class="nofill" d="M60 12V70M46 58H74"/>`},
+ vidange:{n:"Robinet d’arrêt avec vidange",a:"Un robinet d’arrêt qui porte un petit robinet sous le bras pour vider.",d:BT(30,15,90,45)+`<path class="nofill" d="M60 30V74M48 66H72"/>`},
+ compteur:{n:"Compteur d’eau froide",a:"Une boîte avec un écran. EF = eau froide, EC = eau chaude, GN = gaz naturel.",d:`<path class="nofill" d="M12 24H38M82 24H108"/><rect x="38" y="8" width="44" height="64"/><rect x="44" y="15" width="32" height="15"/><text x="60" y="60">EF</text>`},
+ ab_ressort:{n:"Anti-bélier à ressort",a:"Le ressort encaisse le « BANG » quand on ferme l’eau d’un coup.",d:`<path class="nofill" d="M64 4V12L50 18L70 26L52 32L62 36V44"/><rect x="56" y="44" width="12" height="28"/>`},
+ ab_air:{n:"Anti-bélier à air",a:"Une poche d’air enfermée fait coussin.",d:`<rect x="54" y="6" width="12" height="32"/><path class="nofill" d="M60 38V76"/>`},
+ gs:{n:"Groupe de sécurité (simplifié)",a:"GS = le Gardien de la Sécurité du chauffe-eau.",d:`<path class="nofill" d="M64 4V22M20 34H44"/><rect x="44" y="22" width="40" height="24"/><text x="64" y="39">GS</text><path class="nofill" d="M64 46V58"/><path class="solid" d="M57 58H71L64 70Z"/>`},
+ gs_detail:{n:"Groupe de sécurité en détail",a:"Robinet d’arrêt, clapet, robinet de vidange et soupape à ressort : le kit complet.",vb:"0 0 240 140",d:`<path class="nofill" d="M4 42H232"/>`+BT(18,28,68,56)+`<path class="nofill" d="M86 30V54"/><path d="M86 42L112 29L112 55Z"/><path class="nofill" d="M140 42V58M194 42V58"/>`+VB(140,58,106,13)+VB(194,58,106,13)+`<path class="nofill" d="M194 82H200L203 74L207 90L211 74L214 82H222"/><path class="nofill" d="M140 106V120M194 106V120"/><path class="solid" d="M133 120H147L140 132ZM187 120H201L194 132Z"/><text x="190" y="20">Sens du fluide</text><path class="nofill" d="M152 28H218"/><path class="solid" d="M218 23L228 28L218 33Z"/>`},
+ mitigeur:{n:"Mitigeur thermostatique",a:"Trois voies et un petit drapeau : le thermostat qui règle la température.",d:`<path d="M60 46L30 32L30 60ZM60 46L90 32L90 60ZM60 46L46 76L74 76Z"/><path class="nofill" d="M60 46V26"/><path d="M58 26L56 16L72 12L74 22Z"/>`},
+ siphon:{n:"Siphon",a:"Le zigzag garde un bouchon d’eau : les odeurs d’égout restent en bas.",d:`<path class="thick" d="M50 12V50L70 30V72"/>`},
+ siphon_ab:{n:"Siphon avec anti-bruit",a:"Le même siphon avec un petit parapluie sur la tête.",d:`<path class="thick" d="M50 26V58L70 38V76M70 38V20"/><path class="nofill" d="M61 22A9 9 0 0 1 79 22"/>`},
+ entonnoir:{n:"Entonnoir siphonné",a:"Un Y en haut pour attraper l’eau qui tombe, puis un siphon.",d:`<path class="thick" d="M40 6L52 24L64 6M52 24V54L72 36V76"/>`},
+ reducteur:{n:"Réducteur de pression",a:"Deux traits qui se rejoignent comme un entonnoir couché.",d:`<path class="nofill" d="M10 46H40M80 46H110"/><rect x="40" y="32" width="40" height="28"/><path class="nofill" d="M40 46L80 34M40 46L80 58"/><path class="nofill" d="M38 14H76"/><path class="solid" d="M76 9L86 14L76 19Z"/>`},
+ bec_fixe:{n:"Mélangeur à bec fixe",a:"Une demi-lune avec un bec tout droit.",d:D+`<path class="nofill" d="M64 40H88"/>`},
+ bec_mobile:{n:"Mélangeur à bec mobile",a:"Le bec part en biais vers le bas : il peut pivoter.",d:D+`<path class="nofill" d="M64 57L71 72"/>`},
+ pomme:{n:"Mélangeur avec pomme de douche",a:"Un rond au bout du bec, comme une sucette : la pomme de douche.",d:D+`<path class="nofill" d="M64 40H80"/><circle cx="87" cy="40" r="7"/>`},
+ rdds:{n:"RDDS (Robinet, Détendeur, Déclencheur de Sécurité)",a:"Une boîte, et dedans un rond coupé par deux traits. Trois appareils en un : robinet, détendeur et déclencheur de sécurité.",d:`<path class="nofill" d="M12 40H38M82 40H108"/><rect x="38" y="26" width="44" height="28"/><circle cx="60" cy="40" r="9"/><path class="nofill" d="M57 32V48M63 32V48"/>`},
+ limiteur:{n:"Limiteur de pression",a:"Un seul trait en biais dans la boîte (le réducteur en a deux).",d:`<path class="nofill" d="M10 40H40M80 40H110"/><rect x="40" y="26" width="40" height="28"/><path class="nofill" d="M43 52L78 28"/>`},
+ roai:{n:"ROAI (Robinet d’Obturation Automatique Intégrée)",a:"Piège : même dessin que le robinet d’arrêt sur ta fiche. C’est le texte qui fait la différence !",d:BT(30,25,90,55)},
+ tempo:{n:"Robinet temporisé",a:"Un bouton-champignon : on appuie, ça coule… et ça s’arrête tout seul.",d:BT(30,42,90,72)+`<path class="nofill" d="M60 57V36"/><path d="M51 36A9 9 0 0 1 69 36Z"/>`}
+};
+const IDS=Object.keys(S);
+const sym=id=>`<svg class="sym" viewBox="${S[id].vb||'0 0 120 80'}" role="img" aria-label="symbole">${S[id].d}</svg>`;
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const FAM=[['arret','roai'],['gs','gs_detail'],['siphon','siphon_ab','entonnoir'],['ab_ressort','ab_air']];
+const fam=id=>(FAM.find(f=>f.includes(id))||[id]);
+const distract=(id,n)=>shuf(IDS.filter(x=>!fam(id).includes(x))).reduce((r,x)=>{if(r.length<n&&!r.some(y=>fam(y).includes(x)))r.push(x);return r},[]);
+
+/* ---------- Onglets / progression ---------- */
+const TITLES=['Accueil','1. Mémo','2. Qui suis-je ?','3. Le schéma','4. Chrono','5. Évaluation'];
+const done=[true,false,false,false,false,false];let cur=0,unlock=false,pts=0;
+const tabs=document.getElementById('tabs');
+const legal=`<footer class="legal">© 2026 ${AUT} — Reproduction interdite (article L122-4 du Code de la propriété intellectuelle).</footer>`;
+document.querySelectorAll('section').forEach(s=>s.insertAdjacentHTML('beforeend',legal));
+function drawTabs(){tabs.innerHTML=TITLES.map((t,i)=>`<button role="tab" aria-selected="${i===cur}" ${(i===0||done[i-1]||unlock)?'':'disabled'} data-go="${i}">${t}${i>0&&done[i]?'<span class="ck">✓</span>':''}</button>`).join('')}
+function go(i){cur=i;document.querySelectorAll('section').forEach(s=>s.hidden=+s.dataset.t!==i);drawTabs();window.scrollTo({top:0,behavior:'smooth'});if(i===3)drawSchema()}
+tabs.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b&&!b.disabled)go(+b.dataset.go)});
+document.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.next+1)));
+function validate(i,msg){done[i]=true;const b=document.querySelector(`[data-next="${i}"]`);if(b)b.disabled=false;const m=document.getElementById('msg'+i);if(m)m.textContent=msg;drawTabs()}
+function addPts(n){pts+=n;document.getElementById('pts').textContent=pts}
+const fm=document.createElement('button');fm.className='formateur';fm.textContent='Mode formateur : débloquer tous les onglets';
+fm.onclick=()=>{unlock=!unlock;fm.textContent=unlock?'Mode formateur actif (cliquer pour re-bloquer)':'Mode formateur : débloquer tous les onglets';drawTabs()};
+document.querySelector('main').appendChild(fm);
+
+/* ---------- 1. Mémo ---------- */
+const seen=new Set();
+document.getElementById('cards').innerHTML=IDS.map(id=>`<button class="flip" data-id="${id}" aria-label="Carte à retourner"><div class="in"><div class="f">${sym(id)}</div><div class="b"><strong>${S[id].n}</strong><span>${S[id].a}</span></div></div></button>`).join('');
+document.getElementById('cards').addEventListener('click',e=>{const c=e.target.closest('.flip');if(!c)return;c.classList.toggle('on');c.classList.add('seen');
+ if(!seen.has(c.dataset.id)){seen.add(c.dataset.id);addPts(1)}
+ document.getElementById('memoBar').style.width=(seen.size/IDS.length*100)+'%';
+ document.getElementById('memoTxt').textContent=`${seen.size} / ${IDS.length} cartes retournées`;
+ if(seen.size===IDS.length&&!done[1])validate(1,'Bravo, tu as fait le tour de la fiche !')});
+
+/* ---------- 2. Qui suis-je ? ---------- */
+const RID=[
+ ['siphon',"Je garde toujours un fond d’eau dans le ventre. Grâce à moi, la salle de bain ne sent pas comme les chaussettes de Kévin après le foot. Qui suis-je ?"],
+ ['ab_ressort',"Quand le lave-linge coupe l’eau d’un coup, les tuyaux font « BANG ! ». Moi, avec mon ressort, j’amortis le choc comme la suspension d’une mobylette. Qui suis-je ?"],
+ ['tempo',"On m’appuie sur la tête, je donne de l’eau… puis je me coupe tout seul. Idéal pour les gens qui oublient de fermer le robinet au camping. Qui suis-je ?"],
+ ['compteur',"Je compte chaque litre que tu consommes, sans jamais me tromper. À la fin, c’est moi qui envoie la note. Qui suis-je ?"],
+ ['gs',"Je suis le garde du corps du chauffe-eau : si la pression monte trop, je préfère lâcher un peu d’eau plutôt que de le laisser souffrir. On m’écrit avec deux lettres. Qui suis-je ?"],
+ ['mitigeur',"Grâce à moi, quand quelqu’un tire la chasse d’eau, tu ne te transformes pas en homard sous la douche. Je garde la température réglée. Qui suis-je ?"],
+ ['reducteur',"L’eau de la ville arrive trop fort, comme un taureau énervé. Moi, je la calme pour protéger les robinets de la maison. Qui suis-je ?"],
+ ['entonnoir',"Je récupère l’eau qui s’échappe de la soupape du groupe de sécurité. J’ai une bouche en Y pour ne rien rater, et un siphon contre les odeurs. Qui suis-je ?"]
+];
+const rOk=new Set();
+document.getElementById('riddles').innerHTML=RID.map(([id,t],k)=>{const o=shuf([id,...distract(id,3)]);
+ return `<div class="q"><div class="num">Devinette ${k+1} / ${RID.length}</div><p class="t">${t}</p><div class="opts" data-k="${k}">${o.map(x=>`<button class="opt" data-a="${x}" aria-label="${S[x].n}">${sym(x)}</button>`).join('')}</div><p class="fb" id="rf${k}"></p></div>`}).join('');
+const rTried=new Set();
+document.getElementById('riddles').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const k=+b.parentElement.dataset.k,[id]=RID[k],fb=document.getElementById('rf'+k);
+ if(b.dataset.a===id){b.classList.add('ok');b.parentElement.querySelectorAll('.opt').forEach(x=>x.disabled=true);fb.className='fb ok';fb.textContent=`Gagné ! C’est le ${S[id].n.toLowerCase()}.`;if(!rTried.has(k))addPts(10);rOk.add(k);
+  if(rOk.size===RID.length&&!done[2])validate(2,'Les 8 appareils sont démasqués !')}
+ else{rTried.add(k);b.classList.add('ko');b.disabled=true;fb.className='fb ko';fb.textContent=`Raté : ça, c’est le ${S[b.dataset.a].n.toLowerCase()}. Essaie encore !`}});
+
+/* ---------- 3. Schéma ---------- */
+const SCH=[['compteur'],['vidange'],['reducteur'],['ab_ressort'],['puisage'],['gs'],['entonnoir'],['mitigeur']];
+const g=(id,x,y)=>`<g transform="translate(${x} ${y})">${S[id].d}</g>`;
+const bd=(n,x,y)=>`<g class="badge"><circle cx="${x}" cy="${y}" r="13"/><text x="${x}" y="${y+5}">${n}</text></g>`;
+function drawSchema(){if(document.querySelector('#schema svg'))return;
+ document.getElementById('schema').innerHTML=`<svg viewBox="0 0 990 370" role="img" aria-label="Schéma d’installation sanitaire avec 8 repères">
+ <path class="pipe pef" d="M20 120H900V96M600 120V214H642"/>
+ <path class="pipe pef" d="M684 186V170H740"/>
+ <path class="pipe pec" d="M780 150V60H870"/><path class="pipe pec" d="M930 60H975"/>
+ <g class="sym">
+ <rect x="740" y="150" width="80" height="130" rx="30"/><text x="780" y="220">Chauffe-</text><text x="780" y="236">eau</text>
+ ${g('compteur',30,96)}${g('vidange',140,90)}${g('reducteur',250,74)}${g('ab_ressort',360,48)}${g('puisage',440,108)}${g('gs',620,180)}${g('entonnoir',632,264)}${g('mitigeur',840,14)}
+ </g>
+ <text class="lbl" x="8" y="110">Réseau</text><text class="lbl" x="476" y="200">Lave-linge</text>
+ <text class="lbl" x="936" y="48">Douche</text><text class="lbl" x="640" y="356">vers l’égout</text>
+ <text class="lbl" x="420" y="142">EF</text><text class="lbl" x="800" y="80">EC</text>
+ ${bd(1,90,86)}${bd(2,165,70)}${bd(3,276,152)}${bd(4,394,30)}${bd(5,530,152)}${bd(6,720,212)}${bd(7,610,310)}${bd(8,870,108)}
+ </svg>`}
+const pool=[...new Set([...SCH.map(s=>s[0]),'arret','ab_air','limiteur','siphon','tempo','bec_fixe','pomme'])].sort((a,b)=>S[a].n.localeCompare(S[b].n));
+document.getElementById('sel').innerHTML=SCH.map((s,i)=>`<label><b>${i+1}</b><select id="s${i}"><option value="">— choisir —</option>${pool.map(x=>`<option value="${x}">${S[x].n}</option>`).join('')}</select></label>`).join('');
+let schFirst=true;
+document.getElementById('chkSchema').onclick=()=>{let n=0;SCH.forEach(([id],i)=>{const s=document.getElementById('s'+i),ok=s.value===id;s.className=s.value?(ok?'ok':'ko'):'';if(ok)n++});
+ const fb=document.getElementById('fbSchema');
+ if(n===SCH.length){fb.className='fb ok';fb.textContent='Tonton Gégé est fier de toi : schéma réparé !';if(schFirst)addPts(40);if(!done[3])validate(3,'Schéma validé.')}
+ else{schFirst=false;fb.className='fb ko';fb.textContent=`${n} / 8 justes. Les cases rouges sont à revoir (le chat rigole encore).`}};
+
+/* ---------- 4. Chrono ---------- */
+const CPOOL=IDS.filter(x=>x!=='roai'&&x!=='gs_detail');
+let t=60,timer=null,cs=0,best=0,curId=null;
+const cO=document.getElementById('cOpts'),cF=document.getElementById('cFb');
+function nextC(){let id;do{id=CPOOL[Math.random()*CPOOL.length|0]}while(id===curId);curId=id;
+ document.getElementById('cSym').innerHTML=sym(id);
+ cO.innerHTML=shuf([id,...distract(id,3).filter(x=>x!=='roai')]).slice(0,4).map(x=>`<button class="opt" data-a="${x}">${S[x].n}</button>`).join('')}
+function rank(n){return n>=15?'Roi du siphon':n>=10?'Chef de chantier':n>=5?'Bon compagnon':'Apprenti en rodage'}
+document.getElementById('cGo').onclick=e=>{e.target.disabled=true;t=60;cs=0;document.getElementById('cScore').textContent=0;document.getElementById('cRank').textContent='';cF.textContent='';nextC();
+ document.getElementById('clock').textContent=t;
+ timer=setInterval(()=>{t--;document.getElementById('clock').textContent=t;if(t<=0){clearInterval(timer);cO.innerHTML='';document.getElementById('cSym').innerHTML='<p style="margin:0;font-weight:600">Temps écoulé !</p>';
+  best=Math.max(best,cs);document.getElementById('cRank').innerHTML=`Ton titre : <span class="rank">${rank(cs)}</span> (${cs} bonne(s) réponse(s), record : ${best})`;
+  e.target.disabled=false;e.target.textContent='Rejouer';
+  if(cs>=8&&!done[4])validate(4,'Chrono validé, tu es rapide comme une fuite sous pression !');else if(cs<8&&!done[4])document.getElementById('msg4').textContent=`${cs} bonne(s) réponse(s) : encore un essai, il en faut 8.`}},1000)};
+cO.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||t<=0)return;
+ if(b.dataset.a===curId){cs++;addPts(2);document.getElementById('cScore').textContent=cs;cF.className='fb ok';cF.textContent='Oui !'}
+ else{cF.className='fb ko';cF.textContent=`Non, c’était : ${S[curId].n}`}nextC()});
+
+/* ---------- 5. Évaluation ---------- */
+const Q=[
+ {s:'arret',t:"Au centre de formation, Kévin jure que ce symbole est un nœud papillon pour le mariage du patron. Toi, tu lui réponds que c’est :",o:["Un robinet d’arrêt","Un nœud papillon, il a raison","Un mélangeur à bec fixe","Un anti-bélier à air"]},
+ {t:"Mamie dit que ça sent l’égout dans sa salle de bain depuis qu’elle est partie trois mois en cure. Quel appareil a sûrement perdu son eau ?",o:["Le siphon","Le réducteur de pression","Le compteur d’eau froide","Le mitigeur thermostatique"]},
+ {s:'siphon',t:"Ce symbole ressemble à un éclair un peu raté. C’est :",o:["Un siphon","Un éclair de génie","Un robinet de puisage","Un limiteur de pression"]},
+  {t:"Montre le mélangeur à bec mobile :",sy:['bec_mobile','bec_fixe','pomme','tempo']},
+ {s:'limiteur',t:"Une boîte avec un seul trait en biais à l’intérieur. Attention au piège :",o:["Limiteur de pression","Réducteur de pression","RDDS","Compteur d’eau froide"]},
+ {t:"RDDS, c’est l’abréviation de :",o:["Robinet, Détendeur, Déclencheur de Sécurité","Robinet Distributeur De Sirop","Raccord Double à Démonter Seul","Rien De Dangereux, Sauf le patron"]},
+ {t:"ROAI, c’est l’abréviation de :",o:["Robinet d’Obturation Automatique Intégrée","Robinet Ouvert À l’Infini","Raccord à Olive Avec Isolant","Rien Ouvert Après Installation"]},
+ {t:"Les tuyaux font « BANG ! » chaque fois que le lave-vaisselle coupe l’eau. Lequel de ces symboles va régler le problème ?",sy:['ab_ressort','siphon_ab','rdds','bec_fixe']},
+ {s:'pomme',t:"Ce mélangeur a un petit rond au bout, comme une sucette. C’est :",o:["Un mélangeur avec pomme de douche","Un mélangeur à bec fixe","Un mitigeur thermostatique","Un robinet temporisé"]},
+ {t:"Sur le chauffe-eau, qui évacue l’eau vers l’entonnoir siphonné quand la pression monte trop ?",o:["Le groupe de sécurité (sa soupape)","Le compteur d’eau froide","Le robinet de puisage","Le mélangeur à bec fixe"]}
+];
+let ans=0,good=0;
+document.getElementById('evalQ').innerHTML=Q.map((q,k)=>{const items=q.sy?shuf(q.sy.map((x,i)=>({v:i,h:sym(x),l:S[x].n}))):shuf(q.o.map((x,i)=>({v:i,h:x,l:x})));
+ return `<div class="q"><div class="num">Question ${k+1} / 10</div>${q.s?`<div class="qsym">${sym(q.s)}</div>`:''}<p class="t">${q.t}</p><div class="opts ${q.sy?'':'txt'}" data-k="${k}">${items.map(it=>`<button class="opt" data-v="${it.v}" aria-label="${it.l}">${it.h}</button>`).join('')}</div><p class="fb" id="ef${k}"></p></div>`}).join('');
+document.getElementById('evalQ').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const box=b.parentElement,k=+box.dataset.k,q=Q[k],fb=document.getElementById('ef'+k);
+ box.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.dataset.v==='0')x.classList.add('ok')});ans++;
+ const right=q.sy?S[q.sy[0]].n:q.o[0];
+ if(b.dataset.v==='0'){good++;addPts(10);fb.className='fb ok';fb.textContent='Bonne réponse !'}else{b.classList.add('ko');fb.className='fb ko';fb.textContent=`Non : la bonne réponse est « ${right} ».`}
+ if(ans===Q.length)results()});
+function results(){const ok=good>=8;if(ok)done[5]=true;drawTabs();
+ document.getElementById('evalRes').innerHTML=`<div class="diploma"><h2>${ok?'Diplôme du Roi du symbole':'Presque !'}</h2>
+ <p style="font-size:20px;margin:.2em 0"><strong>${good} / 10</strong> · ${pts} clés à molette au total</p>
+ <p>${ok?'Tu sais lire les symboles sanitaires : les schémas n’ont plus de secret pour toi.':'Il faut 8 bonnes réponses. Repasse par le mémo, puis recommence l’évaluation.'}</p>
+ ${ok?'':'<button class="btn" id="redo">Recommencer l’évaluation</button>'}</div>
+ <div class="box"><h3>Ton avis sur ce module</h3><p style="margin:0">As-tu aimé apprendre de cette façon ?</p>
+ <div class="smile" id="sm">${['Pas du tout','Un peu','Bien','Super'].map((x,i)=>`<button class="btn alt" data-s="${i}">${x}</button>`).join('')}</div>
+ <label for="com">Un commentaire, une question pour ton formateur ?</label><textarea id="com" rows="3"></textarea>
+ <p><button class="btn" id="copy">Copier mon bilan</button> <span class="fb" id="cpf"></span></p>
+ <p style="font-size:14px;color:var(--muted);margin:0">Colle ton bilan dans la messagerie de ta plateforme ou montre-le à ton formateur.</p></div>`;
+ let sat='';document.getElementById('sm').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;sat=b.textContent;document.querySelectorAll('#sm button').forEach(x=>x.classList.toggle('alt',x!==b))};
+ document.getElementById('copy').onclick=async()=>{const txt=`Module « Identifier les symboles d’une installation sanitaire »\nÉvaluation finale : ${good}/10 (${ok?'validée':'non validée'})\nClés à molette : ${pts}\nAvis : ${sat||'non renseigné'}\nCommentaire : ${document.getElementById('com').value||'aucun'}`;
+  const f=document.getElementById('cpf');try{await navigator.clipboard.writeText(txt);f.className='fb ok';f.textContent='Bilan copié.'}catch(_){f.className='fb ko';f.textContent='Copie impossible ici : sélectionne et copie le texte à la main.'}};
+ const r=document.getElementById('redo');if(r)r.onclick=()=>{ans=0;good=0;document.getElementById('evalRes').innerHTML='';document.querySelectorAll('#evalQ .opt').forEach(x=>{x.disabled=false;x.classList.remove('ok','ko')});document.querySelectorAll('#evalQ .fb').forEach(x=>{x.textContent='';x.className='fb'});window.scrollTo({top:document.getElementById('evalQ').offsetTop-80})};
+ document.getElementById('evalRes').scrollIntoView({behavior:'smooth'})}
+
+drawTabs();
+}
+</script>
+<a href="../../" id="agc-home" aria-label="Retour à l'accueil" style="position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:2147483647;display:flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;background:rgba(27,33,39,.88);color:#fff;font:600 14px/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.3)">&#8592; Accueil</a></body>
+</html>

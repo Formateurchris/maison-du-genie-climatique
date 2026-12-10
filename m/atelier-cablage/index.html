@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier câblage et dépannage</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Mise en page : établi de câblage (scène) au centre, consigne et retour à gauche ; tout s'empile sur petit écran. */
+:root{
+  --bg:#eef0ee; --panel:#ffffff; --ink:#1a1f24; --muted:#56616a; --line:#c9d0d4; --chip:#e3e7e8;
+  --strong:#1a1f24; --on-strong:#ffffff; --ok:#17794a; --ok-bg:#def2e7; --ko:#b8321f; --ko-bg:#fbe5e0; --warn:#8a5a00; --warn-bg:#fdf0cf;
+  --display:"Archivo","Arial Black",Arial,sans-serif; --body:"IBM Plex Sans",system-ui,Arial,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#14181b; --panel:#1e2428; --ink:#eef1f2; --muted:#a3afb6; --line:#39444b; --chip:#2a3238;
+  --strong:#eef1f2; --on-strong:#14181b; --ok:#63d39a; --ok-bg:#173526; --ko:#ff8f7d; --ko-bg:#43201a; --warn:#ffcf66; --warn-bg:#3d3013; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#14181b; --panel:#1e2428; --ink:#eef1f2; --muted:#a3afb6; --line:#39444b; --chip:#2a3238;
+  --strong:#eef1f2; --on-strong:#14181b; --ok:#63d39a; --ok-bg:#173526; --ko:#ff8f7d; --ko-bg:#43201a; --warn:#ffcf66; --warn-bg:#3d3013; color-scheme:dark }
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.4}
+.app{max-width:1280px;margin:0 auto;padding-inline:16px;padding-block:18px 26px;display:flex;flex-direction:column;gap:14px}
+header{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:flex-end;justify-content:space-between}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(1.7rem,4.5vw,2.5rem);line-height:1;margin:0;letter-spacing:-.01em}
+.sub{margin:4px 0 0;color:var(--muted)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button{font:600 .9rem var(--body);padding:7px 11px;border-radius:5px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--strong);color:var(--on-strong);border-color:var(--strong)}
+.tabs button.done::after{content:" ✓";color:var(--ok);font-weight:700}
+.tabs button[aria-pressed="true"].done::after{color:inherit}
+.grid{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:14px;align-items:start}
+.side{display:flex;flex-direction:column;gap:10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.card h2{font-family:var(--display);font-weight:800;font-size:1.25rem;margin:0 0 4px;line-height:1.1}
+.card p{margin:0 0 8px}
+.card ul{margin:0;padding-left:18px;color:var(--muted);font-size:.92rem}
+.card li{margin:2px 0}
+details.card summary{cursor:pointer;font-weight:600}
+details.card[open] summary{margin-bottom:8px}
+.legend{display:grid;grid-template-columns:auto 1fr;gap:5px 10px;font-size:.9rem;align-items:center}
+.sw{width:34px;height:8px;border-radius:4px;display:block}
+.fb{border-left:5px solid var(--line)}
+.fb.ok{border-left-color:var(--ok);background:var(--ok-bg)} .fb.ko{border-left-color:var(--ko);background:var(--ko-bg)} .fb.warn{border-left-color:var(--warn);background:var(--warn-bg)}
+.fb strong{display:block;margin-bottom:4px}
+.fb ul{color:var(--ink)}
+.bench{display:flex;flex-direction:column;gap:10px;min-width:0}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.pal{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pal span.lab{font-weight:600;margin-right:4px}
+.pal button{display:flex;align-items:center;gap:6px;font:500 .85rem var(--body);padding:6px 9px;border-radius:5px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.pal button i{width:22px;height:8px;border-radius:4px;display:block}
+.pal button[aria-pressed="true"]{border-color:var(--strong);box-shadow:0 0 0 2px var(--strong)}
+.acts{display:flex;flex-wrap:wrap;gap:6px}
+.acts button,.next{font:600 .9rem var(--body);padding:8px 12px;border-radius:5px;border:1.5px solid var(--strong);background:var(--panel);color:var(--ink);cursor:pointer}
+.acts button.main,.next{background:var(--strong);color:var(--on-strong)}
+.acts button.live{background:var(--ko);border-color:var(--ko);color:var(--panel)}
+button:focus-visible,summary:focus-visible{outline:3px solid #2f7de1;outline-offset:2px}
+.scenewrap{background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow-x:auto}
+#scene{display:block;width:100%;min-width:720px;height:auto;user-select:none;-webkit-user-select:none}
+.status{font-size:.92rem;color:var(--muted)}
+.status b{color:var(--ink)}
+footer{color:var(--muted);font-size:.85rem;text-align:center;border-top:1px solid var(--line);padding-top:10px}
+#schema svg{width:100%;max-width:660px;height:auto;display:block;color:var(--ink)}
+#schema .st{font:500 12px var(--body);fill:currentColor}
+.lesson{display:flex;flex-direction:column;gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button,.pick button{font:600 .9rem var(--body);padding:7px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed="true"],.pick button[aria-pressed="true"]{background:var(--strong);color:var(--on-strong);border-color:var(--strong)}
+.chips button.done::after{content:" ✓"}
+.pick{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.lcard{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.lcard h2{font-family:var(--display);font-weight:800;font-size:1.4rem;margin:0;line-height:1.1}
+.lcard h3{font-family:var(--display);font-size:1.05rem;margin:6px 0 0}
+.lcard p{margin:0;max-width:70ch}
+.lcard svg.anim{width:100%;height:auto;display:block;border-radius:6px;border:1px solid var(--line)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.def{border:1px solid var(--line);border-radius:6px;padding:10px 12px;background:var(--bg)}
+.def b{font-family:var(--display);font-size:1.05rem;display:block}
+.def span{color:var(--muted);font-size:.92rem}
+.big{font:600 1.15rem var(--mono)}
+.gauge{height:22px;border-radius:5px;background:var(--chip);position:relative;overflow:hidden;border:1px solid var(--line)}
+.gauge i{position:absolute;inset:0 auto 0 0;background:var(--ok);display:block}
+.gauge i.hot{background:var(--ko)}
+.gauge u{position:absolute;top:0;bottom:0;width:2px;background:var(--ink);opacity:.55}
+.ticks{position:relative;height:18px;font:500 .78rem var(--mono);color:var(--muted)}
+.ticks span{position:absolute;transform:translateX(-50%)}
+.row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.row label{font-weight:600}
+input[type=range]{width:220px;max-width:100%;accent-color:#2f7de1}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px}
+.steps button{font:600 .85rem var(--body);text-align:left;padding:8px 10px;border-radius:6px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.steps button small{display:block;font:600 .8rem var(--mono);color:var(--muted)}
+.steps button[aria-pressed="true"]{border-color:var(--strong);box-shadow:0 0 0 2px var(--strong)}
+.note{border-left:5px solid var(--line);padding:8px 12px;background:var(--bg);border-radius:0 6px 6px 0}
+.note.ok{border-color:var(--ok);background:var(--ok-bg)} .note.ko{border-color:var(--ko);background:var(--ko-bg)} .note.warn{border-color:var(--warn);background:var(--warn-bg)}
+.vids a{color:inherit;font-weight:600}
+.q{border-top:1px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:6px}
+.q .pick button.good{background:var(--ok-bg);border-color:var(--ok);color:var(--ink)}
+.q .pick button.badq{background:var(--ko-bg);border-color:var(--ko);color:var(--ink)}
+.keep h3{font-family:var(--display);font-size:1.15rem;margin:0 0 8px}
+.keep ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+.keep li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;align-items:start}
+.tag{font:600 .74rem var(--body);text-transform:uppercase;letter-spacing:.04em;padding:3px 6px;border-radius:4px;text-align:center}
+.tag.o{background:var(--ko-bg);color:var(--ko)} .tag.u{background:var(--warn-bg);color:var(--warn)} .tag.s{background:var(--chip);color:var(--muted)}
+@media (max-width:520px){ .keep li{grid-template-columns:minmax(0,1fr)} .tag{justify-self:start} }
+/* scène */
+#scene text{font-family:var(--body)}
+#scene .tl{font:600 13px var(--mono);fill:#1a1f24}
+#scene .cap{font:600 14px var(--body);fill:#3d464d}
+#scene .mt{font:700 13px var(--body);fill:#1a1f24}
+#scene .ms{font:500 10.5px var(--body);fill:#56616a}
+#scene .hit{fill:transparent;cursor:crosshair;touch-action:none}
+#scene .hit:hover{fill:rgba(47,125,225,.22)}
+#scene .hit.armed{fill:rgba(47,125,225,.35);stroke:#2f7de1;stroke-width:2.5}
+#scene .hit.flash{stroke:#e8a400;stroke-width:4;fill:rgba(232,164,0,.3);animation:pulse .8s ease-in-out infinite}
+#scene .w{cursor:pointer}
+#scene .w:hover .core{stroke-width:7}
+#scene .bad{stroke:#ff3b1f;stroke-width:13;opacity:.45;animation:pulse .8s ease-in-out infinite}
+#scene [data-act]{cursor:pointer}
+@keyframes pulse{50%{opacity:.25}}
+@media (max-width:900px){ .grid{grid-template-columns:minmax(0,1fr)} }
+@media (prefers-reduced-motion:reduce){ #scene .bad,#scene .hit.flash{animation:none} }
+/* Onglet contrôle du chauffe-eau */
+#cscene{display:block;width:100%;min-width:720px;height:auto;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+#cscene text{font-family:var(--body)}
+#cscene .cap{font:600 14px var(--body);fill:#3d464d}
+#cscene .ms{font:500 10.5px var(--body);fill:#56616a}
+#cscene .pt{fill:transparent;stroke:transparent;stroke-width:3;cursor:crosshair}
+#cscene .pt:hover{fill:rgba(47,125,225,.22);stroke:#2f7de1}
+#cscene .pt.on{fill:rgba(255,255,255,.25);stroke-width:3.5}
+#cscene [data-ca]{cursor:pointer}
+.coupl{margin-top:12px}.coupl h2{font-family:var(--display);font-weight:800;font-size:1.15rem;margin:0 0 4px}
+.coupl .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}.coupl .row b{min-width:7em;font-size:.9rem}
+.coupl svg{display:block;width:100%;max-width:640px;height:auto;margin:6px auto 0}
+.coupl table{border-collapse:collapse;width:100%;font-size:.9rem;margin-top:8px}.coupl td,.coupl th{border-bottom:1px solid var(--line);padding:5px 6px;text-align:right}.coupl td:first-child,.coupl th:first-child{text-align:left}
+.coupl .verdict{border-radius:8px;padding:8px 12px;margin-top:8px;border:1.5px solid var(--line)}.coupl .verdict.ok{border-color:var(--ok)}.coupl .verdict.ko{border-color:#b8321f}.coupl .verdict.warn{border-color:#c47c00}
+#cscene .blink{animation:pulse .8s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){ #cscene .blink{animation:none} }
+.cproc h2{font-family:var(--display);font-weight:800;font-size:1.15rem;margin:0}
+.cproc h3{font-family:var(--display);font-size:.98rem;margin:12px 0 4px}
+.cproc ul{list-style:none;padding:0;margin:0;color:var(--ink)}
+.cproc li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:6px;font-size:.9rem;margin:5px 0;align-items:start}
+.cproc li i{font-style:normal;width:19px;height:19px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:.72rem;font-weight:800;margin-top:1px}
+.cproc li.ok i{background:var(--ok);border-color:var(--ok);color:var(--panel)}
+.cproc small{color:var(--muted);font-size:.84rem}
+.mini{font:600 .84rem var(--body);margin-top:5px;padding:5px 10px;border-radius:5px;border:1.5px solid var(--strong);background:var(--panel);color:var(--ink);cursor:pointer}
+.small{font-size:.88rem;color:var(--muted)}
+#c-fault h2{font-family:var(--display);font-weight:800;font-size:1.15rem;margin:0 0 4px}
+#c-fault h3{font-family:var(--display);font-size:.98rem;margin:12px 0 6px}
+/* Onglet contrôle : schéma à gauche, procédure à droite, toujours visible */
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,340px);gap:14px;align-items:start}
+.cside{position:sticky;top:10px;max-height:calc(100vh - 20px);overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+.cside .cproc li{font-size:.86rem;margin:3px 0}
+.cacts{display:grid;grid-template-columns:1fr 1fr;gap:6px}.cacts button{padding:7px 8px;font-size:.84rem}
+.cside .card{padding:10px 12px}.cproc li.now span{font-weight:600}.cproc li.now small{font-weight:400}
+.cside .cproc h3{margin:9px 0 3px}
+.cbelow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:start}
+@media (max-width:900px){ .cgrid,.cbelow{grid-template-columns:minmax(0,1fr)} .cside{position:static;max-height:none;overflow:visible} }
+</style>
+</head>
+<body>
+
+
+<div class="app">
+  <header>
+    <div>
+      <h1>Atelier câblage et dépannage</h1>
+      <p class="sub">Comprendre l’électricité, câbler cinq montages et dépanner un chauffe-eau comme sur le chantier.</p>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="Exercices"></nav>
+  </header>
+  <section class="lesson" id="lesson" hidden>
+    <div class="chips" id="chaps" role="group" aria-label="Chapitres du cours"></div>
+    <div class="lcard" id="lbody"></div>
+  </section>
+  <div class="grid" id="work">
+    <section class="side">
+      <div class="card"><h2 id="ex-title"></h2><p id="ex-text"></p><ul id="ex-list"></ul></div>
+      <div class="card fb" id="fb" aria-live="polite"></div>
+      <details class="card"><summary>Rappel : la couleur des fils</summary>
+        <div class="legend">
+          <span class="sw" style="background:#1e6fd9"></span><span><b>Bleu</b> : neutre, obligatoire</span>
+          <span class="sw" style="background:repeating-linear-gradient(90deg,#2e9e3f 0 6px,#ffd500 6px 12px)"></span><span><b>Vert/jaune</b> : terre, obligatoire</span>
+          <span class="sw" style="background:#d42a2a"></span><span><b>Rouge</b> (ou noir, marron) : phase</span>
+          <span class="sw" style="background:#f08400"></span><span><b>Orange</b> : retour lampe</span>
+          <span class="sw" style="background:#8a3fb0"></span><span><b>Violet</b> : navettes et commande</span>
+        </div>
+      </details>
+    </section>
+    <section class="bench">
+      <div class="toolbar">
+        <div class="pal" id="pal" role="group" aria-label="Couleur du fil"></div>
+        <div class="acts">
+          <button type="button" class="main" id="b-check">Vérifier le câblage</button>
+          <button type="button" id="b-power">Mettre sous tension</button>
+          <button type="button" id="b-hint">Indice</button>
+          <button type="button" id="b-clear">Tout débrancher</button>
+        </div>
+      </div>
+      <div class="scenewrap"><svg id="scene" viewBox="0 0 1000 770" role="img" aria-label="Platine de câblage"></svg></div>
+      <div class="status" id="status"></div>
+      <div class="card keep" id="keep" hidden></div>
+      <details class="card" id="det-schema"><summary>Voir le schéma de principe</summary><div id="schema"></div></details>
+    </section>
+  </div>
+  <section class="cgrid" id="ctrl" hidden>
+    <section class="bench">
+      <div class="scenewrap"><svg id="cscene" viewBox="0 0 1000 620" role="img" aria-label="Dessous du chauffe-eau, capot retiré : bornier, sécurité thermique, thermostat, résistance et multimètre"></svg></div>
+      <div class="status" id="c-status"></div>
+      <div class="card coupl" id="c-coupl" hidden></div>
+      <div class="cbelow">
+        <div class="card"><h2 id="c-h">Contrôle du chauffe-eau</h2><p id="c-intro">Le capot est retiré. Contrôle la résistance, le thermostat et la sécurité thermique au multimètre.</p>
+          <ul><li>Touche une borne pour poser la pointe rouge, puis une autre pour la pointe noire.</li><li>Clique sur le sélecteur : V~ pour la tension, Ω pour la résistance.</li><li>Le temps est accéléré : l’eau chauffe de 3 °C par seconde.</li></ul></div>
+        <div class="card" id="c-fault"></div>
+      </div>
+    </section>
+    <aside class="cside" aria-label="Procédure de contrôle">
+      <div class="acts cacts" id="c-acts"></div>
+      <div class="card fb" id="c-fb" aria-live="polite"></div>
+      <div class="card cproc" id="c-steps"></div>
+    </aside>
+  </section>
+  <footer>De Andrade Henrique – Reproduction interdite</footer>
+</div>
+
+<script>
+/* Version artefact : la progression est gardée dans le navigateur de l'apprenant (à la place du suivi SCORM) */
+(function () {
+  const KEY = 'atelier-cablage-v1';
+  try { window.REPRISE = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+  window.SUIVI = function (data) { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {} };
+})();
+</script>
+<script>
+const COLORS = [
+  { k: 'rouge', n: 'Rouge', c: '#d42a2a', d: '#8f1818' }, { k: 'noir', n: 'Noir', c: '#2c3034', d: '#0c0e0f' }, { k: 'bleu', n: 'Bleu', c: '#1e6fd9', d: '#154a94' },
+  { k: 'vj', n: 'Vert/jaune', c: '#2e9e3f', d: '#1c6a29' }, { k: 'orange', n: 'Orange', c: '#f08400', d: '#a85c00' }, { k: 'violet', n: 'Violet', c: '#8a3fb0', d: '#5c2878' } ];
+const CMAP = Object.fromEntries(COLORS.map(c => [c.k, c]));
+const ROLE = {
+  phase: { l: 'la phase', ok: ['rouge', 'noir'], adv: 'rouge' }, neutre: { l: 'le neutre', must: 'bleu', adv: 'bleu' }, terre: { l: 'la terre', must: 'vj', adv: 'vert/jaune' },
+  retour: { l: 'le retour lampe', ok: ['orange'], adv: 'orange' }, navette: { l: 'une navette', ok: ['violet', 'orange'], adv: 'violet' }, commande: { l: 'le fil de commande', ok: ['violet'], adv: 'violet' } };
+const TOPY = 83, BOTY = 243, DROP = 90, FY = 408 + DROP; /* DROP : les appareils sont descendus pour laisser de la place aux fils */
+
+/* ---------- Appareils : bornes et dessin ---------- */
+const DEFS = `<defs>
+<linearGradient id="gMod" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e1e3e0"/></linearGradient>
+<linearGradient id="gHouse" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe3e5"/><stop offset="1" stop-color="#b1b9be"/></linearGradient>
+<radialGradient id="gScr" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fafbfb"/><stop offset=".55" stop-color="#aab1b6"/><stop offset="1" stop-color="#666e74"/></radialGradient>
+<linearGradient id="gBrass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2dc80"/><stop offset="1" stop-color="#a47f1c"/></linearGradient>
+<linearGradient id="gPlate" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e7e7e3"/></linearGradient>
+<linearGradient id="gRail" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e4e8ea"/><stop offset=".5" stop-color="#99a2a8"/><stop offset="1" stop-color="#cdd3d6"/></linearGradient>
+<linearGradient id="gBox" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5f6f6"/><stop offset="1" stop-color="#d6dadc"/></linearGradient>
+<linearGradient id="gWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1eee8"/><stop offset="1" stop-color="#e1ddd3"/></linearGradient>
+<linearGradient id="gTank" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c9cece"/><stop offset=".3" stop-color="#ffffff"/><stop offset=".7" stop-color="#eeefed"/><stop offset="1" stop-color="#b3babb"/></linearGradient>
+<radialGradient id="gBulbOff" cx=".38" cy=".35" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#e3e7e7"/><stop offset="1" stop-color="#aab2b4"/></radialGradient>
+<radialGradient id="gBulbOn" cx=".5" cy=".5" r=".7"><stop offset="0" stop-color="#fffdf0"/><stop offset=".5" stop-color="#ffe45c"/><stop offset="1" stop-color="#f0a400"/></radialGradient>
+<radialGradient id="gWell" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#cfd3d2"/><stop offset="1" stop-color="#f5f5f3"/></radialGradient>
+<filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000000" flood-opacity=".28"/></filter>
+<filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="16"/></filter>
+</defs>`;
+const scr = (x, y) => `<rect x="${x - 10}" y="${y - 11}" width="20" height="22" rx="2" fill="#343b40"/><circle cx="${x}" cy="${y}" r="8" fill="url(#gScr)" stroke="#4a5257"/><path d="M${x - 4.5} ${y}h9M${x} ${y - 4.5}v9" stroke="#4a5257" stroke-width="1.6" stroke-linecap="round"/>`;
+const mod = (x, w, top) => `<g filter="url(#sh)"><rect x="${x}" y="98" width="${w}" height="130" rx="4" fill="url(#gMod)" stroke="#8a9298"/></g><rect x="${x}" y="228" width="${w}" height="30" rx="2" fill="url(#gHouse)" stroke="#7d868c"/>` +
+  (top ? `<rect x="${x}" y="68" width="${w}" height="30" rx="2" fill="url(#gHouse)" stroke="#7d868c"/>` : '') + `<rect x="${x + 5}" y="140" width="${w - 10}" height="58" rx="2" fill="#fdfdfc" stroke="#c9cfd2"/>`;
+const lever = (cx, on) => `<rect x="${cx - 10}" y="146" width="20" height="46" rx="3" fill="#20262a"/><rect x="${cx - 8}" y="${on ? 148 : 167}" width="16" height="23" rx="3" fill="#5a646b" stroke="#0f1315"/><rect x="${cx - 5}" y="${on ? 152 : 182}" width="10" height="3" rx="1.5" fill="#9aa4aa"/>` +
+  `<rect x="${cx + 14}" y="164" width="9" height="9" rx="1" fill="${on ? '#d42a2a' : '#2fae5b'}" stroke="#555d63" stroke-width=".8"/>`;
+const win = (cx, on) => `<rect x="${cx - 13}" y="152" width="26" height="34" rx="3" fill="${on ? '#2fae5b' : '#e3e7e9'}" stroke="#7d868c"/><text class="mt" x="${cx}" y="174" text-anchor="middle">${on ? 'I' : 'O'}</text>`;
+const strip = (x, w) => `<g filter="url(#sh)"><rect x="${x}" y="388" width="${w}" height="54" rx="5" fill="url(#gBox)" stroke="#8a9298"/></g>`;
+const plate = x => `<g filter="url(#sh)"><rect x="${x}" y="448" width="104" height="104" rx="10" fill="url(#gPlate)" stroke="#b4bbc0"/></g><rect x="${x + 7}" y="455" width="90" height="90" rx="6" fill="none" stroke="#d9dddf"/>`;
+const rocker = (x, down, act, bp) => `<g data-act="${act}"><rect x="${x + 14}" y="462" width="76" height="76" rx="5" fill="#ffffff" stroke="#a9b1b6" stroke-width="1.5"/>` +
+  (bp ? (down ? `<rect x="${x + 16}" y="464" width="72" height="72" rx="4" fill="#dfe4e7"/>` : '') + `<circle cx="${x + 52}" cy="500" r="11" fill="#ffffff" stroke="#6b7379" stroke-width="2"/><path d="M${x + 47} 503a5 5 0 1 1 10 0zM${x + 49} 506h6" fill="none" stroke="#6b7379" stroke-width="1.6"/>`
+    : `<rect x="${x + 16}" y="${down ? 500 : 464}" width="72" height="36" rx="4" fill="#e1e6e9"/><line x1="${x + 16}" y1="500" x2="${x + 88}" y2="500" stroke="#c3c9cd"/>`) + `</g>`;
+const cap = (x, y, t) => `<text class="cap" x="${x}" y="${y}" text-anchor="middle">${t}</text>`;
+const DEV = {
+  idiff: { terms: () => [], draw: (d, v) => mod(d.x, 100) + `<text class="mt" x="${d.x + 50}" y="118" text-anchor="middle">30 mA</text><text class="ms" x="${d.x + 50}" y="131" text-anchor="middle">Inter. différentiel</text>` +
+      `<g data-act="power">${lever(d.x + 30, v.power)}<rect x="${d.x + 8}" y="142" width="52" height="54" fill="transparent"/></g><g data-act="test"><rect x="${d.x + 62}" y="150" width="30" height="40" fill="transparent"/><rect x="${d.x + 68}" y="${v.testing ? 162 : 160}" width="18" height="18" rx="3" fill="${v.testing ? '#c79f0c' : '#f0c419'}" stroke="#8a6d00" stroke-width="${v.testing ? 2 : 1}"/><text class="ms" x="${d.x + 77}" y="${v.testing ? 175 : 173}" text-anchor="middle">T</text></g>` +
+      `<text class="ms" x="${d.x + 50}" y="214" text-anchor="middle">${v.power ? 'SOUS TENSION' : 'HORS TENSION'}</text>` },
+  disj: { terms: d => [['N', d.x + 18, BOTY, 1, 'N', `N du disjoncteur ${d.cal}`, 'N'], ['L', d.x + 46, BOTY, 1, 'Ph', `Ph du disjoncteur ${d.cal}`, 'P']],
+    draw: (d, v) => mod(d.x, 64) + `<text class="mt" x="${d.x + 32}" y="118" text-anchor="middle">${d.cal}</text><text class="ms" x="${d.x + 32}" y="131" text-anchor="middle">${d.sub}</text>` + lever(d.x + 24, v.power) },
+  tl: { terms: d => [['A1', d.x + 18, TOPY, -1, 'A1', 'A1 du télérupteur'], ['1', d.x + 54, TOPY, -1, '1', '1 du télérupteur'], ['A2', d.x + 18, BOTY, 1, 'A2', 'A2 du télérupteur'], ['2', d.x + 54, BOTY, 1, '2', '2 du télérupteur']],
+    draw: (d, v) => mod(d.x, 72, 1) + `<text class="mt" x="${d.x + 36}" y="133" text-anchor="middle">Télérupt.</text>` + win(d.x + 36, v.tl) },
+  ct: { terms: d => [['A1', d.x + 18, TOPY, -1, 'A1', 'A1 du contacteur'], ['1', d.x + 54, TOPY, -1, '1', '1 du contacteur'], ['3', d.x + 90, TOPY, -1, '3', '3 du contacteur'], ['A2', d.x + 18, BOTY, 1, 'A2', 'A2 du contacteur'], ['2', d.x + 54, BOTY, 1, '2', '2 du contacteur'], ['4', d.x + 90, BOTY, 1, '4', '4 du contacteur']],
+    draw: (d, v) => mod(d.x, 108, 1) + `<text class="mt" x="${d.x + 54}" y="133" text-anchor="middle">Contacteur J/N</text>` + win(d.x + 54, v.ct) + `<text class="ms" x="${d.x + 86}" y="166" text-anchor="middle">AUTO</text><circle cx="${d.x + 86}" cy="178" r="5" fill="#5a646b"/>` },
+  terre: { terms: d => [['', d.x + 60, 281, 1, '', 'bornier de terre', 'T']],
+    draw: d => `<g filter="url(#sh)"><rect x="${d.x}" y="270" width="132" height="22" rx="3" fill="url(#gBrass)" stroke="#7a6418"/></g>` + [0, 1, 2, 3, 4].map(i => `<circle cx="${d.x + 18 + i * 24}" cy="281" r="6.5" fill="url(#gScr)" stroke="#7a6418"/><path d="M${d.x + 14 + i * 24} 281h8" stroke="#6b5a1a" stroke-width="1.4"/>`).join('') +
+      `<rect x="${d.x + 138}" y="272" width="42" height="18" rx="3" fill="#2e9e3f"/><rect x="${d.x + 152}" y="272" width="14" height="18" fill="#ffd500"/><text class="ms" x="${d.x + 66}" y="266" text-anchor="middle">Bornier de terre</text>` },
+  compteur: { terms: d => [['C1', d.x + 60, BOTY, 1, 'C1', 'C1 du compteur'], ['C2', d.x + 120, BOTY, 1, 'C2', 'C2 du compteur']],
+    draw: (d, v) => `<g filter="url(#sh)"><rect x="${d.x}" y="66" width="180" height="162" rx="14" fill="#cfe27a" stroke="#8fa33e" stroke-width="2"/></g><rect x="${d.x + 12}" y="78" width="156" height="118" rx="8" fill="#f6f8ef" stroke="#b9c98a"/>` +
+      `<rect x="${d.x + 30}" y="228" width="120" height="30" rx="2" fill="url(#gHouse)" stroke="#7d868c"/><text class="mt" x="${d.x + 90}" y="98" text-anchor="middle">Compteur</text>` +
+      `<rect x="${d.x + 24}" y="106" width="132" height="38" rx="4" fill="#1d2a22" stroke="#0f1612"/><text x="${d.x + 90}" y="130" text-anchor="middle" style="font:600 13px var(--mono);fill:#9be8a8">${v.hc ? 'HEURES CREUSES' : 'HEURES PLEINES'}</text>` +
+      `<g data-act="hc"><rect x="${d.x + 24}" y="152" width="132" height="34" rx="17" fill="#ffffff" stroke="#8fa33e" stroke-width="1.5"/><text class="mt" x="${d.x + 90}" y="174" text-anchor="middle">Changer d’heure</text></g><text class="ms" x="${d.x + 90}" y="216" text-anchor="middle">Contact heures creuses</text>` },
+  inter: { terms: d => [['L', d.x + 30, FY, -1, 'L', `L de l’interrupteur`], ['1', d.x + 74, FY, -1, '1', `1 de l’interrupteur`]],
+    draw: (d, v) => strip(d.x + 4, 96) + plate(d.x) + rocker(d.x, v.sw[d.id], 'sw:' + d.id) + cap(d.x + 52, 576, 'Interrupteur') },
+  va: { terms: d => [['L', d.x + 20, FY, -1, 'L', `L du va-et-vient ${d.n}`], ['1', d.x + 52, FY, -1, '1', `1 du va-et-vient ${d.n}`], ['2', d.x + 84, FY, -1, '2', `2 du va-et-vient ${d.n}`]],
+    draw: (d, v) => strip(d.x, 104) + plate(d.x) + rocker(d.x, v.sw[d.id], 'sw:' + d.id) + cap(d.x + 52, 576, 'Va-et-vient ' + d.n) },
+  bp: { terms: d => [['a', d.x + 30, FY, -1, 'L', `L du poussoir ${d.n}`], ['b', d.x + 74, FY, -1, '1', `1 du poussoir ${d.n}`]],
+    draw: (d, v) => strip(d.x + 4, 96) + plate(d.x) + rocker(d.x, v.pressed === d.id, 'bp:' + d.id, 1) + cap(d.x + 52, 576, 'Poussoir ' + d.n) },
+  lampe: { terms: d => [['L', d.x + 24, FY, -1, 'L', 'L de la lampe'], ['N', d.x + 60, FY, -1, 'N', 'N de la lampe'], ['T', d.x + 96, FY, -1, 'T', 'terre de la lampe']],
+    draw: (d, v) => { const on = v.lit[d.id], cx = d.x + 60; return strip(d.x, 120) + `<line x1="${cx}" y1="442" x2="${cx}" y2="470" stroke="#2b3035" stroke-width="5"/><rect x="${cx - 14}" y="468" width="28" height="25" rx="3" fill="#2b3035"/><rect x="${cx - 14}" y="475" width="28" height="3" fill="#59626a"/><rect x="${cx - 14}" y="483" width="28" height="3" fill="#59626a"/>` +
+      (on ? `<circle cx="${cx}" cy="532" r="62" fill="#ffd54a" opacity=".8" filter="url(#glow)"/>` : '') +
+      `<path d="M${cx - 13} 493C${cx - 13} 507 ${cx - 33} 511 ${cx - 33} 534A33 33 0 0 0 ${cx + 33} 534C${cx + 33} 511 ${cx + 13} 507 ${cx + 13} 493Z" fill="url(#${on ? 'gBulbOn' : 'gBulbOff'})" stroke="${on ? '#d89a00' : '#8c959b'}" stroke-width="1.5"/>` +
+      `<path d="M${cx - 7} 495v16l4 9l3 -9l3 9l4 -9v-16" fill="none" stroke="${on ? '#b36b00' : '#9aa3a9'}" stroke-width="1.5"/><ellipse cx="${cx - 14}" cy="524" rx="5" ry="10" fill="#ffffff" opacity=".55"/>` + cap(cx, 598, on ? 'Lampe allumée' : 'Lampe'); } },
+  prise: { terms: d => [['N', d.x + 24, FY, -1, 'N', 'N de la prise'], ['T', d.x + 60, FY, -1, 'T', 'terre de la prise'], ['L', d.x + 96, FY, -1, 'L', 'L de la prise']],
+    draw: (d, v) => { const cx = d.x + 60; return strip(d.x, 120) + plate(d.x + 8) + `<circle cx="${cx}" cy="500" r="39" fill="url(#gWell)" stroke="#b4bbc0" stroke-width="1.5"/><circle cx="${cx}" cy="500" r="33" fill="none" stroke="#dfe2e1"/>` +
+      `<circle cx="${cx - 16}" cy="506" r="5.5" fill="#1d2124"/><circle cx="${cx + 16}" cy="506" r="5.5" fill="#1d2124"/><rect x="${cx - 4.5}" y="472" width="9" height="17" rx="4.5" fill="url(#gScr)" stroke="#555d63"/>` + cap(cx, 576, 'Prise 2P+T'); } },
+  ballon: { terms: d => [['L', d.x + 24, FY, -1, 'L', 'L du chauffe-eau'], ['N', d.x + 60, FY, -1, 'N', 'N du chauffe-eau'], ['T', d.x + 96, FY, -1, 'T', 'terre du chauffe-eau']],
+    draw: (d, v) => { const h = v.heat, cx = d.x + 60; return strip(d.x, 120) + `<rect x="${d.x + 16}" y="626" width="9" height="14" fill="#c93a2a"/><rect x="${d.x + 95}" y="626" width="9" height="14" fill="#2f74c9"/>` +
+      `<g filter="url(#sh)"><rect x="${d.x - 8}" y="448" width="136" height="182" rx="30" fill="url(#gTank)" stroke="#8c959b" stroke-width="1.5"/></g>` +
+      /* Thermostat : consigne réglable de 30 à 70 °C par pas de 5 °C (confort : 55 °C) */
+      `<text class="ms" x="${cx}" y="586" text-anchor="middle">Consigne</text><rect x="${d.x + 4}" y="590" width="112" height="32" rx="8" fill="#eceeed" stroke="#9aa3a9"/>` +
+      `<rect x="${cx - 26}" y="594" width="52" height="24" rx="4" fill="#1d2a22"/><text x="${cx}" y="611" text-anchor="middle" style="font:600 14px var(--mono);fill:#9be8a8">${v.consigne} °C</text>` +
+      [['-', d.x + 20, v.consigne <= TMIN], ['+', d.x + 100, v.consigne >= TMAX]].map(([k, x, off]) => `<g data-act="temp:${k}"><circle cx="${x}" cy="606" r="12" fill="${off ? '#e3e6e7' : '#ffffff'}" stroke="${off ? '#b9c0c4' : '#56616a'}" stroke-width="1.8"/><path d="M${x - 5} 606h10${k === '+' ? `M${x} 601v10` : ''}" stroke="${off ? '#b9c0c4' : '#1a1f24'}" stroke-width="2.4" stroke-linecap="round"/></g>`).join('') +
+      (h ? [0, 1, 2].map(i => `<path d="M${d.x + 30 + i * 30} 552q-8 -10 0 -20q8 -10 0 -20" fill="none" stroke="#e0452b" stroke-width="4" stroke-linecap="round"/>`).join('') : '') +
+      `<text x="${cx}" y="502" text-anchor="middle" style="font:600 14px var(--mono);fill:#1a1f24">Eau : ${Math.floor(v.water)} °C</text>` +
+      cap(cx, 478, 'Chauffe-eau') + (h ? `<circle cx="${cx - 40}" cy="566" r="4.5" fill="#e0452b"/>` : '') + `<text class="mt" x="${h ? cx + 4 : cx}" y="571" text-anchor="middle" style="fill:${h ? '#b8321f' : v.fed ? '#17794a' : '#56616a'}">${h ? 'CHAUFFE' : v.fed ? 'Consigne atteinte' : 'à l’arrêt'}</text>`; } }
+};
+
+/* ---------- Fiches « À retenir » : o = obligatoire, u = usage, s = à savoir ---------- */
+const KEEP = [
+  [['o', 'Le neutre est toujours en fil bleu. La terre est toujours en fil vert/jaune.'],
+   ['o', 'Toutes les prises sont reliées à la terre et protégées par un interrupteur différentiel 30 mA.'],
+   ['o', 'Fil de 2,5 mm² avec un disjoncteur 20 A (12 prises au plus), ou fil de 1,5 mm² avec un disjoncteur 16 A (8 prises au plus).'],
+   ['u', 'La phase est en rouge, noir ou marron. La norme interdit seulement le bleu, le vert, le jaune et le vert/jaune pour une phase.'],
+   ['u', 'Prise vue de face, broche de terre en haut : on met la phase à droite et le neutre à gauche.']],
+  [['o', 'L’interrupteur coupe la phase, jamais le neutre. Sinon la lampe reste sous tension même éteinte.'],
+   ['o', 'Le neutre (bleu) va directement à la lampe. La terre (vert/jaune) arrive à chaque point lumineux, même si le luminaire n’en a pas besoin.'],
+   ['o', 'Fil de 1,5 mm² au minimum, disjoncteur 16 A au plus (souvent 10 A), 8 points lumineux au plus par circuit.'],
+   ['s', 'Le retour lampe est le fil qui va de l’interrupteur à la lampe. Il est obligatoire pour que la lampe s’allume, mais sa couleur n’est pas imposée.'],
+   ['u', 'Pour le retour lampe, on prend souvent de l’orange (ou du violet). Jamais de bleu ni de vert/jaune. Garde la même couleur sur tout le chantier.']],
+  [['s', 'Deux navettes relient les bornes 1 et 2 des deux va-et-vient. La phase arrive sur L du premier, le retour lampe repart de L du second.'],
+   ['s', 'Croiser les deux navettes ne change rien au fonctionnement.'],
+   ['u', 'Les deux navettes ont la même couleur, souvent violet ou orange. Leur couleur n’est pas imposée, sauf bleu et vert/jaune interdits.'],
+   ['o', 'Comme pour le simple allumage : neutre bleu direct à la lampe, terre vert/jaune au point lumineux, fil de 1,5 mm².'],
+   ['s', 'Pour trois points de commande ou plus, on passe au télérupteur.']],
+  [['s', 'Un appui sur un poussoir envoie une impulsion à la bobine (A1-A2). À chaque impulsion, le contact (1-2) change d’état.'],
+   ['s', 'Tous les poussoirs sont branchés en parallèle : on peut en ajouter autant qu’on veut.'],
+   ['o', 'On utilise des poussoirs, pas des interrupteurs : la bobine n’est pas faite pour rester alimentée.'],
+   ['o', 'Neutre bleu, terre vert/jaune au point lumineux, fil de 1,5 mm² comme tout circuit d’éclairage.'],
+   ['u', 'Fil de commande (poussoirs vers A1) en violet, retour lampe en orange.']],
+  [['o', 'Le chauffe-eau a son propre circuit : fil de 2,5 mm² et disjoncteur 20 A. La bobine du contacteur est protégée par un disjoncteur 2 A.'],
+   ['o', 'Le chauffe-eau est relié à la terre.'],
+   ['s', 'Le contacteur coupe la phase et le neutre (contacts 1-2 et 3-4).'],
+   ['s', 'Le contact C1-C2 du compteur se ferme pendant les heures creuses : c’est lui qui commande la bobine.'],
+   ['s', 'En façade, le contacteur a trois positions : automatique, marche forcée et arrêt.']]
+];
+
+/* ---------- Exercices ---------- */
+const EX = [
+  { titre: 'Prise de courant', court: '1 · Prise', coffret: 440,
+    texte: 'Raccorde la prise 2P+T au tableau.',
+    infos: ['Circuit prises : disjoncteur 20 A, fil de 2,5 mm².', 'Trois fils : phase, neutre et terre.', 'Sous tension, mesure la prise au multimètre : choisis les deux trous, les pointes se placent toutes seules.'],
+    devs: [{ type: 'idiff', id: 'id', x: 44 }, { type: 'disj', id: 'd1', x: 156, cal: '20 A', sub: 'Prises' }, { type: 'terre', id: 'PE', x: 250 }, { type: 'prise', id: 'pr', x: 430 }],
+    nets: [{ r: 'phase', t: ['d1.L', 'pr.L'] }, { r: 'neutre', t: ['d1.N', 'pr.N'] }, { r: 'terre', t: ['PE', 'pr.T'] }], swaps: [] },
+  { titre: 'Simple allumage', court: '2 · Simple allumage', coffret: 440,
+    texte: 'Un interrupteur commande une lampe.',
+    infos: ['Circuit éclairage : disjoncteur 10 A, fil de 1,5 mm².', 'L’interrupteur coupe toujours la phase, jamais le neutre.', 'La phase arrive sur la borne L de l’interrupteur.'],
+    devs: [{ type: 'idiff', id: 'id', x: 44 }, { type: 'disj', id: 'd1', x: 156, cal: '10 A', sub: 'Éclairage' }, { type: 'terre', id: 'PE', x: 250 }, { type: 'inter', id: 'i1', x: 200 }, { type: 'lampe', id: 'la', x: 600 }],
+    nets: [{ r: 'phase', t: ['d1.L', 'i1.L'] }, { r: 'retour', t: ['i1.1', 'la.L'] }, { r: 'neutre', t: ['d1.N', 'la.N'] }, { r: 'terre', t: ['PE', 'la.T'] }],
+    swaps: [{ p: [['i1.L', 'i1.1']], note: 'Par convention, la phase arrive sur la borne L de l’interrupteur et le retour lampe repart de la borne 1.' }] },
+  { titre: 'Va-et-vient', court: '3 · Va-et-vient', coffret: 440,
+    texte: 'Deux interrupteurs commandent la même lampe.',
+    infos: ['La phase arrive sur la borne L du premier va-et-vient.', 'Deux navettes relient les bornes 1 et 2 des deux va-et-vient.', 'Le retour lampe repart de la borne L du second.'],
+    devs: [{ type: 'idiff', id: 'id', x: 44 }, { type: 'disj', id: 'd1', x: 156, cal: '10 A', sub: 'Éclairage' }, { type: 'terre', id: 'PE', x: 250 }, { type: 'va', id: 'v1', x: 110, n: 1 }, { type: 'va', id: 'v2', x: 420, n: 2 }, { type: 'lampe', id: 'la', x: 730 }],
+    nets: [{ r: 'phase', t: ['d1.L', 'v1.L'] }, { r: 'navette', t: ['v1.1', 'v2.1'] }, { r: 'navette', t: ['v1.2', 'v2.2'] }, { r: 'retour', t: ['v2.L', 'la.L'] }, { r: 'neutre', t: ['d1.N', 'la.N'] }, { r: 'terre', t: ['PE', 'la.T'] }],
+    swaps: [{ p: [['v2.1', 'v2.2']] }, { p: [['v1.L', 'v2.L'], ['v1.1', 'v2.1'], ['v1.2', 'v2.2']] }] },
+  { titre: 'Télérupteur', court: '4 · Télérupteur', coffret: 560,
+    texte: 'Trois poussoirs commandent une lampe par un télérupteur.',
+    infos: ['Chaque appui sur un poussoir change l’état de la lampe.', 'La phase alimente les poussoirs et le contact 1 du télérupteur.', 'Le retour des poussoirs va sur A1. La bobine repart au neutre par A2.', 'La lampe est alimentée par le contact 2.'],
+    devs: [{ type: 'idiff', id: 'id', x: 44 }, { type: 'disj', id: 'd1', x: 156, cal: '10 A', sub: 'Éclairage' }, { type: 'tl', id: 'tl', x: 250 }, { type: 'terre', id: 'PE', x: 360 },
+      { type: 'bp', id: 'b1', x: 40, n: 1 }, { type: 'bp', id: 'b2', x: 220, n: 2 }, { type: 'bp', id: 'b3', x: 400, n: 3 }, { type: 'lampe', id: 'la', x: 720 }],
+    nets: [{ r: 'phase', t: ['d1.L', 'tl.1', 'b1.a', 'b2.a', 'b3.a'] }, { r: 'commande', t: ['b1.b', 'b2.b', 'b3.b', 'tl.A1'] }, { r: 'neutre', t: ['d1.N', 'tl.A2', 'la.N'] }, { r: 'retour', t: ['tl.2', 'la.L'] }, { r: 'terre', t: ['PE', 'la.T'] }],
+    swaps: [{ p: [['b1.a', 'b1.b']] }, { p: [['b2.a', 'b2.b']] }, { p: [['b3.a', 'b3.b']] }, { p: [['tl.1', 'tl.2']] }, { p: [['tl.A1', 'tl.A2']], note: 'Par convention, le retour des poussoirs arrive sur A1 et le neutre sur A2.' }] },
+  { titre: 'Contacteur jour/nuit', court: '5 · Contacteur jour/nuit', coffret: 640,
+    texte: 'Le chauffe-eau ne chauffe qu’en heures creuses.',
+    infos: ['Bobine du contacteur : disjoncteur 2 A. Chauffe-eau : disjoncteur 20 A, fil de 2,5 mm².', 'Commande : phase du 2 A vers C1 du compteur, C2 vers A1, A2 au neutre du 2 A.', 'Puissance : phase et neutre du 20 A sur 1 et 3, sorties 2 et 4 vers le chauffe-eau.'],
+    devs: [{ type: 'idiff', id: 'id', x: 44 }, { type: 'disj', id: 'd1', x: 156, cal: '2 A', sub: 'Commande' }, { type: 'disj', id: 'd2', x: 226, cal: '20 A', sub: 'Ch.-eau' }, { type: 'ct', id: 'ct', x: 320 }, { type: 'terre', id: 'PE', x: 450 },
+      { type: 'compteur', id: 'cp', x: 740 }, { type: 'ballon', id: 'ba', x: 430 }],
+    nets: [{ r: 'phase', t: ['d1.L', 'cp.C1'] }, { r: 'commande', t: ['cp.C2', 'ct.A1'] }, { r: 'neutre', t: ['d1.N', 'ct.A2'] }, { r: 'phase', t: ['d2.L', 'ct.1'] }, { r: 'neutre', t: ['d2.N', 'ct.3'] }, { r: 'phase', t: ['ct.2', 'ba.L'] }, { r: 'neutre', t: ['ct.4', 'ba.N'] }, { r: 'terre', t: ['PE', 'ba.T'] }],
+    swaps: [{ p: [['cp.C1', 'cp.C2']] }, { p: [['ct.A1', 'ct.A2']], note: 'Par convention, la commande arrive sur A1 et le neutre sur A2.' }, { p: [['ct.1', 'ct.2']] }, { p: [['ct.3', 'ct.4']] }, { p: [['ct.1', 'ct.3'], ['ct.2', 'ct.4']] }] }
+];
+EX.forEach(ex => { ex.T = {}; ex.order = [];
+  ex.devs.forEach(d => DEV[d.type].terms(d).forEach(([suf, x, y, dir, lab, name, src]) => { const id = suf ? d.id + '.' + suf : d.id; ex.T[id] = { x, y, dir, lab, name, src, chan: d.x - 7, chanR: d.x + ({ tl: 72, ct: 108 }[d.type] || 0) + 7 }; ex.order.push(id); })); });
+
+/* ---------- État ---------- */
+/* Thermostat : réglable de 30 à 70 °C (maxi), consigne de confort conseillée 55 °C */
+const TMIN = 30, TMAX = 70, TCONF = 55;
+/* Multimètres : 4 positions. B = continuité : bip sous environ 30 Ω */
+const DIALS = ['OFF', 'V', 'R', 'B'], DANG = { OFF: -75, V: -25, R: 25, B: 75 }, BEEPMAX = 30;
+const dialLabels = (cx, cy) => [['OFF', cx - 45, cy - 6, 'OFF'], ['V', cx - 19, cy - 37, 'V~'], ['R', cx + 19, cy - 37, 'Ω'], ['B', cx + 45, cy - 6, '•)))']];
+const beepWaves = (x, y) => `<path d="M${x} ${y - 7}q7 7 0 14M${x + 6} ${y - 11}q11 11 0 22" fill="none" stroke="#16201a" stroke-width="2.2" stroke-linecap="round"/>`;
+function beepSound() { try { const A = beepSound.ac || (beepSound.ac = new (window.AudioContext || window.webkitAudioContext)()); if (A.state === 'suspended') A.resume();
+  const o = A.createOscillator(), g = A.createGain(), t = A.currentTime; o.type = 'square'; o.frequency.value = 2400; g.gain.setValueAtTime(.05, t); g.gain.setValueAtTime(0, t + .4);
+  o.connect(g); g.connect(A.destination); o.start(t); o.stop(t + .42); } catch (e) { /* pas de son : l'écran affiche quand même BIP */ } }
+const consNote = t => t > TCONF ? [`Au-dessus de la consigne de confort (${TCONF} °C) : plus de risque de brûlure, plus de calcaire et plus de pertes.`] : t === TCONF ? ['C’est la consigne de confort conseillée.'] : [];
+let st = EX.map(() => ({ wires: [], done: false, sw: {}, tl: false, hc: false, power: false, coilPrev: false, sim: null, consigne: 55, water: 15 }));
+let meter = 'LN', dial = 'V', testing = false, cur = -1, color = 'rouge', armed = null, drag = null, bad = new Set(), flash = [], tries = 0, hints = 0, fb = null, pressed = null;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+
+function uf(ids) { const p = {}; ids.forEach(i => p[i] = i); const f = i => { while (p[i] !== i) { p[i] = p[p[i]]; i = p[i]; } return i; };
+  return { f, u: (a, b) => { a = f(a); b = f(b); if (a !== b) p[a] = b; } }; }
+
+/* ---------- Simulation électrique ---------- */
+function step() {
+  const ex = EX[cur], s = st[cur];
+  if (!s.power) { s.sim = null; s.coilPrev = false; return; }
+  let closed = false, out;
+  const run = () => {
+    const U = uf(ex.order); s.wires.forEach(w => U.u(w.a, w.b));
+    ex.devs.forEach(d => { const i = d.id;
+      if (d.type === 'inter' && s.sw[i]) U.u(i + '.L', i + '.1');
+      if (d.type === 'va') U.u(i + '.L', i + (s.sw[i] ? '.2' : '.1'));
+      if (d.type === 'bp' && pressed === i) U.u(i + '.a', i + '.b');
+      if (d.type === 'tl' && s.tl) U.u(i + '.1', i + '.2');
+      if (d.type === 'ct' && closed) { U.u(i + '.1', i + '.2'); U.u(i + '.3', i + '.4'); }
+      if (d.type === 'compteur' && s.hc) U.u(i + '.C1', i + '.C2'); });
+    const pot = {}; ex.order.forEach(i => { const r = U.f(i); pot[r] = pot[r] || {}; if (ex.T[i].src) pot[r][ex.T[i].src] = 1; });
+    let trip = null; Object.values(pot).forEach(p => { if (p.P && p.N) trip = 'cc'; else if ((p.P || p.N) && p.T) trip = trip || 'diff'; });
+    const P = i => pot[U.f(i)], across = (a, b) => !!((P(a).P && P(b).N) || (P(a).N && P(b).P));
+    return { trip, P, across };
+  };
+  out = run();
+  const has = t => ex.devs.find(d => d.type === t);
+  if (!out.trip && has('ct')) { for (let k = 0; k < 3; k++) { const en = out.across('ct.A1', 'ct.A2'); if (en === closed) break; closed = en; out = run(); if (out.trip) break; } }
+  if (!out.trip && has('tl')) { const coil = out.across('tl.A1', 'tl.A2'); if (coil && !s.coilPrev) { s.tl = !s.tl; out = run(); } s.coilPrev = coil; }
+  if (out.trip) { s.power = false; s.sim = null; s.coilPrev = false;
+    fb = { k: 'ko', t: out.trip === 'cc' ? 'Court-circuit : le disjoncteur a déclenché.' : 'Défaut à la terre : l’interrupteur différentiel a déclenché.', l: [out.trip === 'cc' ? 'Un fil relie directement la phase et le neutre.' : 'Un fil relie la phase ou le neutre à la terre.', 'Corrige le câblage avant de remettre sous tension.'] }; return; }
+  const sim = { lit: {}, heat: false, fed: false, ct: closed, prise: { ok: false, t: 'pas de tension' } };
+  ex.devs.forEach(d => { if (d.type === 'lampe') sim.lit[d.id] = out.across(d.id + '.L', d.id + '.N');
+    if (d.type === 'ballon') { sim.fed = out.across(d.id + '.L', d.id + '.N'); sim.heat = sim.fed && s.water < s.consigne; }
+    if (d.type === 'prise') { const L = out.P(d.id + '.L'), N = out.P(d.id + '.N'), T = out.P(d.id + '.T');
+      if (L.P && N.N) sim.prise = T.T ? { ok: true, t: 'prise correcte' } : { ok: false, t: 'terre absente' }; else if (L.N && N.P) sim.prise = { ok: false, t: 'phase et neutre inversés' }; sim.prise.pot = { L, N, T }; } });
+  s.sim = sim;
+}
+
+/* ---------- Vérification du câblage ---------- */
+function diagnose() {
+  const ex = EX[cur], s = st[cur], U = uf(ex.order); s.wires.forEach(w => U.u(w.a, w.b));
+  let best = null;
+  for (let m = 0; m < (1 << ex.swaps.length); m++) {
+    const map = {}; ex.order.forEach(i => map[i] = i);
+    ex.swaps.forEach((sw, k) => { if (m >> k & 1) sw.p.forEach(([a, b]) => { const ta = map[a]; map[a] = map[b]; map[b] = ta; }); });
+    const netOf = {}; ex.nets.forEach((n, k) => n.t.forEach(t => netOf[map[t]] = k));
+    const wrong = [], missing = [];
+    s.wires.forEach((w, i) => { if (netOf[w.a] === undefined || netOf[w.a] !== netOf[w.b]) wrong.push(i); });
+    const G = uf(ex.order); s.wires.forEach((w, i) => { if (!wrong.includes(i)) G.u(w.a, w.b); });
+    ex.nets.forEach((n, k) => { const ts = n.t.map(t => map[t]), seen = [G.f(ts[0])];
+      ts.slice(1).forEach(t => { const r = G.f(t); if (!seen.includes(r)) { seen.push(r); missing.push({ k, a: ts[0], b: t }); } }); });
+    const bits = m.toString(2).split('1').length - 1, cost = (wrong.length + missing.length) * 100 + bits;
+    if (!best || cost < best.cost) best = { cost, m, wrong, missing, netOf };
+  }
+  const col = [], notes = [];
+  s.wires.forEach((w, i) => { if (best.wrong.includes(i)) return; const r = ROLE[ex.nets[best.netOf[w.a]].r];
+    if (r.must && w.c !== r.must) col.push({ i, t: `Le fil entre « ${ex.T[w.a].name} » et « ${ex.T[w.b].name} » doit être ${r.adv} : c’est ${r.l}.` });
+    else if (!r.must && (w.c === 'bleu' || w.c === 'vj')) col.push({ i, t: `Le fil entre « ${ex.T[w.a].name} » et « ${ex.T[w.b].name} » ne peut pas être ${w.c === 'bleu' ? 'bleu (réservé au neutre)' : 'vert/jaune (réservé à la terre)'}.` });
+    else if (!r.must && !r.ok.includes(w.c)) { const t = `Pour ${r.l}, on utilise plutôt un fil ${r.adv}.`; if (!notes.includes(t)) notes.push(t); } });
+  ex.swaps.forEach((sw, k) => { if ((best.m >> k & 1) && sw.note) notes.push(sw.note); });
+  return { ...best, col, notes, ok: !best.wrong.length && !best.missing.length && !col.length };
+}
+function check() {
+  const ex = EX[cur], s = st[cur]; tries++; flash = [];
+  if (!s.wires.length) { fb = { k: 'warn', t: 'Aucun fil n’est posé.', l: ['Choisis une couleur, puis relie deux bornes.'] }; return render(); }
+  const d = diagnose(); bad = new Set([...d.wrong, ...d.col.map(c => c.i)]);
+  if (d.ok) { s.done = true; fb = { k: 'ok', t: 'Câblage correct.', l: [s.power ? 'Teste le montage.' : 'Mets sous tension et teste le montage.', 'Lis la fiche « À retenir » sous la platine.', ...d.notes.map(n => 'Conseil : ' + n)], next: cur < EX.length - 1 }; }
+  else { const l = [];
+    d.wrong.slice(0, 3).forEach(i => { const w = s.wires[i]; l.push(`Le fil entre « ${ex.T[w.a].name} » et « ${ex.T[w.b].name} » est mal placé.`); });
+    const byRole = {}; d.missing.forEach(m => { const r = ROLE[ex.nets[m.k].r].l; byRole[r] = (byRole[r] || 0) + 1; });
+    Object.entries(byRole).forEach(([r, n]) => l.push(`Il manque ${n} fil${n > 1 ? 's' : ''} pour ${r}.`));
+    d.col.slice(0, 3).forEach(c => l.push(c.t));
+    const n = d.wrong.length + d.missing.length + d.col.length;
+    fb = { k: 'ko', t: `${n} point${n > 1 ? 's' : ''} à corriger.`, l: [...l, 'Les fils à revoir clignotent en rouge.'].filter((x, i) => i < l.length || bad.size) }; }
+  save(); render();
+}
+function hint() {
+  const ex = EX[cur], s = st[cur], d = diagnose(); hints++; bad = new Set(); flash = [];
+  if (s.power) { fb = { k: 'warn', t: 'Coupe le courant avant de modifier le câblage.', l: [] }; return render(); }
+  if (d.ok) { fb = { k: 'ok', t: 'Le câblage est déjà correct.', l: ['Mets sous tension pour tester.'] }; return render(); }
+  if (d.wrong.length) { const w = s.wires[d.wrong[0]]; bad = new Set([d.wrong[0]]); fb = { k: 'warn', t: 'Indice', l: [`Retire le fil entre « ${ex.T[w.a].name} » et « ${ex.T[w.b].name} » : touche-le pour l’enlever.`] }; }
+  else if (d.missing.length) { const m = d.missing[0], r = ROLE[ex.nets[m.k].r]; flash = [m.a, m.b]; fb = { k: 'warn', t: 'Indice', l: [`Relie « ${ex.T[m.a].name} » à « ${ex.T[m.b].name} » avec un fil ${r.adv} : c’est ${r.l}.`] }; }
+  else { bad = new Set([d.col[0].i]); fb = { k: 'warn', t: 'Indice', l: [d.col[0].t] }; }
+  save(); render();
+}
+
+/* ---------- Dessin ---------- */
+function round(pts) { let d = `M${pts[0][0]} ${pts[0][1]}`;
+  for (let k = 1; k < pts.length - 1; k++) { const [x0, y0] = pts[k - 1], [x, y] = pts[k], [x2, y2] = pts[k + 1];
+    const r1 = Math.min(5, Math.hypot(x - x0, y - y0) / 2), r2 = Math.min(5, Math.hypot(x2 - x, y2 - y) / 2);
+    const a1 = Math.atan2(y - y0, x - x0), a2 = Math.atan2(y2 - y, x2 - x);
+    d += ` L${x - Math.cos(a1) * r1} ${y - Math.sin(a1) * r1} Q${x} ${y} ${x + Math.cos(a2) * r2} ${y + Math.sin(a2) * r2}`; }
+  const e = pts[pts.length - 1]; return d + ` L${e[0]} ${e[1]}`; }
+/* Tracé à angle droit, par couloirs : au-dessus du coffret, sous les modules (hors bornier de terre) ou sous le coffret.
+   Aucun fil ne passe devant le bornier de terre. L'ordre des couloirs est cherché pour croiser le moins de fils possible. */
+const kindOf = p => p.y === TOPY ? 'top' : p.y === BOTY ? 'bot' : p.y === FY ? 'field' : 'pe';
+function route(ex, a, b, o) {
+  const pe = ex.devs.find(d => d.type === 'terre'), bx0 = pe.x - 8, bx1 = pe.x + 188;
+  const over = (x1, x2) => Math.max(x1, x2) > bx0 && Math.min(x1, x2) < bx1;
+  const GAP = 13, yLow = 316 + o.low * GAP, yIn = 263, yTop = 44 - o.top * GAP, ka = kindOf(a), kb = kindOf(b);
+  if (ka === 'top' && kb === 'top') return [[a.x, a.y], [a.x, yTop], [b.x, yTop], [b.x, b.y]];
+  if (ka === 'top' || kb === 'top') { const t = ka === 'top' ? a : b, q = t === a ? b : a, xR = t.chanR + o.xo * GAP, xc = o.side && xR < bx0 - 4 ? xR : t.chan - o.xo * GAP;
+    const yo = o.inside && kindOf(q) === 'bot' && !over(xc, q.x) ? yIn : yLow;
+    const pts = [[t.x, t.y], [t.x, yTop], [xc, yTop], [xc, yo], [q.x, yo], [q.x, q.y]]; return t === a ? pts : pts.reverse(); }
+  if (o.inside && ka === 'bot' && kb === 'bot' && !over(a.x, b.x)) return [[a.x, a.y], [a.x, yIn], [b.x, yIn], [b.x, b.y]];
+  return [[a.x, a.y], [a.x, yLow], [b.x, yLow], [b.x, b.y]];
+}
+function segs(pts) { const r = []; for (let k = 1; k < pts.length; k++) r.push([pts[k - 1], pts[k]]); return r; }
+function crossCost(P, Q) { let c = 0;
+  for (const [p1, p2] of P) for (const [q1, q2] of Q) {
+    const ph = p1[1] === p2[1], qh = q1[1] === q2[1];
+    if (ph !== qh) { const [h1, h2] = ph ? [p1, p2] : [q1, q2], [v1, v2] = ph ? [q1, q2] : [p1, p2];
+      const x = v1[0], y = h1[1];
+      if (x > Math.min(h1[0], h2[0]) + .5 && x < Math.max(h1[0], h2[0]) - .5 && y > Math.min(v1[1], v2[1]) + .5 && y < Math.max(v1[1], v2[1]) - .5) c += 10; }
+    else if (ph && Math.abs(p1[1] - q1[1]) < 11.5) { const ov = Math.min(Math.max(p1[0], p2[0]), Math.max(q1[0], q2[0])) - Math.max(Math.min(p1[0], p2[0]), Math.min(q1[0], q2[0])); if (ov > 1) c += 40; }
+    else if (!ph && Math.abs(p1[0] - q1[0]) < 11.5) { const ov = Math.min(Math.max(p1[1], p2[1]), Math.max(q1[1], q2[1])) - Math.max(Math.min(p1[1], p2[1]), Math.min(q1[1], q2[1])); if (ov > 1) c += 40; } }
+  return c; }
+const LAYOUT = {};
+function layout(ex, s) {
+  const key = cur + '|' + s.wires.map(w => w.a + '-' + w.b).join(',');
+  if (LAYOUT[key]) return LAYOUT[key];
+  const n = s.wires.length, peW = s.wires.map(w => w.a === 'PE' || w.b === 'PE');
+  /* Deux fils sur la même borne : posés côte à côte sous la vis, rangés selon le côté où ils partent */
+  const fan = {}; s.wires.forEach((w, i) => [[w.a, w.b], [w.b, w.a]].forEach(([id, other]) => { if (id !== 'PE') (fan[id] = fan[id] || []).push([ex.T[other].x, i]); }));
+  let OPT = [], POS = {};
+  const rows = {}; Object.keys(fan).forEach(id => (rows[ex.T[id].y] = rows[ex.T[id].y] || []).push(id));
+  const fanPos = () => { POS = {}; Object.values(rows).forEach(ids => { ids.sort((p, q) => ex.T[p].x - ex.T[q].x); let prev = -1e9;
+    ids.forEach(id => { const l = fan[id].slice().sort((p, q) => (OPT[p[1]].fo - OPT[q[1]].fo) || p[0] - q[0] || p[1] - q[1]);
+      l.forEach(([, i], r) => { let x = ex.T[id].x + (r - (l.length - 1) / 2) * 12; if (x < prev + 12) x = prev + 12; prev = x; POS[id + '#' + i] = x; }); }); }); };
+  const end = (id, o, i) => { const t = ex.T[id]; return id === 'PE' ? { ...t, x: t.x - 42 + o.pe * 24 } : { ...t, x: POS[id + '#' + i] }; };
+  let seed = 7; const rnd = m => { seed = (seed * 16807) % 2147483647; return seed % m; };
+  const len = g => g.sg.reduce((t, [p, q]) => t + Math.abs(p[0] - q[0]) + Math.abs(p[1] - q[1]), 0);
+  const RANGE = { low: 12, inn: 1, top: 4, xo: 2, pe: 5, fo: 4 }, KEYS = Object.keys(RANGE);
+  let bestG = null, bestC = Infinity;
+  for (let run = 0; run < 2; run++) {
+    const opts = s.wires.map((w, i) => ({ low: (i * (run * 4 + 1)) % 12, inn: 0, top: i % 4, xo: i % 2, pe: i % 5, inside: true, side: run === 1, fo: 0 })); OPT = opts; fanPos();
+    const geo = i => { const w = s.wires[i], A = end(w.a, opts[i], i), B = end(w.b, opts[i], i), pts = route(ex, A, B, opts[i]); const g = { A, B, pts, sg: segs(pts) }; g.l = len(g) * .002; const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]); g.bb = [Math.min(...xs) - 4, Math.min(...ys) - 4, Math.max(...xs) + 4, Math.max(...ys) + 4]; return g; };
+    const cc = (g, h) => g.bb[0] > h.bb[2] || h.bb[0] > g.bb[2] || g.bb[1] > h.bb[3] || h.bb[1] > g.bb[3] ? 0 : crossCost(g.sg, h.sg);
+    const G = opts.map((_, i) => geo(i));
+    const part = (i, skip) => { let c = G[i].l; for (let j = 0; j < n; j++) if (j !== i && j !== skip) c += cc(G[i], G[j]); return c; };
+    const pair = (i, j) => part(i, j) + (i === j ? 0 : part(j, i) + cc(G[i], G[j]));
+    const full = () => { let c = 0; for (let i = 0; i < n; i++) { c += G[i].l; for (let j = i + 1; j < n; j++) c += cc(G[i], G[j]); } return c; };
+    let cost = full();
+    if (cost < bestC) { bestC = cost; bestG = G.slice(); }
+    const IT = n > 1 ? 2000 : 0;
+    for (let it = 0; it < IT; it++) {
+      const T = 12 * Math.pow(0.02 / 12, it / IT);
+      const i = rnd(n), j = rnd(n), r = rnd(9), k = KEYS[rnd(KEYS.length)];
+      if (k === 'pe' && !peW[i] && r > 1) continue;
+      const wide = k === 'fo' && r >= 2, saved = wide ? G.slice() : null;
+      const oi = { ...opts[i] }, oj = { ...opts[j] }, gi = G[i], gj = G[j], before = wide ? cost : pair(i, j);
+      if (r === 0) opts[i].inside = !opts[i].inside;
+      else if (r === 1) opts[i].side = !opts[i].side;
+      else if (r < 6 && i !== j) { const t = opts[i][k]; opts[i][k] = opts[j][k]; opts[j][k] = t; }
+      else opts[i][k] = rnd(RANGE[k]);
+      let d;
+      if (wide) { fanPos(); for (let m = 0; m < n; m++) G[m] = geo(m); d = full() - before; }
+      else { G[i] = geo(i); G[j] = geo(j); d = pair(i, j) - before; }
+      if (d <= 0 || rnd(10000) / 10000 < Math.exp(-d / T)) { cost += d; if (cost < bestC - 1e-9) { bestC = cost; bestG = G.slice(); } }
+      else { opts[i] = oi; opts[j] = oj; if (wide) { fanPos(); saved.forEach((g, m) => G[m] = g); } else { G[i] = gi; G[j] = gj; } }
+    }
+  }
+  const G = bestG;
+  return LAYOUT[key] = G;
+}
+function wsvg(d, c, i, isBad, ends) { const col = CMAP[c];
+  return `<g class="w" data-w="${i}">${isBad ? `<path class="bad" d="${d}" fill="none" stroke-linecap="round"/>` : ''}<path d="${d}" fill="none" stroke="#000000" stroke-opacity=".16" stroke-width="8" stroke-linecap="round" transform="translate(2,4)"/>` +
+    `<path d="${d}" fill="none" stroke="${col.d}" stroke-width="7.5" stroke-linecap="round"/><path class="core" d="${d}" fill="none" stroke="${col.c}" stroke-width="5" stroke-linecap="round"/>` +
+    (c === 'vj' ? `<path d="${d}" fill="none" stroke="#ffd500" stroke-width="5" stroke-dasharray="10 10"/>` : '') + `<path d="${d}" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="1.4" stroke-linecap="round" transform="translate(-1,-1)"/>` +
+    ends.map(e => `<circle cx="${e.x}" cy="${e.y}" r="4" fill="#c77b3a" stroke="#7a4517"/>`).join('') + `<path d="${d}" fill="none" stroke="transparent" stroke-width="18"/></g>`; }
+function scene() {
+  const ex = EX[cur], s = st[cur], sim = s.sim || { lit: {}, heat: false, ct: false, prise: { ok: false, t: '' } };
+  const v = { fed: sim.fed, power: s.power, sw: s.sw, tl: s.tl, hc: s.hc, consigne: s.consigne, water: s.water, pressed, testing, ...sim };
+  const disj = ex.devs.filter(d => d.type === 'disj'), last = disj[disj.length - 1];
+  let h = DEFS + `<rect width="1000" height="770" fill="url(#gWall)"/><rect y="750" width="1000" height="20" fill="#b9b2a4"/><rect y="746" width="1000" height="4" fill="#d9d4c8"/>` +
+    `<text class="cap" x="24" y="38">TABLEAU ÉLECTRIQUE</text><g filter="url(#sh)"><rect x="20" y="50" width="${ex.coffret}" height="256" rx="10" fill="#f3f4f3" stroke="#9aa3a9" stroke-width="2"/></g><rect x="30" y="60" width="${ex.coffret - 20}" height="236" rx="6" fill="#dde1e3" stroke="#c3c9cd"/>`;
+  const WD = { idiff: 100, disj: 64, tl: 72, ct: 108 }, rx = Math.max(...ex.devs.filter(d => WD[d.type]).map(d => d.x + WD[d.type])) + 6;
+  h += `<rect x="${rx}" y="150" width="${ex.coffret + 10 - rx}" height="24" fill="url(#gRail)"/>`;
+  for (let x = rx + 10; x < ex.coffret - 10; x += 26) h += `<rect x="${x}" y="158" width="14" height="8" rx="4" fill="#6b7379" opacity=".5"/>`;
+  h += `<rect x="58" y="85" width="${last.x + 54 - 58}" height="11" rx="2" fill="#1f2326"/><text class="ms" x="62" y="79">peigne d’alimentation</text>`;
+  ex.devs.filter(d => d.type === 'disj' || d.type === 'idiff').forEach(d => h += `<rect x="${d.x + 15}" y="94" width="6" height="8" fill="#c77b3a"/><rect x="${d.x + 43}" y="94" width="6" height="8" fill="#c77b3a"/>`);
+  const FIELD = ['inter', 'va', 'bp', 'lampe', 'prise', 'ballon'];
+  ex.devs.forEach(d => h += FIELD.includes(d.type) ? `<g transform="translate(0,${DROP})">${DEV[d.type].draw(d, v)}</g>` : DEV[d.type].draw(d, v));
+  ex.order.forEach(i => { const t = ex.T[i]; if (i === 'PE') return; h += scr(t.x, t.y) + `<text class="tl" x="${t.x}" y="${t.dir === 1 && t.y === BOTY ? t.y - 20 : t.y + 26}" text-anchor="middle">${t.lab}</text>`; });
+  const G = layout(ex, s); s.wires.forEach((w, i) => { const g = G[i]; h += wsvg(round(g.pts), w.c, i, bad.has(i), [g.A, g.B]); });
+  if (ex.devs.some(d => d.type === 'prise')) h += multimeter(ex, s);
+  h += `<g id="rubber"></g>`;
+  ex.order.forEach(i => { const t = ex.T[i]; h += i === 'PE' ? `<rect class="hit${armed === i ? ' armed' : ''}${flash.includes(i) ? ' flash' : ''}" data-t="PE" x="${t.x - 66}" y="264" width="132" height="34" rx="6"/>` : `<circle class="hit${armed === i ? ' armed' : ''}${flash.includes(i) ? ' flash' : ''}" data-t="${i}" cx="${t.x}" cy="${t.y}" r="17"/>`; });
+  return h;
+}
+/* ---------- Multimètre (onglet prise) ---------- */
+const MPAIRS = { LN: ['L', 'N', 'Trou L – trou N', 230], LT: ['L', 'T', 'Trou L – terre', 230], NT: ['N', 'T', 'Trou N – terre', 0] };
+function volts(p, q) { if (!p || !q) return 0; const gnd = x => x.N || x.T; return (p.P && gnd(q)) || (q.P && gnd(p)) ? 230 : 0; }
+function multimeter(ex, s) {
+  const pr = ex.devs.find(d => d.type === 'prise'), cx = pr.x + 60, hy = 506 + DROP;
+  const holes = { L: [cx + 16, hy], N: [cx - 16, hy], T: [cx, 480 + DROP] };
+  const [a, b, lab, want] = MPAIRS[meter], pot = s.sim && s.sim.prise && s.sim.prise.pot;
+  const V = s.power && pot ? volts(pot[a], pot[b]) : 0;
+  const X = 640, Y = 332 + DROP;
+  const DIRS = { L: [24, 40], N: [-24, 40], T: [-42, -8] };
+  const probe = (hole, jx, col, dk) => { const [tx, ty] = holes[hole], [dx, dy] = DIRS[hole];
+    const nx = tx + dx * .22, ny = ty + dy * .22, ex2 = tx + dx, ey = ty + dy, jy = Y + 296;
+    const lead = `M${jx} ${jy} C${jx} ${jy + 26} ${ex2 + dx * .8} ${ey + 70} ${ex2} ${ey}`;
+    return `<path d="${lead}" fill="none" stroke="${dk}" stroke-width="6" stroke-linecap="round"/><path d="${lead}" fill="none" stroke="${col}" stroke-width="4" stroke-linecap="round"/>` +
+      `<line x1="${tx}" y1="${ty}" x2="${nx}" y2="${ny}" stroke="#c9ced1" stroke-width="3" stroke-linecap="round"/>` +
+      `<line x1="${nx}" y1="${ny}" x2="${ex2}" y2="${ey}" stroke="${dk}" stroke-width="11" stroke-linecap="round"/><line x1="${nx}" y1="${ny}" x2="${ex2}" y2="${ey}" stroke="${col}" stroke-width="8" stroke-linecap="round"/>`; };
+  let h = `<g filter="url(#sh)"><rect x="${X}" y="${Y}" width="200" height="292" rx="18" fill="#f2b705" stroke="#9a7400" stroke-width="2"/></g><rect x="${X + 10}" y="${Y + 10}" width="180" height="272" rx="12" fill="#2a2f33"/>` +
+    `<text class="ms" x="${X + 100}" y="${Y + 28}" text-anchor="middle" style="fill:#c9d1d6">MULTIMÈTRE</text>` +
+    `<rect x="${X + 22}" y="${Y + 36}" width="156" height="66" rx="6" fill="#bfd3b4" stroke="#0f1612" stroke-width="2"/>` +
+    (dial === 'OFF' ? `<rect x="${X + 22}" y="${Y + 36}" width="156" height="66" rx="6" fill="#8e9a88" stroke="#0f1612" stroke-width="2"/>`
+      : `<text x="${X + 160}" y="${Y + 84}" text-anchor="end" style="font:600 38px var(--mono);fill:${dial === 'B' && s.power ? '#b8321f' : '#16201a'}">${dial === 'V' ? V : dial === 'B' && s.power ? 'Err' : 'OL'}</text><text x="${X + 34}" y="${Y + 56}" style="font:600 12px var(--mono);fill:#16201a">${{ V: 'V~', R: 'Ω', B: '•)))' }[dial]}</text>`) +
+    /* Sélecteur rotatif : on clique sur une position, ou sur le bouton pour passer à la suivante */
+    `<g data-act="dial:next"><circle cx="${X + 100}" cy="${Y + 146}" r="30" fill="#3c4348" stroke="#11161a" stroke-width="2"/><g transform="rotate(${DANG[dial]} ${X + 100} ${Y + 146})"><rect x="${X + 93}" y="${Y + 116}" width="14" height="60" rx="7" fill="#20262a"/><path d="M${X + 100} ${Y + 146}L${X + 100} ${Y + 121}" stroke="#f2b705" stroke-width="5" stroke-linecap="round"/></g></g>` +
+    dialLabels(X + 100, Y + 146).map(([k, x, y, t]) =>
+      `<g data-act="dial:${k}"><rect x="${x - 18}" y="${y - 13}" width="36" height="18" fill="transparent"/><text x="${x}" y="${y}" text-anchor="middle" style="font:700 ${dial === k ? 13 : 11}px var(--body);fill:${dial === k ? '#f2b705' : '#8c969c'}">${t}</text></g>`).join('') +
+    `<text class="ms" x="${X + 100}" y="${Y + 196}" text-anchor="middle" style="fill:#c9d1d6">Mesurer entre :</text>`;
+  Object.entries(MPAIRS).forEach(([k, m], i) => { const on = k === meter, bx = X + 18 + i * 56;
+    h += `<g data-act="meter:${k}"><rect x="${bx}" y="${Y + 204}" width="52" height="36" rx="6" fill="${on ? '#f2b705' : '#454d53'}" stroke="${on ? '#ffe17a' : '#5d666c'}"/><text x="${bx + 26}" y="${Y + 227}" text-anchor="middle" style="font:700 12px var(--body);fill:${on ? '#1a1f24' : '#eef1f2'}">${{ LN: 'L – N', LT: 'L – T', NT: 'N – T' }[k]}</text></g>`; });
+  h += `<text class="ms" x="${X + 100}" y="${Y + 258}" text-anchor="middle" style="fill:#c9d1d6">${lab}</text><text class="ms" x="${X + 100}" y="${Y + 272}" text-anchor="middle" style="fill:#8c969c">${dial === 'B' ? 'Hors tension : pas de bip attendu' : dial === 'R' ? 'Mesure en Ω : hors tension' : `Attendu : ${want} V`}</text>`;
+  h += `<circle cx="${X + 60}" cy="${Y + 296}" r="7" fill="#1a1f24" stroke="#000"/><circle cx="${X + 140}" cy="${Y + 296}" r="7" fill="#c62d24" stroke="#7a1712"/>`;
+  h += probe(a, X + 140, '#d42a2a', '#7a1712') + probe(b, X + 60, '#2c3034', '#000000');
+  /* Repères L et N, posés hors de la plaque et dessinés par-dessus les cordons pour rester lisibles */
+  return h + [['N', cx - 72, '#1e6fd9', cx - 22], ['L', cx + 72, '#d42a2a', cx + 22]].map(([t, x, c, x2]) =>
+    `<line x1="${x}" y1="${hy}" x2="${x2}" y2="${hy}" stroke="${c}" stroke-width="2" stroke-dasharray="3 3"/><circle cx="${x}" cy="${hy}" r="14" fill="#ffffff" stroke="${c}" stroke-width="3"/><text x="${x}" y="${hy + 6}" text-anchor="middle" style="font:800 17px var(--body);fill:${c}">${t}</text>`).join('');
+}
+function render() {
+  const ex = EX[cur], s = st[cur];
+  $('lesson').hidden = cur !== -1; $('work').hidden = cur < 0; $('ctrl').hidden = cur > -2;
+  $('tabs').innerHTML = `<button type="button" data-ex="-1" aria-pressed="${cur === -1}" class="${L.done ? 'done' : ''}">Cours</button>` + EX.map((e, i) => `<button type="button" data-ex="${i}" aria-pressed="${i === cur}" class="${st[i].done ? 'done' : ''}">${e.court}</button>`).join('') + [['-2', 'blindee'], ['-3', 'steatite'], ['-4', 'aci']].map(([n, k]) => `<button type="button" data-ex="${n}" aria-pressed="${cur === +n}">${KIND[k].court}</button>`).join('');
+  if (cur === -1) return renderLesson();
+  if (cur <= -2) { CT = { '-3': CTS.steatite, '-4': CTS.aci }[cur] || CTS.blindee; return renderCtrl(); }
+  $('ex-title').textContent = ex.titre; $('ex-text').textContent = ex.texte; $('ex-list').innerHTML = ex.infos.map(t => `<li>${esc(t)}</li>`).join('');
+  $('pal').innerHTML = '<span class="lab">Fil</span>' + COLORS.map(c => `<button type="button" data-c="${c.k}" aria-pressed="${c.k === color}"><i style="background:${c.k === 'vj' ? 'repeating-linear-gradient(90deg,#2e9e3f 0 5px,#ffd500 5px 10px)' : c.c}"></i>${c.n}</button>`).join('');
+  const f = fb || { k: '', t: 'À toi de câbler.', l: ['Touche une borne, puis une autre : le fil se pose.', 'Touche un fil pour l’enlever.'] };
+  $('fb').className = 'card fb ' + f.k;
+  $('fb').innerHTML = `<strong>${esc(f.t)}</strong>` + (f.l.length ? `<ul>${f.l.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : '') + (f.next ? `<p style="margin:10px 0 0"><button type="button" class="next" id="b-next">Exercice suivant</button></p>` : '');
+  $('b-power').textContent = s.power ? 'Couper le courant' : 'Mettre sous tension'; $('b-power').className = s.power ? 'live' : '';
+  $('scene').innerHTML = scene();
+  const done = st.filter(x => x.done).length;
+  $('status').innerHTML = (s.power ? '<b>Sous tension.</b> Touche les interrupteurs pour tester. Le câblage est verrouillé.' : '<b>Hors tension.</b> Tu peux câbler.') + ` · ${s.wires.length} fil${s.wires.length > 1 ? 's' : ''} posé${s.wires.length > 1 ? 's' : ''} · ${done} exercice${done > 1 ? 's' : ''} réussi${done > 1 ? 's' : ''} sur ${EX.length}`;
+  $('schema').innerHTML = schema(cur);
+  $('keep').hidden = !s.done;
+  $('keep').innerHTML = `<h3>À retenir · ${esc(ex.titre)}</h3><ul>${KEEP[cur].map(([k, t]) => `<li><span class="tag ${k}">${{ o: 'Obligatoire', u: 'Usage', s: 'À savoir' }[k]}</span><span>${esc(t)}</span></li>`).join('')}</ul>`;
+}
+
+/* ---------- Schémas de principe ---------- */
+function schema(n) {
+  const R = '#d42a2a', B = '#1e6fd9', O = '#f08400', V = '#8a3fb0', G = '#2e9e3f', K = 'currentColor';
+  const ln = (x1, y1, x2, y2, c, d) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="3"${d ? ' stroke-dasharray="7 5"' : ''}/>`;
+  const tx = (x, y, t, a) => `<text class="st" x="${x}" y="${y}" text-anchor="${a || 'middle'}">${t}</text>`;
+  const lamp = (x, y) => `<circle cx="${x}" cy="${y}" r="13" fill="none" stroke="${K}" stroke-width="2"/><path d="M${x - 9} ${y - 9}l18 18M${x + 9} ${y - 9}l-18 18" stroke="${K}" stroke-width="2"/>`;
+  const ct = (x, y, a, b, push) => `<path d="M${x} ${y}h6M${x + 6} ${y}l26 -13M${x + 34} ${y}h6" stroke="${K}" stroke-width="2.5" fill="none"/>` + (push ? `<path d="M${x + 19} ${y - 7}v-12M${x + 12} ${y - 19}h14" stroke="${K}" stroke-width="2" fill="none"/>` : '') + tx(x + 2, y + 16, a) + tx(x + 38, y + 16, b);
+  const coil = (x, y) => `<rect x="${x}" y="${y - 11}" width="46" height="22" fill="none" stroke="${K}" stroke-width="2"/>` + tx(x + 23, y + 4, 'A1  A2');
+  const W = 470; let H = 150, b = '';
+  if (n === 0) { H = 160; b = tx(8, 39, 'Ph', 'start') + ln(40, 35, 300, 35, R) + tx(8, 79, 'N', 'start') + ln(40, 75, 300, 75, B) + tx(8, 119, 'Terre', 'start') + ln(50, 115, 300, 115, G, 1) +
+    `<rect x="300" y="18" width="120" height="114" rx="10" fill="none" stroke="${K}" stroke-width="2"/>` + tx(318, 39, 'L') + tx(318, 79, 'N') + tx(318, 119, 'T') + tx(372, 80, 'Prise 2P+T') + tx(170, 152, 'Disjoncteur 20 A · fil 2,5 mm²'); }
+  if (n === 1) { b = tx(8, 54, 'Ph', 'start') + ln(34, 50, 120, 50, R) + ct(120, 50, 'L', '1') + ln(160, 50, 300, 50, O) + lamp(313, 50) + ln(326, 50, 430, 50, B) + tx(448, 54, 'N') +
+    tx(8, 124, 'Terre', 'start') + ln(50, 120, 313, 120, G, 1) + ln(313, 120, 313, 63, G, 1) + tx(140, 24, 'Interrupteur') + tx(230, 40, 'retour lampe') + tx(313, 24, 'Lampe'); }
+  if (n === 2) { b = tx(8, 64, 'Ph', 'start') + ln(34, 60, 100, 60, R) + `<path d="M100 60L140 45" stroke="${K}" stroke-width="2.5"/><circle cx="140" cy="45" r="3.5" fill="${K}"/><circle cx="140" cy="75" r="3.5" fill="${K}"/>` + ln(140, 45, 270, 45, V) + ln(140, 75, 270, 75, V) +
+    `<circle cx="270" cy="45" r="3.5" fill="${K}"/><circle cx="270" cy="75" r="3.5" fill="${K}"/><path d="M310 60L270 45" stroke="${K}" stroke-width="2.5"/>` + ln(310, 60, 370, 60, O) + lamp(383, 60) + ln(396, 60, 440, 60, B) + tx(456, 64, 'N') +
+    tx(96, 80, 'L') + tx(150, 36, '1') + tx(150, 92, '2') + tx(260, 36, '1') + tx(260, 92, '2') + tx(314, 80, 'L') + tx(205, 28, 'navettes') + tx(120, 118, 'Va-et-vient 1') + tx(290, 118, 'Va-et-vient 2') + tx(383, 92, 'Lampe') + tx(235, 142, 'La terre va aussi à la lampe.'); }
+  if (n === 3) { H = 180; b = tx(235, 16, 'Commande') + tx(8, 49, 'Ph', 'start') + ln(34, 45, 110, 45, R) + ct(110, 45, 'L', '1', 1) + ln(150, 45, 260, 45, V) + coil(260, 45) + ln(306, 45, 430, 45, B) + tx(448, 49, 'N') + tx(130, 78, '3 poussoirs en parallèle') +
+    tx(235, 106, 'Puissance') + tx(8, 139, 'Ph', 'start') + ln(34, 135, 110, 135, R) + ct(110, 135, '1', '2') + ln(150, 135, 300, 135, O) + lamp(313, 135) + ln(326, 135, 430, 135, B) + tx(448, 139, 'N') + tx(130, 168, 'Contact du télérupteur') + tx(313, 168, 'Lampe'); }
+  if (n === 4) { H = 180; b = tx(235, 16, 'Commande · disjoncteur 2 A') + tx(8, 49, 'Ph', 'start') + ln(34, 45, 110, 45, R) + ct(110, 45, 'C1', 'C2') + ln(150, 45, 260, 45, V) + coil(260, 45) + ln(306, 45, 430, 45, B) + tx(448, 49, 'N') + tx(130, 78, 'Contact heures creuses') +
+    tx(235, 106, 'Puissance · disjoncteur 20 A') + tx(8, 139, 'Ph', 'start') + ln(34, 135, 90, 135, R) + ct(90, 135, '1', '2') + ln(130, 135, 200, 135, R) + `<rect x="200" y="122" width="70" height="26" fill="none" stroke="${K}" stroke-width="2"/>` + ln(270, 135, 330, 135, B) + ct(330, 135, '4', '3') + ln(370, 135, 430, 135, B) + tx(448, 139, 'N') + tx(235, 168, 'Chauffe-eau'); }
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Schéma de principe">${b}</svg>`;
+}
+
+/* ---------- Actions ---------- */
+function addWire(a, b) { const s = st[cur]; if (a === b) return;
+  const i = s.wires.findIndex(w => (w.a === a && w.b === b) || (w.a === b && w.b === a));
+  if (i >= 0) s.wires[i].c = color; else s.wires.push({ a, b, c: color });
+  bad = new Set(); flash = []; fb = null; save(); }
+function locked() { if (!st[cur].power) return false; fb = { k: 'warn', t: 'Coupe le courant avant de toucher au câblage.', l: ['On ne travaille jamais sous tension.'] }; render(); return true; }
+function power(on) { const s = st[cur]; s.power = on; fb = null; pressed = null; armed = null;
+  if (on) { step(); if (s.power) fb = { k: '', t: 'Le montage est sous tension.', l: ['Touche les interrupteurs, les poussoirs ou le compteur pour tester.'] }; } else step();
+  render(); }
+function pt(e) { const m = $('scene').getScreenCTM().inverse(); return { x: e.clientX * m.a + e.clientY * m.c + m.e, y: e.clientX * m.b + e.clientY * m.d + m.f }; }
+const sc = $('scene'); let skipUp = false;
+sc.addEventListener('pointerdown', e => {
+  const t = e.target.closest('[data-t]'), a = e.target.closest('[data-act]'), w = e.target.closest('[data-w]'), s = st[cur];
+  if (t) { if (locked()) return; e.preventDefault(); const id = t.dataset.t;
+    if (armed && armed !== id) { addWire(armed, id); armed = null; skipUp = true; render(); return; }
+    if (armed === id) { armed = null; skipUp = true; render(); return; }
+    armed = id; drag = { id, moved: false }; render(); return; }
+  if (a) { const [k, id] = a.dataset.act.split(':');
+    if (k === 'power') return power(!s.power);
+    if (k === 'meter') { meter = id; return render(); }
+    if (k === 'temp') { const t = s.consigne + (id === '+' ? 5 : -5);
+      if (t > TMAX) fb = { k: 'warn', t: `Réglage maximal du thermostat : ${TMAX} °C.`, l: [`La consigne de confort conseillée est ${TCONF} °C.`] };
+      else if (t < TMIN) fb = { k: 'warn', t: `Réglage minimal : ${TMIN} °C.`, l: [] };
+      else { s.consigne = t; step(); fb = { k: t > TCONF ? 'warn' : '', t: `Consigne réglée à ${t} °C.`, l: ['Le thermostat coupe la résistance quand l’eau atteint cette température.', ...consNote(t)] }; }
+      return render(); }
+    if (k === 'dial') { dial = id === 'next' ? DIALS[(DIALS.indexOf(dial) + 1) % DIALS.length] : id;
+      if (dial === 'B') fb = s.power ? { k: 'ko', t: 'Jamais de test de continuité sous tension !', l: ['Coupe le disjoncteur avant de tester la continuité.'] } : { k: '', t: 'Test de continuité : pas de bip (OL).', l: ['Disjoncteur coupé, aucun appareil branché : les trous de la prise ne sont reliés à rien.'] };
+      return render(); }
+    if (k === 'test') { if (testing) return;
+      if (!s.power) { fb = { k: 'warn', t: 'Le bouton test ne marche que sous tension.', l: ['Remonte d’abord le levier du différentiel, puis appuie sur T.'] }; return render(); }
+      testing = true; render();
+      setTimeout(() => { testing = false; s.power = false; pressed = null; armed = null; step();
+        fb = { k: 'ok', t: 'Test réussi : le différentiel a déclenché.', l: ['Le bouton T crée une petite fuite de courant, comme un vrai défaut à la terre. Le différentiel la détecte et coupe tout.', 'Si rien ne coupe, le différentiel est défectueux : il faut le remplacer.', 'Ce test se fait régulièrement, par exemple une fois par mois.', 'Remonte le levier pour remettre sous tension.'] };
+        render(); }, 280);
+      return; }
+    if (k === 'sw') { s.sw[id] = !s.sw[id]; step(); return render(); }
+    if (k === 'hc') { s.hc = !s.hc; step(); return render(); }
+    if (k === 'bp') { pressed = id; step(); render(); setTimeout(() => { pressed = null; step(); render(); }, 320); return; } }
+  if (w) { if (locked()) return; s.wires.splice(+w.dataset.w, 1); bad = new Set(); flash = []; fb = { k: '', t: 'Fil retiré.', l: [] }; armed = null; save(); render(); }
+});
+window.addEventListener('pointermove', e => { if (!drag) return; const p = pt(e), ex = EX[cur], t = ex.T[drag.id]; drag.moved = true;
+  const r = document.getElementById('rubber'); if (r) r.innerHTML = `<path d="M${t.x} ${t.y} L${p.x} ${p.y}" stroke="${CMAP[color].c}" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 9" fill="none"/>`; });
+window.addEventListener('pointerup', e => { if (skipUp) { skipUp = false; drag = null; return; } if (!drag) return; const d = drag; drag = null;
+  const el = document.elementFromPoint(e.clientX, e.clientY), t = el && el.closest && el.closest('[data-t]');
+  if (t && t.dataset.t !== d.id) { addWire(d.id, t.dataset.t); armed = null; } else if (!t && d.moved) armed = null;
+  render(); });
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.closest('#lesson')) return lessonClick(b);
+  if (b.dataset.ex !== undefined) { if (cur >= 0) { st[cur].power = false; st[cur].sim = null; } cur = +b.dataset.ex; armed = null; bad = new Set(); flash = []; fb = null; save(); return render(); }
+  if (b.dataset.c) { color = b.dataset.c; return render(); }
+  if (b.id === 'b-check') return check();
+  if (b.id === 'b-power') return power(!st[cur].power);
+  if (b.id === 'b-hint') return hint();
+  if (b.id === 'b-clear') { if (locked()) return; st[cur].wires = []; bad = new Set(); flash = []; armed = null; fb = { k: '', t: 'Tous les fils sont retirés.', l: [] }; save(); return render(); }
+  if (b.id === 'b-next') { st[cur].power = false; st[cur].sim = null; cur = Math.min(EX.length - 1, cur + 1); fb = null; bad = new Set(); flash = []; save(); render(); window.scrollTo({ top: 0 }); }
+});
+
+/* ---------- Cours interactif ---------- */
+const L = { chap: 0, src: 'barrage', force: 0.6, ang: 0, flow: 0, play: !matchMedia('(prefers-reduced-motion: reduce)').matches, step: 0, appl: 3, on: new Set(), trip: false, earth: true, fault: false, touch: false, quiz: {}, done: false };
+const CHAPS = ['D’où vient l’électricité ?', 'Volts, ampères, watts', 'Les protections', 'Quiz'];
+const SRC = {
+  barrage: ['Barrage', 'L’eau retenue par le barrage descend dans une conduite et fait tourner la turbine.'],
+  eolienne: ['Éolienne', 'Le vent fait tourner les pales. Elles jouent le rôle de turbine et entraînent l’alternateur.'],
+  thermique: ['Centrale thermique ou nucléaire', 'On chauffe de l’eau (uranium, gaz, charbon ou bois) pour faire de la vapeur. La vapeur sous pression fait tourner la turbine.'],
+  solaire: ['Panneau solaire', 'Ici, pas de turbine : la lumière crée directement du courant continu dans le panneau. Un onduleur le transforme en courant alternatif 230 V.'] };
+const TRAJET = [['Centrale', '20 000 V', 'L’alternateur produit du courant à environ 20 000 volts.'], ['Transformateur', '400 000 V', 'On élève la tension pour transporter l’électricité très loin en perdant peu d’énergie.'],
+  ['Lignes à très haute tension', '400 000 V', 'Les pylônes transportent l’électricité sur des centaines de kilomètres.'], ['Poste source', '20 000 V', 'La tension est abaissée pour distribuer l’électricité dans les villes et les villages.'],
+  ['Transformateur de quartier', '230 V', 'Dernière baisse de tension avant les maisons.'], ['Compteur et tableau', '230 V', 'L’électricité arrive au compteur, puis au tableau, qui la répartit entre les circuits.']];
+const VIDS = [['Produire de l’électricité (dessin animé éducatif)', 'https://www.youtube.com/watch?v=mqzOGYD5j4c'], ['Le chemin de l’électricité : le pilotage et la distribution', 'https://www.youtube.com/watch?v=VNERRAhihXs'], ['Les chemins de l’électricité', 'https://www.youtube.com/watch?v=hVsabLp5Pts']];
+const APPL = [['Lampe LED', 9], ['Télévision', 100], ['Aspirateur', 800], ['Bouilloire', 2000], ['Four', 3000], ['Plaque de cuisson', 7200]];
+const CHARGE = [['Lampe', 10], ['Aspirateur', 800], ['Grille-pain', 1000], ['Micro-ondes', 1200], ['Radiateur', 1500], ['Bouilloire', 2000]];
+const QUIZ = [
+  { q: 'La tension se mesure en…', a: ['volts (V)', 'ampères (A)', 'watts (W)'], ok: 0, why: 'La tension, c’est la pression qui pousse le courant. Elle se mesure en volts.' },
+  { q: 'En France, la tension d’une prise est de…', a: ['12 V', '230 V', '400 000 V'], ok: 1, why: '230 V à la prise. 400 000 V, c’est sur les lignes à très haute tension.' },
+  { q: 'L’intensité, c’est…', a: ['la pression du courant', 'la quantité de courant qui passe', 'la couleur du fil'], ok: 1, why: 'L’intensité est le débit du courant. Elle se mesure en ampères.' },
+  { q: 'Un radiateur de 2 300 W branché en 230 V consomme…', a: ['1 A', '10 A', '100 A'], ok: 1, why: '2 300 W ÷ 230 V = 10 A.' },
+  { q: 'Dans une centrale, l’électricité est produite par…', a: ['une pile géante', 'le compteur', 'un alternateur entraîné par une turbine'], ok: 2, why: 'La turbine tourne et entraîne l’alternateur, où un aimant tourne dans des bobines de cuivre.' },
+  { q: 'Qu’est-ce qui protège les personnes ?', a: ['L’interrupteur différentiel 30 mA', 'Le fil bleu', 'L’interrupteur de la lampe'], ok: 0, why: 'Le différentiel 30 mA coupe dès qu’un peu de courant s’échappe vers la terre.' }];
+const nf = (n, d) => n.toLocaleString('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d });
+const amp = p => { const i = p / 230; return nf(i, i < 1 ? 2 : 1); };
+const pick = (items, cur, attr) => `<div class="pick">${items.map((t, i) => `<button type="button" data-${attr}="${i}" aria-pressed="${cur(i)}">${t}</button>`).join('')}</div>`;
+function gauge(I, mark) { return `<div class="gauge"><i class="${I > mark ? 'hot' : ''}" style="width:${Math.min(100, I / 32 * 100)}%"></i>${[10, 16, 20, 32].map(v => `<u style="left:${v / 32 * 100}%"></u>`).join('')}</div><div class="ticks">${[10, 16, 20].map(v => `<span style="left:${v / 32 * 100}%">${v} A</span>`).join('')}<span style="left:96%">32 A</span></div>`; }
+
+function renderLesson() {
+  const quizOk = QUIZ.every((q, i) => L.quiz[i] === q.ok);
+  $('chaps').innerHTML = CHAPS.map((c, i) => `<button type="button" data-chap="${i}" aria-pressed="${i === L.chap}" class="${i === 3 && L.done ? 'done' : ''}">${i + 1} · ${c}</button>`).join('');
+  let h = '';
+  if (L.chap === 0) { const keys = Object.keys(SRC);
+    h = `<h2>D’où vient l’électricité ?</h2><p>Presque toute l’électricité est fabriquée de la même façon : quelque chose fait tourner une turbine, et la turbine fait tourner un alternateur.</p>` +
+      `<div class="pick">${keys.map(k => `<button type="button" data-src="${k}" aria-pressed="${k === L.src}">${SRC[k][0]}</button>`).join('')}</div>` +
+      `<svg class="anim" id="anim" viewBox="0 0 900 330" role="img" aria-label="Animation : production de l’électricité"></svg>` +
+      `<div class="row"><button type="button" class="next" data-do="play">${L.play ? 'Pause' : 'Lecture'}</button><label for="force">Force de l’eau, du vent ou de la vapeur</label><input type="range" id="force" min="20" max="100" value="${Math.round(L.force * 100)}"></div>` +
+      `<p class="note">${SRC[L.src][1]}</p>` +
+      `<div class="cols"><div class="def"><b>La turbine</b><span>Une roue à pales que l’eau, le vent ou la vapeur fait tourner.</span></div><div class="def"><b>L’alternateur</b><span>Un aimant tourne au milieu de bobines de cuivre. Ce mouvement crée le courant.</span></div><div class="def"><b>Le courant alternatif</b><span>Il fait 50 allers-retours par seconde : on dit 50 hertz (50 Hz).</span></div></div>` +
+      `<h3>Le trajet jusqu’à la maison</h3><div class="steps">${TRAJET.map((t, i) => `<button type="button" data-step="${i}" aria-pressed="${i === L.step}">${i + 1}. ${t[0]}<small>${t[1]}</small></button>`).join('')}</div><p class="note">${TRAJET[L.step][2]}</p>` +
+      `<h3>Vidéos pour aller plus loin</h3><ul class="vids">${VIDS.map(v => `<li><a href="${v[1]}" target="_blank" rel="noopener">${v[0]}</a> (YouTube)</li>`).join('')}</ul>`; }
+  if (L.chap === 1) { const [n, P] = APPL[L.appl], I = P / 230, cal = [10, 16, 20, 32].find(c => c >= I);
+    h = `<h2>Volts, ampères, watts</h2><p>Pour comprendre, pense à de l’eau dans un tuyau.</p>` +
+      `<div class="cols"><div class="def"><b>La tension · volts (V)</b><span>La pression qui pousse le courant. À la prise : 230 V.</span></div><div class="def"><b>L’intensité · ampères (A)</b><span>La quantité de courant qui passe dans le fil, comme le débit de l’eau.</span></div><div class="def"><b>La puissance · watts (W)</b><span>Ce que l’appareil consomme. Puissance = tension × intensité.</span></div></div>` +
+      `<h3>Branche un appareil</h3>` + pick(APPL.map(a => a[0]), i => i === L.appl, 'appl') +
+      `<svg class="anim" id="anim" viewBox="0 0 900 260" role="img" aria-label="Animation : le courant dans le circuit"></svg>` +
+      `<p class="big">${nf(P, 0)} W ÷ 230 V = ${amp(P)} A</p>` + gauge(I, 99) +
+      `<p class="note">${n} : il faut un circuit protégé par un disjoncteur de ${cal} A au moins. Plus l’appareil est puissant, plus le courant est fort et plus le fil doit être gros.</p>` +
+      `<h3>Quelques tensions</h3><div class="cols"><div class="def"><b>1,5 V</b><span>Une pile</span></div><div class="def"><b>12 V</b><span>Une batterie de voiture</span></div><div class="def"><b>230 V</b><span>Une prise de la maison</span></div><div class="def"><b>400 000 V</b><span>Une ligne à très haute tension</span></div></div>` +
+      `<p class="note warn">À partir de 50 V, le courant peut être dangereux pour le corps. Le 230 V de la maison peut tuer.</p>`; }
+  if (L.chap === 2) { const P = [...L.on].reduce((s, i) => s + CHARGE[i][1], 0), I = P / 230;
+    let m = `<p class="note ok">${amp(P)} A : le disjoncteur 16 A tient.</p>`;
+    if (!L.on.size) m = `<p class="note">Rien n’est branché.</p>`;
+    if (L.trip) m = `<p class="note ko">Trop de courant : le disjoncteur 16 A a déclenché. Il protège les fils, qui auraient chauffé. <button type="button" class="next" data-do="rearm">Réarmer</button></p>`;
+    const f = L.fault, cut = f && (L.earth || L.touch);
+    const r = !f ? ['', 'Tout va bien : la carcasse n’est pas sous tension.'] : L.earth ? ['ok', 'Le courant de défaut part dans le fil de terre. Le différentiel coupe tout de suite : personne n’est touché.']
+      : L.touch ? ['ko', 'Le courant passe par la personne. Le différentiel 30 mA coupe en une fraction de seconde : c’est lui qui sauve la vie. Avec la terre, il aurait coupé avant.'] : ['warn', 'Sans terre, la carcasse reste sous tension et rien ne coupe. Danger pour le premier qui la touche.'];
+    h = `<h2>Les protections</h2><p>Trois protections travaillent ensemble dans une installation.</p>` +
+      `<div class="cols"><div class="def"><b>Le disjoncteur</b><span>Il protège les fils. Il coupe si trop de courant passe (surcharge) ou en cas de court-circuit.</span></div><div class="def"><b>Le différentiel 30 mA</b><span>Il protège les personnes. Il coupe dès qu’un peu de courant s’échappe vers la terre.</span></div><div class="def"><b>La terre</b><span>Le fil vert/jaune conduit le courant de défaut vers le sol.</span></div></div>` +
+      `<h3>Fais sauter le disjoncteur 16 A</h3><p>Branche des appareils sur la même multiprise.</p>` + pick(CHARGE.map(a => `${a[0]} · ${nf(a[1], 0)} W`), i => L.on.has(i), 'tog') +
+      `<p class="big">Total : ${nf(P, 0)} W ÷ 230 V = ${amp(P)} A</p>` + gauge(I, 16) + m +
+      `<h3>Un appareil en défaut</h3><p>Dans ce lave-linge, un fil abîmé peut toucher la carcasse en métal.</p>` +
+      `<div class="pick"><button type="button" data-do="earth" aria-pressed="${L.earth}">Terre branchée : ${L.earth ? 'oui' : 'non'}</button><button type="button" data-do="fault" aria-pressed="${L.fault}">${L.fault ? 'Réparer le fil' : 'Créer le défaut'}</button><button type="button" data-do="touch" aria-pressed="${L.touch}">${L.touch ? 'Lâcher la machine' : 'Toucher la machine'}</button></div>` +
+      `<svg class="anim" viewBox="0 0 900 240" role="img" aria-label="Schéma : défaut sur un lave-linge">${drawFault(cut)}</svg><p class="note ${r[0]}">${r[1]}</p>`; }
+  if (L.chap === 3) {
+    h = `<h2>Quiz</h2><p>Réponds juste aux six questions pour valider le cours.</p>` + QUIZ.map((q, i) => { const a = L.quiz[i];
+      return `<div class="q"><b>${i + 1}. ${q.q}</b><div class="pick">${q.a.map((t, k) => `<button type="button" data-q="${i}" data-a="${k}" aria-pressed="${a === k}" class="${a === k ? (k === q.ok ? 'good' : 'badq') : ''}">${t}</button>`).join('')}</div>` +
+        (a === undefined ? '' : `<p class="note ${a === q.ok ? 'ok' : 'ko'}">${a === q.ok ? 'Juste. ' + q.why : 'Pas tout à fait. Essaie une autre réponse.'}</p>`) + `</div>`; }).join('') +
+      (quizOk ? `<p class="note ok"><b>Cours validé.</b> Tu peux passer au câblage. <button type="button" class="next" data-do="go">Commencer les exercices</button></p>` : ''); }
+  $('lbody').innerHTML = h;
+}
+function lessonClick(b) { const d = b.dataset;
+  if (d.chap !== undefined) L.chap = +d.chap;
+  else if (d.src) L.src = d.src;
+  else if (d.step !== undefined) L.step = +d.step;
+  else if (d.appl !== undefined) L.appl = +d.appl;
+  else if (d.tog !== undefined) { if (L.trip) return; const i = +d.tog; L.on.has(i) ? L.on.delete(i) : L.on.add(i); if ([...L.on].reduce((s, k) => s + CHARGE[k][1], 0) / 230 > 16) L.trip = true; }
+  else if (d.q !== undefined) { L.quiz[+d.q] = +d.a; if (QUIZ.every((q, i) => L.quiz[i] === q.ok) && !L.done) { L.done = true; save(); } }
+  else if (d.do === 'play') L.play = !L.play;
+  else if (d.do === 'rearm') { L.on.clear(); L.trip = false; }
+  else if (d.do === 'earth') { L.earth = !L.earth; L.touch = false; }
+  else if (d.do === 'fault') { L.fault = !L.fault; L.touch = false; }
+  else if (d.do === 'touch') L.touch = !L.touch;
+  else if (d.do === 'go') { cur = 0; save(); window.scrollTo({ top: 0 }); }
+  else return;
+  render(); if (d.chap !== undefined) window.scrollTo({ top: 0 });
+}
+document.addEventListener('input', e => { if (e.target.id === 'force') L.force = e.target.value / 100; });
+
+const AT = (x, y, t, a) => `<text x="${x}" y="${y}" text-anchor="${a || 'middle'}" style="font:600 13px var(--body);fill:#1a1f24">${t}</text>`;
+function drawProd() { const a = L.ang, f = L.force, s = L.src, deg = (a * 57.3 % 360).toFixed(1);
+  const parts = (x1, y1, x2, y2, n, col, r) => { let o = ''; for (let i = 0; i < n; i++) { const p = (L.flow * (0.25 + 0.7 * f) + i / n) % 1; o += `<circle cx="${(x1 + (x2 - x1) * p).toFixed(1)}" cy="${(y1 + (y2 - y1) * p).toFixed(1)}" r="${r || 4.5}" fill="${col}"/>`; } return o; };
+  let h = `<rect width="900" height="330" fill="#dcebf5"/><rect y="268" width="900" height="62" fill="#b7cba0"/>`;
+  if (s === 'barrage') h += `<path d="M0 112H152V268H0Z" fill="#4f97cf"/><path d="M0 112q19 -6 38 0t38 0t38 0t38 0" stroke="#ffffff" fill="none" opacity=".7" stroke-width="2"/><path d="M150 84h36l36 184h-72z" fill="#9aa0a4" stroke="#6b7379" stroke-width="2"/><path d="M196 236L300 192" stroke="#5f666b" stroke-width="20" stroke-linecap="round"/>` + parts(196, 236, 300, 192, 6, '#cfe8fb') + AT(70, 100, 'Lac de retenue') + AT(186, 74, 'Barrage');
+  if (s === 'eolienne') { for (let i = 0; i < 4; i++) { const x = ((L.flow * (60 + 160 * f) + i * 70) % 280); h += `<path d="M${x} ${70 + i * 42}h46" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity=".85"/>`; }
+    h += `<path d="M141 268L146 180h8l5 88z" fill="#e9edef" stroke="#8c959b"/><rect x="136" y="166" width="72" height="24" rx="8" fill="#f4f6f7" stroke="#8c959b"/><g transform="rotate(${deg} 150 178)">${[0, 120, 240].map(r => `<path d="M150 178q9 -44 0 -98q-9 54 0 98z" fill="#ffffff" stroke="#8c959b" transform="rotate(${r} 150 178)"/>`).join('')}</g><circle cx="150" cy="178" r="8" fill="#8c959b"/>` +
+      `<rect x="208" y="172" width="254" height="12" fill="#7d868c"/><rect x="290" y="150" width="96" height="56" rx="6" fill="#cfd4d8" stroke="#6b7379" stroke-width="2"/>` + AT(338, 183, 'Multiplicateur') + AT(150, 60, 'Le vent'); }
+  if (s === 'thermique') { h += `<path d="M196 268q16 -74 6 -138h56q-10 64 6 138z" fill="#d4d8db" stroke="#8c959b" stroke-width="2"/>`;
+    for (let i = 0; i < 3; i++) { const p = (L.flow * 0.25 + i / 3) % 1; h += `<circle cx="${230 + Math.sin(p * 6 + i) * 8}" cy="${124 - p * 70}" r="${12 + p * 14}" fill="#ffffff" opacity="${(0.8 * (1 - p)).toFixed(2)}"/>`; }
+    h += `<rect x="36" y="140" width="134" height="128" rx="8" fill="#7b6157" stroke="#4e3c35" stroke-width="2"/><rect x="48" y="152" width="110" height="50" rx="4" fill="#6fb1e0"/>` + [0, 1, 2].map(i => `<path d="M${66 + i * 34} 258q-14 -${(20 + 8 * Math.sin(L.flow * 9 + i * 2)).toFixed(1)} 6 -40q16 20 4 40z" fill="#ff8a1f"/>`).join('') +
+      `<path d="M170 176H300" stroke="#5f666b" stroke-width="18" stroke-linecap="round"/>` + parts(172, 176, 300, 176, 6, '#ffffff') + AT(103, 130, 'Chaudière') + AT(236, 290, 'Tour de refroidissement'); }
+  if (s === 'solaire') { h += `<circle cx="90" cy="72" r="34" fill="#ffd23f"/><g transform="rotate(${(a * 8 % 360).toFixed(1)} 90 72)">${[0, 45, 90, 135, 180, 225, 270, 315].map(r => `<path d="M90 26v-14" stroke="#ffb400" stroke-width="5" stroke-linecap="round" transform="rotate(${r} 90 72)"/>`).join('')}</g>` + parts(112, 100, 170, 196, 5, '#ffd23f', 5) + parts(132, 92, 218, 178, 5, '#ffd23f', 5) +
+      `<path d="M70 222L236 176L262 232L96 268Z" fill="#1f3a66" stroke="#0f2140" stroke-width="2"/><path d="M110 211l26 50M152 199l26 50M194 188l26 50M83 245l166 -43" stroke="#6f8fc4" stroke-width="1.5"/><path d="M250 215C330 215 380 180 470 180" stroke="#26292c" stroke-width="5" fill="none"/>` + AT(165, 292, 'Panneau solaire') + AT(350, 170, 'courant continu'); }
+  if (s === 'barrage' || s === 'thermique') h += `<rect x="398" y="174" width="64" height="12" fill="#7d868c"/><circle cx="350" cy="180" r="56" fill="#eef1f2" stroke="#6b7379" stroke-width="3"/><g transform="rotate(${deg} 350 180)">${[0, 45, 90, 135, 180, 225, 270, 315].map(r => `<path d="M350 180q22 -18 6 -50q-22 16 -6 50z" fill="#8fa1ad" stroke="#56616a" transform="rotate(${r} 350 180)"/>`).join('')}</g><circle cx="350" cy="180" r="11" fill="#56616a"/>` + AT(350, 256, 'Turbine');
+  if (s !== 'solaire') h += `<circle cx="524" cy="180" r="64" fill="#eef1f2" stroke="#6b7379" stroke-width="3"/>` + [116, 228].map(y => `<rect x="490" y="${y}" width="68" height="16" rx="3" fill="#c77b3a" stroke="#7a4517"/>` + [0, 1, 2, 3, 4, 5].map(i => `<path d="M${498 + i * 10} ${y}v16" stroke="#7a4517"/>`).join('')).join('') +
+    `<g transform="rotate(${deg} 524 180)"><rect x="486" y="166" width="38" height="28" fill="#d42a2a"/><rect x="524" y="166" width="38" height="28" fill="#1e6fd9"/><text x="505" y="186" text-anchor="middle" style="font:700 15px var(--body);fill:#ffffff">N</text><text x="543" y="186" text-anchor="middle" style="font:700 15px var(--body);fill:#ffffff">S</text></g>` + AT(524, 264, 'Alternateur');
+  else h += `<rect x="470" y="140" width="108" height="80" rx="8" fill="#f4f6f7" stroke="#6b7379" stroke-width="3"/><text x="524" y="176" text-anchor="middle" style="font:700 20px var(--mono);fill:#1a1f24">=  →  ~</text>` + AT(524, 204, 'Onduleur');
+  h += `<path d="M588 180H640" stroke="#26292c" stroke-width="5"/><rect x="640" y="46" width="240" height="176" rx="8" fill="#14201a" stroke="#5f666b" stroke-width="3"/><line x1="650" y1="134" x2="870" y2="134" stroke="#2f4a3a"/>`;
+  let d = ''; for (let x = 0; x <= 220; x += 4) d += (x ? 'L' : 'M') + (650 + x) + ' ' + (134 - 62 * Math.sin(a - (220 - x) * 0.05)).toFixed(1);
+  h += `<path d="${d}" fill="none" stroke="#7cffa0" stroke-width="3"/><circle cx="870" cy="${(134 - 62 * Math.sin(a)).toFixed(1)}" r="5" fill="#ffffff"/>` + AT(760, 242, 'Courant alternatif · 50 Hz');
+  const lit = Math.max(1, Math.round(f * 6));
+  for (let i = 0; i < 6; i++) { const x = 652 + i * 39; h += `<path d="M${x} 300v-22l14 -12l14 12v22z" fill="#f4f1ea" stroke="#6b7379"/><rect x="${x + 9}" y="282" width="10" height="10" fill="${i < lit ? '#ffd23f' : '#56616a'}"/>`; }
+  return h + AT(760, 322, `${lit} maison${lit > 1 ? 's' : ''} alimentée${lit > 1 ? 's' : ''}`);
+}
+function drawUI() { const [name, P] = APPL[L.appl], I = P / 230;
+  let h = `<rect width="900" height="260" fill="#eef1f2"/><g><rect x="40" y="76" width="104" height="104" rx="10" fill="#ffffff" stroke="#aab2b7" stroke-width="2"/><circle cx="92" cy="128" r="36" fill="#e9eceb" stroke="#aab2b7"/><circle cx="77" cy="134" r="5.5" fill="#1d2124"/><circle cx="107" cy="134" r="5.5" fill="#1d2124"/><rect x="88" y="102" width="8" height="15" rx="4" fill="#9aa3a9"/></g>` + AT(92, 206, 'Prise 230 V') +
+    `<path d="M144 100H720" stroke="#d42a2a" stroke-width="12" stroke-linecap="round"/><path d="M144 160H720" stroke="#1e6fd9" stroke-width="12" stroke-linecap="round"/>` + AT(430, 84, 'Phase') + AT(430, 188, 'Neutre') +
+    `<rect x="720" y="56" width="150" height="148" rx="12" fill="#ffffff" stroke="#aab2b7" stroke-width="2"/>` + AT(795, 122, name) + `<text x="795" y="150" text-anchor="middle" style="font:600 18px var(--mono);fill:#1a1f24">${nf(P, 0)} W</text>`;
+  const n = Math.min(46, 4 + Math.round(I * 1.4)), per = 1152, v = 30 + I * 16;
+  for (let i = 0; i < n; i++) { const p = (L.flow * v + i * per / n) % per, x = p < 576 ? 144 + p : 720 - (p - 576), y = p < 576 ? 100 : 160; h += `<circle cx="${x.toFixed(1)}" cy="${y}" r="5" fill="#ffd23f" stroke="#8a6500"/>`; }
+  return h + `<text x="430" y="140" text-anchor="middle" style="font:700 22px var(--mono);fill:#1a1f24">${amp(P)} A</text>`;
+}
+function drawFault(cut) { const f = L.fault, live = f && !cut && !L.earth, VJ = `stroke="#2e9e3f" stroke-width="6"`;
+  let h = `<rect width="900" height="240" fill="#eef1f2"/><rect y="206" width="900" height="34" fill="#c9bfa8"/>` +
+    `<rect x="50" y="50" width="170" height="130" rx="8" fill="#ffffff" stroke="#8c959b" stroke-width="2"/>` + AT(135, 74, 'Tableau') + `<rect x="100" y="90" width="70" height="70" rx="4" fill="${cut ? '#fbe5e0' : '#def2e7'}" stroke="${cut ? '#b8321f' : '#17794a'}" stroke-width="2"/>` + AT(135, 120, '30 mA') + AT(135, 142, cut ? 'COUPÉ' : 'EN SERVICE') +
+    `<path d="M220 110H400" stroke="${cut ? '#9aa3a9' : '#d42a2a'}" stroke-width="6"/><path d="M220 130H400" stroke="${cut ? '#9aa3a9' : '#1e6fd9'}" stroke-width="6"/>` +
+    `<rect x="400" y="56" width="150" height="150" rx="8" fill="${live ? '#fbd3cc' : '#ffffff'}" stroke="${live ? '#b8321f' : '#8c959b'}" stroke-width="${live ? 4 : 2}"/><circle cx="475" cy="140" r="44" fill="#dfe6ea" stroke="#8c959b" stroke-width="2"/><circle cx="475" cy="140" r="30" fill="#b9cbd6"/><rect x="412" y="66" width="60" height="12" rx="3" fill="#dfe3e5"/>` + AT(475, 46, 'Lave-linge');
+  if (f) h += `<path d="M420 96l12 -6l-6 14l14 -4" fill="none" stroke="#e0452b" stroke-width="4" stroke-linejoin="round"/>` + AT(470, 106, 'fil abîmé');
+  if (L.earth) h += `<path d="M430 206V224H320" fill="none" ${VJ}/><path d="M430 206V224H320" fill="none" stroke="#ffd500" stroke-width="6" stroke-dasharray="10 10"/><path d="M300 214h40M306 222h28M312 230h16" stroke="#1a1f24" stroke-width="3"/>` + AT(320, 200, 'Terre');
+  const px = L.touch ? 600 : 700;
+  h += `<circle cx="${px + 20}" cy="84" r="16" fill="#f2c9a5" stroke="#8c6a4a" stroke-width="2"/><path d="M${px + 20} 100V160M${px + 20} 160l-16 46M${px + 20} 160l16 46M${px + 20} 116${L.touch ? 'L552 112' : 'l-22 30'}M${px + 20} 116l22 30" fill="none" stroke="#3d464d" stroke-width="7" stroke-linecap="round"/>`;
+  if (live && L.touch) h += `<path d="M560 96l14 8l-10 8l16 8" fill="none" stroke="#e0452b" stroke-width="4"/>`;
+  if (f && L.touch && !L.earth) h += AT(px + 90, 60, 'Le courant passe par le corps', 'start');
+  return h;
+}
+let lastT = 0;
+let lastHeat = 0;
+function frame(t) { const dt = Math.min(0.05, (t - lastT) / 1000 || 0); lastT = t;
+  if (cur <= -2 && cTick(dt)) renderCtrl();
+  if (cur >= 0) { const s = st[cur];
+    if (s.sim && s.sim.heat) { s.water = Math.min(s.consigne, s.water + dt * 3); /* chauffe accélérée : 3 °C par seconde */
+      if (s.water >= s.consigne) { step(); fb = { k: 'ok', t: `Eau à ${s.consigne} °C : le thermostat coupe la chauffe.`, l: ['Le thermostat est en série avec la résistance. Il s’ouvre quand l’eau atteint la consigne.', 'Le chauffe-eau reste alimenté : il se remettra à chauffer si on monte la consigne.'] }; render(); }
+      else if (t - lastHeat > 250) { lastHeat = t; render(); } } }
+  if (cur === -1 && L.chap < 2) { const el = document.getElementById('anim'); if (el) { if (L.play) { L.ang += dt * (0.8 + 3.2 * L.force); L.flow += dt; } el.innerHTML = L.chap === 0 ? drawProd() : drawUI(); } }
+  requestAnimationFrame(frame); }
+requestAnimationFrame(frame);
+
+/* ---------- Sauvegarde (dans le navigateur) ---------- */
+/* ==========================================================================
+   Contrôle du chauffe-eau : dessous de l'appareil, capot retiré.
+   Circuit : L → sécurité (pôle 1-2) → thermostat (E-S) → résistance (R1-R2) → sécurité (pôle 4-3) → N ; T → masse.
+   Nœuds : A = L/1, B = 2/E, C = S/R1, D = R2/4, E = 3/N, M = masse/T, X = point de défaut dans la résistance.
+   ========================================================================== */
+const CFAULT = { none: 'Aucune panne', rOpen: 'Résistance coupée', eOpen: 'Un élément coupé', rMasse: 'Résistance à la masse', thOpen: 'Thermostat qui ne ferme plus', thStuck: 'Thermostat bloqué fermé' };
+const CFIX = {
+  none: 'Tout fonctionne : la résistance a la bonne valeur, thermostat et sécurité fermés quand l’eau est sous la consigne.',
+  rOpen: 'Résistance coupée : OL entre R1 et R2, l’eau ne chauffe plus. On remplace la résistance.',
+  rMasse: 'Résistance à la masse : une faible valeur entre la résistance et la masse, et le différentiel déclenche. On remplace la résistance.',
+  eOpen: 'Un élément coupé : environ 44 Ω au lieu de 29,4 Ω avec les barrettes, et OL sur un élément quand on les retire. Le chauffe-eau chauffe moins vite (1200 W au lieu de 1800 W). On remplace la résistance.',
+  thOpen: 'Thermostat hors service : OL entre E et S même quand l’eau est froide. On remplace le thermostat.',
+  thStuck: 'Thermostat bloqué fermé : 0 Ω même quand l’eau dépasse la consigne. L’eau surchauffe et la sécurité déclenche. On remplace le thermostat.' };
+/* id : [x, y, nœud, repère, position du repère] */
+const CBASE = { bL: [95, 430, 'A', 'L', 'l'], bN: [95, 480, 'E', 'N', 'l'], bT: [95, 530, 'M', 'T', 'l'], s1i: [205, 205, 'A', '1', 't'], s1o: [295, 205, 'B', '2', 't'],
+  s2i: [205, 262, 'E', '3', 'b'], s2o: [295, 262, 'D', '4', 'r'], thi: [398, 207, 'B', 'E', 't'], tho: [522, 207, 'C', 'S', 't'], m: [250, 530, 'M', 'Masse', 'b'] };
+/* Stéatite : 3 éléments A, B, C (bornes 1 en haut, 2 en bas), reliés en parallèle par deux barrettes en monophasé */
+const CRES = { aci: null, blindee: { r1: [450, 340, 'R1', 'R1', 'b'], r2: [490, 340, 'R2', 'R2', 'b'] },
+  steatite: { a1: [615, 318, 'C', 'A1', 'tr'], b1: [680, 318, 'TB', 'B1', 'tr'], c1: [745, 318, 'TC', 'C1', 'tr'], a2: [615, 392, 'D', 'A2', 'br'], b2: [680, 392, 'UB', 'B2', 'br'], c2: [745, 392, 'UC', 'C2', 'br'] } };
+CRES.aci = { ...CRES.steatite, p1: [410, 262, 'P1', 'S1', 'b'], p2: [442, 262, 'P2', 'S2', 'b'] };
+/* Blindée (d'après photo) : dominos L/N, thermostat rond embrochable avec sécurité intégrée, terre sur un goujon de la bride */
+const TX = () => CT.thOut ? 300 : 470; /* centre du thermostat : en place, ou retiré et posé à gauche */
+const W_ = '#f2f4f5'; /* repères posés sur la bride noire */
+const cPtsB = () => ({ dL: [700, 250, 'A', 'L', 't'], dN: [700, 300, 'E', 'N', 'b'], m: [526, 464, 'M', 'Masse', 'b', W_],
+  tN: [TX() - 20, 368, 'E', 'N', 't'], tL: [TX() + 20, 368, 'A', 'L', 't'],
+  ...(CT.thOut ? { o1: [TX() + 90, 316, 'C', 'S1', 'r', W_], o2: [TX() + 90, 344, 'D', 'S2', 'r', W_], r1: [450, 340, 'R1', 'R1', 'b', W_], r2: [490, 340, 'R2', 'R2', 'b', W_] } : {}) });
+const cPts = () => CT.kind === 'blindee' ? cPtsB() : ({ ...CBASE, ...CRES[CT.kind] });
+const isRes = id => id in CRES[CT.kind] && id[0] !== 'p';
+const CNAME = { bL: 'L', bN: 'N', bT: 'T', s1i: '1', s1o: '2', s2i: '3', s2o: '4', thi: 'E', tho: 'S', dL: 'L (domino)', dN: 'N (domino)', tL: 'L du thermostat', tN: 'N du thermostat', o1: 'S1', o2: 'S2', p1: 'S1 (sonde)', p2: 'S2 (sonde)', r1: 'R1', r2: 'R2', a1: 'A1', b1: 'B1', c1: 'C1', a2: 'A2', b2: 'B2', c2: 'C2', m: 'la masse' };
+const CTRIP = 87;
+/* Deux onglets : résistance blindée (plongée dans l'eau) et stéatite (dans un fourreau). Chacun garde son propre état. */
+const KIND = {
+  blindee: { P: 2400, nom: 'blindée', court: 'Contrôle CE · blindée', ou: 'Elle plonge dans l’eau de la cuve. Le thermostat rond, avec sa sécurité intégrée, est embroché directement sur ses bornes au centre de la bride.', change: 'Pour la changer, il faut couper l’eau et vidanger le chauffe-eau.' },
+  aci: { P: 2400, nom: 'stéatite', court: 'Contrôle CE · électronique ACI', ou: 'Chauffe-eau électronique : une carte commande la résistance avec un relais, une sonde mesure la température et une anode à courant imposé (ACI) protège la cuve.', change: 'On peut la changer sans vidanger : elle sort de son fourreau.' },
+  steatite: { P: 1800, nom: 'stéatite', court: 'Contrôle CE · stéatite', ou: 'Ses éléments en céramique sont glissés dans un fourreau : elle ne touche pas l’eau.', change: 'On peut la changer sans vidanger : elle sort de son fourreau.' } };
+const isSt = () => CT.kind !== 'blindee'; /* stéatite à 6 bornes (onglets stéatite et ACI) */
+const isAci = () => CT.kind === 'aci';
+const CFAULT_ACI = { none: 'Aucune panne', eOpen: 'Un élément coupé', rMasse: 'Résistance à la masse', sonde: 'Sonde coupée', anode: 'Anode ACI débranchée', thStuck: 'Relais de la carte collé' };
+const CFIX_ACI = { sonde: 'Sonde coupée : OL entre ses broches. La carte ne connaît plus la température : elle coupe la chauffe et signale un défaut. On remplace la sonde.',
+  anode: 'Anode ACI débranchée : le voyant passe au rouge. La cuve n’est plus protégée contre la corrosion. On rebranche ou on remplace l’anode.',
+  thStuck: 'Relais collé : la carte ne peut plus couper la chauffe. L’eau surchauffe et la sécurité thermique déclenche. On remplace la carte.' };
+const cFaults = () => isAci() ? CFAULT_ACI : Object.fromEntries(Object.entries(CFAULT).filter(([k]) => isSt() ? k !== 'rOpen' : k !== 'eOpen'));
+const cFix = v => (isAci() && CFIX_ACI[v]) || CFIX[v];
+/* Sonde CTN prise en exemple : 10 kΩ à 25 °C, B = 3950 */
+const ctn = t => 10000 * Math.exp(3950 * (1 / (t + 273.15) - 1 / 298.15));
+const kOhm = v => (v / 1000).toFixed(2).replace('.', ',');
+const cNew = kind => ({ kind, res: 'mono', coup: 'par', mode: 'auto', hc: true, thOut: false, canneHot: false, bars: true, power: true, secu: true, thOn: true, water: 45, consigne: 55, fault: 'none', mystery: false, red: null, black: null, next: 'red', dial: 'V', done: {}, fb: null, warnVat: false, tries: 0 });
+const CTS = { blindee: cNew('blindee'), steatite: cNew('steatite'), aci: cNew('aci') };
+let CT = CTS.blindee;
+const RV = () => 230 * 230 / KIND[CT.kind].P; /* R = U² ÷ P */
+const rTxt = () => `Pour ${KIND[CT.kind].P} W : R = 230² ÷ ${KIND[CT.kind].P} ≈ ${RV().toFixed(1).replace('.', ',')} Ω`;
+
+const cThClosed = () => { if (CT.fault === 'thOpen' || CT.fault === 'sonde') return false; if (CT.fault === 'thStuck') return true;
+  if (isAci()) return CT.power && CT.thOn; /* ACI : relais au repos = ouvert */
+  if (CT.kind === 'blindee' && CT.thOut) return (CT.canneHot ? 60 : 20) < CT.consigne; /* thermostat retiré : sa canne est à l'air (20 °C) ou dans l'eau à 60 °C */
+  return CT.thOn; };
+function cEdges() { const e = [];
+  if (CT.secu) e.push(['A', 'B', .01], ['D', 'E', .01]);
+  if (cThClosed()) e.push(['B', 'C', .01]);
+  const R = RV();
+  if (!isSt()) { if (!CT.thOut) e.push(['C', 'R1', .01], ['D', 'R2', .01]); /* thermostat embroché sur les bornes */
+    if (CT.fault === 'rMasse') e.push(['R1', 'X', R / 2], ['X', 'R2', R / 2], ['X', 'M', .5]); else if (CT.fault !== 'rOpen') e.push(['R1', 'R2', R]); }
+  else { const Re = 3 * R; /* chaque élément fait le tiers de la puissance */
+    [['C', 'D'], ['TB', 'UB'], ['TC', 'UC']].forEach(([t, u], k) => { if (k === 1 && CT.fault === 'eOpen') return;
+      if (k === 1 && CT.fault === 'rMasse') e.push([t, 'X', Re / 2], ['X', u, Re / 2], ['X', 'M', .5]); else e.push([t, u, Re]); });
+    if (CT.bars) e.push(['C', 'TB', .01], ['TB', 'TC', .01], ['D', 'UB', .01], ['UB', 'UC', .01]); }
+  return e; }
+function cSolve(M, b) { const n = b.length;
+  for (let i = 0; i < n; i++) { let p = i; for (let r = i + 1; r < n; r++) if (Math.abs(M[r][i]) > Math.abs(M[p][i])) p = r;
+    [M[i], M[p]] = [M[p], M[i]]; [b[i], b[p]] = [b[p], b[i]]; const d = M[i][i] || 1e-30;
+    for (let r = 0; r < n; r++) { if (r === i) continue; const f = M[r][i] / d; if (!f) continue; for (let c = i; c < n; c++) M[r][c] -= f * M[i][c]; b[r] -= f * b[i]; } }
+  return b.map((v, i) => v / (M[i][i] || 1e-30)); }
+/* Résistance entre deux nœuds, appareil hors tension (Infinity = circuit ouvert) */
+function cOhm(p, q) { if (p === q) return 0; const E = cEdges(), seen = new Set([p]), todo = [p];
+  while (todo.length) { const n = todo.pop(); E.forEach(([a, b]) => { const o = a === n ? b : b === n ? a : null; if (o && !seen.has(o)) { seen.add(o); todo.push(o); } }); }
+  if (!seen.has(q)) return Infinity;
+  const ns = [...seen].filter(n => n !== q), ix = Object.fromEntries(ns.map((n, i) => [n, i])), M = ns.map(() => ns.map(() => 0)), b = ns.map(() => 0);
+  E.forEach(([a, c, R]) => { if (!seen.has(a) || !seen.has(c)) return; const g = 1 / R, ia = ix[a], ic = ix[c];
+    if (ia !== undefined) M[ia][ia] += g; if (ic !== undefined) M[ic][ic] += g; if (ia !== undefined && ic !== undefined) { M[ia][ic] -= g; M[ic][ia] -= g; } });
+  b[ix[p]] = 1; return cSolve(M, b)[ix[p]]; }
+/* Tension entre deux nœuds sous tension : phase 230 V sur A, neutre et terre à 0 V */
+function cVolt(p, q) { if (!cFed()) return 0; const fix = { A: 230, E: 0, M: 0 }, U = [...new Set(cEdges().flat().filter(n => typeof n === 'string' && !(n in fix)))], ix = Object.fromEntries(U.map((n, i) => [n, i]));
+  const M = U.map((_, i) => U.map((_, j) => i === j ? 1e-9 : 0)), b = U.map(() => 0);
+  cEdges().forEach(([a, c, R]) => { const g = 1 / R; [[a, c], [c, a]].forEach(([u, w]) => { if (ix[u] === undefined) return; M[ix[u]][ix[u]] += g; if (ix[w] !== undefined) M[ix[u]][ix[w]] -= g; else b[ix[u]] += g * fix[w]; }); });
+  const v = cSolve(M, b), V = n => n in fix ? fix[n] : ix[n] === undefined ? 0 : v[ix[n]]; /* nœud isolé : 0 V */ return Math.abs(V(p) - V(q)); }
+/* Blindée : le chauffe-eau est alimenté par un contacteur jour/nuit (0 / AUTO / I) */
+const cFed = () => CT.power && (CT.kind !== 'blindee' || CT.mode === 'on' || (CT.mode === 'auto' && CT.hc));
+const cHeat = () => cFed() && CT.secu && cThClosed() && CT.fault !== 'rMasse' && cOhm('C', 'D') < Infinity;
+const cPow = () => cHeat() ? 230 * 230 / cOhm('C', 'D') : 0; /* puissance réellement dissipée */
+function cRead() { const r = cRead0(); if (CT.dial !== 'B') return r;
+  if (r.live) return { t: 'Err', u: '•)))', live: true }; const b = r.v < BEEPMAX; return { t: b ? 'BIP' : 'OL', u: '•)))', v: r.v, beep: b }; }
+function cRead0() { if (CT.dial === 'OFF') return { t: '', u: '' }; const both = CT.red && CT.black && cPts()[CT.red] && cPts()[CT.black]; /* une pointe sur une borne disparue compte comme non posée */
+  if (CT.dial === 'V') { const v = both ? Math.round(cVolt(cPts()[CT.red][2], cPts()[CT.black][2])) : 0; return { t: String(v), u: 'V~', v }; }
+  if (!both) return { t: 'OL', u: 'Ω', v: Infinity };
+  if (CT.power) return { t: 'Err', u: 'Ω', live: true };
+  const ps = [CT.red, CT.black].filter(id => id[0] === 'p').length;
+  if (ps === 2 && CT.red !== CT.black) { if (CT.fault === 'sonde') return { t: 'OL', u: 'kΩ', v: Infinity }; const v = ctn(CT.water); return { t: (v / 1000).toFixed(2), u: 'kΩ', v }; }
+  if (ps) return { t: 'OL', u: 'Ω', v: Infinity };
+  const r = cOhm(cPts()[CT.red][2], cPts()[CT.black][2]); return r === Infinity ? { t: 'OL', u: 'Ω', v: r } : { t: (r + .2).toFixed(1), u: 'Ω', v: r }; } /* +0,2 Ω : les cordons */
+
+/* ---------- Procédure guidée ---------- */
+const cStepsB = () => [
+  ['Consignation', [['cut', 'Couper le disjoncteur du chauffe-eau.'], ['vat', 'En V~, vérifier l’absence de tension entre L et N (dominos) : 0 V.', 'On coupe au disjoncteur : un contacteur ouvert donne aussi 0 V, mais il peut se refermer. Sur le chantier : VAT.']]],
+  ['Contrôle rapide', [['quick', 'Thermostat en place, en Ω entre L et N du thermostat.', `Sécurité, thermostat et résistance sont en série : ≈ ${RV().toFixed(1).replace('.', ',')} Ω si tout est fermé, OL si un élément est ouvert.`]]],
+  ['Résistance', [['out', 'Retirer le thermostat (hors tension) pour dégager les bornes de la résistance.', 'Il est simplement embroché sur les bornes R1 et R2.', 'thout'],
+    ['r', 'En Ω, mesurer entre R1 et R2.', `${rTxt()}. OL = résistance coupée.`], ['iso', 'En Ω, entre R1 (ou R2) et la masse : OL attendu.', 'Une valeur faible = défaut d’isolement : le différentiel déclenche.']]],
+  ['Thermostat', [['thC', 'En Ω entre L et S1 du thermostat, canne à l’air : ≈ 0 Ω (contact fermé).'], ['thO', 'Tremper la canne dans de l’eau à 60 °C (consigne 55 °C) : OL (contact ouvert).', 'Sur un vrai thermostat, on entend un clic.', 'canne'],
+    ['sc2', 'En Ω entre N et S2 : ≈ 0 Ω.', 'C’est le pôle neutre de la sécurité intégrée : elle coupe la phase et le neutre.']]],
+  ['Sécurité thermique', [['trip', `Test : thermostat en place et bloqué, remettre sous tension et laisser chauffer. Elle doit couper vers ${CTRIP} °C.`, '', 'secutest'],
+    ['tripO', 'Couper, puis en Ω entre L et N du thermostat : OL (sécurité ouverte).'], ['reset', 'Laisser refroidir sous 60 °C, réarmer avec le bouton rouge du thermostat, puis mesurer à nouveau entre L et N.']]]];
+const cStepsAci = () => [
+  ['Carte, sous tension', [['relayV', 'En V~ entre S (sortie de la carte) et N : 230 V quand la carte fait chauffer.', 'Mesure sous tension : réservée à une personne habilitée. Le relais ne se contrôle pas en Ω : hors tension, il est toujours ouvert.'],
+    ['mol', 'Tourner la molette vers − sous la température de l’eau : clic du relais, 0 V entre S et N.', 'La molette règle la température de l’eau chaude.'],
+    ['led', 'Regarder le voyant ACI : vert = anode qui fonctionne.', 'Rouge : défaut signalé par la carte (anode, sonde…). Voir la notice du fabricant.']]],
+  ['Consignation', [['cut', 'Couper l’alimentation du chauffe-eau.'], ['vat', 'En V~, vérifier l’absence de tension entre L et N : 0 V.', 'La carte reste alimentée en permanence pour l’anode : consigner est indispensable. Sur le chantier : VAT.']]],
+  ['Résistance stéatite', [['r', 'Barrettes en place, en Ω entre A1 et A2.', `${rTxt()}, avec les 3 éléments de ${KIND.aci.P / 3} W en parallèle.`],
+    ['el', 'Retirer les barrettes, puis mesurer chaque élément : A1–A2, B1–B2, C1–C2.', `Chaque élément : 230² ÷ ${KIND.aci.P / 3} ≈ ${(3 * RV()).toFixed(1).replace('.', ',')} Ω. Remets les barrettes ensuite.`],
+    ['iso', 'En Ω, mesurer entre une borne de la résistance (A1) et la masse : OL attendu.', 'Une valeur faible = défaut d’isolement : le différentiel déclenche.']]],
+  ['Sonde de température', [['probe', 'Sonde débranchée, en Ω entre S1 et S2 : comparer au tableau du fabricant.', `Exemple de sonde CTN 10 kΩ à 25 °C : ≈ ${kOhm(ctn(40))} kΩ à 40 °C, ≈ ${kOhm(ctn(55))} kΩ à 55 °C. Plus l’eau est chaude, plus la valeur baisse.`]]],
+  ['Sécurité thermique', [['sc1', 'En Ω entre 1 et 2 : environ 0 Ω.'], ['sc2', 'En Ω entre 3 et 4 : environ 0 Ω.', 'Elle est bipolaire : elle coupe la phase et le neutre.'],
+    ['trip', `Test de déclenchement : simuler un relais collé, remettre sous tension et laisser chauffer. Elle doit couper vers ${CTRIP} °C.`, '', 'secutest'],
+    ['tripO', 'Couper, puis mesurer entre 1 et 2 : OL (sécurité ouverte).'], ['reset', 'Laisser refroidir sous 60 °C, réarmer avec le bouton rouge, puis mesurer à nouveau entre 1 et 2 : 0 Ω.']]]];
+const cSteps = () => isAci() ? cStepsAci() : CT.kind === 'blindee' ? cStepsB() : [
+  ['Consignation', [['cut', 'Couper l’alimentation du chauffe-eau.'], ['vat', 'En V~, vérifier l’absence de tension entre L et N : 0 V.', 'Sur le chantier, cette vérification se fait avec un VAT.']]],
+  ['Résistance', [...(!isSt() ? [['r', 'En Ω, mesurer entre R1 et R2.', `${rTxt()}. OL = résistance coupée.`]]
+      : [['r', 'Barrettes en place, en Ω entre A1 et A2.', `${rTxt()}, avec les 3 éléments de ${KIND[CT.kind].P / 3} W en parallèle.`],
+         ['el', 'Retirer les barrettes, puis mesurer chaque élément : A1–A2, B1–B2, C1–C2.', `Chaque élément : 230² ÷ ${KIND[CT.kind].P / 3} ≈ ${(3 * RV()).toFixed(1).replace('.', ',')} Ω. Remets les barrettes ensuite.`]]),
+    ['iso', `En Ω, mesurer entre une borne de la résistance (${isSt() ? 'A1' : 'R1'}) et la masse : OL attendu.`, 'Une valeur faible = défaut d’isolement : le différentiel déclenche.']]],
+  ['Thermostat', [['thC', 'En Ω entre E et S, consigne au-dessus de la température de l’eau : environ 0 Ω (contact fermé).'], ['thO', 'Baisser la consigne sous la température de l’eau : OL (contact ouvert).', 'Sur un vrai thermostat, on entend un clic.']]],
+  ['Sécurité thermique', [['sc1', 'En Ω entre 1 et 2 : environ 0 Ω.'], ['sc2', 'En Ω entre 3 et 4 : environ 0 Ω.', 'Elle est bipolaire : elle coupe la phase et le neutre.'],
+    ['trip', `Test de déclenchement : ${isAci() ? 'simuler un relais collé' : 'bloquer le thermostat'}, remettre sous tension et laisser chauffer. Elle doit couper vers ${CTRIP} °C.`, '', 'secutest'],
+    ['tripO', 'Couper, puis mesurer entre 1 et 2 : OL (sécurité ouverte).'], ['reset', 'Laisser refroidir sous 60 °C, réarmer avec le bouton rouge, puis mesurer à nouveau entre 1 et 2 : 0 Ω.']]]];
+
+function cSay(k, t, l, neutral) { CT.fb = CT.mystery && neutral ? { k: '', t: neutral, l: [] } : { k, t, l: l || [] }; }
+/* Test de continuité : mêmes contrôles qu'en Ω (contacts ouverts / fermés), sans les étapes qui demandent une valeur */
+function cCheckBeep() {
+  if (!(CT.red && CT.black && cPts()[CT.red] && cPts()[CT.black])) return;
+  const r = cRead(), between = `entre ${CNAME[CT.red]} et ${CNAME[CT.black]}`;
+  if (r.live) return cSay('ko', 'Jamais de test de continuité sous tension !', ['Coupe l’alimentation et vérifie l’absence de tension avant de tester la continuité.', 'Sous tension, l’appareil peut être détruit et le test ne veut rien dire.']);
+  const before = { ...CT.done }; CT.dial = 'R'; cCheck(); CT.dial = 'B'; const orig = CT.fb;
+  ['r', 'el', 'eA', 'eB', 'eC', 'probe', 'quick'].forEach(k => { if (!before[k]) delete CT.done[k]; });
+  if (r.beep) beepSound();
+  /* thermostat : rappeler pourquoi le contact est ouvert ou fermé (température de la canne ou de l'eau, consigne) */
+  const pr = [CT.red, CT.black].sort().join('|'), ctx = !CT.mystery && orig && orig.k === 'ok' && ['o1|tL', 'thi|tho'].includes(pr) ? orig.l.filter(t => /consigne/.test(t)) : !CT.mystery && pr === 'o1|o2' ? orig.l : [];
+  const hint = orig && (orig.k === 'ko' || orig.k === 'warn') && !CT.mystery && pr !== 'o1|o2' ? [orig.t.replace(/0 Ω|OL/g, m => m === 'OL' ? 'pas de bip' : 'bip')] : [];
+  CT.fb = r.beep ? { k: 'ok', t: `Bip ! Continuité ${between}.`, l: [r.v > 1 ? `Attention : le multimètre bipe en dessous d’environ ${BEEPMAX} Ω. Ici, le courant traverse une résistance (environ ${Math.round(r.v)} Ω) : pour connaître sa valeur, passe en Ω.` : 'Les deux points sont reliés : contact fermé ou fil continu.', ...ctx, ...hint] }
+    : { k: '', t: `Pas de bip ${between} : OL.`, l: [r.v === Infinity ? 'Aucune continuité : le circuit est ouvert.' : `Le courant passe, mais la résistance est trop forte pour biper (environ ${r.v >= 1000 ? kOhm(r.v) + ' kΩ' : Math.round(r.v) + ' Ω'}) : passe en Ω pour la mesurer.`, ...ctx, ...hint] }; }
+function cCheck() {
+  if (CT.dial === 'B') return cCheckBeep();
+  const r = cRead(), D = CT.done; if (!(CT.red && CT.black && cPts()[CT.red] && cPts()[CT.black]) || CT.dial === 'OFF') return;
+  const pair = [CT.red, CT.black].sort().join('|'), is = (a, b) => pair === [a, b].sort().join('|'), between = `entre ${CNAME[CT.red]} et ${CNAME[CT.black]}`;
+  const raw = `Mesure ${between} : ${r.t} ${r.u === 'V~' ? 'V' : r.u}.`;
+  if (CT.dial === 'V') {
+    if (isAci() && CT.power && is('tho', 'bN')) { const wt = Math.floor(CT.water);
+      if (r.v > 200) { D.relayV = 1; return cSay('ok', '230 V en sortie de carte : elle commande la chauffe.', [`L’eau (${wt} °C) est sous la consigne (${CT.consigne} °C) : le relais est fermé.`], raw); }
+      if (CT.water >= CT.consigne - 5 && cThClosed() === false && CT.fault !== 'sonde') { D.mol = 1; return cSay('ok', '0 V en sortie de carte : la consigne est atteinte.', [`L’eau (${wt} °C) a atteint la consigne (${CT.consigne} °C) : la carte a ouvert son relais.`], raw); }
+      return cSay('ko', `0 V en sortie de carte alors que l’eau (${wt} °C) est sous la consigne (${CT.consigne} °C).`, ['La carte ne commande pas la chauffe : regarde le voyant et contrôle la sonde.'], raw); }
+    if (CT.power && !cFed() && (is('dL', 'dN') || is('tL', 'tN'))) return cSay('ko', '0 V, mais le chauffe-eau n’est PAS consigné !', ['C’est le contacteur jour/nuit qui est ouvert. À la prochaine heure creuse, il se refermera et le 230 V reviendra.', 'On consigne toujours au disjoncteur, puis on vérifie l’absence de tension.']);
+    if (!CT.power && (is('bL', 'bN') || is('dL', 'dN') || is('tL', 'tN'))) { D.vat = 1; return cSay('ok', 'Absence de tension vérifiée : 0 V entre L et N.', ['Tu peux travailler en sécurité, capot ouvert.', 'Sur le chantier : VAT, et on vérifie aussi L–T et N–T.']); }
+    return cSay('', raw, CT.power && r.v === 230 && ![['bL', 'bN'], ['bL', 'bT'], ['dL', 'dN'], ['tL', 'tN'], ['dL', 'tN'], ['tL', 'dN'], ['dL', 'm'], ['tL', 'm']].some(([a, b]) => is(a, b)) ? ['230 V aux bornes d’un élément : le courant ne passe pas par lui, il est ouvert.'] : [], raw); }
+  if (r.live) return cSay('ko', 'Jamais d’ohmmètre sous tension !', ['Coupe l’alimentation et vérifie l’absence de tension avant de mesurer en Ω.', 'Sous tension, l’appareil peut être détruit et la mesure ne veut rien dire.']);
+  let warn = !D.vat && !CT.warnVat ? (CT.warnVat = true, 'Attention : tu as coupé, mais tu n’as pas vérifié l’absence de tension en V~ entre L et N.') : '';
+  const W = l => warn ? [warn, ...l] : l, closed = r.v < 1;
+  const st = isSt(), R = RV(), Re = 3 * R, f1 = v => v.toFixed(1).replace('.', ',');
+  if (CT.kind === 'blindee') {
+    if (['tL', 'dL'].some(a => ['tN', 'dN'].some(b => is(a, b)))) {
+      if (CT.thOut) return cSay('', raw, W(['Thermostat retiré : la résistance n’est plus branchée, la chaîne est ouverte.']), raw);
+      D.quick = 1;
+      if (r.v < Infinity) { if (D.trip && D.tripO && CT.secu) D.reset = 1;
+        return Math.abs(r.v - R) < 2 ? cSay('ok', `${r.t} Ω entre L et N : la chaîne est complète.`, W(['Le courant traverse la sécurité, le thermostat et la résistance : tout est fermé.', `${rTxt()}.`, ...(D.reset ? ['La sécurité est bien réarmée.'] : [])]), raw)
+          : cSay('warn', `${r.t} Ω entre L et N.`, W(['La chaîne est fermée, mais la valeur ne correspond pas à la résistance. Retire le thermostat pour chercher.']), raw); }
+      if (D.trip && !CT.secu) D.tripO = 1;
+      return cSay('ko', 'OL entre L et N : la chaîne est ouverte quelque part.', W(!CT.secu ? ['La sécurité thermique a déclenché : le bouton rouge est sorti.'] : ['La sécurité, le thermostat ou la résistance est ouvert. Retire le thermostat et contrôle chaque élément.']), raw); }
+    if (is('tL', 'o1')) { const tc = CT.canneHot ? 60 : 20, want = tc < CT.consigne;
+      if (!CT.secu) return cSay('warn', 'OL entre L et S1 : la sécurité a déclenché.', W(['Réarme-la (bouton rouge) avant de contrôler le thermostat.']), raw);
+      if (closed === want) { D[closed ? 'thC' : 'thO'] = 1;
+        return cSay('ok', closed ? 'Thermostat fermé : 0 Ω entre L et S1.' : 'Thermostat ouvert : OL entre L et S1.', W([closed ? `La canne est à ${tc} °C, sous la consigne (${CT.consigne} °C) : le contact est fermé.` : `La canne est à ${tc} °C, ${tc > CT.consigne ? 'au-dessus de' : 'à'} la consigne (${CT.consigne} °C) : le contact s’est ouvert.`]), raw); }
+      return cSay('ko', closed ? `0 Ω entre L et S1 alors que la canne (${tc} °C) dépasse la consigne (${CT.consigne} °C).` : `OL entre L et S1 alors que la canne (${tc} °C) est sous la consigne (${CT.consigne} °C).`,
+        W(closed ? ['Le contact devrait être ouvert : le thermostat est bloqué fermé. On le remplace.'] : ['Le contact devrait être fermé : le thermostat est hors service. On le remplace.']), raw); }
+    if (is('o1', 'o2')) return cSay('warn', raw, W(['S1 et S2 ne sont jamais reliés dans le thermostat : S1 est la sortie côté phase, S2 la sortie côté neutre. C’est la résistance qui les relie, une fois le thermostat remis en place.', 'Le résultat ne dépend donc pas de la consigne. Pour tester le contact du thermostat, mesure entre L et S1 ; pour le pôle neutre de la sécurité, entre N et S2.']), raw);
+    if (is('tN', 'o2')) { if (closed) { D.sc2 = 1; return cSay('ok', 'Pôle neutre de la sécurité fermé : 0 Ω entre N et S2.', W(['La sécurité n’a pas déclenché.']), raw); }
+      if (D.trip) D.tripO = 1; return cSay('warn', 'OL entre N et S2 : la sécurité a déclenché.', W(['Laisse refroidir, puis appuie sur le bouton rouge pour la réarmer.']), raw); }
+  }
+  if (st && isRes(CT.red) && isRes(CT.black)) { const top = id => id.endsWith('1'), el = id => id[0];
+    if (top(CT.red) === top(CT.black)) return cSay('', raw, W(CT.bars ? ['Ces deux bornes sont reliées par une barrette.'] : ['OL : sans barrette, ces deux bornes ne sont pas reliées.']), raw);
+    if (!CT.bars && el(CT.red) !== el(CT.black)) return cSay('', raw, W(['Ces deux bornes n’appartiennent pas au même élément : sans barrette, aucun courant ne passe.']), raw);
+    if (!CT.bars) { const E = el(CT.red).toUpperCase(); D['e' + E] = 1; if (D.eA && D.eB && D.eC) D.el = 1;
+      return r.v === Infinity ? cSay('ko', `OL sur l’élément ${E} : il est coupé.`, W(['Les deux autres éléments chauffent encore : le chauffe-eau chauffe moins vite.', 'Il faut remplacer la résistance.', KIND[CT.kind].change]), raw)
+        : cSay('ok', `Élément ${E} : ${r.t} Ω, c’est bon.`, W([`Chaque élément : 230² ÷ ${KIND[CT.kind].P / 3} ≈ ${f1(Re)} Ω.`, D.el ? 'Les trois éléments sont bons. Remets les barrettes.' : 'Mesure les autres éléments.']), raw); }
+    D.r = 1;
+    return Math.abs(r.v - R) < 2 ? cSay('ok', `Résistance : ${r.t} Ω, c’est bon.`, W([`${rTxt()} (+ 0,2 Ω de cordons).`, 'Les 3 éléments sont en parallèle grâce aux barrettes.']), raw)
+      : Math.abs(r.v - Re / 2) < 3 ? cSay('ko', `${r.t} Ω au lieu de ${f1(R)} Ω : un élément est coupé.`, W([`Il ne reste que 2 éléments en parallèle (${f1(Re)} ÷ 2 ≈ ${f1(Re / 2)} Ω) : ${KIND[CT.kind].P * 2 / 3} W au lieu de ${KIND[CT.kind].P} W.`, 'Retire les barrettes et mesure chaque élément pour trouver lequel.']), raw)
+      : cSay('warn', `Résistance : ${r.t} Ω.`, W([`La valeur ne correspond pas à ${KIND[CT.kind].P} W (≈ ${f1(R)} Ω). Vérifie chaque élément et l’isolement avec la masse.`]), raw); }
+  if (is('r1', 'r2')) { D.r = 1;
+    return r.v === Infinity ? cSay('ko', 'OL entre R1 et R2 : la résistance est coupée.', W(['Le courant ne peut plus passer : l’eau ne chauffe plus. Il faut remplacer la résistance.', KIND[CT.kind].change]), raw)
+      : Math.abs(r.v - RV()) < 2 ? cSay('ok', `Résistance : ${r.t} Ω, c’est bon.`, W([`${rTxt()} (+ 0,2 Ω de cordons).`]), raw)
+      : cSay('warn', `Résistance : ${r.t} Ω.`, W([`La valeur ne correspond pas à ${KIND[CT.kind].P} W (≈ ${RV().toFixed(1).replace('.', ',')} Ω). Vérifie l’isolement avec la masse.`]), raw); }
+  if ([CT.red, CT.black].some(isRes) && [CT.red, CT.black].some(a => a === 'm' || a === 'bT')) { D.iso = 1;
+    return r.v === Infinity ? cSay('ok', 'Isolement correct : OL entre la résistance et la masse.', W(['Aucun contact entre la résistance et la cuve.', 'Pour une mesure sûre, on utilise un contrôleur d’isolement (mégohmmètre).']), raw)
+      : cSay('ko', `Défaut d’isolement : ${r.t} Ω entre la résistance et la masse.`, W([isSt() ? 'La résistance touche son fourreau, relié à la cuve : c’est ce qui fait déclencher le différentiel 30 mA. Il faut la remplacer.' : 'La résistance touche la cuve : c’est ce qui fait déclencher le différentiel 30 mA. Il faut la remplacer.', KIND[CT.kind].change]), raw); }
+  if (is('p1', 'p2')) { D.probe = 1;
+    return r.v === Infinity ? cSay('ko', 'OL entre S1 et S2 : la sonde est coupée.', W(['La carte ne connaît plus la température : elle coupe la chauffe et signale un défaut. On remplace la sonde.']), raw)
+      : cSay('ok', `Sonde : ${kOhm(r.v)} kΩ pour une eau à ${Math.floor(CT.water)} °C.`, W([`C’est cohérent avec une sonde CTN 10 kΩ à 25 °C (≈ ${kOhm(ctn(Math.floor(CT.water)))} kΩ attendus). Sur le chantier, on compare au tableau du fabricant.`]), raw); }
+  if (isAci() && is('thi', 'tho')) return cSay('warn', raw, W(['Hors tension, le relais de la carte est toujours ouvert : cette mesure ne dit rien.', 'Le relais se contrôle sous tension, en V~ entre S et N.']), raw);
+  if (is('thi', 'tho')) { const want = CT.thOn, wt = Math.floor(CT.water); /* CT.thOn : ce que ferait un thermostat en bon état */
+    if (closed === want) { D[closed ? 'thC' : 'thO'] = 1;
+      return cSay('ok', closed ? 'Thermostat fermé : 0 Ω entre E et S.' : 'Thermostat ouvert : OL entre E et S.', W(closed ? [`L’eau (${wt} °C) est sous la consigne (${CT.consigne} °C) : le contact est fermé, la résistance peut chauffer.`]
+        : CT.water >= CT.consigne ? [`L’eau (${wt} °C) a atteint la consigne (${CT.consigne} °C) : le contact s’est ouvert, la résistance ne chauffe plus.`] : [`L’eau (${wt} °C) est encore chaude : le contact reste ouvert jusqu’à ${CT.consigne - 5} °C (écart de 5 °C du thermostat).`]), raw); }
+    return cSay('ko', closed ? `0 Ω entre E et S alors que l’eau (${wt} °C) a dépassé la consigne (${CT.consigne} °C).` : `OL entre E et S alors que l’eau (${wt} °C) est sous la consigne (${CT.consigne} °C).`,
+      W(closed ? ['Le contact devrait être ouvert : le thermostat est bloqué fermé. La sécurité thermique finira par déclencher.'] : ['Le contact devrait être fermé : le thermostat est hors service.']), raw); }
+  const p1 = is('s1i', 's1o'), p2 = is('s2i', 's2o');
+  if (p1 || p2) { const k = p1 ? 'sc1' : 'sc2', lab = p1 ? '1 et 2' : '3 et 4';
+    if (closed) { D[k] = 1; if (D.trip && D.tripO && p1) D.reset = 1; return cSay('ok', `Sécurité fermée : 0 Ω entre ${lab}.`, W(D.reset && p1 ? ['Elle est bien réarmée. Avant de remettre en service, il faut trouver pourquoi elle avait déclenché.'] : ['Le courant passe : la sécurité n’a pas déclenché.']), raw); }
+    if (D.trip && p1) D.tripO = 1;
+    return cSay('warn', `Sécurité ouverte : OL entre ${lab}.`, W(['La sécurité a déclenché. Laisse refroidir l’eau, puis appuie sur le bouton rouge pour la réarmer.']), raw); }
+  return cSay('', raw, W([]), raw); }
+
+/* ---------- Évolution dans le temps (appelée par la boucle d'animation) ---------- */
+function cTick(dt) {
+  if (cFed() && CT.fault === 'rMasse' && CT.secu && cThClosed()) { CT.power = false;
+    CT.fb = { k: 'ko', t: 'Le différentiel 30 mA a déclenché !', l: CT.mystery ? ['Il coupe dès la mise sous tension.'] : ['Il coupe dès la mise sous tension : du courant fuit vers la terre.', 'Cherche le défaut : en Ω, mesure entre la résistance et la masse.'] }; return true; }
+  const w0 = Math.floor(CT.water);
+  CT.water = cHeat() ? Math.min(95, CT.water + 3 * dt * cPow() / KIND[CT.kind].P) : Math.max(15, CT.water - .5 * dt); /* temps accéléré */
+  if (CT.thOn && CT.water >= CT.consigne) CT.thOn = false; else if (!CT.thOn && CT.water <= CT.consigne - 5) CT.thOn = true; /* écart de 5 °C du thermostat */
+  if (CT.secu && CT.water >= CTRIP) { CT.secu = false; CT.done.trip = 1;
+    CT.fb = { k: 'warn', t: `La sécurité thermique a déclenché à ${CTRIP} °C.`, l: ['Elle a coupé la phase et le neutre : le bouton rouge est sorti.', 'Elle protège contre la surchauffe quand le thermostat ne coupe plus.', 'Coupe l’alimentation, puis mesure entre 1 et 2.'] }; return true; }
+  return Math.floor(CT.water) !== w0; }
+
+/* ---------- Actions ---------- */
+function cAct(a) {
+  const [k, v] = a.split(':');
+  if (k === 'power' && !CT.power && CT.thOut) { CT.fb = { k: 'ko', t: 'Remets le thermostat en place avant de remettre sous tension.', l: ['Sans thermostat, les bornes de la résistance seraient nues et sous tension.'] }; return renderCtrl(); }
+  if (k === 'power') { CT.power = !CT.power; if (!CT.power) CT.done.cut = 1; if (CT.power && !CT.bars) { CT.fb = { k: 'warn', t: 'Sous tension sans les barrettes !', l: ['Seul l’élément A est alimenté : le chauffe-eau ne chauffe qu’au tiers de sa puissance. Remets les barrettes.'] }; return renderCtrl(); } CT.fb = CT.power ? { k: '', t: 'Chauffe-eau sous tension.', l: ['Mesures en V~ seulement. Jamais en Ω sous tension.'] } : { k: '', t: 'Alimentation coupée.', l: ['Vérifie maintenant l’absence de tension en V~ entre L et N.'] }; }
+  else if (k === 'dial') { CT.dial = v === 'next' ? DIALS[(DIALS.indexOf(CT.dial) + 1) % DIALS.length] : v; cCheck(); }
+  else if (k === 'pt') { CT[CT.next] = v; CT.next = CT.next === 'red' ? 'black' : 'red'; cCheck(); }
+  else if (k === 'cons') { const t = CT.consigne + (v === '+' ? 5 : -5);
+    if (t > TMAX || t < TMIN) CT.fb = { k: 'warn', t: t > TMAX ? `Réglage maximal : ${TMAX} °C.` : `Réglage minimal : ${TMIN} °C.`, l: t > TMAX ? [`La consigne de confort conseillée est ${TCONF} °C.`] : [] };
+    else { const was = cThClosed(); CT.consigne = t; CT.thOn = CT.water < t;
+      const now = cThClosed(); CT.fb = { k: '', t: `Consigne réglée à ${t} °C.`, l: [...(was !== now ? [isAci() ? 'Clic ! Le relais de la carte a changé d’état.' : 'Clic ! Le contact du thermostat a changé d’état.'] : []), ...consNote(t)] }; cCheck(); } }
+  else if (k === 'reset') {
+    if (CT.secu) CT.fb = { k: '', t: 'La sécurité n’a pas déclenché : rien à réarmer.', l: [] };
+    else if (CT.power) CT.fb = { k: 'ko', t: 'Coupe l’alimentation avant de réarmer.', l: ['Tu travailles capot ouvert : on intervient toujours hors tension.'] };
+    else if (CT.water > 60) CT.fb = { k: 'warn', t: `Impossible de réarmer : l’eau est encore à ${Math.floor(CT.water)} °C.`, l: ['La sécurité ne se réarme qu’après refroidissement (ici sous 60 °C). Tire de l’eau chaude pour aller plus vite.'] };
+    else { CT.secu = true; CT.fb = { k: 'ok', t: 'Clic : sécurité réarmée.', l: ['Mesure entre 1 et 2 pour vérifier qu’elle est refermée.'].concat(CT.fault === 'thStuck' && !CT.mystery ? ['Tant que le thermostat reste bloqué, elle déclenchera de nouveau : il faut le remplacer.'] : []) }; cCheck(); } }
+  else if (k === 'bar') {
+    if (CT.power) CT.fb = { k: 'ko', t: 'Coupe l’alimentation avant de toucher aux barrettes.', l: ['On intervient toujours hors tension, capot ouvert.'] };
+    else { CT.bars = !CT.bars; CT.fb = CT.bars ? { k: '', t: 'Barrettes remises : les trois éléments sont de nouveau en parallèle.', l: [] } : { k: '', t: 'Barrettes retirées : chaque élément est séparé.', l: ['Mesure-les un par un : A1–A2, B1–B2, C1–C2.', 'Pense à remettre les barrettes avant de remettre sous tension.'] }; cCheck(); } }
+  else if (k === 'led') { CT.done.led = 1; const red = CT.fault === 'sonde' || CT.fault === 'anode';
+    CT.fb = !CT.power ? { k: '', t: 'Voyant éteint : la carte n’est pas alimentée.', l: [] } : red ? { k: 'ko', t: 'Voyant rouge clignotant : la carte signale un défaut.', l: ['Cherche lequel : sonde, anode… Le code des voyants est dans la notice du fabricant.'] } : { k: 'ok', t: 'Voyant vert : l’anode à courant imposé fonctionne.', l: ['La carte reste alimentée en permanence, même quand l’eau est chaude, pour protéger la cuve.'] }; }
+  else if (k === 'draw') { CT.water = Math.max(15, CT.water - 20); CT.fb = { k: '', t: `On tire de l’eau chaude : de l’eau froide entre, l’eau descend à ${Math.floor(CT.water)} °C.`, l: [] }; }
+  else if (k === 'probes') { CT.red = CT.black = null; CT.next = 'red'; CT.fb = null; }
+  else if (k === 'hc') { CT.hc = !CT.hc; const wasMode = CT.mode; if (CT.hc) CT.mode = 'auto'; /* passage en heures creuses : le contacteur repasse en AUTO */
+    CT.fb = { k: '', t: CT.hc ? 'Heures creuses : le compteur envoie le signal.' : 'Heures pleines : plus de signal.', l: [CT.mode === 'auto' ? (CT.hc ? 'En AUTO, le contacteur se ferme : le chauffe-eau est alimenté.' : 'En AUTO, le contacteur s’ouvre : le chauffe-eau n’est plus alimenté.') : `Le contacteur est en position ${CT.mode === 'on' ? 'I (marche forcée)' : '0 (arrêt)'} : le signal ne change rien.`].concat(CT.hc && wasMode !== 'auto' ? [`Le contacteur est repassé de ${wasMode === 'on' ? 'I' : '0'} en AUTO.`] : []) }; cCheck(); }
+  else if (k === 'mode') { CT.mode = v; CT.fb = { k: '', t: { auto: 'Contacteur en AUTO : il suit les heures creuses.', on: 'Contacteur en I : marche forcée, même en heures pleines.', off: 'Contacteur en 0 : chauffe-eau arrêté.' }[v], l: v === 'off' ? ['Attention : ce n’est pas une consignation. On coupe toujours au disjoncteur.'] : [] }; cCheck(); }
+  else if (k === 'res' || k === 'coup') { CT[k] = v; return renderCtrl(); }
+  else if (k === 'thout') {
+    if (CT.power) CT.fb = { k: 'ko', t: 'Coupe l’alimentation avant de retirer le thermostat.', l: ['On intervient toujours hors tension, capot ouvert.'] };
+    else { CT.thOut = !CT.thOut; CT.red = CT.black = null; CT.next = 'red'; if (CT.thOut) CT.done.out = 1; else CT.canneHot = false;
+      CT.fb = CT.thOut ? { k: '', t: 'Thermostat retiré et posé à côté.', l: ['Les bornes R1 et R2 de la résistance sont dégagées.', 'Sur le thermostat : L et N (arrivée), S1 et S2 (broches qui vont sur la résistance).'] } : { k: '', t: 'Thermostat remis en place sur les bornes de la résistance.', l: [] }; } }
+  else if (k === 'canne') {
+    if (!CT.thOut) CT.fb = { k: 'warn', t: 'Retire d’abord le thermostat.', l: [] };
+    else { CT.canneHot = !CT.canneHot; CT.fb = CT.canneHot ? { k: '', t: 'Canne trempée dans de l’eau à 60 °C.', l: ['Mesure entre L et S1 : au-dessus de la consigne, le contact doit s’ouvrir.'] } : { k: '', t: 'Canne sortie de l’eau : elle revient à 20 °C.', l: [] }; cCheck(); } }
+  else if (k === 'fault' || k === 'mystery' || k === 'secutest') {
+    CT.fault = k === 'mystery' ? (() => { const ks = Object.keys(cFaults()).filter(f => f !== CT.fault); return ks[Math.floor(Math.random() * ks.length)]; })() : k === 'secutest' ? 'thStuck' : v;
+    CT.mystery = k === 'mystery'; CT.tries = 0; CT.secu = true; CT.water = 45; CT.thOn = CT.water < CT.consigne;
+    CT.fb = k === 'mystery' ? { k: '', t: 'Panne mystère en place.', l: ['Observe le chauffe-eau sous tension, consigne, mesure, puis donne ton diagnostic.'] }
+      : k === 'secutest' ? { k: '', t: isAci() ? 'Test prêt : le relais de la carte est collé.' : 'Test prêt : le thermostat est bloqué fermé.', l: [CT.thOut ? 'Remets d’abord le thermostat en place, puis remets sous tension.' : CT.power ? 'Regarde la température de l’eau monter.' : 'Remets sous tension et regarde la température de l’eau monter.', `La sécurité doit couper vers ${CTRIP} °C.`] }
+      : { k: '', t: `Panne simulée : ${cFaults()[v]}.`, l: [] }; }
+  else if (k === 'ans') { CT.tries++;
+    if (v === CT.fault) { CT.fb = { k: 'ok', t: `Bon diagnostic : ${cFaults()[v].toLowerCase()} !`, l: [cFix(v), ...(['rOpen', 'eOpen', 'rMasse'].includes(v) ? [KIND[CT.kind].change] : []), `Trouvé en ${CT.tries} essai${CT.tries > 1 ? 's' : ''}.`] }; CT.mystery = false; }
+    else CT.fb = { k: 'ko', t: `Ce n’est pas « ${cFaults()[v].toLowerCase()} ».`, l: ['Refais des mesures : résistance, isolement, thermostat, sécurité.'] }; }
+  else if (k === 'restart') { Object.assign(CT, cNew(CT.kind)); }
+  renderCtrl(); }
+
+/* ---------- Dessin ---------- */
+function cWire(pts, c) { const d = 'M' + pts.map(p => p.join(' ')).join('L');
+  if (c === 'vj') return `<path d="${d}" fill="none" stroke="#1d6b2a" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#2e9e3f" stroke-width="6" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#ffd500" stroke-width="6" stroke-dasharray="7 7" stroke-linejoin="round"/>`;
+  const [col, dk] = { r: ['#d42a2a', '#8e1b1b'], b: ['#1e6fd9', '#12458a'], g: ['#9aa3a9', '#5d666c'] }[c];
+  return `<path d="${d}" fill="none" stroke="${dk}" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${col}" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>`; }
+/* Vue du dessous d'un chauffe-eau blindé (d'après photo) : capot, bride noire, thermostat rond embrochable, dominos, hydraulique */
+function cBodyB(heat) {
+  const cx = TX(), ang = -120 + (CT.consigne - TMIN) / (TMAX - TMIN) * 240, angC = -120 + (TCONF - TMIN) / (TMAX - TMIN) * 240, P = KIND.blindee.P;
+  let h = `<circle cx="470" cy="352" r="250" fill="#efe8da" stroke="#c9bfa9" stroke-width="2"/><circle cx="470" cy="340" r="205" fill="#f6f1e6" stroke="#d8cfbb" stroke-width="1.5"/>`;
+  /* bride noire et goujons */
+  h += `<circle cx="470" cy="330" r="165" fill="#2e3236" stroke="#16191b" stroke-width="2"/><circle cx="470" cy="330" r="122" fill="none" stroke="#3e4449" stroke-width="2"/><circle cx="470" cy="330" r="84" fill="none" stroke="#3e4449" stroke-width="2"/>` +
+    [...Array(8)].map((_, i) => { const a = i * Math.PI / 4 + Math.PI / 8, x = 470 + 145 * Math.cos(a), y = 330 + 145 * Math.sin(a);
+      return `<path d="M${x - 9} ${y}l4.5 -8h9l4.5 8l-4.5 8h-9z" fill="#c9ced1" stroke="#6b7379"/><circle cx="${x}" cy="${y}" r="3.5" fill="#8c959b"/>`; }).join('') +
+    `<text class="ms" x="470" y="512" text-anchor="middle">Bride (reliée à la cuve)</text>`;
+  /* résistance blindée : ses deux bornes au centre, sous le thermostat */
+  h += `<circle cx="470" cy="300" r="10" fill="#14171a" stroke="#555c62"/>` +
+    [450, 490].map(x => `<circle cx="${x}" cy="340" r="15" fill="#f4f1e8" stroke="#9a9077"/><path d="M${x - 11} 340l5.5 -9.5h11l5.5 9.5l-5.5 9.5h-11z" fill="url(#gBrass)" stroke="#7a6418"/>`).join('') +
+    `<text x="470" y="428" text-anchor="middle" style="font:700 12px var(--body);fill:#e9ecee">Résistance blindée ${P} W</text><text x="470" y="442" text-anchor="middle" style="font:500 10.5px var(--body);fill:#c9ced1">${CT.thOut ? 'plongée dans l’eau · bornes R1 et R2 dégagées' : 'plongée dans l’eau · bornes sous le thermostat'}</text>`;
+  /* contacteur jour/nuit (alimente les dominos) et dominos */
+  const closedJN = CT.mode === 'on' || (CT.mode === 'auto' && CT.hc);
+  h += cWire([[668, 112], [668, 104]], 'r') + cWire([[700, 112], [700, 104]], 'b') + `<text class="ms" x="632" y="126" text-anchor="end">depuis le</text><text class="ms" x="632" y="139" text-anchor="end">disjoncteur</text>` +
+    `<g filter="url(#sh)"><rect x="640" y="112" width="130" height="102" rx="8" fill="url(#gMod)" stroke="#8a9298"/></g>` +
+    `<text x="705" y="132" text-anchor="middle" style="font:700 12px var(--body);fill:#1a1f24">Contacteur J/N</text>` +
+    `<circle cx="656" cy="150" r="5" fill="${CT.hc ? '#f0c419' : '#c9ced1'}" stroke="#6b7379"/><text class="ms" x="666" y="154">HC</text>` +
+    `<rect x="694" y="141" width="66" height="20" rx="4" fill="${closedJN ? '#def2e7' : '#eceeed'}" stroke="${closedJN ? '#17794a' : '#9aa3a9'}"/><text x="727" y="155" text-anchor="middle" style="font:700 10.5px var(--body);fill:${closedJN ? '#17794a' : '#56616a'}">${closedJN ? 'fermé' : 'ouvert'}</text>` +
+    [['off', '0', 662], ['auto', 'AUTO', 705], ['on', 'I', 748]].map(([k, t, x]) => `<g data-ca="mode:${k}"><rect x="${x - 19}" y="176" width="38" height="24" rx="5" fill="${CT.mode === k ? '#1a1f24' : '#ffffff'}" stroke="#56616a"/><text x="${x}" y="192" text-anchor="middle" style="font:700 11px var(--body);fill:${CT.mode === k ? '#ffffff' : '#1a1f24'}">${t}</text></g>`).join('') +
+    cWire([[770, 130], [790, 130], [790, 250], [724, 250]], 'r') + cWire([[770, 160], [802, 160], [802, 300], [724, 300]], 'b') +
+    cWire([[806, 620], [806, 464], [526, 464]], 'vj') + `<text class="ms" x="798" y="612" text-anchor="end">terre</text>` +
+    [250, 300].map(y => `<rect x="684" y="${y - 12}" width="40" height="24" rx="4" fill="#1d2023" stroke="#000"/>`).join('');
+  /* thermostat : vers la résistance, en place ou retiré */
+  h += cWire([[700, 250], [600, 250], [600, 395], [cx + 20, 395], [cx + 20, 368]], 'r') + cWire([[700, 300], [620, 300], [620, 410], [cx - 20, 410], [cx - 20, 368]], 'b');
+  if (CT.thOut) h += `<path d="M${cx - 70} 330H128" stroke="#6b7379" stroke-width="9" stroke-linecap="round"/><path d="M${cx - 70} 330H128" stroke="#c9ced1" stroke-width="5" stroke-linecap="round"/><text class="ms" x="180" y="318" text-anchor="middle">canne</text>` +
+    (CT.canneHot ? `<rect x="102" y="300" width="70" height="72" rx="8" fill="#6fb3f0" opacity=".55" stroke="#2f74c9" stroke-width="2"/><text class="ms" x="137" y="390" text-anchor="middle" style="fill:#b8321f;font-weight:700">eau à 60 °C</text>` : '') +
+    [316, 344].map(y => `<rect x="${cx + 66}" y="${y - 5}" width="28" height="10" rx="2" fill="url(#gBrass)" stroke="#7a6418"/>`).join('');
+  h += `<text class="cap" x="${cx}" y="248" text-anchor="middle" style="fill:${CT.thOut ? '#3d464d' : '#f2f4f5'}">${CT.thOut ? 'Thermostat retiré' : 'Thermostat + sécurité'}</text>` +
+    `<g filter="url(#sh)"><circle cx="${cx}" cy="330" r="72" fill="#ffffff" stroke="#6b7379" stroke-width="3.5"/></g><circle cx="${cx}" cy="330" r="64" fill="none" stroke="#dfe3e5" stroke-width="2"/>` +
+    `<text x="${cx}" y="289" text-anchor="middle" style="font:700 11px var(--mono);fill:#1a1f24">${CT.consigne} °C</text>` +
+    `<circle cx="${cx}" cy="312" r="15" fill="#1e6fd9" stroke="#12458a" stroke-width="1.5"/><path d="M${cx} 312V300" stroke="#ffffff" stroke-width="3" stroke-linecap="round" transform="rotate(${ang} ${cx} 312)"/><circle cx="${cx}" cy="294" r="2.5" fill="#17794a" transform="rotate(${angC} ${cx} 312)"/>` +
+    [['-', cx - 36, CT.consigne <= TMIN], ['+', cx + 36, CT.consigne >= TMAX]].map(([k, x, off]) => `<g data-ca="cons:${k}"><circle cx="${x}" cy="312" r="10" fill="${off ? '#e3e6e7' : '#ffffff'}" stroke="${off ? '#b9c0c4' : '#56616a'}" stroke-width="1.6"/><path d="M${x - 4} 312h8${k === '+' ? `M${x} 308v8` : ''}" stroke="${off ? '#b9c0c4' : '#1a1f24'}" stroke-width="2.2" stroke-linecap="round"/></g>`).join('') +
+    `<g data-ca="reset"><circle cx="${cx}" cy="343" r="11" fill="transparent"/>` + (CT.secu ? `<circle cx="${cx}" cy="343" r="5.5" fill="#b8321f" stroke="#6e1a10"/>` : `<circle cx="${cx}" cy="345" r="9" fill="#6e1a10"/><circle cx="${cx}" cy="342" r="9" fill="#e0452b" stroke="#6e1a10"/>`) + `</g>` +
+    '';
+  if (heat) h += `<rect x="434" y="452" width="72" height="18" rx="9" fill="#e0452b"/><text class="ms" x="470" y="465" text-anchor="middle" style="fill:#ffffff;font-weight:700">en chauffe</text>`;
+  if (!CT.secu) h += `<text class="ms" x="${cx}" y="${CT.thOut ? 420 : 478}" text-anchor="middle" style="fill:#ff6b5b;font-weight:800">sécurité déclenchée : bouton rouge sorti</text>`;
+  return h; }
+function cScene() {
+  const heat = cHeat(), r = cRead(), w = Math.floor(CT.water), wx = v => 600 + (v - 15) / 80 * 180;
+  let h = DEFS + `<rect width="1000" height="620" fill="#e3e5e2"/>`;
+  /* cuve et thermomètre */
+  h += `<path d="M30 0H810V40Q810 100 750 100H90Q30 100 30 40Z" fill="url(#gTank)" stroke="#8c959b" stroke-width="1.5"/><text class="cap" x="60" y="36">Cuve du chauffe-eau · vue du dessous, capot retiré</text>` +
+    `<text x="588" y="74" text-anchor="end" style="font:600 16px var(--mono);fill:${CT.water >= CTRIP - 10 ? '#b8321f' : '#1a1f24'}">Eau : ${w} °C</text><rect x="600" y="62" width="180" height="14" rx="7" fill="#dfe3e5" stroke="#9aa3a9"/>` +
+    `<rect x="600" y="62" width="${Math.max(14, wx(CT.water) - 600)}" height="14" rx="7" fill="${CT.water >= 70 ? '#e0452b' : CT.water >= 40 ? '#f08400' : '#2f74c9'}"/>` +
+    `<path d="M${wx(CT.consigne)} 56v26" stroke="#17794a" stroke-width="2.5"/><text class="ms" x="${wx(CT.consigne)}" y="52" text-anchor="middle" style="fill:#17794a">consigne</text>` +
+    `<path d="M${wx(CTRIP)} 56v26" stroke="#b8321f" stroke-width="2.5"/><text class="ms" x="${wx(CTRIP)}" y="94" text-anchor="middle" style="fill:#b8321f">sécurité ${CTRIP} °C</text>`;
+  if (CT.kind === 'blindee') h += cBodyB(heat); else {
+  /* bride (masse) et canne du thermostat */
+  h += `<circle cx="560" cy="365" r="165" fill="#b9c0c4" stroke="#7d868c" stroke-width="2"/><circle cx="560" cy="365" r="138" fill="#ccd2d5" stroke="#9aa3a9"/>` +
+    [...Array(8)].map((_, i) => { const a = i * Math.PI / 4 + Math.PI / 8; return `<circle cx="${560 + 152 * Math.cos(a)}" cy="${365 + 152 * Math.sin(a)}" r="7" fill="url(#gScr)" stroke="#59626a"/>`; }).join('') +
+    `<text class="ms" x="420" y="520" text-anchor="middle">Bride (reliée à la cuve)</text>` +
+    (isAci() ? `<path d="M426 285V330L500 360V432" fill="none" stroke="#2c3034" stroke-width="4" stroke-linecap="round"/><path d="M432 285V326L506 356V432" fill="none" stroke="#f4f6f7" stroke-width="2.5" stroke-linecap="round"/>` +
+      `<rect x="548" y="484" width="28" height="20" rx="5" fill="#f4f6f7" stroke="#8c959b"/><circle cx="562" cy="494" r="4" fill="#5b6168"/><text class="ms" x="562" y="522" text-anchor="middle">anode ACI</text>`
+      : `<path d="M470 275V330L500 360V432" fill="none" stroke="#8c959b" stroke-width="6" stroke-linecap="round"/><path d="M470 275V330L500 360V432" fill="none" stroke="#d6dbde" stroke-width="3"/>`) +
+    `<circle cx="500" cy="445" r="13" fill="#7d868c" stroke="#4a5257"/><text class="ms" x="500" y="477" text-anchor="middle">doigt de gant${isAci() ? ' + sonde' : ''}</text>`;
+  /* résistance : blindée (2 bornes filetées à travers la bride) ou stéatite (bloc céramique dans son fourreau) */
+  const P = KIND[CT.kind].P;
+  if (!isSt()) h += [640, 720].map(x => `<circle cx="${x}" cy="330" r="21" fill="#f4f1e8" stroke="#9a9077" stroke-width="1.5"/><path d="M${x - 15} 330l7.5 -13h15l7.5 13l-7.5 13h-15z" fill="url(#gBrass)" stroke="#7a6418"/>` +
+      (heat ? `<circle cx="${x}" cy="330" r="27" fill="none" stroke="#ff7a1a" stroke-width="6" opacity=".55"/>` : '')).join('') +
+    `<text x="652" y="282" style="font:700 12.5px var(--body);fill:#3d464d">Résistance blindée</text><text x="652" y="297" style="font:500 11px var(--body);fill:#56616a">${P} W · plongée dans l’eau</text>` +
+    (heat ? `<text class="ms" x="680" y="398" text-anchor="middle" style="fill:#b8321f;font-weight:700">en chauffe</text>` : '');
+  else { const cols = [615, 680, 745];
+    h += `<rect x="578" y="286" width="204" height="146" rx="18" fill="#8c959b" stroke="#5d666c" stroke-width="1.5"/>` +
+      `<g filter="url(#sh)"><rect x="590" y="296" width="180" height="124" rx="12" fill="#efe6d2" stroke="#b3a789" stroke-width="1.5"/></g>` +
+      cols.map((x, k) => `<rect x="${x - 10}" y="332" width="20" height="46" rx="6" fill="#e2d6b8" stroke="#c9bb95"/><text x="${x}" y="360" text-anchor="middle" style="font:800 12px var(--body);fill:#8a7a4e">${'ABC'[k]}</text>`).join('') +
+      (heat ? `<rect x="590" y="296" width="180" height="124" rx="12" fill="#ff7a1a" opacity="${(.12 + .25 * cPow() / P).toFixed(2)}"/><text class="ms" x="782" y="282" text-anchor="end" style="fill:#b8321f;font-weight:700">en chauffe</text>` : '') +
+      (CT.bars ? [318, 392].map(y => `<g data-ca="bar"><rect x="603" y="${y - 6}" width="154" height="12" rx="3" fill="url(#gBrass)" stroke="#7a6418"/></g>`).join('')
+        : `<text class="ms" x="622" y="282" style="fill:#8a5a00;font-weight:700">barrettes retirées</text>`) +
+      `<text x="790" y="458" text-anchor="end" style="font:700 11.5px var(--body);fill:#3d464d">Stéatite ${P} W</text><text class="ms" x="790" y="472" text-anchor="end">3 × ${P / 3} W · dans un fourreau</text>`; }
+  /* thermostat mécanique, ou carte électronique (ACI) */
+  const ang = -120 + (CT.consigne - TMIN) / (TMAX - TMIN) * 240, angC = -120 + (TCONF - TMIN) / (TMAX - TMIN) * 240; /* angC : repère vert du confort */
+  if (isAci()) { const red = CT.power && (CT.fault === 'sonde' || CT.fault === 'anode');
+    h += `<text class="cap" x="468" y="144" text-anchor="middle">Carte électronique</text><g filter="url(#sh)"><rect x="374" y="152" width="188" height="134" rx="8" fill="#2f7a4a" stroke="#1d4d2f" stroke-width="1.5"/></g>` +
+      `<rect x="430" y="188" width="62" height="38" rx="4" fill="#e8893a" stroke="#9a5418"/><text x="461" y="211" text-anchor="middle" style="font:700 11px var(--body);fill:#3d2408">relais</text>` +
+      `<g data-ca="led"${red ? ' class="blink"' : ''}>${CT.power ? `<circle cx="452" cy="170" r="11" fill="${red ? '#ff3b2f' : '#4dff7a'}" opacity=".35"/>` : ''}<circle cx="452" cy="170" r="6" fill="${!CT.power ? '#4a5a50' : red ? '#ff3b2f' : '#4dff7a'}" stroke="#0f2a18"/><text x="463" y="174" style="font:600 10.5px var(--body);fill:#d8f0df">voyant ACI</text></g>` +
+      `<g data-ca="cons:-"><circle cx="490" cy="262" r="11" fill="#ffffff" stroke="#56616a" stroke-width="1.6"/><path d="M485 262h10" stroke="#1a1f24" stroke-width="2.4" stroke-linecap="round"/></g>` +
+      `<circle cx="518" cy="262" r="12" fill="#f4f6f7" stroke="#1d4d2f" stroke-width="1.5"/><circle cx="518" cy="247" r="2.5" fill="#7dffa0" transform="rotate(${angC} 518 262)"/><path d="M518 262V252" stroke="#d42a2a" stroke-width="3" stroke-linecap="round" transform="rotate(${ang} 518 262)"/>` +
+      `<g data-ca="cons:+"><circle cx="546" cy="262" r="11" fill="#ffffff" stroke="#56616a" stroke-width="1.6"/><path d="M541 262h10M546 257v10" stroke="#1a1f24" stroke-width="2.4" stroke-linecap="round"/></g>` +
+      `<text x="518" y="240" text-anchor="middle" style="font:700 11px var(--mono);fill:#ffffff">${CT.consigne} °C</text>`; }
+  else h += `<text class="cap" x="460" y="152" text-anchor="middle">Thermostat</text><g filter="url(#sh)"><rect x="380" y="162" width="160" height="113" rx="10" fill="#f4f6f7" stroke="#8c959b" stroke-width="1.5"/></g>` +
+    `<circle cx="460" cy="207" r="25" fill="#ffffff" stroke="#56616a" stroke-width="2"/><circle cx="460" cy="180" r="3" fill="#17794a" transform="rotate(${angC} 460 207)"/><path d="M460 207V186" stroke="#d42a2a" stroke-width="3.5" stroke-linecap="round" transform="rotate(${ang} 460 207)"/><circle cx="460" cy="207" r="4" fill="#56616a"/>` +
+    `<text x="460" y="247" text-anchor="middle" style="font:700 13px var(--mono);fill:#1a1f24">${CT.consigne} °C</text>` +
+    [['-', 418, CT.consigne <= TMIN], ['+', 502, CT.consigne >= TMAX]].map(([k, x, off]) => `<g data-ca="cons:${k}"><circle cx="${x}" cy="252" r="13" fill="${off ? '#e3e6e7' : '#ffffff'}" stroke="${off ? '#b9c0c4' : '#56616a'}" stroke-width="1.8"/><path d="M${x - 5} 252h10${k === '+' ? `M${x} 247v10` : ''}" stroke="${off ? '#b9c0c4' : '#1a1f24'}" stroke-width="2.4" stroke-linecap="round"/></g>`).join('');
+  /* sécurité thermique bipolaire */
+  h += `<text class="cap" x="250" y="160" text-anchor="middle">Sécurité thermique</text><g filter="url(#sh)"><rect x="180" y="170" width="140" height="130" rx="10" fill="#f4f6f7" stroke="#8c959b" stroke-width="1.5"/></g>` +
+    `<g data-ca="reset"><circle cx="250" cy="233" r="20" fill="transparent"/>` + (CT.secu ? `<circle cx="250" cy="233" r="11" fill="#b8321f" stroke="#6e1a10" stroke-width="1.5"/>` : `<circle cx="250" cy="237" r="15" fill="#6e1a10"/><circle cx="250" cy="231" r="15" fill="#e0452b" stroke="#6e1a10" stroke-width="1.5"/><circle cx="246" cy="226" r="4" fill="#ffffff" opacity=".5"/>`) +
+    `</g><text class="ms" x="250" y="291" text-anchor="middle" style="${CT.secu ? '' : 'fill:#b8321f;font-weight:800'}">${CT.secu ? 'réarmement' : 'SORTI'}</text>`;
+  /* bornier d'arrivée, masse */
+  h += `<text class="cap" x="95" y="396" text-anchor="middle">Bornier</text><g filter="url(#sh)"><rect x="62" y="405" width="66" height="150" rx="6" fill="url(#gMod)" stroke="#8a9298"/></g>` +
+    `<rect x="85" y="555" width="20" height="65" fill="#9aa3a9" stroke="#6b7379"/><text class="ms" x="114" y="606">Arrivée 230 V (contacteur J/N)</text>` +
+    `<rect x="228" y="512" width="44" height="36" rx="4" fill="#c9cfd2" stroke="#7d868c"/>`;
+  /* câblage intérieur */
+  h += cWire([[95, 430], [150, 430], [150, 205], [205, 205]], 'r') + cWire([[295, 205], [398, 207]], 'r') + (!isSt() ? cWire([[522, 207], [640, 207], [640, 330]], 'r') + cWire([[720, 330], [720, 560], [295, 560], [295, 262]], 'b')
+      : cWire([[522, 207], [615, 207], [615, 318]], 'r') + cWire([[615, 392], [615, 560], [295, 560], [295, 262]], 'b')) + cWire([[205, 262], [170, 262], [170, 480], [95, 480]], 'b') + cWire([[95, 530], [250, 530]], 'vj');
+  }
+  /* bornes, repères et zones à toucher */
+  Object.entries(cPts()).forEach(([id, [x, y, , lab, pos, col]]) => {
+    const [lx, ly, an] = { l: [x - 44, y + 5, 'end'], t: [x, y - 17, 'middle'], b: [x, y + 31, 'middle'], r: [x + 18, y + 5, 'start'], tr: [x + 19, y - 11, 'middle'], br: [x + 19, y + 27, 'middle'] }[pos];
+    h += scr(x, y) + `<text x="${lx}" y="${ly}" text-anchor="${an}" style="font:700 ${lab.length > 2 ? 12 : 14}px var(--body);fill:${col || '#1a1f24'}">${lab}</text>`;
+    const on = CT.red === id ? '#d42a2a' : CT.black === id ? '#1a1f24' : '';
+    h += `<circle class="pt${on ? ' on' : ''}" data-ca="pt:${id}" cx="${x}" cy="${y}" r="17"${on ? ` style="stroke:${on}"` : ''}/>`; });
+  /* multimètre */
+  const X = 815, Y = 118;
+  h += `<g filter="url(#sh)"><rect x="${X}" y="${Y}" width="175" height="320" rx="18" fill="#f2b705" stroke="#9a7400" stroke-width="2"/></g><rect x="${X + 10}" y="${Y + 10}" width="155" height="300" rx="12" fill="#2a2f33"/>` +
+    `<text class="ms" x="${X + 87}" y="${Y + 28}" text-anchor="middle" style="fill:#c9d1d6">MULTIMÈTRE</text>` +
+    `<rect x="${X + 20}" y="${Y + 36}" width="135" height="62" rx="6" fill="${CT.dial === 'OFF' ? '#8e9a88' : '#bfd3b4'}" stroke="#0f1612" stroke-width="2"/>` +
+    (CT.dial === 'OFF' ? '' : (r.beep ? beepWaves(X + 34, Y + 74) : '') + `<text x="${X + 145}" y="${Y + 82}" text-anchor="end" style="font:${r.beep ? 800 : 600} 32px var(--mono);fill:${r.live ? '#b8321f' : '#16201a'}">${r.t}</text><text x="${X + 30}" y="${Y + 54}" style="font:600 12px var(--mono);fill:#16201a">${r.u}</text>`) +
+    `<g data-ca="dial:next"><circle cx="${X + 87}" cy="${Y + 150}" r="28" fill="#3c4348" stroke="#11161a" stroke-width="2"/><g transform="rotate(${DANG[CT.dial]} ${X + 87} ${Y + 150})"><rect x="${X + 80}" y="${Y + 122}" width="14" height="56" rx="7" fill="#20262a"/><path d="M${X + 87} ${Y + 150}L${X + 87} ${Y + 126}" stroke="#f2b705" stroke-width="5" stroke-linecap="round"/></g></g>` +
+    dialLabels(X + 87, Y + 150).map(([k, x, y, t]) => `<g data-ca="dial:${k}"><rect x="${x - 18}" y="${y - 13}" width="36" height="18" fill="transparent"/><text x="${x}" y="${y}" text-anchor="middle" style="font:700 ${CT.dial === k ? 13 : 11}px var(--body);fill:${CT.dial === k ? '#f2b705' : '#8c969c'}">${t}</text></g>`).join('') +
+    `<text x="${X + 87}" y="${Y + 204}" text-anchor="middle" style="font:600 12px var(--body);fill:#ff8a80">Rouge : ${CT.red ? CNAME[CT.red] : '–'}</text><text x="${X + 87}" y="${Y + 222}" text-anchor="middle" style="font:600 12px var(--body);fill:#dfe4e6">Noire : ${CT.black ? CNAME[CT.black] : '–'}</text>` +
+    `<text x="${X + 87}" y="${Y + 250}" text-anchor="middle" style="font:500 11px var(--body);fill:#8c969c">Touche une borne pour</text><text x="${X + 87}" y="${Y + 264}" text-anchor="middle" style="font:500 11px var(--body);fill:#8c969c">poser la pointe ${CT.next === 'red' ? 'rouge' : 'noire'}</text>` +
+    `<circle cx="${X + 50}" cy="${Y + 296}" r="8" fill="#1a1f24" stroke="#000"/><circle cx="${X + 125}" cy="${Y + 296}" r="8" fill="#c62d24" stroke="#7a1712"/><text class="ms" x="${X + 50}" y="${Y + 316}" text-anchor="middle" style="fill:#c9d1d6">COM</text><text class="ms" x="${X + 125}" y="${Y + 316}" text-anchor="middle" style="fill:#c9d1d6">VΩ</text>`;
+  /* pointes de touche */
+  const probe = (id, jx, col, dk, dx) => { if (!id || !cPts()[id]) return ''; const [tx, ty] = cPts()[id], ex2 = tx + dx, ey = ty + 36, jy = Y + 296;
+    const lead = `M${jx} ${jy} C${jx} ${Math.min(612, jy + 120)} ${ex2 + dx * 1.5} ${Math.min(612, ey + 90)} ${ex2} ${ey}`;
+    return `<path d="${lead}" fill="none" stroke="${dk}" stroke-width="6" stroke-linecap="round"/><path d="${lead}" fill="none" stroke="${col}" stroke-width="4" stroke-linecap="round"/>` +
+      `<line x1="${tx}" y1="${ty}" x2="${tx + dx * .25}" y2="${ty + 9}" stroke="#c9ced1" stroke-width="3" stroke-linecap="round"/><line x1="${tx + dx * .25}" y1="${ty + 9}" x2="${ex2}" y2="${ey}" stroke="${dk}" stroke-width="11" stroke-linecap="round"/><line x1="${tx + dx * .25}" y1="${ty + 9}" x2="${ex2}" y2="${ey}" stroke="${col}" stroke-width="8" stroke-linecap="round"/>`; };
+  h += `<g style="pointer-events:none">${probe(CT.black, X + 50, '#2c3034', '#000000', -22) + probe(CT.red, X + 125, '#d42a2a', '#7a1712', 22)}</g>`;
+  return h; }
+
+/* ---------- Couplage des éléments d'une stéatite (étude, onglet stéatite) ----------
+   3 éléments identiques A, B, C prévus pour 230 V. On calcule la tension de chaque élément à partir du réseau et des barrettes,
+   en nombres complexes (le triphasé est décalé de 120°). */
+const RESEAUX = { mono: { nom: 'Monophasé 230 V', c: { L1: [230, 0], N: [0, 0] } },
+  tri400: { nom: 'Triphasé 400 V + N', c: { L1: [230, 0], L2: [230, -120], L3: [230, 120], N: [0, 0] } },
+  tri230: { nom: 'Triphasé 3 × 230 V (sans neutre)', c: { L1: [132.8, 0], L2: [132.8, -120], L3: [132.8, 120] } } };
+const COUPLAGES = { par: { nom: 'Parallèle (2 barrettes)', bars: [['A1', 'B1'], ['B1', 'C1'], ['A2', 'B2'], ['B2', 'C2']] },
+  etoile: { nom: 'Étoile', bars: [['A2', 'B2'], ['B2', 'C2']] }, tri: { nom: 'Triangle', bars: [['A2', 'B1'], ['B2', 'C1'], ['C2', 'A1']] } };
+const BON = { mono: 'par', tri400: 'etoile', tri230: 'tri' };
+/* où l'installateur raccorde chaque conducteur */
+const RACC = (res, coup) => ({ L1: 'A1', L2: 'B1', L3: 'C1', N: coup === 'tri' ? (res === 'mono' ? 'B1' : null) : 'A2' });
+const phasor = ([m, a]) => [m * Math.cos(a * Math.PI / 180), m * Math.sin(a * Math.PI / 180)];
+function couplage(res, coup) {
+  const Re = 3 * RV(), T = ['A1', 'B1', 'C1', 'A2', 'B2', 'C2'], par = Object.fromEntries(T.map(t => [t, t]));
+  const find = t => par[t] === t ? t : (par[t] = find(par[t])); COUPLAGES[coup].bars.forEach(([a, b]) => { par[find(a)] = find(b); });
+  const net = RESEAUX[res].c, rac = RACC(res, coup), fixed = {}, who = {}, shorts = [];
+  Object.keys(net).forEach(k => { const t = rac[k]; if (!t) return; const g = find(t), v = phasor(net[k]);
+    if (g in fixed) { if (Math.hypot(fixed[g][0] - v[0], fixed[g][1] - v[1]) > 1) shorts.push([who[g], k]); } else { fixed[g] = v; who[g] = k; } });
+  const EL = [['A', 'A1', 'A2'], ['B', 'B1', 'B2'], ['C', 'C1', 'C2']].map(([n, a, b]) => [n, find(a), find(b)]);
+  const U = [...new Set(T.map(find))].filter(g => !(g in fixed)), ix = Object.fromEntries(U.map((g, i) => [g, i]));
+  const solve = part => { const M = U.map((_, i) => U.map((_, j) => i === j ? 1e-9 : 0)), b = U.map(() => 0);
+    EL.forEach(([, a, c]) => [[a, c], [c, a]].forEach(([u, w]) => { if (ix[u] === undefined || u === w) return; M[ix[u]][ix[u]] += 1 / Re; if (ix[w] !== undefined) M[ix[u]][ix[w]] -= 1 / Re; else b[ix[u]] += fixed[w][part] / Re; }));
+    return U.length ? cSolve(M, b) : []; };
+  const re = solve(0), im = solve(1), V = g => g in fixed ? fixed[g] : [re[ix[g]], im[ix[g]]];
+  const els = EL.map(([n, a, b]) => { const va = V(a), vb = V(b), d = [va[0] - vb[0], va[1] - vb[1]], u = Math.hypot(...d); return { n, u, p: u * u / Re, i: [d[0] / Re, d[1] / Re], a, b }; });
+  const cur = Object.keys(net).filter(k => rac[k] && who[find(rac[k])] === k).map(k => { const g = find(rac[k]); let s = [0, 0];
+    els.forEach(e => { if (e.a === g) { s[0] += e.i[0]; s[1] += e.i[1]; } if (e.b === g) { s[0] -= e.i[0]; s[1] -= e.i[1]; } }); return [k, Math.hypot(...s)]; });
+  return { els, cur, shorts, ptot: els.reduce((t, e) => t + e.p, 0), Re, rac, net };
+}
+function renderCoupl() {
+  const box = $('c-coupl'); box.hidden = CT.kind !== 'steatite'; if (box.hidden) return;
+  const res = CT.res, coup = CT.coup, R = couplage(res, coup), nm = res === 'mono' ? { L1: 'L', N: 'N' } : {}, cn = k => nm[k] || k;
+  const P = KIND[CT.kind].P, pe = P / 3, f0 = v => Math.round(v).toLocaleString('fr-FR'), f1 = v => v.toFixed(1).replace('.', ',');
+  /* verdict */
+  let vk, vt, vl = [];
+  if (R.shorts.length) { vk = 'ko'; vt = `Court-circuit entre ${R.shorts.map(([a, b]) => cn(a) + ' et ' + cn(b)).join(', ')} !`; vl = ['Les barrettes relient deux conducteurs qui ne sont pas au même potentiel : le disjoncteur déclenche immédiatement.']; }
+  else if (R.els.some(e => e.u > 260)) { const umax = Math.max(...R.els.map(e => e.u)); vk = 'ko'; vt = `Surtension : les éléments reçoivent ${f0(umax)} V au lieu de 230 V.`; vl = [`La puissance est multipliée par (${f0(umax)} ÷ 230)² ≈ ${f1((umax / 230) ** 2)} : ${f0(R.ptot)} W au lieu de ${f0(P)} W. Les éléments grillent très vite.`]; }
+  else if (R.els.every(e => Math.abs(e.u - 230) < 10)) { vk = 'ok'; vt = 'Bon couplage : chaque élément reçoit 230 V.'; vl = [`Puissance normale : ${f0(R.ptot)} W.`, ...(res === 'tri400' ? ['En étoile, chaque élément est entre une phase et le neutre : 400 ÷ √3 ≈ 230 V. Les éléments étant identiques, le courant de neutre est nul.'] : res === 'tri230' ? ['En triangle, chaque élément est entre deux phases, qui sont à 230 V l’une de l’autre.'] : ['Les 3 éléments sont en parallèle entre L et N.'])]; }
+  else { vk = 'warn'; vt = `Puissance réduite : ${f0(R.ptot)} W au lieu de ${f0(P)} W.`; vl = [R.els.filter(e => e.u < 1).length ? `Élément${R.els.filter(e => e.u < 1).length > 1 ? 's' : ''} non alimenté${R.els.filter(e => e.u < 1).length > 1 ? 's' : ''} : ${R.els.filter(e => e.u < 1).map(e => e.n).join(', ')}.` : 'Les éléments ne reçoivent pas leurs 230 V : le chauffe-eau chauffe beaucoup moins.']; }
+  if (BON[res] !== coup) vl.push(`Sur ce réseau, le bon couplage est : ${COUPLAGES[BON[res]].nom.toLowerCase()}.`);
+  /* schéma : 3 éléments, barrettes, conducteurs d'arrivée */
+  const X = { A: 200, B: 320, C: 440 }, Y1 = 78, Y2 = 178, pos = t => [X[t[0]], t[1] === '1' ? Y1 : Y2];
+  const COL = res === 'mono' ? { L1: '#d42a2a', N: '#1e6fd9' } : { L1: '#8b5a2b', L2: '#1a1f24', L3: '#8c959b', N: '#1e6fd9' };
+  let g = `<rect x="150" y="52" width="340" height="152" rx="14" fill="#efe6d2" stroke="#b3a789" stroke-width="1.5"/>`;
+  R.els.forEach(e => { const x = X[e.n], hot = e.u > 260, col = R.shorts.length ? '#9aa3a9' : hot ? '#b8321f' : Math.abs(e.u - 230) < 10 ? '#17794a' : e.u < 1 ? '#9aa3a9' : '#c47c00';
+    g += `<rect x="${x - 11}" y="${Y1 + 14}" width="22" height="${Y2 - Y1 - 28}" rx="7" fill="${hot ? '#ffb38a' : '#e2d6b8'}" stroke="#c9bb95"/><text x="${x}" y="${(Y1 + Y2) / 2 + 5}" text-anchor="middle" style="font:800 13px var(--body);fill:#8a7a4e">${e.n}</text>` +
+      `<text x="${x + 17}" y="${Y1 + 26}" style="font:700 12.5px var(--mono);fill:${col}">${R.shorts.length ? '–' : f0(e.u) + ' V'}</text><text x="${x + 17}" y="${Y1 + 40}" style="font:500 11px var(--mono);fill:#56616a">${R.shorts.length ? '' : f0(e.p) + ' W'}</text>`; });
+  const strap = (a, b) => { const [x1, y1] = pos(a), [x2, y2] = pos(b);
+    const d = y1 === y2 ? `M${x1} ${y1}H${x2}` : (a === 'C2' && b === 'A1') ? `M${x1} ${y1}V222H160V${Y1}H${x2}` : `M${x1} ${y1}L${x2} ${y2}`;
+    return `<path d="${d}" fill="none" stroke="#7a6418" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#d9b44a" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>`; };
+  g += COUPLAGES[coup].bars.map(([a, b]) => strap(a, b)).join('');
+  /* conducteurs : vers le haut pour les bornes 1, vers le bas pour les bornes 2 */
+  const used = {};
+  Object.keys(R.net).forEach(k => { const t = R.rac[k]; if (!t) return; const [x, y] = pos(t), n = (used[t] = (used[t] || 0) + 1) - 1, dx = n * 12, up = y === Y1;
+    const yEnd = up ? 16 : 246, path = `M${x + dx} ${y}V${up ? y - 14 : y + 14}${dx ? `H${x + dx}` : ''}V${yEnd}`;
+    g += `<path d="${path}" stroke="${COL[k]}" stroke-width="5" fill="none"/><text x="${x + dx}" y="${up ? 12 : 260}" text-anchor="middle" style="font:800 12px var(--body);fill:${COL[k]}">${cn(k)}</text>`; });
+  ['A1', 'B1', 'C1', 'A2', 'B2', 'C2'].forEach(t => { const [x, y] = pos(t); g += `<circle cx="${x}" cy="${y}" r="8" fill="url(#gScr)" stroke="#3a4046"/><text x="${x - 14}" y="${y + (t[1] === '1' ? -10 : 20)}" text-anchor="end" style="font:700 11px var(--body);fill:#5e5230">${t}</text>`; });
+  if (R.shorts.length) g += `<text x="320" y="132" text-anchor="middle" style="font:900 22px var(--body);fill:#b8321f">COURT-CIRCUIT</text>`;
+  const ch = (k, t, cur) => `<button type="button" data-ca="${k}" aria-pressed="${cur}">${t}</button>`;
+  box.innerHTML = `<h2>Couplage des éléments</h2><p class="small">Étude : la stéatite de ${f0(P)} W a 3 éléments de ${f0(pe)} W prévus pour 230 V (≈ ${f1(R.Re)} Ω chacun). Choisis le réseau et la position des barrettes. Le chauffe-eau de la simulation au-dessus reste câblé en monophasé.</p>` +
+    `<div class="row pick"><b>Réseau</b>${Object.entries(RESEAUX).map(([k, r]) => ch('res:' + k, r.nom, k === res)).join('')}</div>` +
+    `<div class="row pick"><b>Couplage</b>${Object.entries(COUPLAGES).map(([k, c]) => ch('coup:' + k, c.nom, k === coup)).join('')}</div>` +
+    `<svg viewBox="0 0 640 270" role="img" aria-label="Schéma du couplage : ${esc(COUPLAGES[coup].nom)} sur ${esc(RESEAUX[res].nom)}">${DEFS}${g}</svg>` +
+    `<div class="verdict ${vk}"><strong>${esc(vt)}</strong>${vl.length ? `<ul>${vl.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}</div>` +
+    (R.shorts.length ? '' : `<table><thead><tr><th>Élément</th><th>Tension</th><th>Puissance</th></tr></thead><tbody>${R.els.map(e => `<tr><td>${e.n}</td><td>${f0(e.u)} V</td><td>${f0(e.p)} W</td></tr>`).join('')}<tr><th>Total</th><th></th><th>${f0(R.ptot)} W</th></tr></tbody></table>` +
+      `<p class="small">Courant dans chaque conducteur : ${R.cur.map(([k, i]) => `${cn(k)} ${f1(i)} A`).join(' · ')}</p>`);
+}
+function renderCtrl() {
+  const K = KIND[CT.kind];
+  $('c-h').textContent = isAci() ? 'Contrôle · chauffe-eau électronique ACI' : `Contrôle · résistance ${K.nom}`;
+  $('c-intro').textContent = `Le capot est retiré. ${isAci() ? '' : `Résistance ${K.nom} de ${K.P} W. `}${K.ou} ${isAci() ? 'Résistance stéatite de ' + K.P + ' W. Contrôle la carte, la résistance, la sonde et la sécurité thermique au multimètre.' : 'Contrôle la résistance, le thermostat et la sécurité thermique au multimètre.'}`;
+  const D = CT.done, all = cSteps().flatMap(s => s[1]), n = all.filter(s => D[s[0]]).length, nowK = (all.find(s => !D[s[0]]) || [])[0]; /* étape en cours : sa note s'affiche */
+  $('c-acts').innerHTML = `<button type="button" data-ca="power" class="${CT.power ? 'live' : ''}">${CT.kind === 'blindee' ? (CT.power ? 'Couper le disjoncteur' : 'Remettre le disjoncteur') : CT.power ? 'Couper l’alimentation' : 'Remettre sous tension'}</button>${CT.kind === 'blindee' ? `<button type="button" data-ca="hc">${CT.hc ? 'Passer en heures pleines' : 'Passer en heures creuses'}</button>` : ''}<button type="button" data-ca="draw">Tirer de l’eau chaude</button><button type="button" data-ca="probes">Retirer les pointes</button>${CT.kind === 'blindee' ? `<button type="button" data-ca="thout">${CT.thOut ? 'Remettre le thermostat' : 'Retirer le thermostat'}</button>${CT.thOut ? `<button type="button" data-ca="canne">${CT.canneHot ? 'Sortir la canne de l’eau' : 'Tremper la canne (60 °C)'}</button>` : ''}` : ''}${isSt() ? `<button type="button" data-ca="bar">${CT.bars ? 'Retirer les barrettes' : 'Remettre les barrettes'}</button>` : ''}<button type="button" data-ca="restart">Tout recommencer</button>`;
+  const f = CT.fb || (isAci() ? { k: '', t: 'Commence par contrôler la carte sous tension.', l: ['En V~, mesure entre S (sortie de la carte) et N. Puis consigne avant toute mesure en Ω.'] } : { k: '', t: 'Commence par la consignation.', l: [CT.kind === 'blindee' ? 'Coupe le disjoncteur, puis vérifie l’absence de tension en V~ entre L et N aux dominos.' : 'Coupe l’alimentation, puis vérifie l’absence de tension en V~ entre L et N.'] });
+  $('c-fb').className = 'card fb ' + f.k; $('c-fb').innerHTML = `<strong>${esc(f.t)}</strong>` + (f.l.length ? `<ul>${f.l.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : '');
+  $('c-steps').innerHTML = `<h2>Procédure · ${n}/${all.length}</h2>` + cSteps().map(([t, ls], i) => `<h3>${i} · ${esc(t)}</h3><ul>` + ls.map(([k, a, b, btn]) =>
+    `<li class="${D[k] ? 'ok' : k === nowK ? 'now' : ''}"><i>${D[k] ? '✓' : ''}</i><span>${esc(a)}${b && k === nowK ? `<br><small>${esc(b)}</small>` : ''}${btn && !D[k] ? `<br><button type="button" class="mini" data-ca="${btn}">${{ secutest: 'Lancer le test', thout: 'Retirer le thermostat', canne: 'Tremper la canne' }[btn]}</button>` : ''}</span></li>`).join('') + '</ul>').join('');
+  $('c-fault').innerHTML = `<h2>Panne à trouver</h2><p class="small">Pour le formateur : simule une panne, ou lance une panne mystère que l’apprenti doit trouver.</p>` +
+    `<div class="pick">${Object.entries(cFaults()).map(([k, t]) => `<button type="button" data-ca="fault:${k}" aria-pressed="${!CT.mystery && CT.fault === k}">${esc(t)}</button>`).join('')}<button type="button" data-ca="mystery" aria-pressed="${CT.mystery}">Panne mystère</button></div>` +
+    (CT.mystery ? `<h3>Ton diagnostic</h3><div class="pick">${Object.entries(cFaults()).map(([k, t]) => `<button type="button" data-ca="ans:${k}">${esc(t)}</button>`).join('')}</div>` : '');
+  $('cscene').innerHTML = cScene();
+  renderCoupl();
+  $('c-status').innerHTML = `<b>${CT.kind === 'blindee' ? (CT.power ? `Disjoncteur enclenché, chauffe-eau ${cFed() ? 'alimenté' : 'non alimenté (contacteur ouvert)'}.` : 'Disjoncteur coupé.') : CT.power ? 'Sous tension.' : 'Hors tension.'}</b>${CT.kind === 'blindee' ? ` ${CT.hc ? 'Heures creuses' : 'Heures pleines'} · contacteur ${{ auto: 'AUTO', on: 'I', off: '0' }[CT.mode]} ·` : ''} Eau ${Math.floor(CT.water)} °C · consigne ${CT.consigne} °C · sécurité ${CT.secu ? 'armée' : 'déclenchée'}${CT.mystery ? ' · panne mystère en cours' : CT.fault !== 'none' ? ` · panne simulée : ${(cFaults()[CT.fault] || CFAULT[CT.fault] || CFAULT_ACI[CT.fault] || CT.fault).toLowerCase()}` : ''}`;
+}
+$('cscene').addEventListener('pointerdown', e => { const t = e.target.closest('[data-ca]'); if (t) { e.preventDefault(); cAct(t.dataset.ca); } });
+$('ctrl').addEventListener('click', e => { const b = e.target.closest('button[data-ca]'); if (b) cAct(b.dataset.ca); });
+
+function pack() { return { w: st.map((s, k) => s.wires.map(w => [EX[k].order.indexOf(w.a), EX[k].order.indexOf(w.b), COLORS.findIndex(c => c.k === w.c)])), d: st.map(s => s.done ? 1 : 0), c: cur, t: tries, h: hints, l: L.done ? 1 : 0 }; }
+function unpack(o) { if (!o || !o.w) return; o.w.forEach((ws, k) => { if (st[k]) st[k].wires = ws.filter(w => EX[k].order[w[0]] && EX[k].order[w[1]] && COLORS[w[2]]).map(w => ({ a: EX[k].order[w[0]], b: EX[k].order[w[1]], c: COLORS[w[2]].k })); });
+  (o.d || []).forEach((d, k) => { if (st[k]) st[k].done = !!d; }); cur = Math.max(-1, Math.min(EX.length - 1, o.c === undefined ? -1 : o.c)); tries = o.t || 0; hints = o.h || 0; L.done = !!o.l; }
+function save() { if (window.SUIVI) window.SUIVI(pack(), st.filter(s => s.done).length + (L.done ? 1 : 0), EX.length + 1); }
+if (window.REPRISE) unpack(window.REPRISE);
+render();
+</script>
+
+<a href="../../" id="agc-home" aria-label="Retour à l'accueil" style="position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:2147483647;display:flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;background:rgba(27,33,39,.88);color:#fff;font:600 14px/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.3)">&#8592; Accueil</a></body>
+</html>

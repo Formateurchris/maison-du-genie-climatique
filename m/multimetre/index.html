@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Utiliser un multimètre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE : atelier, clair et didactique, ton professionnel.
+   IDEA : la plaque d'un appareil de mesure — boîtier jaune, afficheur LCD, sélecteur rotatif.
+   PICTURE : un multimètre dessiné, légendé puis manipulable (sélecteur, bornes, cordons).
+   COLOUR and TYPE : bandeau beige atelier, jaune appareil, noir, rouge danger ; Barlow Condensed + Barlow.
+   LAYOUT : bandeau titre + onglets, un panneau par onglet, figure à côté du texte, empilé sous 760px. */
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f2,#16140f);--ink:light-dark(#1d1b17,#efe8da);--soft:light-dark(#5d564a,#b9b0a0);--band:light-dark(#e6d6b8,#3a3124);--card:light-dark(#ffffff,#211e17);--line:light-dark(#dccfb6,#4a4030);--yel:#f2b705;--red:#c62828;--ok:light-dark(#1f7a4d,#5cc28d);--blue:light-dark(#0b4f8a,#7fb2e5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;text-wrap:balance;margin:0 0 .4em}
+h2{font-size:clamp(28px,4vw,40px)}h3{font-size:22px;margin-top:1.2em}
+button{font:inherit;cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wm{position:fixed;inset:-50%;pointer-events:none;z-index:50;display:flex;flex-wrap:wrap;gap:90px 140px;align-content:center;justify-content:center;transform:rotate(-30deg);opacity:.07;font:600 26px Barlow,sans-serif;color:var(--ink);user-select:none}
+header{background:var(--band);padding:28px max(5vw,16px) 0}
+.hd{max-width:1240px;margin:0 auto}
+.kick{font-weight:600;color:var(--soft);margin:0 0 6px}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 6px}
+.lead{max-width:70ch;margin:0 0 18px;color:var(--soft)}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin}
+nav button{flex:none;border:0;background:transparent;color:var(--ink);padding:12px 16px;min-height:44px;border-radius:10px 10px 0 0;font-weight:600}
+nav button[aria-selected=true]{background:var(--bg)}
+nav button:disabled{opacity:.45;cursor:not-allowed}
+nav button .ck{color:var(--ok);margin-left:4px}
+.bar{height:6px;background:var(--line);border-radius:3px;margin:0 0 14px;max-width:420px}.bar i{display:block;height:100%;background:var(--yel);border-radius:3px;transition:width .4s}
+main{max-width:1240px;margin:0 auto;padding:clamp(24px,4vw,48px) max(5vw,16px)}
+section[role=tabpanel]{display:none}section[role=tabpanel].on{display:block}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.note{border-left:5px solid var(--yel);background:var(--card);padding:12px 16px;border-radius:0 10px 10px 0;margin:14px 0}
+.note.dg{border-color:var(--red)}
+table{border-collapse:collapse;width:100%;margin:10px 0}th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{font-family:"Barlow Condensed";font-size:18px}
+.foot{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
+.nx{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:28px}
+.btn{border:0;border-radius:10px;padding:11px 20px;min-height:44px;background:var(--ink);color:var(--bg);font-weight:600}
+.btn.y{background:var(--yel);color:#1d1b17}.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.g{background:transparent;color:var(--ink);border:1px solid var(--line)}
+</style>
+<div class="wm" aria-hidden="true" id="wm"></div>
+<header><div class="hd">
+<p class="kick">CAP Monteur en installations sanitaires (MIS) · CAP Monteur en installations thermiques (MIT) — module numérique</p>
+<h1>Utiliser un multimètre pour mesurer et contrôler</h1>
+<p class="lead">Repérer les fonctions de l’appareil, travailler en sécurité, mesurer une tension, une résistance, une continuité, puis interpréter la mesure pour diagnostiquer un chauffe-eau ou une carte de chaudière.</p>
+<div class="bar" aria-hidden="true"><i id="prog" style="width:0"></i></div>
+<nav role="tablist" id="tabs" aria-label="Onglets du module"></nav>
+</div></header>
+<main>
+
+<style>
+.q{margin:16px 0;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.q p{margin:0 0 8px;font-weight:600}
+.q label{display:flex;gap:10px;align-items:flex-start;padding:6px 4px;min-height:36px;cursor:pointer}
+.q input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--ink)}
+.q.r{border-color:var(--ok)}.q.w{border-color:var(--red)}
+.fb{font-size:15px;margin-top:6px}.q.r .fb{color:var(--ok)}.q.w .fb{color:var(--red)}
+.res{font-weight:600;margin:6px 0}
+</style>
+
+<section role="tabpanel" id="p0" data-t="Prérequis">
+<div class="grid">
+<div>
+<h2>Avant de commencer</h2>
+<p>Ce module prépare aux contrôles électriques réalisés lors de la mise en service et de la maintenance d’un chauffe-eau, d’une chaudière, d’un circulateur ou d’une pompe de relevage.</p>
+<h3>À la fin du module, tu seras capable de :</h3>
+<ul>
+<li>identifier les fonctions, les calibres et les bornes d’un multimètre ;</li>
+<li>appliquer les règles de sécurité électrique avant toute mesure ;</li>
+<li>mesurer une tension alternative ou continue, une résistance et une continuité ;</li>
+<li>interpréter une mesure pour dire si un composant est bon ou hors service.</li>
+</ul>
+<div class="note"><b>Durée conseillée :</b> 2 h · <b>Modalité :</b> à distance ou en salle, puis mise en pratique à l’atelier sur banc d’essai. Pour passer à l’onglet suivant, toutes les réponses de l’onglet doivent être justes.</div>
+</div>
+<div class="card">
+<h3 style="margin-top:0">Rappels utiles</h3>
+<table>
+<tr><th>Grandeur</th><th>Symbole</th><th>Unité</th></tr>
+<tr><td>Tension</td><td>U</td><td>volt (V)</td></tr>
+<tr><td>Intensité</td><td>I</td><td>ampère (A)</td></tr>
+<tr><td>Résistance</td><td>R</td><td>ohm (Ω)</td></tr>
+<tr><td>Puissance</td><td>P</td><td>watt (W)</td></tr>
+</table>
+<p style="margin:6px 0 0">Loi d’Ohm : <b>U = R × I</b> · Puissance : <b>P = U × I</b></p>
+</div>
+</div>
+<h3>Positionnement : vérifie tes prérequis</h3>
+<div id="qz0"></div>
+</section>
+
+<section role="tabpanel" id="p1" data-t="Le multimètre">
+<style>.fig2{max-width:560px;margin:0 auto}.fig2 svg{width:100%;height:auto;display:block}</style>
+<div class="grid">
+<div>
+<h2>Découvrir le multimètre</h2>
+<p>Le multimètre réunit plusieurs appareils en un : un <b>voltmètre</b> (tension), un <b>ohmmètre</b> (résistance), un <b>testeur de continuité</b> (bip) et un <b>ampèremètre</b> (intensité). On choisit la fonction avec le <b>sélecteur rotatif</b> et on branche les cordons dans les bonnes <b>bornes</b>.</p>
+<table>
+<tr><th>Position</th><th>Fonction</th><th>Exemple en chantier</th></tr>
+<tr><td><b>V~</b></td><td>Tension alternative</td><td>Prise 230 V, alimentation d’une chaudière</td></tr>
+<tr><td><b>V⎓</b></td><td>Tension continue</td><td>Pile, sortie 24 V d’une carte, thermocouple</td></tr>
+<tr><td><b>Ω</b></td><td>Résistance</td><td>Résistance de chauffe-eau, sonde de température</td></tr>
+<tr><td><b>)))</b></td><td>Continuité (bip)</td><td>Thermostat, fusible, câble, contact</td></tr>
+<tr><td><b>mA / A</b></td><td>Intensité</td><td>Plutôt à la pince ampèremétrique en chantier</td></tr>
+</table>
+<div class="note"><b>Les bornes :</b> le cordon <b>noir</b> va toujours sur <b>COM</b>. Le cordon <b>rouge</b> va sur <b>VΩ</b> pour les tensions, résistances et continuités ; sur <b>mA</b> ou <b>10A</b> seulement pour mesurer une intensité.</div>
+<div class="note"><b>« OL »</b> (Over Limit) : la valeur dépasse le calibre. En ohmmètre, cela veut dire <b>circuit ouvert</b> : le courant ne passe pas.</div>
+</div>
+<div class="fig2" id="fig1"></div>
+</div>
+<h3>QCM formatif</h3>
+<div id="qz1"></div>
+</section>
+
+<section role="tabpanel" id="p2" data-t="Sécurité">
+<div class="grid">
+<div>
+<h2>Mesurer en sécurité</h2>
+<ol>
+<li><b>Contrôler l’appareil</b> : boîtier intact, cordons et pointes sans coupure ni partie métallique à nu, protège-pointes en place.</li>
+<li><b>Vérifier la catégorie</b> : sur une installation de bâtiment, appareil et cordons au moins <b>CAT III 600 V</b> (marqué sur l’appareil).</li>
+<li><b>Choisir la fonction avant de toucher</b> le circuit, jamais en cours de mesure.</li>
+<li><b>Résistance et continuité : toujours hors tension</b>. On coupe, on consigne, on vérifie l’absence de tension.</li>
+<li><b>Vérifier l’absence de tension avec un VAT</b> (vérificateur d’absence de tension), pas avec le multimètre : un mauvais calibre ou un cordon mal branché peut afficher 0 V alors que le circuit est sous tension.</li>
+<li><b>Une main dans le dos</b> si possible, sur sol sec, avec les EPI : gants isolants, lunettes ou écran facial.</li>
+</ol>
+</div>
+<div>
+<div class="note dg"><b>Habilitation électrique (NF C 18-510).</b> Les mesures sous tension sont réservées aux personnes habilitées pour le mesurage. En formation, elles se font sur banc d’essai et sous la responsabilité du formateur. Sans habilitation adaptée, tu ne fais que les mesures <b>hors tension</b> (résistance, continuité) sur un circuit consigné.</div>
+<div class="note dg"><b>Erreur dangereuse :</b> laisser le cordon rouge dans la borne <b>10A</b> ou <b>mA</b> puis poser les pointes sur une prise. L’appareil devient un fil : c’est un <b>court-circuit</b>, avec risque d’arc électrique et de brûlure.</div>
+<div class="note"><b>Après la mesure :</b> remettre le sélecteur sur OFF, ranger les cordons, remettre les protège-pointes.</div>
+</div>
+</div>
+<h3>QCM formatif</h3>
+<div id="qz2"></div>
+</section>
+
+<section role="tabpanel" id="p3" data-t="Mode opératoire">
+<div class="grid">
+<div class="card">
+<h3 style="margin-top:0">1. Mesurer une tension (V~ ou V⎓)</h3>
+<ol>
+<li>Cordon noir sur <b>COM</b>, cordon rouge sur <b>VΩ</b>.</li>
+<li>Sélecteur sur <b>V~</b> (secteur) ou <b>V⎓</b> (pile, 24 V continu).</li>
+<li>Poser les pointes <b>en parallèle</b> : une pointe sur chaque borne (phase et neutre).</li>
+<li>Lire la valeur et l’unité. Prise : environ <b>230 V</b> (de 207 à 253 V).</li>
+</ol>
+<h3>2. Mesurer une résistance (Ω)</h3>
+<ol>
+<li>Couper l’alimentation, consigner, <b>vérifier l’absence de tension au VAT</b>.</li>
+<li>Débrancher au moins un fil du composant pour ne mesurer que lui.</li>
+<li>Sélecteur sur <b>Ω</b>, pointes sur les deux bornes du composant.</li>
+<li>Comparer à la valeur attendue : <b>R = U² ÷ P</b>. Chauffe-eau 2400 W : 230 × 230 ÷ 2400 ≈ <b>22 Ω</b>.</li>
+</ol>
+</div>
+<div class="card">
+<h3 style="margin-top:0">3. Contrôler une continuité ())))</h3>
+<ol>
+<li>Hors tension, comme pour la résistance.</li>
+<li>Sélecteur sur <b>)))</b>. Toucher les deux pointes entre elles : l’appareil doit biper.</li>
+<li>Pointes sur le composant : <b>bip ≈ 0 Ω</b> = le courant passe (contact fermé, fusible bon) ; <b>OL</b> sans bip = circuit ouvert (contact ouvert, fusible grillé).</li>
+</ol>
+<h3>4. Mesurer une intensité</h3>
+<p>En chantier, on utilise une <b>pince ampèremétrique</b> serrée autour d’<b>un seul conducteur</b> (la phase) : pas besoin d’ouvrir le circuit. Avec les bornes mA/10A, le multimètre doit être branché <b>en série</b>, ce qui oblige à couper le circuit.</p>
+<h3>Tableau d’interprétation</h3>
+<table>
+<tr><th>Lecture</th><th>Ce que ça veut dire</th></tr>
+<tr><td>≈ valeur attendue</td><td>Composant bon</td></tr>
+<tr><td>OL</td><td>Coupé, ouvert, grillé</td></tr>
+<tr><td>≈ 0 Ω sur une résistance</td><td>Court-circuit</td></tr>
+<tr><td>Valeur entre borne et masse</td><td>Défaut d’isolement</td></tr>
+</table>
+</div>
+</div>
+<h3>QCM formatif</h3>
+<div id="qz3"></div>
+</section>
+
+<section role="tabpanel" id="p4" data-t="Simulateur">
+<style>
+.sim{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:start}
+@media(max-width:760px){.sim{grid-template-columns:minmax(0,1fr)}.sim .mm{max-width:300px;margin:0 auto}}
+.mm svg{width:100%;height:auto;display:block;touch-action:none;user-select:none}.mm .plug{cursor:grab}.mm .borne{cursor:pointer}
+.ctl h4{margin:14px 0 6px;font:600 15px Barlow}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:8px 12px;min-height:44px;font-weight:600}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.tg button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:10px;text-align:left;min-height:64px;display:flex;gap:10px;align-items:center}
+.tg button[aria-pressed=true]{outline:3px solid var(--yel);outline-offset:-1px}
+.tg svg{width:34px;height:34px;flex:none}
+.msg{margin:12px 0;padding:12px 14px;border-radius:10px;background:var(--card);border:1px solid var(--line);min-height:52px}
+.msg.dg{border-color:var(--red);color:var(--red);font-weight:600}
+.mis{list-style:none;padding:0;margin:8px 0;counter-reset:m}
+.mis li{padding:8px 10px 8px 40px;position:relative;border-radius:8px}
+.mis li::before{counter-increment:m;content:counter(m);position:absolute;left:8px;top:8px;width:24px;height:24px;border-radius:50%;background:var(--line);text-align:center;font-weight:600;font-size:14px;line-height:24px}
+.mis li.cur{background:var(--card);outline:2px solid var(--yel)}
+.mis li.done::before{content:"✓";background:var(--ok);color:#fff}
+.mis small{color:var(--soft)}
+</style>
+<h2>Simulateur : le banc d’essai</h2>
+<p>Choisis l’élément à contrôler, puis <b>branche toi-même les cordons</b> : fais glisser la fiche noire et la fiche rouge jusqu’aux bonnes bornes du multimètre (ou clique sur une fiche, puis sur la borne). Tourne le sélecteur et clique sur <b>Relever la mesure</b>. Pour l’intensité, prends la <b>pince ampèremétrique</b> et clique sur le fil autour duquel serrer les mâchoires. À chaque nouvel élément et après chaque mesure relevée, les cordons sont débranchés : il faut les replacer.</p>
+<div class="sim">
+<div class="mm" id="mm"></div>
+<div class="ctl">
+<h4>Appareil de mesure</h4>
+<div class="chips" id="inst"></div>
+<h4>Élément à contrôler</h4>
+<div class="tg" id="tgts"></div>
+<div id="extra" class="chips" style="margin-top:8px"></div>
+<h4>Sélecteur</h4>
+<div class="chips" id="modes"></div>
+<div class="nx" style="margin-top:10px"><button class="btn g" id="unplug">Débrancher les cordons</button></div>
+<div class="msg" id="msg" role="status" aria-live="polite"></div>
+<div class="nx" style="margin-top:4px"><button class="btn y" id="relev">Relever la mesure</button><button class="btn g" id="rst">Recommencer</button></div>
+<h4>Missions</h4>
+<ol class="mis" id="mis"></ol>
+</div>
+</div>
+<h3>QCM formatif</h3>
+<div id="qz4"></div>
+</section>
+
+<section role="tabpanel" id="p5" data-t="Évaluation finale">
+<h2>Évaluation sommative</h2>
+<p>10 questions, une seule tentative. Seuil de réussite : <b>8/10</b>. Le bilan par compétence s’affiche à la fin.</p>
+<div id="qz5"></div>
+<div class="nx"><button class="btn y" id="sumbtn">Valider l’évaluation</button></div>
+<div id="bilan"></div>
+</section>
+
+<section role="tabpanel" id="p6" data-t="Qualiopi">
+<style>.lik{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}.lik label{border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-height:44px;display:flex;gap:6px;align-items:center;background:var(--card);cursor:pointer}
+textarea,input[type=text],input[type=date]{width:100%;font:16px Barlow;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.ff label{display:block;font-weight:600;margin:10px 0 4px}</style>
+<h2>Démarche qualité et référentiel</h2>
+<div class="grid">
+<div>
+<h3 style="margin-top:0">Lien avec les référentiels CAP MIS et CAP MIT</h3>
+<table class="stack">
+<thead><tr><th>Compétence travaillée</th><th>Activité professionnelle</th><th>Où</th></tr></thead>
+<tbody>
+<tr><td>C1 Identifier les fonctions et les bornes du multimètre</td><td>Préparer l’intervention, choisir l’outillage de contrôle</td><td>Onglets 2 et 5</td></tr>
+<tr><td>C2 Appliquer les règles de sécurité électrique</td><td>Intervenir en sécurité (consignation, VAT, EPI, habilitation)</td><td>Onglet 3</td></tr>
+<tr><td>C3 Mesurer une tension, une résistance, une continuité</td><td>Mise en service : contrôles électriques des appareils</td><td>Onglets 4 et 5</td></tr>
+<tr><td>C4 Interpréter une mesure pour diagnostiquer</td><td>Maintenance : identifier un composant défectueux</td><td>Onglets 5 et 6</td></tr>
+</tbody></table>
+<p style="font-size:14px;color:var(--soft)">Compétences évaluées dans les épreuves professionnelles de réalisation et de mise en service des deux CAP (EP2 / EP3) — à ajuster selon la grille de ton centre.</p>
+</div>
+<div>
+<h3 style="margin-top:0">Indicateurs Qualiopi concernés</h3>
+<table>
+<tr><td><b>Ind. 5</b></td><td>Objectifs opérationnels et évaluables (onglet 1)</td></tr>
+<tr><td><b>Ind. 6</b></td><td>Contenus et modalités de mise en œuvre</td></tr>
+<tr><td><b>Ind. 8</b></td><td>Positionnement à l’entrée (QCM prérequis)</td></tr>
+<tr><td><b>Ind. 10</b></td><td>Adaptation : simulateur à refaire autant que nécessaire</td></tr>
+<tr><td><b>Ind. 11</b></td><td>Évaluation des acquis : QCM formatifs et évaluation sommative</td></tr>
+<tr><td><b>Ind. 19</b></td><td>Ressources pédagogiques accessibles à l’apprenant</td></tr>
+<tr><td><b>Ind. 30</b></td><td>Recueil des appréciations (questionnaire ci-dessous)</td></tr>
+<tr><td><b>Ind. 31 / 32</b></td><td>Traitement des difficultés et amélioration continue (fiche formateur)</td></tr>
+</table>
+</div>
+</div>
+<div class="grid" style="margin-top:20px">
+<div class="card">
+<h3 style="margin-top:0">Questionnaire de satisfaction (apprenant)</h3>
+<form id="sat"></form>
+<label for="satc" style="font-weight:600">Tes commentaires libres</label>
+<textarea id="satc" rows="3" placeholder="Ce qui t’a aidé, ce qui t’a manqué…"></textarea>
+<div class="nx"><button class="btn y" id="satok">Envoyer mes réponses au formateur</button></div>
+<p id="satr" class="res" role="status"></p>
+</div>
+<div class="card ff">
+<h3 style="margin-top:0">Fiche formateur — retour du terrain</h3>
+<label for="f1">Date et groupe</label><input type="text" id="f1" placeholder="Ex. 04/12/2026 — CAP MIT 1re année">
+<label for="f2">Observations pendant le module</label><textarea id="f2" rows="2"></textarea>
+<label for="f3">Points d’alerte terrain (sécurité, erreurs fréquentes, matériel)</label><textarea id="f3" rows="3" placeholder="Ex. cordon rouge resté en 10A, mesure d’ohmmètre sous tension…"></textarea>
+<label for="f4">Actions d’amélioration décidées</label><textarea id="f4" rows="2"></textarea>
+<div class="nx"><button class="btn" id="fcopy">Copier la fiche</button></div>
+<p id="fres" class="res" role="status"></p>
+</div>
+</div>
+</section>
+<p id="trainer" style="text-align:right;font-size:13px;color:var(--soft)"><button class="btn g" id="unl" style="min-height:36px;padding:6px 12px;font-size:13px">Mode formateur : déverrouiller les onglets</button></p>
+</main>
+
+<script>
+{
+const AUT="Auteur : Vandermeersch Christophe";
+document.getElementById("wm").innerHTML=Array(40).fill("<span>"+AUT+"</span>").join("");
+const panels=[...document.querySelectorAll("section[role=tabpanel]")];
+const valid=new Set();let unlocked=false,cur=0;
+const tabs=document.getElementById("tabs");
+function canOpen(i){return unlocked||i===0||valid.has(i-1)}
+function drawTabs(){tabs.innerHTML=panels.map((p,i)=>`<button role="tab" id="t${i}" aria-controls="p${i}" aria-selected="${i===cur}" ${canOpen(i)?"":"disabled"}>${i+1}. ${p.dataset.t}${valid.has(i)?'<span class="ck">✓</span>':""}</button>`).join("");
+document.getElementById("prog").style.width=(valid.size/6*100)+"%";
+panels.forEach((p,i)=>{const b=p.querySelector(".nxt");if(b)b.disabled=!(valid.has(i)||unlocked)})}
+function show(i){if(!canOpen(i))return;cur=i;panels.forEach((p,k)=>p.classList.toggle("on",k===i));drawTabs();window.scrollTo({top:0,behavior:"smooth"})}
+tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(+b.id.slice(1))});
+panels.forEach((p,i)=>{let h='';if(i<panels.length-1)h+=`<div class="nx"><button class="btn y nxt" disabled>Suivant : ${panels[i+1].dataset.t} →</button><span style="color:var(--soft);font-size:14px">Actif quand toutes les réponses de l’onglet sont justes.</span></div>`;
+h+=`<div class="foot">© 2026 ${AUT} — Reproduction interdite (article L122-4 du Code de la propriété intellectuelle).</div>`;p.insertAdjacentHTML("beforeend",h);const n=p.querySelector(".nxt");if(n)n.onclick=()=>show(i+1)});
+function validate(i){valid.add(i);drawTabs()}
+document.getElementById("unl").onclick=()=>{unlocked=!unlocked;document.getElementById("unl").textContent=unlocked?"Mode formateur actif : reverrouiller":"Mode formateur : déverrouiller les onglets";drawTabs()};
+
+/* ---------- QCM ---------- */
+const Q={
+0:[["Quelle est l’unité de la tension électrique ?",["Le volt (V)","L’ampère (A)","L’ohm (Ω)","Le watt (W)"],0,"La tension se mesure en volts."],
+["Quelle est l’unité de la résistance ?",["Le watt (W)","L’ohm (Ω)","Le volt (V)","Le joule (J)"],1,"La résistance se mesure en ohms (Ω)."],
+["Quelle relation est la loi d’Ohm ?",["U = R ÷ I","R = U × I","U = R × I","U = P × I"],2,"U = R × I : la tension égale la résistance multipliée par l’intensité."],
+["Quelle tension trouve-t-on sur une prise domestique en France ?",["230 V continu","12 V alternatif","400 V continu","230 V alternatif"],3,"Le réseau domestique est en 230 V alternatif (50 Hz)."]],
+1:[["Le cordon noir se branche toujours sur la borne…",["VΩ","COM","10A","mA"],1,"COM = commun, toujours le cordon noir."],
+["Pour mesurer une tension, le cordon rouge va sur…",["VΩ","10A","mA","COM"],0,"Tension, résistance et continuité : cordon rouge sur VΩ."],
+["Le symbole V~ signifie…",["Tension continue","Résistance","Tension alternative","Intensité"],2,"Le ~ représente une sinusoïde : tension alternative."],
+["En position ohmmètre, l’afficheur indique « OL ». Cela veut dire…",["Le circuit est ouvert (le courant ne passe pas)","La résistance vaut 0 Ω","La pile de l’appareil est vide","L’appareil est en panne"],0,"OL : la valeur dépasse le calibre, le circuit est ouvert."]],
+2:[["Avant d’intervenir, l’absence de tension se vérifie avec…",["Le multimètre en V~","Un tournevis testeur","Un VAT (vérificateur d’absence de tension)","Une pince ampèremétrique"],2,"Seul le VAT est fait pour vérifier l’absence de tension."],
+["Une mesure de résistance ou de continuité se fait…",["Sous tension, pour voir si ça marche","Hors tension, circuit consigné","Disjoncteur enclenché","Peu importe"],1,"Un ohmmètre ne se branche jamais sous tension."],
+["Quelle indication doit figurer sur l’appareil et les cordons pour travailler sur une installation de bâtiment ?",["IP44","Classe II","CAT I","CAT III 600 V ou plus"],3,"Catégorie de mesure CAT III 600 V minimum dans le bâtiment."],
+["Le cordon rouge est resté dans la borne 10A et on touche une prise. Que se passe-t-il ?",["L’appareil affiche 230 V","Rien, l’appareil se protège seul","Un court-circuit avec risque d’arc électrique","L’appareil affiche OL"],2,"En borne intensité, l’appareil est un fil : court-circuit."]],
+3:[["Pour mesurer la tension d’une prise, les pointes se posent…",["En parallèle, une sur chaque borne","En série, en ouvrant le circuit","Une seule pointe suffit","Sur la terre uniquement"],0,"Un voltmètre se branche en parallèle."],
+["À froid, le thermostat d’un chauffe-eau contrôlé en continuité doit…",["Afficher OL","Biper (≈ 0 Ω)","Afficher 230 V","Afficher 22 Ω"],1,"À froid, le contact est fermé : le courant passe, l’appareil bipe."],
+["Résistance attendue pour un chauffe-eau de 2400 W en 230 V ?",["Environ 2,2 Ω","Environ 22 Ω","Environ 220 Ω","Environ 10 Ω"],1,"R = 230 × 230 ÷ 2400 ≈ 22 Ω."],
+["Pour mesurer l’intensité absorbée par un chauffe-eau sans ouvrir le circuit, on utilise…",["Un VAT","Le multimètre en Ω","Une pince ampèremétrique autour d’un seul conducteur","Le multimètre en V~"],2,"La pince entoure un seul conducteur, sans ouvrir le circuit."]],
+4:[["En continuité, le fusible de la carte de chaudière bipe (≈ 0 Ω). Il est…",["Bon","Grillé (hors service)","En court-circuit","Sous tension"],0,"Bip : le courant passe, le fusible est bon. S’il était grillé, l’appareil afficherait OL sans biper."],
+["La pince serrée autour du câble entier (phase + neutre) affiche 0 A. Pourquoi ?",["Le chauffe-eau est en panne","Les courants aller et retour s’annulent : il faut entourer un seul conducteur","La pince est réglée sur OFF","Il y a un défaut de terre"],1,"Une pince n’entoure qu’un seul conducteur : la phase, de préférence."],
+["Pourquoi as-tu coupé le disjoncteur avant de mesurer la résistance du chauffe-eau ?",["Pour que l’eau refroidisse","Parce qu’un ohmmètre ne se branche jamais sous tension","Pour économiser l’énergie","Ce n’était pas nécessaire"],1,"Ohmmètre sous tension : appareil détruit et risque pour toi."]],
+5:[["C1 — Sur quelle borne se branche le cordon noir ?",["10A","VΩ","COM","mA"],2,"Toujours sur COM.","C1"],
+["C1 — Que signifie le symbole V⎓ ?",["Tension continue","Tension alternative","Continuité","Résistance"],0,"La ligne pleine et les pointillés : tension continue.","C1"],
+["C1 — Quelle position choisir pour contrôler un fusible avec un bip ?",["V~","))) continuité","mA","V⎓"],1,"La position continuité bipe si le courant passe.","C1"],
+["C2 — Avec quoi vérifie-t-on l’absence de tension avant d’intervenir ?",["Un VAT","Le multimètre en Ω","Une pince ampèremétrique","Le doigt"],0,"Le VAT, et rien d’autre.","C2"],
+["C2 — Une mesure de résistance se fait…",["Sous tension","Hors tension, circuit consigné","Avec le cordon rouge en 10A","Sans débrancher l’appareil"],1,"Jamais d’ohmmètre sous tension.","C2"],
+["C2 — Un cordon de mesure a l’isolant fendu. Que fais-tu ?",["Je le répare au ruban adhésif","Je l’utilise avec précaution","Je le remplace avant toute mesure","Je l’utilise seulement en Ω"],2,"Un cordon abîmé se remplace : risque de contact direct.","C2"],
+["C3 — Pour mesurer une tension, le multimètre se branche…",["En série","En parallèle","Sur la terre seule","Avec la pince"],1,"Voltmètre en parallèle.","C3"],
+["C3 — Résistance attendue pour un chauffe-eau de 3000 W en 230 V ?",["Environ 17,6 Ω","Environ 1,76 Ω","Environ 176 Ω","Environ 13 Ω"],0,"230 × 230 ÷ 3000 ≈ 17,6 Ω.","C3"],
+["C4 — À froid, le thermostat d’un chauffe-eau affiche OL en continuité. Conclusion ?",["Thermostat bon","Contact ouvert ou sécurité déclenchée : à réarmer ou remplacer","Résistance en court-circuit","Défaut de terre"],1,"À froid, le contact devrait être fermé (bip).","C4"],
+["C4 — Entre une borne de la résistance et la masse (cuve), l’ohmmètre doit afficher…",["0 Ω","22 Ω","OL : pas de défaut d’isolement","230 V"],2,"OL entre borne et masse : l’isolement est bon.","C4"]]};
+function renderQ(i){const box=document.getElementById("qz"+i);box.innerHTML=Q[i].map((q,k)=>`<fieldset class="q" id="q${i}_${k}" style="margin-inline:0"><p>${k+1}. ${q[0]}</p>${q[1].map((a,j)=>`<label><input type="radio" name="r${i}_${k}" value="${j}">${a}</label>`).join("")}<div class="fb"></div></fieldset>`).join("")+(i<5?`<div class="nx"><button class="btn" id="chk${i}">Vérifier mes réponses</button><span class="res" id="sc${i}"></span></div>`:"")}
+function grade(i,showRight){let ok=0;Q[i].forEach((q,k)=>{const f=document.getElementById(`q${i}_${k}`);const s=f.querySelector("input:checked");const r=s&&+s.value===q[2];if(r)ok++;f.classList.toggle("r",!!r);f.classList.toggle("w",!r);f.querySelector(".fb").textContent=r?"✓ Juste. "+q[3]:(s?"✗ "+(showRight?"Réponse attendue : "+q[1][q[2]]+". "+q[3]:"Pas encore : relis l’onglet et réessaie."):"Réponds à cette question.")});return ok}
+[0,1,2,3,4,5].forEach(renderQ);
+[0,1,2,3,4].forEach(i=>{document.getElementById("chk"+i).onclick=()=>{const ok=grade(i,false),n=Q[i].length;let t=`${ok}/${n}`;
+if(i===4&&!missionsDone()){t+=" — termine aussi les 6 missions du simulateur.";}
+else if(ok===n){validate(i);t+=" — onglet validé, tu peux passer à la suite."}
+document.getElementById("sc"+i).textContent=t}});
+let sumDone=false;
+document.getElementById("sumbtn").onclick=()=>{if(sumDone)return;const all=Q[5].every((q,k)=>document.querySelector(`input[name=r5_${k}]:checked`));if(!all){document.getElementById("bilan").innerHTML='<p class="res" style="color:var(--red)">Réponds aux 10 questions avant de valider.</p>';return}
+sumDone=true;const ok=grade(5,true);document.querySelectorAll("#qz5 input").forEach(x=>x.disabled=true);document.getElementById("sumbtn").disabled=true;
+const comp={C1:"Identifier les fonctions et les bornes",C2:"Appliquer les règles de sécurité",C3:"Mesurer une grandeur électrique",C4:"Interpréter une mesure"};
+const rows=Object.keys(comp).map(c=>{const qs=Q[5].map((q,k)=>[q,k]).filter(([q])=>q[4]===c);const g=qs.filter(([q,k])=>+document.querySelector(`input[name=r5_${k}]:checked`).value===q[2]).length;const st=g===qs.length?"Acquis":g>0?"En cours d’acquisition":"Non acquis";return`<tr><td>${c} ${comp[c]}</td><td style="text-align:right">${g}/${qs.length}</td><td>${st}</td></tr>`}).join("");
+const pass=ok>=8;document.getElementById("bilan").innerHTML=`<div class="card" style="margin-top:16px;border-color:${pass?"var(--ok)":"var(--red)"}"><h3 style="margin-top:0">Résultat : ${ok}/10 — ${pass?"module validé":"module non validé, à retravailler avec le formateur"}</h3><table><tr><th>Compétence</th><th style="text-align:right">Score</th><th>Niveau</th></tr>${rows}</table></div>`;
+validate(5);scorm(ok*10,pass)};
+function scorm(score,pass){try{let w=window,api=null,n=0;while(w&&!api&&n<10){api=w.API||null;w=w.parent===w?null:w.parent;n++}if(!api&&window.opener)api=window.opener.API;if(!api)return;api.LMSInitialize("");api.LMSSetValue("cmi.core.score.raw",String(score));api.LMSSetValue("cmi.core.score.max","100");api.LMSSetValue("cmi.core.lesson_status",pass?"passed":"failed");api.LMSCommit("")}catch(e){}}
+
+/* ---------- Dessin du multimètre ---------- */
+const MODES=[["OFF","OFF",-120],["VAC","V~",-80],["VDC","V⎓",-40],["OHM","Ω",0],["CONT",")))",40],["MA","mA",80],["A","A",120]];
+const BORNES=[["10A",62],["mA",106],["COM",150],["VΩ",194]];
+function meter(st,lab){const cx=128,cy=205;const m=MODES.find(x=>x[0]===st.mode);const a=m[2]*Math.PI/180;
+let s=`<rect x="14" y="8" width="228" height="340" rx="30" fill="#f2b705" stroke="#8a6500" stroke-width="2"/><rect x="28" y="22" width="200" height="312" rx="18" fill="#2b2a28"/>
+<rect x="44" y="38" width="168" height="74" rx="8" fill="#b7c3a2" stroke="#111" stroke-width="3"/>
+<text x="196" y="96" text-anchor="end" font-family="Barlow Condensed,sans-serif" font-size="44" font-weight="700" fill="${st.dg?"#a00":"#1b2410"}">${st.disp}</text>
+<text x="200" y="56" text-anchor="end" font-family="Barlow,sans-serif" font-size="13" font-weight="600" fill="#1b2410">${st.unit}</text>
+${st.beep?'<g fill="#1b2410"><path d="M54 50h6l7-6v18l-7-6h-6z"/><path d="M71 47q5 6 0 12M75 44q8 9 0 18" stroke="#1b2410" fill="none" stroke-width="2"/></g>':""}
+<circle cx="${cx}" cy="${cy}" r="44" fill="#45433f" stroke="#111" stroke-width="3"/><circle cx="${cx}" cy="${cy}" r="30" fill="#1d1c1a"/>
+<line x1="${cx}" y1="${cy}" x2="${cx+40*Math.sin(a)}" y2="${cy-40*Math.cos(a)}" stroke="#f2b705" stroke-width="7" stroke-linecap="round"/>`;
+MODES.forEach(([k,t,d])=>{const r=d*Math.PI/180,x=cx+64*Math.sin(r),y=cy-64*Math.cos(r)+5;s+=`<g class="pos" data-m="${k}" style="cursor:pointer"><circle cx="${x}" cy="${y-5}" r="15" fill="${st.mode===k?"#f2b705":"transparent"}"/><text x="${x}" y="${y}" text-anchor="middle" font-family="Barlow,sans-serif" font-weight="600" font-size="${t.length>2?12:14}" fill="${st.mode===k?"#111":"#fff"}">${t}</text></g>`});
+BORNES.forEach(([b,x])=>{s+=`<circle cx="${x}" cy="300" r="13" fill="${b==="COM"?"#111":b==="VΩ"?"#a31f1f":"#5a1616"}" stroke="#ddd" stroke-width="2"/><circle cx="${x}" cy="300" r="5" fill="#000"/><text x="${x}" y="326" text-anchor="middle" font-family="Barlow,sans-serif" font-size="12" font-weight="600" fill="#fff">${b}</text>`});
+const bx=b=>BORNES.find(x=>x[0]===b)[1];
+const hl=st.sel||(st.drag&&st.drag.moved);
+if(hl)BORNES.forEach(([b,x])=>{if(b!==st.red&&b!==st.black)s+=`<circle cx="${x}" cy="300" r="18" fill="none" stroke="#f2b705" stroke-width="3" stroke-dasharray="5 4"/>`});
+BORNES.forEach(([b,x])=>{s+=`<circle class="borne" data-b="${b}" cx="${x}" cy="300" r="16" fill="transparent"/>`});
+const TRAY={red:[205,398,214],black:[52,398,42]},COL={red:"#d62828",black:"#151515"};
+["black","red"].forEach(c=>{let x,y;if(st.drag&&st.drag.c===c&&st.drag.moved){x=st.drag.x;y=st.drag.y}else if(st[c]){x=bx(st[c]);y=300}else{x=TRAY[c][0];y=TRAY[c][1]}
+const ax=TRAY[c][2];s+=`<path d="M${x} ${y+8} C ${x} ${y+60}, ${ax} ${400}, ${ax} 440" stroke="${COL[c]}" stroke-width="9" fill="none" stroke-linecap="round" pointer-events="none"/>`;
+s+=`<g class="plug" data-c="${c}"><rect x="${x-8}" y="${y}" width="16" height="${st[c]&&!(st.drag&&st.drag.c===c&&st.drag.moved)?0:26}" rx="5" fill="${COL[c]}" stroke="${st.sel===c?"#f2b705":"#666"}" stroke-width="${st.sel===c?4:1.5}"/><circle cx="${x}" cy="${y}" r="10" fill="${COL[c]}" stroke="${st.sel===c?"#f2b705":"#888"}" stroke-width="${st.sel===c?4:1.5}"/><circle cx="${x}" cy="${y}" r="22" fill="transparent"/></g>`});
+if(lab){const L=(x1,y1,x2,y2,t,anc)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="currentColor" stroke-width="1.2"/><circle cx="${x1}" cy="${y1}" r="3" fill="currentColor"/><text x="${x2+(anc==="end"?-6:6)}" y="${y2+5}" text-anchor="${anc}" font-family="Barlow,sans-serif" font-size="14" font-weight="600" fill="currentColor">${t}</text>`;
+s+=`<g style="color:var(--ink)">${L(60,75,-20,60,"Afficheur (valeur + unité)","end")}${L(84,205,-20,190,"Sélecteur rotatif","end")}${L(62,300,-20,280,"Borne 10A (fortes intensités)","end")}${L(106,300,-20,330,"Borne mA (petites intensités)","end")}${L(150,300,276,372,"COM : cordon noir","start")}${L(194,300,276,300,"VΩ : cordon rouge","start")}${L(190,150,276,175,"V~ V⎓ Ω ))) mA A","start")}${L(212,40,276,40,"Boîtier CAT III","start")}</g>`;
+return`<svg viewBox="-245 0 705 440" role="img" aria-label="Multimètre légendé">${s}</svg>`}
+return`<svg viewBox="0 0 256 440" role="img" aria-label="Multimètre du simulateur : ${st.disp} ${st.unit}">${s}</svg>`}
+document.getElementById("fig1").innerHTML=meter({mode:"VAC",disp:"231.4",unit:"V AC",red:"VΩ",black:"COM"},true);
+
+/* ---------- Simulateur ---------- */
+const ic={prise:'<svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="15" fill="#eee" stroke="#888"/><circle cx="11" cy="17" r="3" fill="#333"/><circle cx="23" cy="17" r="3" fill="#333"/><rect x="15" y="4" width="4" height="5" fill="#999"/></svg>',
+pile:'<svg viewBox="0 0 34 34"><rect x="7" y="8" width="20" height="24" rx="3" fill="#333"/><rect x="10" y="3" width="5" height="6" fill="#bbb"/><rect x="19" y="3" width="5" height="6" fill="#bbb"/><text x="17" y="25" fill="#f2b705" font-size="10" text-anchor="middle" font-weight="700">9V</text></svg>',
+res:'<svg viewBox="0 0 34 34"><path d="M6 4v20q0 6 5 6t5-6V8q0-4 3-4t3 4v16q0 6 5 6" stroke="#b45f06" stroke-width="3" fill="none"/></svg>',
+thermo:'<svg viewBox="0 0 34 34"><rect x="12" y="2" width="10" height="30" rx="5" fill="#ddd" stroke="#777"/><circle cx="17" cy="25" r="4" fill="#c62828"/><rect x="15.5" y="9" width="3" height="14" fill="#c62828"/></svg>',
+fus:'<svg viewBox="0 0 34 34"><rect x="4" y="12" width="26" height="10" rx="2" fill="#e6eef5" stroke="#777"/><rect x="2" y="12" width="5" height="10" fill="#aaa"/><rect x="27" y="12" width="5" height="10" fill="#aaa"/><path d="M8 17h7m4 0h7" stroke="#555"/></svg>'};
+const T={prise:"Prise de courant 230 V",pile:"Pile 9 V",res:"Résistance du chauffe-eau 2400 W",thermo:"Thermostat du chauffe-eau",fus:"Fusible de carte de chaudière"};
+const MIS=[["Mesure la tension de la prise de courant.","prise",["VAC"]],["Mesure la tension de la pile 9 V.","pile",["VDC"]],["Mesure la résistance du chauffe-eau (2400 W).","res",["OHM"],"off"],["Avec la pince ampèremétrique, mesure l’intensité absorbée par le chauffe-eau en fonctionnement.","res",["AAC"],"on","pince"],["Contrôle le thermostat du chauffe-eau à froid.","thermo",["CONT","OHM"],"off"],["Contrôle le fusible de la carte de chaudière.","fus",["CONT","OHM"]]];
+let S,done;
+function reset(){S={mode:"OFF",red:null,black:null,sel:null,tg:"prise",disj:true,hot:false,inst:"mm",jaw:null,cmode:"OFF"};done=[];sim()}
+const chip=(v,t,on)=>`<button data-v="${v}" aria-pressed="${on}">${t}</button>`;
+function measure(){const r={disp:"",unit:"",beep:false,dg:false,msg:""};
+if(S.inst==="pince"){if(S.cmode==="OFF"){r.msg="Pince éteinte : tourne son sélecteur sur A~.";return r}r.unit="A AC";r.disp="0.0";
+if(S.tg!=="res"){r.msg="Ici, la pince sert à mesurer le courant absorbé par le chauffe-eau : sélectionne « Résistance du chauffe-eau ».";return r}
+if(!S.jaw){r.msg="Appuie sur la gâchette et place les mâchoires autour d’un seul conducteur : clique sur un fil.";return r}
+if(!S.disj){r.msg="Disjoncteur coupé : aucun courant ne circule, la pince lit 0 A.";return r}
+if(S.jaw==="both"){r.msg="0 A : le courant aller (phase) et le courant retour (neutre) s’annulent. Il faut entourer un seul conducteur.";return r}
+if(S.jaw==="pe"){r.msg="Pas de courant dans le conducteur de protection (terre) : pas de défaut.";return r}
+r.disp="10.4";r.msg="Intensité absorbée : 10,4 A. Contrôle : P = U × I = 230 × 10,4 ≈ 2400 W. Mesure sous tension : réservée aux personnes habilitées (en formation, sous la responsabilité du formateur).";return r}
+const live=S.tg==="prise"||((S.tg==="res"||S.tg==="thermo")&&S.disj);
+let vac=0;if(S.tg==="prise"||(S.tg==="res"&&S.disj))vac=231.4;if(S.tg==="thermo"&&S.disj)vac=S.hot?230.6:0.1;
+const R=S.tg==="res"?22.1:S.tg==="thermo"?(S.hot?Infinity:0.3):S.tg==="fus"?0.1:null;
+if(S.mode==="OFF"){r.msg="Appareil éteint : tourne le sélecteur.";return r}
+if(!S.red||!S.black){r.disp="----";r.msg="Branche les deux cordons sur le multimètre : fais glisser chaque fiche sur sa borne.";return r}
+if(S.black!=="COM"){r.disp="----";r.msg="Le cordon noir se branche toujours sur COM.";return r}
+const amp=S.red==="mA"||S.red==="10A",am=S.mode==="MA"||S.mode==="A";
+if(amp){if(live||S.tg==="pile"){r.dg=true;r.disp="FUSE";r.msg=am?"Court-circuit ! En ampèremètre, l’appareil se branche en série : sur une source de tension, c’est un court-circuit. En chantier, on mesure l’intensité à la pince ampèremétrique.":"Court-circuit ! Le cordon rouge est dans une borne intensité : pour V, Ω et continuité, il va sur VΩ.";return r}
+r.disp="0.00";r.unit="A";r.msg=am?"Aucun courant : rien n’alimente ce composant.":"Cordon rouge dans une borne intensité : place-le sur VΩ.";return r}
+if(am){r.disp="0.00";r.unit="A";r.msg="Pour mesurer une intensité, le cordon rouge irait en mA ou 10A. En chantier : pince ampèremétrique.";return r}
+if(S.mode==="VAC"){r.unit="V AC";if(S.tg==="pile"){r.disp="0.00";r.msg="Une pile donne une tension continue : choisis V⎓.";return r}r.disp=vac.toFixed(1);r.msg=vac>200?"Tension alternative présente.":live?"Tension quasi nulle aux bornes d’un contact fermé.":"Pas de tension : mais seul un VAT certifie l’absence de tension.";return r}
+if(S.mode==="VDC"){r.unit="V DC";if(S.tg==="pile"){r.disp="9.42";r.msg="Tension continue de la pile.";return r}r.disp=vac>200?"0.3":"0.00";r.msg=vac>200?"Tension alternative sur le secteur : choisis V~.":"Pas de tension continue ici.";return r}
+if(live){r.dg=true;r.disp="DANGER";r.msg="Jamais d’ohmmètre sous tension ! Coupe et consigne d’abord (disjoncteur), puis vérifie l’absence de tension au VAT.";return r}
+if(S.tg==="pile"){r.disp="----";r.msg="On ne mesure pas la résistance d’une source de tension.";return r}
+r.unit="Ω";if(R===Infinity){r.disp="OL";r.msg="OL : circuit ouvert, le courant ne passe pas."}else{r.disp=R.toFixed(1);r.beep=S.mode==="CONT"&&R<30;r.msg=r.beep?"Bip : le courant passe.":"Valeur de résistance lue."}return r}
+let last=null;
+function beep(){try{const c=new (window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.frequency.value=2600;g.gain.value=.05;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.18)}catch(e){}}
+function sim(fromClick){const r=measure();last=r;
+drawMeter();
+document.getElementById("tgts").innerHTML=Object.keys(T).map(k=>`<button data-v="${k}" aria-pressed="${S.tg===k}">${ic[k]}<span>${T[k]}</span></button>`).join("");
+let ex="";if(S.inst==="pince"&&S.tg==="res")ex+=[["ph","Mâchoires sur la phase"],["n","Sur le neutre"],["pe","Sur la terre"],["both","Sur phase + neutre"]].map(([k,t])=>chip("j_"+k,t,S.jaw===k)).join("");if(S.tg==="res"||S.tg==="thermo")ex+=chip("disj",S.disj?"Disjoncteur du chauffe-eau : enclenché (sous tension)":"Disjoncteur du chauffe-eau : coupé et consigné",!S.disj);
+if(S.tg==="thermo")ex+=chip("hot",S.hot?"Eau chaude (65 °C)":"Eau froide",S.hot);
+document.getElementById("extra").innerHTML=ex;
+document.getElementById("inst").innerHTML=chip("mm","Multimètre",S.inst==="mm")+chip("pince","Pince ampèremétrique",S.inst==="pince");
+document.getElementById("modes").innerHTML=S.inst==="pince"?[["OFF","OFF"],["AAC","A~"]].map(([k,t])=>chip(k,t,S.cmode===k)).join(""):MODES.map(([k,t])=>chip(k,t,S.mode===k)).join("");
+document.getElementById("unplug").style.display=S.inst==="pince"?"none":"";
+const m=document.getElementById("msg");m.textContent=S.sel?"Cordon "+(S.sel==="red"?"rouge":"noir")+" en main : clique sur la borne où le brancher.":r.msg;m.className="msg"+(r.dg?" dg":"");
+const ci=done.length;document.getElementById("mis").innerHTML=MIS.map((x,i)=>`<li class="${i<ci?"done":i===ci?"cur":""}">${x[0]}${done[i]?` <small>— relevé : ${done[i]}</small>`:""}</li>`).join("");
+if(fromClick&&r.beep)beep()}
+const bind=(id,f)=>document.getElementById(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b){f(b.dataset.v);sim(true)}});
+bind("tgts",v=>{S.tg=v;S.mode="OFF";S.cmode="OFF";S.jaw=null;S.red=S.black=S.sel=null});bind("modes",v=>{if(S.inst==="pince")S.cmode=v;else S.mode=v});bind("inst",v=>{S.inst=v;S.sel=null});
+const mm=document.getElementById("mm");let drag=null;
+function clamp(st){const W={ph:[62,"#8b4513","Phase (marron)"],n:[97,"#1e63b5","Neutre (bleu)"],pe:[132,"#2e8b3a","Terre (vert/jaune)"]};
+const jy=st.jaw==="both"?79.5:st.jaw?W[st.jaw][0]:162,ry=st.jaw==="both"?30:st.jaw?22:10,rx=st.jaw==="both"?36:30;
+let s=`<text x="4" y="22" font-family="Barlow,sans-serif" font-size="13" font-weight="600" fill="currentColor">Câble d’alimentation du chauffe-eau</text>`;
+s+=`<rect x="113" y="${jy+ry}" width="30" height="${Math.max(0,178-jy-ry)}" fill="#2b2a28"/>`;
+Object.entries(W).forEach(([k,[y,c,l]])=>{s+=`<line x1="0" y1="${y}" x2="256" y2="${y}" stroke="${c}" stroke-width="9"/>${k==="pe"?`<line x1="0" y1="${y}" x2="256" y2="${y}" stroke="#e8c900" stroke-width="9" stroke-dasharray="10 10"/>`:""}<text x="252" y="${y-8}" text-anchor="end" font-family="Barlow,sans-serif" font-size="12" font-weight="600" fill="currentColor">${l}</text><line class="wire" data-w="${k}" x1="0" y1="${y}" x2="256" y2="${y}" stroke="transparent" stroke-width="30" style="cursor:pointer"/>`});
+s+=`<ellipse cx="128" cy="${jy}" rx="${rx}" ry="${ry}" fill="none" stroke="#2b2a28" stroke-width="11" pointer-events="none"/><ellipse cx="128" cy="${jy}" rx="${rx}" ry="${ry}" fill="none" stroke="#f2b705" stroke-width="3" pointer-events="none"/>
+<rect x="62" y="176" width="132" height="250" rx="24" fill="#f2b705" stroke="#8a6500" stroke-width="2"/><rect x="74" y="188" width="108" height="226" rx="14" fill="#2b2a28"/>
+<rect x="190" y="196" width="16" height="44" rx="6" fill="#444" stroke="#111"/>
+<rect x="84" y="200" width="88" height="56" rx="6" fill="#b7c3a2" stroke="#111" stroke-width="3"/>
+<text x="164" y="243" text-anchor="end" font-family="Barlow Condensed,sans-serif" font-size="32" font-weight="700" fill="#1b2410">${st.disp}</text><text x="166" y="214" text-anchor="end" font-family="Barlow,sans-serif" font-size="11" font-weight="600" fill="#1b2410">${st.unit}</text>
+<circle cx="128" cy="315" r="30" fill="#45433f" stroke="#111" stroke-width="3"/>
+<line x1="128" y1="315" x2="${st.cmode==="AAC"?150:106}" y2="296" stroke="#f2b705" stroke-width="6" stroke-linecap="round"/>`;
+[["OFF",92,"OFF"],["AAC",164,"A~"]].forEach(([k,x,t])=>{s+=`<g class="cpos" data-m="${k}" style="cursor:pointer"><circle cx="${x}" cy="278" r="15" fill="${st.cmode===k?"#f2b705":"transparent"}"/><text x="${x}" y="283" text-anchor="middle" font-family="Barlow,sans-serif" font-size="13" font-weight="600" fill="${st.cmode===k?"#111":"#fff"}">${t}</text></g>`});
+s+=`<text x="128" y="378" text-anchor="middle" font-family="Barlow,sans-serif" font-size="13" font-weight="600" fill="#fff">Pince</text><text x="128" y="394" text-anchor="middle" font-family="Barlow,sans-serif" font-size="13" font-weight="600" fill="#fff">ampèremétrique</text>`;
+return`<svg viewBox="0 0 256 440" role="img" aria-label="Pince ampèremétrique : ${st.disp} ${st.unit}" style="color:var(--ink)">${s}</svg>`}
+function drawMeter(){last=measure();mm.innerHTML=S.inst==="pince"?clamp({...S,...last}):meter({...S,...last,drag},false)}
+function svgPt(e){const svg=mm.querySelector("svg"),p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())}
+function nearB(p){const b=BORNES.find(([n,x])=>Math.hypot(p.x-x,p.y-300)<26);return b?b[0]:null}
+function place(c,b){const o=c==="red"?"black":"red";S.sel=null;if(b&&S[o]===b){S[c]=null;sim();const m=document.getElementById("msg");m.textContent="La borne "+b+" est déjà occupée par l’autre cordon.";m.className="msg dg";return}S[c]=b;sim(true)}
+mm.addEventListener("pointerdown",e=>{const pl=e.target.closest(".plug");if(!pl)return;e.preventDefault();drag={c:pl.dataset.c,moved:false,sx:e.clientX,sy:e.clientY};try{mm.setPointerCapture(e.pointerId)}catch(_){}});
+mm.addEventListener("pointermove",e=>{if(!drag)return;if(!drag.moved&&Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)>5){drag.moved=true;S[drag.c]=null;S.sel=null}if(!drag.moved)return;const p=svgPt(e);drag.x=p.x;drag.y=p.y;drawMeter()});
+mm.addEventListener("pointerup",e=>{if(!drag)return;const d=drag;drag=null;if(!d.moved){S.sel=S.sel===d.c?null:d.c;sim();return}place(d.c,nearB(svgPt(e)))});
+mm.addEventListener("pointercancel",()=>{drag=null;sim()});
+mm.addEventListener("click",e=>{const w=e.target.closest(".wire");if(w){S.jaw=w.dataset.w;sim(true);return}const cp=e.target.closest(".cpos");if(cp){S.cmode=cp.dataset.m;sim(true);return}const p=e.target.closest(".pos");if(p){S.mode=p.dataset.m;sim(true);return}const b=e.target.closest(".borne");if(b&&S.sel)place(S.sel,b.dataset.b)});
+document.getElementById("unplug").onclick=()=>{S.red=S.black=S.sel=null;sim()};
+bind("extra",v=>{if(v.startsWith("j_"))S.jaw=v.slice(2);else if(v==="disj")S.disj=!S.disj;else S.hot=!S.hot});
+function missionsDone(){return done.length===MIS.length}
+document.getElementById("rst").onclick=reset;
+document.getElementById("relev").onclick=()=>{const m=document.getElementById("msg");if(missionsDone()){m.textContent="Les 6 missions sont terminées. Réponds au QCM ci-dessous.";m.className="msg";return}
+const [t,tg,modes,cond,ins]=MIS[done.length];let err="";
+if(ins==="pince"){if(S.inst!=="pince")err="Pour mesurer une intensité sans ouvrir le circuit, prends la pince ampèremétrique.";else if(S.tg!==tg)err="Sélectionne « "+T[tg]+" ».";else if(!S.disj)err="Le chauffe-eau doit fonctionner : réenclenche le disjoncteur.";else if(S.cmode!=="AAC")err="Mets le sélecteur de la pince sur A~.";else if(S.jaw!=="ph"&&S.jaw!=="n")err="Serre les mâchoires autour d’un seul conducteur, de préférence la phase.";}
+else if(S.inst==="pince")err="Pour cette mission, reprends le multimètre.";
+else if(S.tg!==tg)err="Ce n’est pas le bon élément : sélectionne « "+T[tg]+" ».";
+else if(last.dg)err="Mesure refusée : "+last.msg;
+else if(!S.red||!S.black)err="Branche d’abord les deux cordons sur le multimètre.";
+else if(S.black!=="COM"||S.red!=="VΩ")err="Vérifie les cordons : le noir et le rouge ne sont pas dans les bonnes bornes.";
+else if(cond==="off"&&S.disj)err="Coupe et consigne le disjoncteur du chauffe-eau avant la mesure.";
+else if(tg==="thermo"&&S.hot)err="La mission demande un contrôle à froid : choisis « Eau froide ».";
+else if(!modes.includes(S.mode))err="Position du sélecteur à revoir pour cette mesure.";
+if(err){m.textContent=err;m.className="msg dg";return}
+done.push(last.disp+" "+(last.unit||"")+(last.beep?" (bip)":""));S.red=S.black=S.sel=null;S.mode="OFF";S.cmode="OFF";S.jaw=null;sim();
+m.textContent=missionsDone()?"Bravo, les 6 missions sont réussies ! Remets le sélecteur sur OFF et réponds au QCM.":"Mesure relevée. Sélecteur sur OFF, cordons débranchés : prépare la mission suivante.";m.className="msg"};
+reset();
+
+/* ---------- Qualiopi ---------- */
+const SQ=["Les objectifs du module étaient clairs","Les explications étaient faciles à comprendre","Le simulateur m’a aidé à comprendre","Je me sens capable d’utiliser un multimètre à l’atelier","La durée du module était adaptée"];
+const LV=["Pas du tout","Plutôt non","Plutôt oui","Tout à fait"];
+document.getElementById("sat").innerHTML=SQ.map((q,i)=>`<p style="margin:10px 0 2px;font-weight:600">${q}</p><div class="lik">${LV.map((l,j)=>`<label><input type="radio" name="s${i}" value="${j+1}">${l}</label>`).join("")}</div>`).join("");
+document.getElementById("satok").onclick=()=>{const v=SQ.map((q,i)=>{const s=document.querySelector(`input[name=s${i}]:checked`);return s?+s.value:0});const r=document.getElementById("satr");if(v.includes(0)){r.textContent="Réponds à toutes les affirmations, merci.";return}const moy=(v.reduce((a,b)=>a+b,0)/v.length).toFixed(1);const txt="Satisfaction module multimètre — moyenne "+moy+"/4\n"+SQ.map((q,i)=>q+" : "+LV[v[i]-1]).join("\n")+"\nCommentaire : "+document.getElementById("satc").value;
+navigator.clipboard?.writeText(txt).then(()=>r.textContent="Merci ! Moyenne "+moy+"/4. Tes réponses sont copiées : colle-les dans le message au formateur.",()=>r.textContent="Merci ! Moyenne "+moy+"/4. Montre cet écran à ton formateur.")||(r.textContent="Merci ! Moyenne "+moy+"/4.")};
+document.getElementById("fcopy").onclick=()=>{const t=["Fiche formateur — module multimètre (CAP MIS / MIT)","Date et groupe : "+f1.value,"Observations : "+f2.value,"Points d’alerte terrain : "+f3.value,"Actions d’amélioration : "+f4.value,AUT].join("\n");const r=document.getElementById("fres");navigator.clipboard?.writeText(t).then(()=>r.textContent="Fiche copiée : colle-la dans ton tableau de suivi qualité.",()=>r.textContent="Copie refusée par le navigateur : sélectionne le texte à la main.")};
+const f1=document.getElementById("f1"),f2=document.getElementById("f2"),f3=document.getElementById("f3"),f4=document.getElementById("f4");
+show(0);
+}
+</script>
+<a href="../../" id="agc-home" aria-label="Retour à l'accueil" style="position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:2147483647;display:flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;background:rgba(27,33,39,.88);color:#fff;font:600 14px/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.3)">&#8592; Accueil</a></body>
+</html>

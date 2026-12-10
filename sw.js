@@ -1,0 +1,61 @@
+// Atelier numérique du CFA – mise en cache pour l'usage hors connexion
+const VERSION = 'cfa-231e96163d';
+const PRECACHE = [
+"./",
+"./manifest.webmanifest",
+"./icons/apple-touch-icon.png",
+"./icons/icon-192.png",
+"./icons/icon-512.png",
+"./icons/icon-maskable-512.png",
+"./m/ambassadeurs-renovation/",
+"./m/anim-chauffage/",
+"./m/anim-circulateur/",
+"./m/anim-solaire/",
+"./m/atelier-cablage/",
+"./m/baionnette/",
+"./m/chantier-c12/",
+"./m/chantier-c21/",
+"./m/chantier-c22/",
+"./m/chantier-c23/",
+"./m/chantier-c24/",
+"./m/chantier-c25/",
+"./m/chapeau-gendarme/",
+"./m/chauffe-eau-solaire/",
+"./m/circulateur/",
+"./m/coudes-90/",
+"./m/jeu-circuit/",
+"./m/jeu-symboles-chauffage/",
+"./m/jeu-symboles-sanitaires/",
+"./m/multimetre/",
+"./m/piquage-coude/",
+"./m/piquage-oblique/",
+"./m/piquage-penetration/",
+"./m/preparer-chantier/",
+"./m/radiateurs/",
+"./m/securites-hydrauliques/",
+"./m/vmc/"
+];
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(VERSION).then(c => c.addAll(PRECACHE.map(u => encodeURI(decodeURI(u))))).then(() => self.skipWaiting()));
+});
+self.addEventListener('activate', e => {
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION && k !== 'cfa-fonts').map(k => caches.delete(k)))).then(() => self.clients.claim()));
+});
+self.addEventListener('fetch', e => {
+  const r = e.request, url = new URL(r.url);
+  if (r.method !== 'GET' || r.headers.has('range') || url.pathname.endsWith('.mp4')) return; // vidéos : en ligne
+  if (url.hostname.endsWith('fonts.googleapis.com') || url.hostname.endsWith('fonts.gstatic.com')) {
+    e.respondWith(caches.open('cfa-fonts').then(c => c.match(r).then(hit => {
+      const net = fetch(r).then(res => { c.put(r, res.clone()); return res; }).catch(() => hit);
+      return hit || net;
+    })));
+    return;
+  }
+  if (url.origin !== location.origin) return;
+  if (r.mode === 'navigate') { // réseau d'abord, pour avoir les mises à jour
+    e.respondWith(fetch(r).then(res => { const cp = res.clone(); caches.open(VERSION).then(c => c.put(r, cp)); return res; })
+      .catch(() => caches.match(r, {ignoreSearch: true}).then(hit => hit || caches.match('./index.html'))));
+    return;
+  }
+  e.respondWith(caches.match(r).then(hit => hit || fetch(r)));
+});

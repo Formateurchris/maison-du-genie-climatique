@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Circuit de chauffage animé</title>
+<meta name="claude:search" content="Schéma de principe animé d'un circuit de chauffage central à eau chaude : générateur, circulateur, radiateurs, vase d'expansion, soupape de sécurité et remplissage par disconnecteur. On allume la chaudière, on règle le circulateur, on remplit à la pression voulue, on purge les radiateurs et on provoque une surpression. Dessin technique aux couleurs normalisées (départ rouge, retour bleu, eau froide verte) avec manomètre et thermomètre animés.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: atelier de formation, clair et technique, sans fioriture
+   IDEA: la planche de schéma de principe du dossier élève, qui se met à fonctionner
+   PICTURE: le schéma lui-même, grand, sur sa feuille blanche, animé
+   COLOUR and TYPE: couleurs normalisées (rouge départ, bleu retour, vert EF) ; Barlow Condensed pour les repères
+   LAYOUT: titre court, schéma pleine largeur, relevés, puis pupitre de commande en cartes */
+:root{color-scheme:light dark;--bg:light-dark(#e9ecef,#14181d);--ink:light-dark(#15191e,#e8ecf0);--mut:light-dark(#56606b,#9aa6b2);--card:light-dark(#fff,#1d232a);--line:light-dark(#cfd5db,#2f3740);--red:#d62828;--blue:#1d4ed8;--green:#2a9d3f;--acc:light-dark(#d62828,#ff6b5e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
+.wrap{max-width:1440px;margin:0 auto;padding:clamp(16px,3vw,36px) max(3vw,12px)}
+button,select,input{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header.wrap{padding-bottom:12px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(30px,4vw,46px);text-wrap:balance}
+.sub{color:var(--mut);margin:4px 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mut)}
+.legend i{display:inline-block;width:26px;height:7px;border-radius:3px;vertical-align:middle;margin-right:6px}
+</style>
+<header class="wrap">
+  <div>
+    <h1>Circuit de chauffage : le schéma de principe en fonctionnement</h1>
+    <p class="sub">Allumez, remplissez, purgez, faites monter la pression : chaque organe réagit comme sur une vraie installation.</p>
+  </div>
+  <div class="legend" aria-label="Couleurs normalisées">
+    <span><i style="background:var(--red)"></i>Départ (aller)</span>
+    <span><i style="background:var(--blue)"></i>Retour</span>
+    <span><i style="background:var(--green)"></i>Eau froide</span>
+    <span><i style="background:repeating-linear-gradient(90deg,#7b8794 0 6px,transparent 6px 10px)"></i>Évacuation</span>
+    <span><i style="background:#f2d16b"></i>Azote (vase)</span>
+  </div>
+</header>
+
+<style>
+.sheet{max-width:1440px;margin:0 auto;padding:0 max(3vw,12px)}
+.paper{background:#fff;border-radius:10px;box-shadow:0 1px 0 rgba(0,0,0,.06),0 10px 30px -12px rgba(0,0,0,.35);overflow-x:auto}
+.paper svg{display:block;width:100%;min-width:880px;height:auto;font-family:"Barlow Condensed",Barlow,sans-serif;color:#111}
+.lab{font-size:22px;fill:#111;font-weight:500}
+.sm{font-size:15px;fill:#555}
+.hit{cursor:pointer;outline:none}
+.hit:hover>*:first-child,.hit:focus-visible>*:first-child{filter:drop-shadow(0 0 5px #ffb703)}
+.flow{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-dasharray:2 22;opacity:0;transition:opacity .4s}
+.pipe{fill:none;stroke-width:11;stroke-linejoin:round}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:fl .35s ease-in-out infinite alternate}
+@keyframes fl{from{transform:scale(.85,.8)}to{transform:scale(1.05,1.15)}}
+.waves path{fill:none;stroke:#f08c2e;stroke-width:3;stroke-linecap:round;animation:wv 1.8s linear infinite}
+.waves path:nth-child(2){animation-delay:-.6s}.waves path:nth-child(3){animation-delay:-1.2s}
+@keyframes wv{0%{transform:translateY(8px);opacity:0}40%{opacity:1}100%{transform:translateY(-16px);opacity:0}}
+#sv.open .svb{animation:sh .08s linear infinite}
+@keyframes sh{0%{transform:translate(0,0)}25%{transform:translate(1.5px,-1px)}50%{transform:translate(-1px,1px)}75%{transform:translate(1px,1px)}}
+#psch{opacity:0;transition:opacity .2s}#sv.open~#psch{opacity:1}
+</style>
+<section class="sheet">
+<div class="paper">
+<svg id="fig" viewBox="0 0 1440 830" role="img" aria-labelledby="figt">
+<title id="figt">Schéma de principe animé d'un circuit de chauffage central</title>
+<defs>
+  <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#111"/></marker>
+  <linearGradient id="fg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#1e6cff"/><stop offset=".35" stop-color="#ffb703"/><stop offset="1" stop-color="#ff5400" stop-opacity=".2"/></linearGradient>
+  <radialGradient id="glow" cx=".5" cy="1" r=".9"><stop offset="0" stop-color="#ff8a00" stop-opacity=".75"/><stop offset="1" stop-color="#ff8a00" stop-opacity="0"/></radialGradient>
+  <clipPath id="vc"><circle cx="640" cy="715" r="60"/></clipPath>
+</defs>
+
+<text x="720" y="470" text-anchor="middle" transform="rotate(-16 720 470)" font-size="70" font-family="Barlow" font-weight="700" fill="#000" opacity=".045">Vandermeersch Christophe</text>
+
+<!-- Tuyauteries -->
+<g id="pipes">
+  <path class="pipe" stroke="#d62828" d="M300,230 H540"/>
+  <path class="pipe" stroke="#d62828" d="M540,230 H1060 V300 H1160"/>
+  <path class="pipe" stroke="#d62828" d="M540,230 V300 H640"/>
+  <path class="pipe" stroke="#1d4ed8" d="M820,450 H865 V540"/>
+  <path class="pipe" stroke="#1d4ed8" d="M1340,450 H1385 V540"/>
+  <path class="pipe" stroke="#1d4ed8" d="M1385,540 H865"/>
+  <path class="pipe" stroke="#1d4ed8" d="M865,540 H300"/>
+  <path class="pipe" stroke="#1d4ed8" d="M640,540 V655" stroke-width="9"/>
+  <path class="pipe" stroke="#1d4ed8" d="M640,640 H738" stroke-width="9"/>
+  <path class="pipe" stroke="#2a9d3f" d="M10,720 H260 V560" stroke-width="9"/>
+  <path class="pipe" stroke="#d62828" d="M820,300 H846" stroke-width="7"/>
+  <path class="pipe" stroke="#d62828" d="M1340,300 H1366" stroke-width="7"/>
+  <path class="pipe" stroke="#1d4ed8" d="M700,618 V640" stroke-width="6"/>
+  <path d="M760,664 V745" fill="none" stroke="#7b8794" stroke-width="5" stroke-dasharray="9 6"/>
+  <path d="M95,742 V778" fill="none" stroke="#7b8794" stroke-width="3" marker-end="url(#ar)"/>
+</g>
+<g id="flows">
+  <path class="flow" id="fA1" d="M300,230 H540"/>
+  <path class="flow" id="fA2" d="M540,230 H1060 V300 H1160"/>
+  <path class="flow" id="fB1" d="M540,230 V300 H640"/>
+  <path class="flow" id="fR1" d="M820,450 H865 V540"/>
+  <path class="flow" id="fR2" d="M1340,450 H1385 V540"/>
+  <path class="flow" id="fR3" d="M1385,540 H865"/>
+  <path class="flow" id="fR4" d="M865,540 H300"/>
+  <path class="flow" id="fEx" d="M640,540 V655"/>
+  <path class="flow" id="fSv" d="M640,640 H738"/>
+  <path class="flow" id="fFi" d="M10,720 H260 V560"/>
+</g>
+
+<!-- Générateur -->
+<g id="boil" class="hit" tabindex="0" role="button" aria-label="Chaudière : marche ou arrêt">
+  <rect x="80" y="170" width="220" height="390" fill="#fafafa" stroke="#111" stroke-width="3"/>
+  <text x="190" y="248" text-anchor="middle" class="lab" font-weight="700">GÉNÉRATEUR</text>
+  <text x="190" y="276" text-anchor="middle" class="lab" font-weight="700">DE CHALEUR</text>
+  <rect x="135" y="300" width="110" height="50" rx="6" fill="#10231a"/>
+  <text id="tB" x="190" y="335" text-anchor="middle" font-size="28" font-family="Barlow" font-weight="700" fill="#7cfc9a">15 °C</text>
+  <text id="stB" x="190" y="380" text-anchor="middle" class="sm" font-size="16">À l'arrêt</text>
+  <circle id="led" cx="275" cy="190" r="7" fill="#999" stroke="#111"/>
+  <rect x="100" y="420" width="180" height="125" rx="6" fill="#20242a"/>
+  <rect id="glowR" x="100" y="420" width="180" height="125" rx="6" fill="url(#glow)" opacity="0"/>
+  <g id="flames" opacity="0">
+    <path class="flame" fill="url(#fg)" d="M120,535 C110,522 114,500 120,482 C126,500 130,522 120,535Z"/>
+    <path class="flame" style="animation-delay:-.1s" fill="url(#fg)" d="M150,535 C140,520 144,494 150,474 C156,494 160,520 150,535Z"/>
+    <path class="flame" style="animation-delay:-.2s" fill="url(#fg)" d="M180,535 C170,518 174,490 180,468 C186,490 190,518 180,535Z"/>
+    <path class="flame" style="animation-delay:-.05s" fill="url(#fg)" d="M210,535 C200,518 204,490 210,468 C216,490 220,518 210,535Z"/>
+    <path class="flame" style="animation-delay:-.25s" fill="url(#fg)" d="M240,535 C230,520 234,494 240,474 C246,494 250,520 240,535Z"/>
+    <path class="flame" style="animation-delay:-.15s" fill="url(#fg)" d="M265,535 C256,522 259,502 265,484 C271,502 274,522 265,535Z"/>
+  </g>
+  <rect x="106" y="535" width="168" height="6" fill="#666"/>
+</g>
+
+<!-- Thermomètre -->
+<line x1="130" y1="130" x2="130" y2="170" stroke="#111" stroke-width="2.5"/>
+<circle cx="130" cy="110" r="20" fill="#fff" stroke="#111" stroke-width="2.5"/>
+<text x="130" y="119" text-anchor="middle" font-size="24" font-weight="700">T</text>
+<text id="tT" x="102" y="117" text-anchor="end" font-size="20" font-family="Barlow" font-weight="700" fill="#d62828">15°</text>
+<text x="160" y="96" class="lab">Mesure de température</text>
+
+<text x="318" y="210" class="lab">ALLER</text>
+<text x="318" y="580" class="lab">RETOUR</text>
+
+<!-- Circulateur -->
+<g id="circ" class="hit" tabindex="0" role="button" aria-label="Circulateur : marche ou arrêt" transform="translate(430,230)">
+  <circle r="38" fill="#fff" stroke="#111" stroke-width="3"/>
+  <g id="imp" stroke="#9aa3ad" stroke-width="4" fill="none" stroke-linecap="round">
+    <path d="M0,0 C10,-6 18,-16 15,-30"/><path d="M0,0 C10,-6 18,-16 15,-30" transform="rotate(90)"/>
+    <path d="M0,0 C10,-6 18,-16 15,-30" transform="rotate(180)"/><path d="M0,0 C10,-6 18,-16 15,-30" transform="rotate(270)"/>
+    <circle r="6" fill="#9aa3ad"/>
+  </g>
+  <polygon points="-15,-25 -15,25 30,0" fill="rgba(0,0,0,.14)" stroke="#111" stroke-width="3" stroke-linejoin="round"/>
+</g>
+<text x="430" y="172" text-anchor="middle" class="lab">Circulateur</text>
+<text id="tC" x="430" y="300" text-anchor="middle" class="sm">vitesse 2</text>
+
+<text x="835" y="172" text-anchor="middle" class="lab">Sens de la pente</text>
+<line x1="770" y1="196" x2="900" y2="196" stroke="#111" stroke-width="2" marker-end="url(#ar)"/>
+
+<text x="440" y="395" text-anchor="middle" class="lab">Sens du fluide</text>
+<line x1="420" y1="372" x2="395" y2="252" stroke="#111" stroke-width="1.8" marker-end="url(#ar)" opacity=".7"/>
+<line x1="420" y1="408" x2="390" y2="522" stroke="#111" stroke-width="1.8" marker-end="url(#ar)" opacity=".7"/>
+
+<!-- Radiateurs (dessinés par le script) -->
+<g id="rads"></g>
+
+<!-- Robinets d'arrêt -->
+<g id="vl0" class="hit vl" tabindex="0" role="button" aria-label="Robinet d'arrêt du radiateur 1" transform="translate(590,300)">
+  <g><polygon points="-22,-13 -22,13 0,0"/><polygon points="22,-13 22,13 0,0"/></g>
+  <line x1="0" y1="0" x2="0" y2="-18" stroke="#111" stroke-width="2.5"/><rect class="lev" x="-2" y="-22" width="26" height="6" rx="2" fill="#111"/>
+</g>
+<g id="vl1" class="hit vl" tabindex="0" role="button" aria-label="Robinet d'arrêt du radiateur 2" transform="translate(1108,300)">
+  <g><polygon points="-22,-13 -22,13 0,0"/><polygon points="22,-13 22,13 0,0"/></g>
+  <line x1="0" y1="0" x2="0" y2="-18" stroke="#111" stroke-width="2.5"/><rect class="lev" x="-2" y="-22" width="26" height="6" rx="2" fill="#111"/>
+</g>
+<text x="1108" y="206" text-anchor="middle" class="lab">Robinet d'arrêt</text>
+<line x1="1108" y1="214" x2="1108" y2="272" stroke="#111" stroke-width="1.5"/>
+
+<!-- Purgeurs -->
+<g id="pu0" class="hit" tabindex="0" role="button" aria-label="Purgeur du radiateur 1" transform="translate(862,300)">
+  <circle r="16" fill="#fff" stroke="#111" stroke-width="2.5"/><polygon points="-8,7 8,7 0,-8" fill="none" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/>
+</g>
+<g id="pu1" class="hit" tabindex="0" role="button" aria-label="Purgeur du radiateur 2" transform="translate(1382,300)">
+  <circle r="16" fill="#fff" stroke="#111" stroke-width="2.5"/><polygon points="-8,7 8,7 0,-8" fill="none" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/>
+</g>
+<text x="1432" y="252" text-anchor="end" class="lab">Purgeur</text>
+<line x1="1405" y1="258" x2="1390" y2="282" stroke="#111" stroke-width="1.5"/>
+<text x="1255" y="176" text-anchor="middle" class="lab">Émetteur de chaleur</text>
+
+<!-- Tés de réglage -->
+<g transform="translate(865,450)"><polygon points="-26,-12 -26,12 -4,0" fill="#fff" stroke="#111" stroke-width="2.5"/><circle r="8" fill="#111"/><polygon points="-11,26 11,26 0,6" fill="#fff" stroke="#111" stroke-width="2.5"/></g>
+<g transform="translate(1385,450)"><polygon points="-26,-12 -26,12 -4,0" fill="#fff" stroke="#111" stroke-width="2.5"/><circle r="8" fill="#111"/><polygon points="-11,26 11,26 0,6" fill="#fff" stroke="#111" stroke-width="2.5"/></g>
+<text x="935" y="612" class="lab">Coude ou Té de réglage</text>
+<line x1="960" y1="594" x2="875" y2="476" stroke="#111" stroke-width="1.5"/>
+
+<!-- Vase d'expansion -->
+<g id="vase">
+  <g clip-path="url(#vc)">
+    <rect x="578" y="653" width="124" height="124" fill="#f2d16b"/>
+    <rect id="vW" x="578" y="653" width="124" height="20" fill="#7aa7ff"/>
+    <path id="vM" d="" fill="none" stroke="#222" stroke-width="3.5"/>
+  </g>
+  <circle cx="640" cy="715" r="60" fill="none" stroke="#111" stroke-width="3"/>
+  <text id="vTxt" x="640" y="752" text-anchor="middle" font-size="15" fill="#5b4a10">azote</text>
+  <rect x="634" y="775" width="12" height="10" fill="#555"/>
+</g>
+<text x="566" y="800" text-anchor="end" class="lab">Vase d'expansion</text>
+<line x1="568" y1="792" x2="596" y2="760" stroke="#111" stroke-width="1.5"/>
+
+<!-- Manomètre -->
+<g id="mano">
+  <circle cx="700" cy="588" r="30" fill="#fff" stroke="#111" stroke-width="2.5"/>
+  <g id="ticks"></g>
+  <text x="700" y="608" text-anchor="middle" font-size="11" fill="#333">bar</text>
+  <line id="ndl" x1="700" y1="588" x2="700" y2="566" stroke="#d62828" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="700" cy="588" r="3.5" fill="#111"/>
+</g>
+<text x="660" y="582" text-anchor="end" font-size="22" font-weight="700">P</text>
+
+<!-- Soupape de sécurité -->
+<g id="sv">
+  <g class="svb">
+    <polygon points="736,627 736,653 760,640" fill="#fff" stroke="#111" stroke-width="2.5"/>
+    <polygon points="747,665 773,665 760,640" fill="#fff" stroke="#111" stroke-width="2.5"/>
+    <path id="spr" d="M760,640 L768,622 L777,652 L786,622 L795,652 L801,640 H814" fill="none" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/>
+  </g>
+</g>
+<text id="psch" x="790" y="700" font-size="22" font-weight="700" fill="#d62828">PSCHHH !</text>
+<text x="835" y="652" class="lab">Sécurité</text>
+<text x="835" y="672" class="sm">soupape tarée à 3 bar</text>
+<path d="M745,748 H775 L765,762 H755Z" fill="#cfd5db" stroke="#555" stroke-width="1.5"/>
+<text x="786" y="760" class="sm">à l'égout</text>
+
+<!-- Remplissage -->
+<g transform="translate(95,720)">
+  <polygon points="-22,-13 -22,13 0,0" fill="#fff" stroke="#111" stroke-width="2.5"/><polygon points="22,-13 22,13 0,0" fill="#fff" stroke="#111" stroke-width="2.5"/>
+  <polygon points="-11,22 11,22 0,0" fill="#fff" stroke="#111" stroke-width="2.5"/>
+</g>
+<g id="vf" class="hit vl" tabindex="0" role="button" aria-label="Robinet de remplissage" transform="translate(185,720)">
+  <g><polygon points="-22,-13 -22,13 0,0"/><polygon points="22,-13 22,13 0,0"/></g>
+  <line x1="0" y1="0" x2="0" y2="-18" stroke="#111" stroke-width="2.5"/><rect class="lev" x="-2" y="-22" width="26" height="6" rx="2" fill="#111"/>
+</g>
+<text x="20" y="700" class="lab">E.F</text>
+<text x="190" y="684" text-anchor="middle" class="sm">robinet de remplissage</text>
+<text x="95" y="805" text-anchor="middle" class="lab">Disconnecteur</text>
+<text x="278" y="652" class="lab">Remplissage</text>
+
+<g id="parts"></g>
+<text x="1430" y="818" text-anchor="end" class="sm">Cliquez sur la chaudière, le circulateur, les robinets et les purgeurs</text>
+</svg>
+</div>
+</section>
+
+<style>
+.reads{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}
+.rd{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.rd span{display:block;font-size:14px;color:var(--mut)}
+.rd b{font:700 clamp(24px,3vw,32px)/1.1 "Barlow Condensed",sans-serif;white-space:nowrap}
+.rd.big b{font-size:clamp(30px,4vw,44px)}
+.warn b{color:#e07b00}.alarm{border-color:var(--acc)}.alarm b{color:var(--acc)}
+#msg{margin:12px 0 0;padding:12px 16px 12px 34px;background:var(--card);border:1px solid var(--line);border-radius:10px;min-height:52px}
+#msg li{margin:2px 0}#msg li.a{color:var(--acc);font-weight:600}
+</style>
+<section class="sheet">
+  <div class="reads">
+    <div class="rd big" id="rdP"><span>Pression (manomètre)</span><b id="oP">0,0 bar</b></div>
+    <div class="rd"><span>Température départ</span><b id="oTd">15 °C</b></div>
+    <div class="rd"><span>Température retour</span><b id="oTr">15 °C</b></div>
+    <div class="rd"><span>Eau dans le vase</span><b id="oVw">0,0 L</b></div>
+    <div class="rd"><span>Dilatation de l'eau</span><b id="oEx">0,0 L</b></div>
+    <div class="rd" id="rdEv"><span>Eau évacuée par la soupape</span><b id="oEv">0,0 L</b></div>
+  </div>
+  <ul id="msg" aria-live="polite"></ul>
+</section>
+
+<style>
+.panel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;padding-top:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card h2{font-size:24px;margin-bottom:10px}
+.card label{display:block;margin:10px 0 2px;font-size:15px;color:var(--mut)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:light-dark(#f3f5f7,#262d35);color:var(--ink);cursor:pointer;font-weight:600}
+.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
+.btn[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.btn.go[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.btn.fill[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+input[type=range]{width:100%;height:44px;accent-color:var(--red)}
+select{min-height:44px;font-size:16px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.chk{display:flex!important;gap:10px;align-items:center;min-height:44px;color:var(--ink)!important}
+.chk input{width:22px;height:22px}
+output{font-weight:700;color:var(--ink)}
+.note{font-size:14px;color:var(--mut);margin:8px 0 0}
+footer{color:var(--mut);font-size:14px;text-align:center;padding:26px 12px 34px}
+</style>
+<section class="sheet panel">
+  <div class="card">
+    <h2>Générateur de chaleur</h2>
+    <div class="row"><button class="btn go" id="bBoil" aria-pressed="false">Chaudière en marche</button></div>
+    <label for="rCons">Consigne de départ : <output id="oCons">70 °C</output></label>
+    <input type="range" id="rCons" min="40" max="85" step="1" value="70">
+    <p class="note">Le brûleur s'arrête à la consigne et repart 4 °C plus bas. Sous 0,5 bar, la chaudière se met en sécurité manque d'eau.</p>
+  </div>
+  <div class="card">
+    <h2>Circulateur</h2>
+    <div class="row" id="circBtns">
+      <button class="btn" data-c="0">Arrêt</button><button class="btn" data-c="1">V1</button><button class="btn" data-c="2">V2</button><button class="btn" data-c="3">V3</button>
+    </div>
+    <p class="note">Sans circulation, l'eau chaude reste dans le générateur : les émetteurs refroidissent. Les robinets d'arrêt se manœuvrent sur le schéma.</p>
+  </div>
+  <div class="card">
+    <h2>Remplissage</h2>
+    <label for="rTgt">Pression voulue : <output id="oTgt">1,5 bar</output></label>
+    <input type="range" id="rTgt" min="0.5" max="3.5" step="0.1" value="1.5">
+    <label class="chk"><input type="checkbox" id="cAuto" checked> Fermer le robinet à la pression voulue</label>
+    <div class="row"><button class="btn fill" id="bFill" aria-pressed="false">Ouvrir le robinet de remplissage</button></div>
+    <p class="note">L'eau froide passe par le disconnecteur, qui empêche tout retour d'eau de chauffage vers le réseau d'eau potable.</p>
+  </div>
+  <div class="card">
+    <h2>Vase d'expansion</h2>
+    <label for="rP0">Prégonflage (azote) : <output id="oP0">1,0 bar</output></label>
+    <input type="range" id="rP0" min="0" max="2.5" step="0.1" value="1">
+    <label for="sVv">Capacité du vase</label>
+    <select id="sVv"><option value="8">8 litres</option><option value="12" selected>12 litres</option><option value="18">18 litres</option><option value="25">25 litres</option></select>
+    <label class="chk"><input type="checkbox" id="cCrev"> Vase à plat (membrane percée)</label>
+  </div>
+  <div class="card">
+    <h2>Situations</h2>
+    <div class="row">
+      <button class="btn" data-k="vide">Installation vide à remplir</button>
+      <button class="btn" data-k="service">Installation en service</button>
+      <button class="btn" data-k="plat">Vase à plat : surpression</button>
+    </div>
+    <label>Vitesse de simulation</label>
+    <div class="row" id="spdBtns"><button class="btn" data-s="1">×1</button><button class="btn" data-s="2">×2</button><button class="btn" data-s="4">×4</button></div>
+    <p class="note">Installation simulée : 100 litres d'eau. Valeurs pédagogiques, temps accéléré.</p>
+  </div>
+</section>
+<footer>Support de formation CAP — © Vandermeersch Christophe</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const NS='http://www.w3.org/2000/svg';
+const V=100,C=0.6,TS=3.0,TF=2.8;
+const S={T:15,E:0,air:[0,0],trad:[15,15],boiler:true,burn:false,consigne:70,circ:2,v:[true,true],fill:false,target:1.5,auto:true,p0:1,Vv:12,crev:false,sv:false,evac:0,p:0,vw:0,speed:1,purging:[0,0],ang:0,emptyPurge:[0,0]};
+const ET=[[0,0],[10,0],[20,.0016],[30,.0042],[40,.0077],[50,.0119],[60,.0168],[70,.0225],[80,.0287],[90,.0357],[100,.0434]];
+const ex=T=>{for(let i=1;i<ET.length;i++)if(T<=ET[i][0]){const a=ET[i-1],b=ET[i];return a[1]+(b[1]-a[1])*(T-a[0])/(b[0]-a[0])}return .0434};
+const vw=p=>{const g=S.crev?0:S.Vv;return p>S.p0?g*(1-(S.p0+1)/(p+1)):0};
+const solve=E=>{if(E<=0)return 0;let lo=0,hi=30;for(let i=0;i<45;i++){const m=(lo+hi)/2;(C*m+vw(m)>E)?hi=m:lo=m}return(lo+hi)/2};
+const eFor=p=>C*p+vw(p);
+const dil=()=>V*Math.max(0,ex(S.T)-ex(15));
+const fr=(n,d=1)=>n.toFixed(d).replace('.',',');
+const mix=(a,b,t)=>{const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));const A=p(a),B=p(b);return'#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('')};
+const heat=T=>{const t=Math.max(0,Math.min(1,(T-18)/62));return t<.5?mix('#b9c6d6','#f4a261',t*2):mix('#f4a261','#d62828',(t-.5)*2)};
+
+/* radiateurs */
+const RX=[640,1160];
+$('rads').innerHTML=RX.map((x0,i)=>{
+  let s=`<g transform="translate(${x0},290)"><g class="waves" id="wv${i}" opacity="0"><path d="M45,-6 q-8,-8 0,-16 q8,-8 0,-16"/><path d="M90,-6 q-8,-8 0,-16 q8,-8 0,-16"/><path d="M135,-6 q-8,-8 0,-16 q8,-8 0,-16"/></g><g id="rc${i}" fill="#b9c6d6" stroke="#2b2b2b" stroke-width="1.6"><rect x="0" y="8" width="180" height="12" rx="4"/><rect x="0" y="160" width="180" height="12" rx="4"/>`;
+  for(let k=0;k<8;k++)s+=`<rect x="${4+k*22}" y="0" width="18" height="180" rx="8"/>`;
+  s+=`</g><g id="air${i}" fill="#f7f9fc" stroke="#8a99ad" stroke-dasharray="2 2">`;
+  for(let k=0;k<8;k++)s+=`<rect x="${6+k*22}" y="3" width="14" height="0" rx="6"/>`;
+  return s+`</g><text id="airT${i}" x="90" y="40" text-anchor="middle" font-size="16" fill="#4b5563" opacity="0">air</text><rect x="20" y="180" width="8" height="10" fill="#333"/><rect x="152" y="180" width="8" height="10" fill="#333"/></g>`;
+}).join('');
+
+/* graduations du manomètre */
+let tk='';for(let b=0;b<=4;b+=.5){const a=(-120+b/4*240)*Math.PI/180,r1=b%1?24:21,c=b>=3?'#d62828':'#111';tk+=`<line x1="${700+Math.sin(a)*r1}" y1="${588-Math.cos(a)*r1}" x2="${700+Math.sin(a)*27}" y2="${588-Math.cos(a)*27}" stroke="${c}" stroke-width="${b%1?1.2:2}"/>`;if(!(b%1))tk+=`<text x="${700+Math.sin(a)*15}" y="${592-Math.cos(a)*15}" text-anchor="middle" font-size="9" fill="${c}">${b}</text>`}
+$('ticks').innerHTML=tk;
+
+/* particules */
+const P=[];
+function spawn(x,y,vx,vy,r,fill,stroke,up){const c=document.createElementNS(NS,'circle');c.setAttribute('r',r);c.setAttribute('fill',fill);if(stroke){c.setAttribute('stroke',stroke);c.setAttribute('stroke-width',1.5)}$('parts').appendChild(c);P.push({x,y,vx,vy,c,life:up?1.4:1.2,up})}
+
+/* simulation */
+function setFill(on){S.fill=on;sync()}
+function step(dt){
+  if(S.fill){S.E+=0.5*dt;if(S.auto&&S.p>=S.target)setFill(false)}
+  for(let i=0;i<2;i++)if(S.purging[i]>0){S.purging[i]-=dt;
+    if(S.p>0.05){if(S.air[i]>0){const d=Math.min(S.air[i],0.5*dt);S.air[i]-=d;S.E-=0.45*d}else S.E-=0.04*dt}}
+  const okP=S.p>=0.5;
+  if(!S.boiler||!okP||S.T>=98)S.burn=false;else if(S.T>=S.consigne)S.burn=false;else if(S.T<S.consigne-4)S.burn=true;
+  const fac=[0,.75,.9,1][S.circ];let q=0;
+  for(let i=0;i<2;i++){
+    if(fl(i)){const tg=S.T-(S.T-20)*.12;S.trad[i]+=(tg-S.trad[i])*.22*fac*dt;q+=.018*Math.max(0,S.trad[i]-20)*(1-.5*S.air[i])}
+    else S.trad[i]+=(18-S.trad[i])*.02*dt}
+  S.T+=((S.burn?2.4:0)-q-.004*(S.T-18))*dt;S.T=Math.max(12,Math.min(99,S.T));
+  if(S.p>=TS)S.sv=true;else if(S.p<TF)S.sv=false;
+  if(S.sv){const r=(0.6+Math.max(0,S.p-TS)*3)*dt;S.E-=r;S.evac+=r}
+  S.p=solve(S.E+dil());S.vw=vw(S.p);
+}
+const fl=i=>S.circ>0&&S.v[i]&&S.p>=0.3;
+
+/* rendu */
+const off={},prevVw={v:0};let lastMsg=0;
+function setFlow(id,on,spd,dt){const e=$(id);off[id]=(off[id]||0)-spd*dt;e.style.strokeDashoffset=off[id];e.style.opacity=on?.85:0}
+function render(dt,now){
+  const f0=fl(0),f1=fl(1),any=f0||f1,sp=40+30*S.circ;
+  setFlow('fA1',any,sp,dt);setFlow('fR4',any,sp,dt);setFlow('fB1',f0,sp,dt);setFlow('fR1',f0,sp,dt);
+  setFlow('fA2',f1,sp,dt);setFlow('fR2',f1,sp,dt);setFlow('fR3',f1,sp,dt);
+  const dv=S.vw-prevVw.v;prevVw.v=S.vw;
+  setFlow('fEx',Math.abs(dv)>1e-5,dv>0?60:-60,dt);setFlow('fSv',S.sv,90,dt);setFlow('fFi',S.fill,70,dt);
+  S.ang+=(S.circ&&S.p>=.3?S.circ*360:0)*dt;$('imp').setAttribute('transform',`rotate(${S.ang%360})`);
+  $('tC').textContent=S.circ?'vitesse '+S.circ:'à l\'arrêt';
+  $('flames').setAttribute('opacity',S.burn?1:0);$('glowR').setAttribute('opacity',S.burn?1:Math.max(0,(S.T-30)/150));
+  $('led').setAttribute('fill',!S.boiler?'#999':S.p<.5?'#ff8800':'#2a9d3f');
+  $('tB').textContent=Math.round(S.T)+' °C';$('tT').textContent=Math.round(S.T)+'°';
+  $('stB').textContent=!S.boiler?'À l\'arrêt':S.p<.5?'Sécurité manque d\'eau':S.burn?'Brûleur allumé':'Consigne atteinte';
+  for(let i=0;i<2;i++){
+    $('rc'+i).setAttribute('fill',heat(S.trad[i]));
+    $('wv'+i).setAttribute('opacity',Math.max(0,Math.min(1,(S.trad[i]-32)/30)));
+    const h=S.air[i]*70;for(const r of $('air'+i).children)r.setAttribute('height',h);
+    $('airT'+i).setAttribute('opacity',S.air[i]>.15?1:0);
+    if(S.purging[i]>0&&Math.random()<.5){const x=RX[i]+222,y=284;
+      if(S.p<=.05){}else if(S.air[i]>0)spawn(x+(Math.random()-.5)*6,y,(Math.random()-.5)*20,-40-Math.random()*30,2+Math.random()*3,'none','#7b8794',true);
+      else spawn(x,y,(Math.random()-.5)*30,-30,2.5,'#7aa7ff',null,false)}
+  }
+  for(let i=0;i<2;i++){const g=$('vl'+i);g.querySelectorAll('polygon').forEach(p=>{p.setAttribute('fill',S.v[i]?'#fff':'#111');p.setAttribute('stroke','#111');p.setAttribute('stroke-width',2.5)});g.querySelector('.lev').setAttribute('transform',S.v[i]?'':'rotate(-90 0 -19)')}
+  const vf=$('vf');vf.querySelectorAll('polygon').forEach(p=>{p.setAttribute('fill',S.fill?'#fff':'#111');p.setAttribute('stroke','#111');p.setAttribute('stroke-width',2.5)});vf.querySelector('.lev').setAttribute('transform',S.fill?'':'rotate(-90 0 -19)');
+  /* vase */
+  const frac=S.crev?1:Math.min(1,S.vw/S.Vv),my=663+frac*104;
+  $('vW').setAttribute('height',S.crev?130:my-653);
+  $('vM').setAttribute('d',S.crev?'':`M576,${my} Q608,${my-9} 640,${my} T704,${my}`);
+  $('vTxt').textContent=S.crev?'membrane percée':'azote '+fr(S.p0)+' bar';$('vTxt').setAttribute('y',S.crev?720:Math.min(770,(my+777)/2+5));
+  $('vTxt').setAttribute('fill',S.crev?'#b00020':'#5b4a10');
+  /* manomètre & soupape */
+  const pa=-120+Math.min(4.2,S.p)/4*240;$('ndl').setAttribute('transform',`rotate(${pa} 700 588)`);
+  $('sv').classList.toggle('open',S.sv);$('spr').setAttribute('stroke',S.sv?'#d62828':'#111');
+  if(S.sv)for(let k=0;k<2;k++)spawn(760+(Math.random()-.5)*8,668,(Math.random()-.5)*14,60+Math.random()*60,2+Math.random()*2,'#3b82f6',null,false);
+  for(let i=P.length-1;i>=0;i--){const p=P[i];p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;if(!p.up)p.vy+=300*dt;
+    if(p.life<=0||(!p.up&&p.y>748&&p.x>700)){p.c.remove();P.splice(i,1);continue}
+    p.c.setAttribute('cx',p.x);p.c.setAttribute('cy',p.y);p.c.setAttribute('opacity',Math.min(1,p.life*1.5))}
+  if(now-lastMsg>250){lastMsg=now;readouts()}
+}
+function readouts(){
+  $('oP').textContent=fr(S.p)+' bar';
+  $('rdP').className='rd big'+(S.p>=TS?' alarm':S.p<.5?' warn':'');
+  const f=[0,1].filter(fl),tr=f.length?f.reduce((a,i)=>a+S.trad[i]-(S.trad[i]-20)*.18,0)/f.length:S.T;
+  $('oTd').textContent=Math.round(S.T)+' °C';$('oTr').textContent=Math.round(tr)+' °C';
+  $('oVw').textContent=fr(S.vw)+' L';$('oEx').textContent=fr(dil())+' L';$('oEv').textContent=fr(S.evac)+' L';
+  $('rdEv').className='rd'+(S.evac>.05?' alarm':'');
+  const m=[];
+  if(S.sv)m.push(['a','Surpression : la soupape de sécurité s\'ouvre à 3 bar et rejette l\'eau à l\'égout.']);
+  if(S.p<.5)m.push(['a','Pression insuffisante (moins de 0,5 bar) : remplir l\'installation.']);
+  if(S.fill)m.push(['','Remplissage en cours : l\'eau du réseau traverse le disconnecteur.']);
+  if(S.fill&&S.target>TS)m.push(['a','La pression voulue dépasse le tarage de la soupape (3 bar) : elle va s\'ouvrir.']);
+  for(let i=0;i<2;i++){if(S.air[i]>.05&&S.p>.3)m.push(['','Air dans le radiateur '+(i+1)+' : le haut reste froid. Cliquez sur son purgeur.']);
+    if(S.purging[i]>0&&S.p<=.05)m.push(['a','Purgeur ouvert sans pression : rien ne sort, il faut d\'abord remplir.']);
+    if(S.purging[i]>0&&S.p>.05&&S.air[i]>0)m.push(['','Purge du radiateur '+(i+1)+' : l\'air s\'échappe, la pression baisse un peu.'])}
+  if(S.boiler&&S.circ===0&&S.p>=.5)m.push(['','Circulateur à l\'arrêt : l\'eau ne circule plus, les émetteurs refroidissent.']);
+  if(S.crev&&S.p>.3)m.push(['a','Vase à plat : plus rien n\'absorbe la dilatation, la pression monte très vite à la chauffe.']);
+  else if(!S.crev&&S.p0>S.p+.05&&S.p>.3)m.push(['','Prégonflage ('+fr(S.p0)+' bar) supérieur à la pression de l\'installation : le vase ne contient pas d\'eau à froid.']);
+  else if(S.vw>.05)m.push(['','Le vase d\'expansion absorbe '+fr(S.vw)+' L : la membrane descend et comprime l\'azote.']);
+  if(S.evac>.05&&!S.sv&&S.T<40)m.push(['','De l\'eau a été perdue par la soupape : à froid, la pression a chuté. Refaire l\'appoint.']);
+  if(!m.length)m.push(['','Installation stable.']);
+  $('msg').innerHTML=m.slice(0,4).map(([c,t])=>`<li class="${c}">${t}</li>`).join('');
+}
+
+/* interface */
+function sync(){
+  $('bBoil').setAttribute('aria-pressed',S.boiler);$('bBoil').textContent=S.boiler?'Chaudière en marche':'Chaudière à l\'arrêt';
+  $('rCons').value=S.consigne;$('oCons').textContent=S.consigne+' °C';
+  document.querySelectorAll('#circBtns button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.c===S.circ));
+  $('rTgt').value=S.target;$('oTgt').textContent=fr(S.target)+' bar';$('cAuto').checked=S.auto;
+  $('bFill').setAttribute('aria-pressed',S.fill);$('bFill').textContent=S.fill?'Fermer le robinet de remplissage':'Ouvrir le robinet de remplissage';
+  $('rP0').value=S.p0;$('oP0').textContent=fr(S.p0)+' bar';$('sVv').value=S.Vv;$('cCrev').checked=S.crev;
+  document.querySelectorAll('#spdBtns button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s===S.speed));
+}
+function scen(k){
+  Object.assign(S,{T:15,trad:[15,15],sv:false,evac:0,fill:false,purging:[0,0],v:[true,true],p0:1,Vv:12,crev:false,consigne:70,target:1.5});
+  if(k==='vide')Object.assign(S,{E:0,air:[1,1],boiler:false,circ:0});
+  else Object.assign(S,{air:[0,0],boiler:true,circ:2});
+  if(k==='plat')Object.assign(S,{crev:true,consigne:80});
+  if(k!=='vide')S.E=eFor(1.5);
+  S.p=solve(S.E);S.vw=vw(S.p);prevVw.v=S.vw;sync();readouts();
+}
+$('bBoil').onclick=()=>{S.boiler=!S.boiler;sync()};
+$('rCons').oninput=e=>{S.consigne=+e.target.value;sync()};
+document.querySelectorAll('#circBtns button').forEach(b=>b.onclick=()=>{S.circ=+b.dataset.c;sync()});
+$('rTgt').oninput=e=>{S.target=+e.target.value;sync()};
+$('cAuto').onchange=e=>{S.auto=e.target.checked};
+$('bFill').onclick=()=>setFill(!S.fill);
+$('rP0').oninput=e=>{S.p0=+e.target.value;sync()};
+$('sVv').onchange=e=>{S.Vv=+e.target.value};
+$('cCrev').onchange=e=>{S.crev=e.target.checked};
+document.querySelectorAll('#spdBtns button').forEach(b=>b.onclick=()=>{S.speed=+b.dataset.s;sync()});
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>scen(b.dataset.k));
+const hits={boil:()=>{S.boiler=!S.boiler},circ:()=>{S.circ=S.circ?0:2},vl0:()=>{S.v[0]=!S.v[0]},vl1:()=>{S.v[1]=!S.v[1]},vf:()=>{S.fill=!S.fill},pu0:()=>{S.purging[0]=2.5},pu1:()=>{S.purging[1]=2.5}};
+for(const id in hits){const g=$(id);const go=()=>{hits[id]();sync()};g.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})}
+
+let last=performance.now();
+function loop(now){let dt=Math.min(.05,(now-last)/1000);last=now;
+  let sim=dt*S.speed;while(sim>0){const h=Math.min(.05,sim);step(h);sim-=h}
+  render(dt,now);requestAnimationFrame(loop)}
+scen('service');requestAnimationFrame(loop);
+}
+</script>
+<a href="../../" id="agc-home" aria-label="Retour à l'accueil" style="position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:2147483647;display:flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;background:rgba(27,33,39,.88);color:#fff;font:600 14px/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.3)">&#8592; Accueil</a></body>
+</html>

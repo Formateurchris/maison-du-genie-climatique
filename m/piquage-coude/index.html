@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Développé d'un piquage sur coude</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE : atelier de traçage, didactique et sobre, ton de formateur.
+   IDEA : la feuille de traçage du tuyauteur, posée sur l'établi.
+   PICTURE : l'épure vivante (élévation du coude + vue de profil + développés) qui se construit étape par étape.
+   COLOUR and TYPE : bandeau beige / marron clair, trait graphite, courbe cuivre, points rouges ; Barlow Condensed + Barlow.
+   LAYOUT : bandeau titre + onglets, une colonne de contenu, l'épure à côté des étapes au-dessus de 900px. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf8f3,#1b1712);--panel:light-dark(#ffffff,#241f19);--ink:light-dark(#2a241d,#efe7dc);--soft:light-dark(#6b5f52,#b9ab99);
+--band:light-dark(#e6d5bb,#3a2f22);--band2:light-dark(#d4bc98,#4a3c2b);--brown:light-dark(#7a5230,#e0b98d);
+--cu:light-dark(#b35a1f,#e98b4c);--red:light-dark(#c62828,#ff6b6b);--ok:light-dark(#2e7d32,#7ccf80);--line:light-dark(#d9cdbd,#4a4035);
+--grid:light-dark(#efe6d8,#2c261f);--draw:light-dark(#2a241d,#e6dccd)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.1;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(28px,4.4vw,46px)}h2{font-size:30px;color:var(--brown)}h3{font-size:21px}
+header{background:var(--band);border-bottom:3px solid var(--band2);padding:22px max(5vw,16px) 0}
+.sub{color:var(--soft);margin:0 0 14px;font-weight:500}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+nav button{font:600 15px Barlow,sans-serif;border:0;border-radius:8px 8px 0 0;padding:11px 14px;min-height:44px;background:var(--band2);color:var(--ink);cursor:pointer}
+nav button[aria-selected=true]{background:var(--bg);color:var(--brown)}
+nav button:disabled{opacity:.45;cursor:not-allowed}
+nav button .ck{color:var(--ok);margin-left:4px}
+main{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,40px) max(4vw,16px)}
+section[hidden]{display:none}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:0 0 18px}
+.two{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.two{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+.fig{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.fig svg{display:block;width:100%;height:auto}
+ol.steps{padding-left:1.3em;margin:0}ol.steps li{margin:0 0 12px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--soft);padding:10px 14px;border-top:1px solid var(--line)}
+.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px}
+.q{border-top:1px solid var(--line);padding:12px 0}.q:first-of-type{border-top:0}
+.q p{margin:0 0 8px;font-weight:600}
+.q label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:8px;cursor:pointer;min-height:40px}
+.q label:hover{background:var(--grid)}
+.q input{width:18px;height:18px;margin-top:3px;accent-color:var(--brown)}
+.q .fb{font-size:15px;margin-top:6px}.good{color:var(--ok)}.bad{color:var(--red)}
+.btn{font:600 16px Barlow,sans-serif;border:0;border-radius:10px;padding:11px 18px;min-height:44px;background:var(--brown);color:var(--bg);cursor:pointer}
+.btn.alt{background:var(--band);color:var(--ink)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn:focus-visible,nav button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--cu);outline-offset:2px}
+@media(min-width:900px){#t2 .two>div:last-child{position:sticky;top:12px;align-self:start}}
+#t1 .fig{align-self:start}
+#t3 .two{grid-template-columns:minmax(0,1fr)!important}#t3 .two>div:last-child{order:-1}
+.next{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin:22px 0 0;flex-wrap:wrap}
+.next span{color:var(--soft);font-size:14px}
+.ctrls{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.ctrls label{font-size:14px;color:var(--soft);font-weight:600}
+input[type=number],select,textarea,input[type=text]{width:100%;font:16px Barlow,sans-serif;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.stepbox{background:var(--grid);border-radius:10px;padding:12px 14px;margin:12px 0;min-height:96px}
+.stepbox b{color:var(--brown)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}
+.scroll{overflow-x:auto}
+.tip{border-left:4px solid var(--cu);background:var(--grid);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0}
+.score{font:700 44px "Barlow Condensed",sans-serif;color:var(--brown)}
+.bar{height:10px;background:var(--grid);border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--brown)}
+footer.foot{margin-top:26px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
+.wm{position:fixed;inset:-50%;pointer-events:none;z-index:50;display:flex;flex-wrap:wrap;gap:90px 120px;align-content:flex-start;transform:rotate(-30deg);opacity:.07;font:700 26px Barlow,sans-serif;color:var(--ink);overflow:hidden}
+.wm span{white-space:nowrap}
+.stars{display:flex;gap:6px;flex-wrap:wrap}
+.stars label{border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer;min-height:40px;display:flex;align-items:center;gap:6px}
+ul.chk{list-style:none;padding:0;margin:0}ul.chk li{padding:4px 0 4px 1.4em;text-indent:-1.4em}ul.chk li::before{content:"✔ ";color:var(--ok)}
+@media(max-width:600px){nav button{font-size:14px;padding:10px}h2{font-size:26px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}}
+@media(prefers-reduced-motion:no-preference){.fig svg .anim{animation:fade .5s ease}@keyframes fade{from{opacity:0}to{opacity:1}}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wm" aria-hidden="true" id="wm"></div>
+<header>
+  <h1>Tracer le développé d'un piquage dans le prolongement d'un coude à 90°</h1>
+  <p class="sub">Brevet professionnel Monteur en installations du génie climatique et sanitaire (BP MIGCS) · module numérique · durée indicative 3 h</p>
+  <nav id="tabs" role="tablist"></nav>
+</header>
+<main>
+
+<!-- ONGLET 1 -->
+<section id="t0">
+  <h2>1. Objectifs et prérequis</h2>
+  <div class="two">
+    <div class="card">
+      <h3>Ce que tu sauras faire à la fin du module</h3>
+      <p>À partir d'un plan coté, tracer le <b>développé d'un piquage</b> placé <b>dans le prolongement d'une branche d'un coude à 90°</b> : le piquage a le même axe que la branche d'arrivée et sort par l'extérieur du coude (le dos). Exemple : piquage 2″ sur coude 3″ à souder, type 3D. Tu traceras aussi le gabarit du trou sur le coude, puis tu contrôleras l'emboîtement.</p>
+      <ul class="chk">
+        <li>décoder les données : Ø du coude, Ø du piquage, rayon de cintrage Rc, hauteur H ;</li>
+        <li>tracer l'élévation du coude (extrados, intrados, fibre neutre, centre O) et le piquage dans le prolongement de la branche d'arrivée ;</li>
+        <li>rabattre les sections du coude et du piquage et les diviser en 12 ;</li>
+        <li>trouver les points de pénétration avec des <b>arcs de compas de centre O</b> ;</li>
+        <li>reporter les génératrices en vraie grandeur sur le développé, tracer le gabarit du trou et contrôler.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Matériel</h3>
+      <p>Feuille A3 ou papier kraft, réglet, équerre, compas (grand compas ou compas à verge), crayon dur (H), calculatrice. À l'atelier : coude, tube, pointe à tracer, ruban adhésif, scie ou meuleuse, lime.</p>
+      <h3>Tu dois déjà savoir</h3>
+      <p>Tracer le développé d'un <b>piquage droit</b> (module T130) et d'un <b>piquage oblique</b>, calculer un périmètre, diviser un cercle en 12 au compas, appliquer le théorème de Pythagore. Vérifie-le avec ce test de positionnement.</p>
+    </div>
+  </div>
+  <div class="card"><h3>Test de positionnement</h3><div id="q0"></div></div>
+  <div class="next"><span id="n0s">Réponds juste à toutes les questions pour continuer.</span><button class="btn" id="n0">Suivant ▶</button></div>
+  <footer class="foot"></footer>
+</section>
+
+<!-- ONGLET 2 -->
+<section id="t1" hidden>
+  <h2>2. Le vocabulaire du coude</h2>
+  <div class="two">
+    <div class="card">
+      <p><b>Coude à 90°</b> : tube cintré qui change la direction de 90°. Ici un coude acier à souder, avec une <b>branche d'arrivée</b> et une <b>branche de sortie</b>.</p>
+      <p><b>Centre de cintrage O</b> : centre des arcs du coude. C'est là qu'on pique le compas.</p>
+      <p><b>Rayon de cintrage Rc</b> : distance du centre O à l'<b>axe</b> du tube (la fibre neutre). Coude <b>3D</b> : Rc ≈ 1,5 × DN (2″ : 76,2 mm ; 3″ : 114,3 mm). Coude <b>5D</b> : Rc ≈ 2,5 × DN.</p>
+      <p><b>Extrados (dos du coude)</b> : l'extérieur du cintrage, rayon Rc + R. <b>Intrados</b> : l'intérieur, rayon Rc − R.</p>
+      <p><b>Piquage dans le prolongement</b> : le piquage a <b>le même axe que la branche d'arrivée</b>. Il continue tout droit, traverse le coude et sort par le dos.</p>
+      <p><b>Hauteur H</b> : mesurée sur l'axe du piquage, de l'<b>axe de la branche de sortie</b> jusqu'à l'extrémité du piquage (cote axe – extrémité du plan).</p>
+      <p><b>Section rabattue</b> : à l'extrémité du coude, on rabat la section du coude (Ø D) et celle du piquage (Ø d). Comme ils ont le même axe, ce sont <b>deux cercles de même centre</b>.</p>
+      <p><b>Génératrice</b> : droite sur la surface du piquage, parallèle à son axe (12 génératrices). <b>Développé</b> : surface du piquage déroulée à plat, de longueur <b>π × d</b>.</p>
+      <div class="tip">Ce qui change par rapport au piquage droit : le coude est courbé. Les points trouvés sur la section rabattue se transportent <b>au compas, par des arcs de centre O</b>, jusqu'aux génératrices du piquage.</div>
+    </div>
+    <div class="fig" id="f1"></div>
+  </div>
+  <div class="card"><h3>QCM formatif</h3><div id="q1"></div></div>
+  <div class="next"><span>Toutes les réponses doivent être justes.</span><button class="btn" id="n1">Suivant ▶</button></div>
+  <footer class="foot"></footer>
+</section>
+
+<!-- ONGLET 3 -->
+<section id="t2" hidden>
+  <h2>3. Mode opératoire</h2>
+  <div class="two">
+    <div class="card">
+      <h3>A. Développé du piquage</h3>
+      <ol class="steps">
+        <li><b>Relever les données</b> : coude 3″ (D = 88,9 mm), type 3D (Rc = 114,3 mm), piquage 2″ (d = 60,3 mm), hauteur H = 100 mm entre l'axe de la branche de sortie et l'extrémité du piquage.</li>
+        <li><b>Tracer l'élévation du coude</b> : placer le centre O, tracer au compas la fibre neutre (Rc), l'extrados (Rc + R = 158,75) et l'intrados (Rc − R = 69,85) sur 90°, puis les deux extrémités du coude.</li>
+        <li><b>Tracer le piquage</b> : prolonger l'axe de la branche d'arrivée (à Rc de O) au-delà du coude. Tracer les deux contours du piquage, écartés de d, jusqu'à H au-dessus de l'axe de la branche de sortie.</li>
+        <li><b>Rabattre les sections</b> sous l'extrémité du coude : deux cercles de même centre, Ø D (coude) et Ø d (piquage). Diviser le cercle du piquage en <b>12 parties égales</b> : 0 côté extérieur, 6 côté centre O, 3 et 9 sur les côtés.</li>
+        <li><b>Tracer les génératrices</b> : de chaque point du cercle du piquage, un trait vertical jusqu'au haut du piquage.</li>
+        <li><b>Trouver les rayons</b> : de chaque point, un trait horizontal vers l'extérieur jusqu'au cercle du coude, puis un trait vertical jusqu'à l'extrémité du coude. Ce point donne le rayon de l'arc.</li>
+        <li><b>Transporter au compas</b> : piquer le compas en <b>O</b>, l'ouvrir jusqu'à ce point et tracer l'arc jusqu'à la génératrice de même numéro. Le croisement est le point de pénétration. Relier les points.</li>
+        <li><b>Tracer la longueur développée</b> : <b>π × 60,3 = 189,4 mm</b>, divisée en 12 (≈ 15,8 mm), numérotée de 0 à 12.</li>
+        <li><b>Reporter les longueurs</b> : en élévation, les génératrices sont <b>en vraie grandeur</b>. Prendre au compas chaque génératrice, de l'extrémité du piquage jusqu'à son point de pénétration, et la reporter sur le développé.</li>
+        <li><b>Relier les points</b> par une courbe régulière : c'est le gabarit du piquage. La plus longue est la <b>n°0 (côté extérieur)</b>, la plus courte la <b>n°6 (côté centre O)</b>, qui traverse le coude et ressort plus haut sur le dos.</li>
+      </ol>
+      <h3 style="margin-top:14px">B. Gabarit du trou sur le coude</h3>
+      <ol class="steps" start="11">
+        <li><b>Mesurer les arcs en travers</b> : sur la section rabattue, mesurer <b>le long du cercle du coude</b> l'arc entre le point le plus à l'extérieur (le dos) et chaque point trouvé à l'étape 6.</li>
+        <li><b>Mesurer les arcs le long du dos</b> : en élévation, mesurer <b>le long de chaque arc de centre O</b> la distance entre l'extrémité du coude et le point de pénétration (au compas en petites cordes).</li>
+        <li><b>Tracer le gabarit</b> : deux traits d'équerre, « extrémité du coude » et « dos du coude ». Porter pour chaque point la distance depuis l'extrémité et l'arc en travers, puis relier les points.</li>
+        <li><b>Contrôler</b> :
+          <br>* le gabarit du piquage, enroulé, se rejoint bout à bout ;
+          <br>* le gabarit du trou est posé contre l'extrémité du coude et centré sur le dos ;
+          <br>* après découpe, le piquage se pose sans jour et reste dans l'axe de la branche d'arrivée (contrôle à la règle).</li>
+      </ol>
+      <div class="tip">Le coude n'est pas une surface que l'on peut dérouler exactement à plat : le gabarit du trou est un <b>gabarit souple</b> (papier) qui s'applique sur le dos du coude. On contrôle toujours en présentant le piquage découpé et on reprend le contour à la pointe à tracer.</div>
+      <div class="tip">Gabarit papier enroulé sur le tube : prendre π × <b>diamètre extérieur</b>. Pour une tôle roulée, on prend π × <b>diamètre moyen</b> (Ø extérieur − épaisseur).</div>
+    </div>
+    <div>
+      <div class="fig" id="f2"></div>
+      <div class="legend"><span><i style="background:var(--draw)"></i>contours</span><span><i style="background:var(--soft)"></i>génératrices et rappels</span><span><i style="background:var(--brown)"></i>arcs de centre O et longueurs d'arc</span><span><i style="background:var(--red)"></i>points de pénétration</span><span><i style="background:var(--cu)"></i>courbes de découpe</span></div>
+    </div>
+  </div>
+  <div class="card"><h3>QCM formatif</h3><div id="q2"></div></div>
+  <div class="next"><span>Toutes les réponses doivent être justes.</span><button class="btn" id="n2">Suivant ▶</button></div>
+  <footer class="foot"></footer>
+</section>
+
+<!-- ONGLET 4 -->
+<section id="t3" hidden>
+  <h2>4. Simulateur de traçage</h2>
+  <div class="two">
+    <div>
+      <div class="card">
+        <div class="ctrls">
+          <div><label for="pD">Coude</label><select id="pD"></select></div>
+          <div><label for="pd">Tube de piquage</label><select id="pd"></select></div>
+          <div><label for="pT">Type de coude</label><select id="pT"><option value="3">3D (Rc ≈ 1,5 × DN)</option><option value="5">5D (Rc ≈ 2,5 × DN)</option><option value="0">Rayon libre</option></select></div>
+          <div><label for="pR">Rayon de cintrage Rc (mm)</label><input type="number" id="pR" step="0.1"></div>
+          <div><label for="pH">Hauteur H (mm)</label><input type="number" id="pH" value="100" min="20" max="300"></div>
+        </div>
+        <div class="row">
+          <button class="btn alt" data-p="88.9,60.3,3,100">Coude 3″ 3D / 2″</button>
+          <button class="btn alt" data-p="60.3,48.3,3,80">Coude 2″ 3D / 1 1/2″</button>
+          <button class="btn alt" data-p="88.9,33.7,5,120">Coude 3″ 5D / 1″</button>
+        </div>
+        <p style="font-size:14px;color:var(--soft);margin:0">Tubes acier en pouces, diamètres extérieurs (NF EN 10255) : 3/4″ = 26,9 · 1″ = 33,7 · 1 1/4″ = 42,4 · 1 1/2″ = 48,3 · 2″ = 60,3 · 2 1/2″ = 76,1 · 3″ = 88,9 mm. Vérifie toujours le rayon réel du coude sur sa fiche technique. H se mesure de l'axe de la branche de sortie à l'extrémité du piquage.</p>
+        <p id="perr" class="bad" style="margin:0"></p>
+        <div class="stepbox" id="stxt"></div>
+        <div class="row">
+          <button class="btn alt" id="sPrev">◀ Étape précédente</button>
+          <button class="btn" id="sNext">Étape suivante ▶</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>À toi de calculer</h3>
+        <p style="margin-top:0">Avec les valeurs ci-dessus (tolérance ± 1 mm) :</p>
+        <label for="aL">Longueur développée π × d (mm)</label>
+        <input type="number" id="aL" step="0.1">
+        <label for="aG" style="display:block;margin-top:10px">Génératrice la plus longue (n°0, côté extérieur) (mm)</label>
+        <input type="number" id="aG" step="0.1">
+        <label for="aS" style="display:block;margin-top:10px">Génératrice la plus courte (n°6, côté centre O) (mm)</label>
+        <input type="number" id="aS" step="0.1">
+        <div class="row"><button class="btn" id="aChk">Vérifier</button><span id="aFb"></span></div>
+        <p style="font-size:14px;color:var(--soft);margin:0">Astuces (Pythagore) : n°0 = Rc + H − √((Rc + R)² − (Rc + r)²). n°6 = Rc + H − √((Rc + R)² − (Rc − r)²). R = D ÷ 2, r = d ÷ 2.</p>
+      </div>
+    </div>
+    <div>
+      <div class="fig" id="f3"></div>
+      <div class="legend"><span><i style="background:var(--brown)"></i>arcs de centre O et longueurs d'arc</span><span><i style="background:var(--red)"></i>points de pénétration</span><span><i style="background:var(--cu)"></i>courbes de découpe</span></div>
+      <div class="card" id="tabW" hidden style="margin-top:14px"><h3>Tableau de traçage</h3><div class="scroll" id="tab"></div></div>
+    </div>
+  </div>
+  <div class="card"><h3>QCM formatif</h3><div id="q3"></div></div>
+  <div class="next"><span id="n3s">Va jusqu'à l'étape 9 (piquage et trou), réponds juste aux calculs et au QCM.</span><button class="btn" id="n3">Suivant ▶</button></div>
+  <footer class="foot"></footer>
+</section>
+
+<!-- ONGLET 5 -->
+<section id="t4" hidden>
+  <h2>5. Évaluation sommative</h2>
+  <p>10 questions. Seuil de réussite : <b>8/10</b>. Données : coude 3″ type 3D (D = 88,9 mm, Rc = 114,3 mm), piquage 2″ (d = 60,3 mm) dans le prolongement de la branche d'arrivée, H = 100 mm.</p>
+  <div class="card" id="q4"></div>
+  <div class="row"><button class="btn" id="sumBtn">Valider l'évaluation</button><button class="btn alt" id="sumAgain" hidden>Recommencer</button></div>
+  <div class="card" id="sumRes" hidden></div>
+  <div class="next"><span>Disponible après la validation de l'évaluation.</span><button class="btn" id="n4">Suivant ▶</button></div>
+  <footer class="foot"></footer>
+</section>
+
+<!-- ONGLET 6 -->
+<section id="t5" hidden>
+  <h2>6. Qualiopi et référentiel</h2>
+  <div class="two">
+    <div class="card">
+      <h3>Lien avec le référentiel BP MIGCS</h3>
+      <p>Brevet professionnel Monteur en installations du génie climatique et sanitaire (arrêté du 24 avril 2014, fiche RNCP38726), niveau 4. Le module mobilise les capacités :</p>
+      <table class="stack"><thead><tr><th>Capacité</th><th>Dans le module</th></tr></thead><tbody>
+        <tr><td>S'informer, décoder</td><td style="text-align:left;white-space:normal">Lire D, d, Rc et H sur le plan ; vocabulaire du coude</td></tr>
+        <tr><td>Préparer, organiser</td><td style="text-align:left;white-space:normal">Tracer l'élévation, rabattre les sections, diviser en 12</td></tr>
+        <tr><td>Réaliser</td><td style="text-align:left;white-space:normal">Transporter les points au compas, reporter les vraies longueurs, tracer le gabarit du trou, découper</td></tr>
+        <tr><td>Contrôler</td><td style="text-align:left;white-space:normal">Contrôler les gabarits, l'emboîtement et l'alignement du piquage</td></tr>
+      </tbody></table>
+    </div>
+    <div class="card">
+      <h3>Indicateurs Qualiopi couverts</h3>
+      <table class="stack"><thead><tr><th>Indicateur</th><th>Preuve dans le module</th></tr></thead><tbody>
+        <tr><td>5 · Objectifs</td><td style="text-align:left;white-space:normal">Objectifs opérationnels, onglet 1</td></tr>
+        <tr><td>6 · Contenus et modalités</td><td style="text-align:left;white-space:normal">Onglets 2 à 4, durée, matériel</td></tr>
+        <tr><td>8 · Positionnement</td><td style="text-align:left;white-space:normal">Test de prérequis</td></tr>
+        <tr><td>11 · Atteinte des objectifs</td><td style="text-align:left;white-space:normal">QCM formatifs, évaluation sommative 8/10, bilan par capacité</td></tr>
+        <tr><td>19 · Ressources pédagogiques</td><td style="text-align:left;white-space:normal">Simulateur, épure, mode opératoire</td></tr>
+        <tr><td>30 · Appréciations</td><td style="text-align:left;white-space:normal">Questionnaire de satisfaction ci-dessous</td></tr>
+        <tr><td>32 · Amélioration continue</td><td style="text-align:left;white-space:normal">Fiche formateur et alertes terrain</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Questionnaire de satisfaction (apprenant)</h3>
+    <div id="sat"></div>
+    <label for="satC"><b>Ton commentaire libre</b></label>
+    <textarea id="satC" rows="3" placeholder="Ce qui t'a aidé, ce qui t'a manqué…"></textarea>
+  </div>
+  <div class="card">
+    <h3>Fiche formateur</h3>
+    <div class="ctrls">
+      <div><label for="fA">Apprenant</label><input type="text" id="fA"></div>
+      <div><label for="fD">Date</label><input type="text" id="fD"></div>
+      <div><label for="fE">Entreprise / maître d'apprentissage</label><input type="text" id="fE"></div>
+    </div>
+    <p style="margin:14px 0 4px"><b>Alertes terrain</b></p>
+    <div id="alerts"></div>
+    <label for="fO"><b>Observations du formateur</b></label>
+    <textarea id="fO" rows="3"></textarea>
+    <div class="row"><button class="btn" id="synB">Générer la synthèse</button><button class="btn alt" id="cpB">Copier</button><span id="cpF"></span></div>
+    <textarea id="syn" rows="9" readonly></textarea>
+    <p style="font-size:14px;color:var(--soft)">La page ne conserve pas les réponses : copie la synthèse dans ton dossier de suivi.</p>
+  </div>
+  <footer class="foot"></footer>
+</section>
+</main>
+
+<script>
+{
+const AUT='Vandermeersch Christophe';
+const fmt=(v,n=1)=>(Math.abs(v)<0.05?0:v).toFixed(n).replace('.',',');
+const $=i=>document.getElementById(i);
+const clamp=v=>Math.max(-1,Math.min(1,v));
+$('wm').innerHTML=Array(120).fill('<span>Auteur : '+AUT+'</span>').join('');
+document.querySelectorAll('footer.foot').forEach(f=>f.textContent='© 2026 Auteur : '+AUT+' — Reproduction interdite sans autorisation de l\'auteur (article L122-4 du Code de la propriété intellectuelle).');
+
+/* ---------- onglets ---------- */
+const NAMES=['Objectifs et prérequis','Vocabulaire','Mode opératoire','Simulateur','Évaluation','Qualiopi'];
+const LOCK=false; /* passer à true pour verrouiller les onglets */
+const valid=[false,false,false,false,false,false];
+let cur=0;
+const nav=$('tabs');
+function renderTabs(){
+  nav.innerHTML=NAMES.map((n,i)=>{const lock=LOCK&&valid.slice(0,i).some(v=>!v);return `<button role="tab" id="tb${i}" aria-selected="${i===cur}" ${lock?'disabled':''}>${i+1}. ${n}${valid[i]?'<span class="ck">✔</span>':''}</button>`}).join('');
+  NAMES.forEach((n,i)=>$('tb'+i).onclick=()=>show(i));
+  for(let i=0;i<5;i++)$('n'+i).disabled=LOCK&&!valid[i];
+}
+function show(i){cur=i;NAMES.forEach((n,k)=>$('t'+k).hidden=k!==i);renderTabs();window.scrollTo({top:0,behavior:'smooth'});}
+function setValid(i){valid[i]=true;renderTabs();}
+for(let i=0;i<5;i++)$('n'+i).onclick=()=>show(i+1);
+
+/* ---------- QCM ---------- */
+function qcm(id,list,onOk){
+  const box=$(id);
+  box.innerHTML=list.map((q,k)=>`<div class="q"><p>${k+1}. ${q.q}</p>${q.o.map((o,j)=>`<label><input type="radio" name="${id}_${k}" value="${j}"><span>${o}</span></label>`).join('')}<div class="fb" id="${id}_fb${k}"></div></div>`).join('')+`<div class="row"><button class="btn" id="${id}_b">Vérifier mes réponses</button><span id="${id}_r"></span></div>`;
+  $(id+'_b').onclick=()=>{
+    let ok=0;
+    list.forEach((q,k)=>{const s=box.querySelector(`input[name="${id}_${k}"]:checked`);const fb=$(`${id}_fb${k}`);
+      if(s&&+s.value===q.a){ok++;fb.className='fb good';fb.textContent='Juste. '+q.e;}
+      else{fb.className='fb bad';fb.textContent=s?'Pas tout à fait : relis le cours et réessaie.':'Choisis une réponse.';}});
+    const r=$(id+'_r');r.textContent=ok+' / '+list.length;r.className=ok===list.length?'good':'bad';
+    if(ok===list.length)onOk();
+  };
+}
+qcm('q0',[
+ {q:'Le périmètre d\'un cercle de diamètre d se calcule par :',o:['π × r²','π × d','2 × d','d × 3'],a:1,e:'Périmètre = π × d (π ≈ 3,1416).'},
+ {q:'Pour diviser un cercle en 12 parties égales au compas, on :',o:['reporte le diamètre 12 fois sur le cercle','reporte le rayon depuis les 4 extrémités de deux axes perpendiculaires','trace 12 cordes au hasard puis on corrige','mesure 12 mm entre chaque point'],a:1,e:'Le rayon reporté depuis les 4 points des axes donne les 12 divisions (30° chacune).'},
+ {q:'Triangle rectangle : l\'hypoténuse mesure 50 mm et un côté 30 mm. L\'autre côté mesure :',o:['20 mm','40 mm','58,3 mm','80 mm'],a:1,e:'√(50² − 30²) = √1600 = 40 mm.'},
+ {q:'Sur un piquage droit, les génératrices du piquage sont en vraie grandeur dans la vue où :',o:['le piquage est vu en long','le piquage est vu en cercle','aucune vue','le développé'],a:0,e:'C\'est le rappel des modules piquage droit et piquage oblique.'}
+],()=>{setValid(0);$('n0s').textContent='Prérequis validés.';});
+
+qcm('q1',[
+ {q:'L\'extrados (dos du coude), c\'est :',o:['l\'intérieur du cintrage, le plus petit rayon','l\'extérieur du cintrage, le plus grand rayon (Rc + R)','l\'axe du tube','l\'extrémité du coude'],a:1,e:'Le dos du coude est le côté extérieur ; c\'est par là que sort le piquage.'},
+ {q:'Le rayon de cintrage Rc se mesure :',o:['du centre O à l\'extrados','du centre O à l\'axe du tube (fibre neutre)','du centre O à l\'intrados','d\'une extrémité du coude à l\'autre'],a:1,e:'Rc est pris à l\'axe du tube ; extrados = Rc + R, intrados = Rc − R.'},
+ {q:'Pour un coude 2″ type 3D, le rayon de cintrage vaut environ :',o:['30 mm','60 mm','76 mm','152 mm'],a:2,e:'1,5 × 50,8 mm (2 pouces) = 76,2 mm.'},
+ {q:'Un piquage « dans le prolongement » du coude :',o:['a le même axe que la branche d\'arrivée et sort par le dos du coude','est posé au milieu du coude, son axe passant par O','est parallèle à la branche de sortie','est posé sur l\'intrados'],a:0,e:'Il continue tout droit la branche d\'arrivée et traverse le coude par l\'extérieur.'}
+],()=>setValid(1));
+
+qcm('q2',[
+ {q:'Les sections rabattues du coude et du piquage sont deux cercles de même centre parce que :',o:['le piquage a le même axe que la branche d\'arrivée du coude','les deux tubes ont le même diamètre','on le décide pour simplifier','le coude est à 90°'],a:0,e:'Piquage et branche d\'arrivée sont dans le même axe : leurs sections sont concentriques.'},
+ {q:'Pour transporter un point de la section rabattue jusqu\'à la génératrice, on :',o:['trace un simple trait vertical','remonte à l\'extrémité du coude puis on trace un arc de compas de centre O','mesure au rapporteur','multiplie par Rc'],a:1,e:'Le coude est courbe : on suit le coude avec un arc de centre O.'},
+ {q:'Où pique-t-on le compas pour tracer ces arcs ?',o:['Au centre des sections rabattues','Au centre de cintrage O du coude','Sur l\'extrados','À l\'extrémité du piquage'],a:1,e:'Tous les arcs sont centrés sur O, comme les arcs du coude.'},
+ {q:'La génératrice la plus longue du piquage est :',o:['la n°0, côté extérieur','la n°6, côté centre O','les n°3 et n°9','elles sont toutes égales'],a:0,e:'Côté extérieur, le piquage rencontre le dos du coude tout près de l\'extrémité du coude.'},
+ {q:'Le gabarit du trou sur le coude :',o:['est un développé exact, comme sur un tube droit','est un gabarit souple approché, à contrôler en présentant le piquage','n\'est jamais nécessaire','se trace sur l\'intrados'],a:1,e:'Le coude n\'est pas une surface développable exactement : on contrôle toujours en présentant le piquage.'}
+],()=>setValid(2));
+
+/* ---------- géométrie ---------- */
+/* repère : centre de cintrage O à l'origine ; branche d'arrivée verticale (axe x = Rc), extrémité du coude sur y = 0 ;
+   branche de sortie horizontale (axe y = Rc), extrémité du coude sur x = 0 ; le piquage prolonge la branche d'arrivée vers le haut. */
+const SIZES=[['3/4″',26.9,.75],['1″',33.7,1],['1 1/4″',42.4,1.25],['1 1/2″',48.3,1.5],['2″',60.3,2],['2 1/2″',76.1,2.5],['3″',88.9,3]];
+const nm=v=>{const f=SIZES.find(z=>z[1]===v);return f?f[0]+' (Ø'+fmt(v)+')':'Ø'+v;};
+const rcOf=(D,t)=>{const f=SIZES.find(z=>z[1]===D);return f?Math.round(t/2*f[2]*25.4*10)/10:null;};
+const P0={D:88.9,d:60.3,Rc:114.3,H:100};
+function geo(p){
+  const R=p.D/2,r=p.d/2,Rc=p.Rc,E=Rc+R,top=Rc+p.H;
+  const at=t=>{const a=r*Math.cos(t),Z=r*Math.sin(t),w=Math.sqrt(Math.max(0,R*R-Z*Z)),rho=Rc+w,x=Rc+a,s=Math.sqrt(Math.max(0,rho*rho-x*x)),phi=Math.atan2(s,x);
+    return {t,a,Z,w,rho,x,s,g:top-s,phi,u:rho*phi,v:R*Math.asin(clamp(Z/R))};};
+  const pts=[];for(let k=0;k<=12;k++)pts.push(Object.assign(at(k*Math.PI/6),{k}));
+  return {R,r,Rc,E,top,at,pts,Lp:Math.PI*p.d};
+}
+
+/* feuille de traçage : élévation du coude + sections rabattues + développé du piquage + gabarit du trou */
+function drawSheet(id,p,step,o={}){
+  const G=geo(p),{R,r,Rc,E,top,at,pts,Lp}=G,P12=pts.slice(0,12),m=18,H=p.H;
+  const umax=Math.max(...pts.map(q=>q.u)),umin=Math.min(...pts.map(q=>q.u)),vmax=Math.max(...pts.map(q=>Math.abs(q.v)));
+  const gap=14,yS=-R-gap,ls=Math.max(22,R*.7);
+  let fs=7;
+  for(let it=0;it<3;it++){const elW=ls+fs*2+E+fs*4.5,Wd=Math.max(Lp,umax+fs*11,fs*20);fs=Math.max(6,(m+elW+30+Wd+m)/72);}
+  const xmin=-ls-fs*2,xmax=E+fs*4.5,Wd=Math.max(Lp,umax+fs*11,fs*20);
+  const ox=m-xmin,xd0=ox+xmax+30,W=xd0+Wd+m;
+  const yTopW=top+fs*2.2,sx=X=>ox+X,sy=Y=>m+(yTopW-Y),yB=sy(top);
+  const gmax=Math.max(...pts.map(q=>q.g)),every=Lp/12<fs*1.3?2:1;
+  const devBot=yB+gmax+fs*3.4,yc=devBot+vmax+fs*2.2+10,xg=xd0+fs*1.5;
+  const Ht=Math.max(sy(yS-R)+fs*4.6,yc+vmax+fs*8)+6,sw='vector-effect="non-scaling-stroke"';
+  const Ln=(x1,y1,x2,y2,c,w,d)=>`<line x1="${x1.toFixed(2)}" y1="${y1.toFixed(2)}" x2="${x2.toFixed(2)}" y2="${y2.toFixed(2)}" stroke="${c}" stroke-width="${w}" ${d?`stroke-dasharray="${d}"`:''} ${sw}/>`;
+  const L=(X1,Y1,X2,Y2,c,w,d)=>Ln(sx(X1),sy(Y1),sx(X2),sy(Y2),c,w,d);
+  const T=(x,y,t,a='middle',c='var(--soft)',w=500,rot)=>`<text x="${x.toFixed(2)}" y="${y.toFixed(2)}" text-anchor="${a}" fill="${c}" font-weight="${w}" ${rot!==undefined?`transform="rotate(${rot} ${x.toFixed(2)} ${y.toFixed(2)})"`:''}>${t}</text>`;
+  const Pt=(x,y,c='var(--red)',k=.3)=>`<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${fs*k}" fill="${c}"/>`;
+  /* arc en coordonnées monde, tourné dans le sens trigonométrique (de (X1,Y1) vers (X2,Y2)) */
+  const ArcW=(X1,Y1,X2,Y2,rad,c,w,d,op)=>`<path d="M ${sx(X1).toFixed(2)} ${sy(Y1).toFixed(2)} A ${rad.toFixed(2)} ${rad.toFixed(2)} 0 0 0 ${sx(X2).toFixed(2)} ${sy(Y2).toFixed(2)}" fill="none" stroke="${c}" stroke-width="${w}" ${d?`stroke-dasharray="${d}"`:''} ${op?`stroke-opacity="${op}"`:''} ${sw}/>`;
+  const Circ=(X,Y,rad,c,w)=>`<circle cx="${sx(X).toFixed(2)}" cy="${sy(Y).toFixed(2)}" r="${rad.toFixed(2)}" fill="none" stroke="${c}" stroke-width="${w}" ${sw}/>`;
+  const s0=pts[0].s,s6=pts[6].s,s3=pts[3].s,lab=(R-r<fs*1.7)?R+fs*.9:r+fs*.85;
+  let s=`<svg viewBox="0 0 ${W.toFixed(1)} ${Ht.toFixed(1)}" role="img" aria-label="Feuille de traçage du piquage dans le prolongement du coude, étape ${step}" font-family="Barlow,sans-serif" font-size="${fs.toFixed(2)}"><rect width="100%" height="100%" fill="var(--panel)"/>`;
+  if(step>=1){
+    /* coude */
+    s+=L(0,0,Rc-R,0,'var(--soft)',.8,'3 3')+L(0,0,0,Rc-R,'var(--soft)',.8,'3 3');
+    s+=ArcW(E,0,0,E,E,'var(--draw)',2)+ArcW(Rc-R,0,0,Rc-R,Rc-R,'var(--draw)',2)+ArcW(Rc,0,0,Rc,Rc,'var(--soft)',1,'8 3 2 3');
+    s+=L(Rc-R,0,E,0,'var(--draw)',2)+L(0,Rc-R,0,E,'var(--draw)',2);
+    /* branche de sortie (amorce) et son axe */
+    s+=L(0,Rc+R,-ls,Rc+R,'var(--soft)',1,'5 3')+L(0,Rc-R,-ls,Rc-R,'var(--soft)',1,'5 3')+L(-ls-6,Rc,E+fs*2.6,Rc,'var(--soft)',.8,'8 3 2 3');
+    /* piquage dans le prolongement de la branche d'arrivée */
+    s+=L(Rc,yS-R-6,Rc,top+8,'var(--soft)',1,'8 3 2 3');
+    s+=L(Rc+r,s0,Rc+r,top,'var(--draw)',2)+L(Rc-r,s6,Rc-r,top,'var(--draw)',2)+L(Rc-r,top,Rc+r,top,'var(--draw)',2);
+    s+=Pt(sx(0),sy(0),'var(--brown)',.32)+T(sx(0)-fs*.5,sy(0)+fs*1.1,'O','end','var(--brown)',700);
+    const hx=E+fs*1.8;
+    s+=L(Rc+r,top,hx+.5,top,'var(--brown)',.6,'2 2')+L(hx,Rc,hx,top,'var(--brown)',1)+Ln(sx(hx)-3,sy(Rc),sx(hx)+3,sy(Rc),'var(--brown)',1)+Ln(sx(hx)-3,sy(top),sx(hx)+3,sy(top),'var(--brown)',1);
+    s+=T(sx(hx)+fs*.9,sy((Rc+top)/2),'H = '+fmt(H,0),'middle','var(--brown)',600,-90);
+    const S=Math.SQRT1_2,mr=(Rc-R)*S*.5;s+=L(0,0,(Rc-R)*S,(Rc-R)*S,'var(--brown)',.8,'3 2')+T(sx(mr)+fs*.4,sy(mr)+fs*.2,'Rc = '+fmt(Rc),'start','var(--brown)',600,-45);
+    s+=T(sx(Rc*.5),sy(yS-R)+fs*3.1,'Élévation','middle','var(--draw)',600);
+    s+=T(sx(Rc*.5),sy(yS-R)+fs*4.3,'Coude '+nm(p.D)+' · Rc = '+fmt(Rc)+' · piquage '+nm(p.d)+' · H = '+fmt(H,0)+' mm','middle','var(--soft)',500);
+    if(o.vocab){
+      const c=Math.cos(.35),n=Math.sin(.35);
+      s+=T(sx(E*c)+fs*.5,sy(E*n),'extrados (dos)','start','var(--draw)',600);
+      s+=T(sx((Rc-R)*.38),sy((Rc-R)*.38)+fs*1.6,'intrados','middle','var(--draw)',600);
+      s+=T(sx(0)+fs*.6,sy(0)+fs*1.2,'centre de cintrage','start','var(--brown)',500);
+      s+=T(sx(Rc)-fs*.3,sy((Math.max(s0,s6)+top)/2),'piquage','middle','var(--draw)',600,-90);
+      s+=T(sx(-ls/2),sy(Rc+R)-fs*.5,'sortie','middle','var(--soft)',600)+T(sx(Rc)+fs*.3,sy(yS-R)+fs*1.4,'arrivée','start','var(--soft)',600);
+      s+=T(sx(Rc+R)+fs*.4,sy(-fs*.4),'extrémité du coude','start','var(--soft)',500);
+    }
+  }
+  if(step>=2){
+    s+='<g class="anim">';
+    s+=Circ(Rc,yS,R,'var(--draw)',1.5)+Circ(Rc,yS,r,'var(--draw)',1.2)+L(Rc-R-6,yS,Rc+R+6,yS,'var(--soft)',.8,'6 3 2 3');
+    s+=L(Rc-R,0,Rc-R,yS,'var(--soft)',.6,'2 3')+L(E,0,E,yS,'var(--soft)',.6,'2 3');
+    P12.forEach(q=>{const c=Math.cos(q.t),n=Math.sin(q.t);s+=Pt(sx(q.x),sy(yS+q.Z),'var(--draw)',.22)+T(sx(Rc+lab*c),sy(yS+lab*n)+fs*.35,q.k,'middle','var(--draw)',600);});
+    const seen=new Set();P12.forEach(q=>{const k=q.x.toFixed(3);if(seen.has(k))return;seen.add(k);s+=L(q.x,yS+Math.abs(q.Z),q.x,top,'var(--soft)',.7,'4 3');});
+    s+=T(sx(Rc),sy(yS-R)+fs*1.5,'sections rabattues','middle','var(--soft)',500);
+    s+='</g>';
+  }
+  if(step>=3){
+    s+='<g class="anim">';
+    const wr=Math.sqrt(Math.max(0,R*R-r*r));
+    s+=ArcW(Rc+wr,yS-r,Rc+wr,yS+r,R,'var(--red)',3);
+    P12.forEach(q=>{s+=L(q.x,yS+q.Z,Rc+q.w,yS+q.Z,'var(--soft)',.8,'2 2')+Pt(sx(Rc+q.w),sy(yS+q.Z));});
+    const seen=new Set();P12.forEach(q=>{const k=q.rho.toFixed(3);if(seen.has(k))return;seen.add(k);s+=L(q.rho,yS+Math.abs(q.Z),q.rho,0,'var(--soft)',.7,'2 3')+Pt(sx(q.rho),sy(0),'var(--brown)',.28);});
+    s+='</g>';
+  }
+  if(step>=4){
+    s+='<g class="anim">';
+    const seen=new Set();P12.forEach(q=>{const k=q.rho.toFixed(3);if(seen.has(k))return;seen.add(k);const xs=Rc-Math.abs(q.a),ys=Math.sqrt(Math.max(0,q.rho*q.rho-xs*xs));s+=ArcW(q.rho,0,xs,ys,q.rho,'var(--brown)',1,'5 3');});
+    let d='';for(let i=0;i<=144;i++){const q=at(i/144*2*Math.PI);d+=(i?'L':'M')+` ${sx(q.x).toFixed(2)} ${sy(q.s).toFixed(2)} `;}
+    s+=`<path d="${d}" fill="none" stroke="var(--red)" stroke-width="2.5" ${sw}/>`;
+    P12.forEach(q=>{s+=Pt(sx(q.x),sy(q.s));});
+    s+='</g>';
+  }
+  if(step>=5){
+    const dy=yB+gmax+fs*2;
+    s+='<g class="anim">'+Ln(xd0,yB,xd0+Lp,yB,'var(--draw)',2);
+    pts.forEach(q=>{const x=xd0+q.k*Lp/12;s+=Ln(x,yB,x,yB+gmax+6,'var(--soft)',.8)+(q.k%every?'':T(x,yB-fs*.5,q.k,'middle','var(--draw)',600));});
+    s+=Ln(xd0,dy,xd0+Lp,dy,'var(--brown)',1)+Ln(xd0,dy-4,xd0,dy+4,'var(--brown)',1)+Ln(xd0+Lp,dy-4,xd0+Lp,dy+4,'var(--brown)',1)+T(xd0+Lp/2,dy-fs*.5,'π × d = '+fmt(Lp)+' mm','middle','var(--brown)',600);
+    s+=T(xd0+Lp/2,dy+fs*1.4,'Développé du piquage','middle','var(--draw)',600)+'</g>';
+  }
+  if(step>=6){
+    s+='<g class="anim">';
+    s+=L(Rc+r,s0,Rc+r,top,'var(--cu)',3)+L(Rc-r,s6,Rc-r,top,'var(--cu)',3)+L(Rc,s3,Rc,top,'var(--cu)',3);
+    pts.forEach(q=>{const x=xd0+q.k*Lp/12,y=yB+q.g;s+=`<path d="M ${(x-fs*.9).toFixed(2)} ${(y-fs*.15).toFixed(2)} Q ${x.toFixed(2)} ${(y+fs*.35).toFixed(2)} ${(x+fs*.9).toFixed(2)} ${(y-fs*.15).toFixed(2)}" fill="none" stroke="var(--soft)" stroke-width=".8" ${sw}/>`+Pt(x,y);});
+    s+='</g>';
+  }
+  if(step>=7){
+    let d=`M ${xd0} ${yB} `;for(let i=0;i<=144;i++){const q=at(i/144*2*Math.PI);d+=`L ${(xd0+i/144*Lp).toFixed(2)} ${(yB+q.g).toFixed(2)} `;}
+    s+=`<path class="anim" d="${d}L ${(xd0+Lp).toFixed(2)} ${yB} Z" fill="color-mix(in srgb,var(--cu) 14%,transparent)" stroke="var(--cu)" stroke-width="3" stroke-linejoin="round" ${sw}/>`;
+  }
+  if(step>=8){
+    s+='<g class="anim">';
+    s+=ArcW(E,0,Rc-r,s6,E,'var(--brown)',5,'',.7)+ArcW(Rc+R,yS,Rc+pts[3].w,yS+r,R,'var(--brown)',5,'',.7);
+    s+=Pt(sx(E),sy(0),'var(--brown)',.3)+Pt(sx(Rc+R),sy(yS),'var(--brown)',.3);
+    s+=Ln(xg,yc-vmax-fs*1.2,xg,yc+vmax+fs*1.2,'var(--draw)',1.5)+Ln(xg,yc,xg+umax+fs*2,yc,'var(--soft)',1,'8 3 2 3');
+    s+=T(xg-fs*.4,yc,'extrémité du coude','middle','var(--soft)',500,-90)+T(xg+fs*.6,yc-fs*.5,'dos du coude','start','var(--soft)',500);
+    P12.forEach(q=>{s+=Pt(xg+q.u,yc-q.v);});
+    [0,3,6,9].forEach(k=>{const q=pts[k],dx=k===0?-1:k===6?1:0,dv=k===3?1:k===9?-1:0;s+=T(xg+q.u+dx*fs*.6,yc-q.v-dv*fs*.6+(dv>0?0:fs*.35)+(dx?-fs*.3:0)+(dv<0?fs*.6:0),k,dx<0?'end':dx>0?'start':'middle','var(--draw)',600);});
+    s+='</g>';
+  }
+  if(step>=9){
+    let d='';for(let i=0;i<=144;i++){const q=at(i/144*2*Math.PI);d+=(i?'L':'M')+` ${(xg+q.u).toFixed(2)} ${(yc-q.v).toFixed(2)} `;}
+    s+=`<path class="anim" d="${d}Z" fill="color-mix(in srgb,var(--cu) 18%,transparent)" stroke="var(--cu)" stroke-width="3" stroke-linejoin="round" ${sw}/>`;
+    const y=yc+vmax+fs*3.2,x1=xg+umin,x2=xg+umax;
+    s+=Ln(xg,y,x1,y,'var(--brown)',.7,'3 2')+Ln(x1,y,x2,y,'var(--brown)',1)+Ln(xg,y-3,xg,y+3,'var(--brown)',1)+Ln(x1,y-3,x1,y+3,'var(--brown)',1)+Ln(x2,y-3,x2,y+3,'var(--brown)',1);
+    s+=T((xg+x1)/2,y-fs*.45,fmt(umin),'middle','var(--brown)',600)+T((x1+x2)/2,y-fs*.45,fmt(umax-umin),'middle','var(--brown)',600);
+    s+=T(xg,y+fs*1.4,'depuis l\'extrémité : '+fmt(umin)+' · le long du dos : '+fmt(umax-umin),'start','var(--brown)',600)+T(xg,y+fs*2.7,'en travers : '+fmt(2*vmax),'start','var(--brown)',600);
+    s+=T(xg,y+fs*4.1,'Gabarit du trou sur le dos du coude','start','var(--draw)',600);
+  }
+  $(id).innerHTML=s+'</svg>';
+}
+drawSheet('f1',P0,1,{vocab:true});drawSheet('f2',P0,9);
+
+/* ---------- simulateur ---------- */
+const STEPS=[
+ '<b>Étape 0 — Les données.</b> Choisis le coude, son type (3D, 5D ou rayon libre), le tube de piquage et la hauteur H, ou un exemple. Le piquage prolonge la branche d\'arrivée du coude et sort par le dos. Sur la même feuille, on va tracer le développé du piquage puis le gabarit du trou.',
+ '<b>Étape 1 — Élévation.</b> Centre O, fibre neutre (Rc), extrados (Rc + R) et intrados (Rc − R) sur 90°, extrémités du coude. On prolonge l\'axe de la branche d\'arrivée : c\'est l\'axe du piquage. H se mesure depuis l\'axe de la branche de sortie.',
+ '<b>Étape 2 — Sections rabattues.</b> Sous l\'extrémité du coude, deux cercles de même centre : Ø D (coude) et Ø d (piquage), divisé en 12. 0 côté extérieur, 6 côté centre O, 3 et 9 sur les côtés. De chaque point, une génératrice verticale.',
+ '<b>Étape 3 — Rayons des arcs.</b> De chaque point du piquage, trait horizontal vers l\'extérieur jusqu\'au cercle du coude (points rouges), puis trait vertical jusqu\'à l\'extrémité du coude (points marron).',
+ '<b>Étape 4 — Arcs de centre O.</b> Compas piqué en O, ouvert jusqu\'à chaque point marron : on trace l\'arc jusqu\'à la génératrice de même numéro. Les croisements sont les points de pénétration (rouge).',
+ '<b>Étape 5 — Longueur développée du piquage.</b> On trace π × d, divisé en 12, numéroté de 0 à 12.',
+ '<b>Étape 6 — Report des vraies longueurs.</b> En élévation, les génératrices sont en vraie grandeur (en cuivre : n°0 et n°6 sur les contours, n°3 et n°9 sur l\'axe). On prend chaque longueur au compas, de l\'extrémité du piquage jusqu\'au point de pénétration, et on la reporte sur le développé.',
+ '<b>Étape 7 — Courbe de découpe du piquage.</b> On relie les points : la plus longue est la n°0 (côté extérieur), la plus courte la n°6 (côté centre O), qui traverse le coude et ressort plus haut sur le dos.',
+ '<b>Étape 8 — Longueurs d\'arc du trou.</b> Sur la section rabattue, on mesure le long du cercle du coude l\'arc entre le dos et chaque point rouge (<b>en travers</b>). En élévation, on mesure le long de chaque arc de centre O la distance entre l\'extrémité du coude et le point (<b>le long du dos</b>). On les porte depuis deux traits d\'équerre.',
+ '<b>Étape 9 — Contour du trou.</b> On relie les points : c\'est le gabarit souple du trou, posé contre l\'extrémité du coude et centré sur le dos. Le coude n\'étant pas exactement développable, on contrôle en présentant le piquage découpé et on reprend le contour à la pointe.'
+];
+let st=0,maxSt=0,simCalc=false,simQ=false,p={D:88.9,d:60.3,Rc:114.3,H:100};
+['pD','pd'].forEach(i=>{$(i).innerHTML=SIZES.map(([n,v])=>`<option value="${v}">${n} — Ø ext. ${fmt(v)} mm</option>`).join('');});
+$('pD').value='88.9';$('pd').value='60.3';$('pT').value='3';$('pR').value='114.3';
+function syncRc(){const t=+$('pT').value;if(t){$('pR').value=rcOf(+$('pD').value,t);}}
+function readP(){
+  const D=+$('pD').value,d=+$('pd').value,Rc=parseFloat(String($('pR').value).replace(',','.')),H=+$('pH').value;let e='';
+  if(d>D)e='Le tube de piquage doit être plus petit que le coude (ou égal).';
+  else if(!(Rc>=D/2+5&&Rc<=600))e='Le rayon de cintrage Rc doit être plus grand que le rayon du coude (D ÷ 2) d\'au moins 5 mm (600 mm au plus).';
+  else{const R=D/2,r=d/2,Hmin=Math.max(20,Math.ceil(Math.sqrt((Rc+R)**2-(Rc-r)**2)-Rc+20));
+    if(!(H>=Hmin&&H<=300))e=`Avec ces valeurs, H doit être compris entre ${Hmin} et 300 mm (le piquage doit dépasser du dos du coude).`;}
+  $('perr').textContent=e;if(!e){p={D,d,Rc,H};simCalc=false;$('aFb').textContent='';$('tabW').hidden=true;}return !e;
+}
+function sim(){
+  drawSheet('f3',p,st);maxSt=Math.max(maxSt,st);
+  $('stxt').innerHTML=STEPS[st];$('sPrev').disabled=st===0;$('sNext').disabled=st===9;
+  checkSim();
+}
+$('pD').addEventListener('change',()=>{syncRc();if(readP())sim();});
+$('pT').addEventListener('change',()=>{syncRc();if(readP())sim();});
+$('pd').addEventListener('change',()=>{if(readP())sim();});
+$('pR').addEventListener('input',()=>{$('pT').value='0';if(readP())sim();});
+$('pH').addEventListener('input',()=>{if(readP())sim();});
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const [D,d,T,H]=b.dataset.p.split(',');$('pD').value=D;$('pd').value=d;$('pT').value=T;$('pH').value=H;syncRc();if(readP())sim();});
+const mv=d=>{st=Math.min(9,Math.max(0,st+d));sim();};$('sPrev').onclick=()=>mv(-1);$('sNext').onclick=()=>mv(1);
+$('aChk').onclick=()=>{
+  const G=geo(p),Lp=G.Lp,Lg=G.pts[0].g,Sg=G.pts[6].g;const v=i=>parseFloat(String($(i).value).replace(',','.'));
+  const okA=Math.abs(v('aL')-Lp)<=1,okB=Math.abs(v('aG')-Lg)<=1,okC=Math.abs(v('aS')-Sg)<=1,all=okA&&okB&&okC;
+  $('aFb').className=all?'good':'bad';
+  $('aFb').textContent=all?`Juste : ${fmt(Lp)} mm, ${fmt(Lg)} mm et ${fmt(Sg)} mm.`:(!okA?'Longueur développée incorrecte (π × d). ':'')+(!okB?'Génératrice n°0 incorrecte : Rc + H − √((Rc + R)² − (Rc + r)²). ':'')+(!okC?'Génératrice n°6 incorrecte : Rc + H − √((Rc + R)² − (Rc − r)²).':'');
+  if(all){simCalc=true;table();}checkSim();
+};
+function table(){
+  const G=geo(p);$('tabW').hidden=false;
+  $('tab').innerHTML='<table><thead><tr><th>Point</th><th>Piquage : position (mm)</th><th>Piquage : longueur (mm)</th><th>Trou : depuis l\'extrémité du coude (mm)</th><th>Trou : en travers du dos (mm)</th></tr></thead><tbody>'+G.pts.map(q=>`<tr><td>n° ${q.k}</td><td>${fmt(q.k*G.Lp/12)}</td><td>${fmt(q.g)}</td><td>${q.k<12?fmt(q.u):'—'}</td><td>${q.k<12?fmt(q.v):'—'}</td></tr>`).join('')+'</tbody></table><p style="font-size:14px;color:var(--soft)">Trou : longueurs d\'arc mesurées sur le coude, le long du dos depuis l\'extrémité du coude, et en travers depuis la ligne du dos.</p>';
+}
+function checkSim(){
+  const ok=maxSt>=9&&simCalc&&simQ;
+  $('n3s').textContent=ok?'Simulateur validé.':`Étape atteinte : ${maxSt}/9 · calculs ${simCalc?'✔':'à faire'} · QCM ${simQ?'✔':'à faire'}`;
+  if(ok&&!valid[3])setValid(3);
+}
+qcm('q3',[
+ {q:'Coude 3″ 3D, piquage 2″ (Ø60,3), H = 100 mm : combien mesure la longueur développée du piquage ?',o:['94,7 mm','160,0 mm','189,4 mm','279,3 mm'],a:2,e:'π × 60,3 = 189,4 mm.'},
+ {q:'Si on augmente H de 20 mm, toutes les génératrices :',o:['s\'allongent de 20 mm','ne changent pas','doublent','raccourcissent de 20 mm'],a:0,e:'Le point de pénétration ne bouge pas : seule l\'extrémité du piquage monte.'},
+ {q:'Pourquoi la génératrice n°6 (côté centre O) est-elle la plus courte ?',o:['Elle traverse tout le coude et ressort plus haut sur le dos','Elle est en dehors du coude','Elle n\'est pas en vraie grandeur','Parce qu\'elle est numérotée 6'],a:0,e:'Côté O, la génératrice passe dans le coude et ne rencontre le dos que bien plus haut.'}
+],()=>{simQ=true;checkSim();});
+syncRc();sim();
+
+/* ---------- évaluation sommative ---------- */
+const SUM=[
+ {c:'S\'informer, décoder',q:'La hauteur H du piquage se mesure :',o:['de l\'axe de la branche de sortie jusqu\'à l\'extrémité du piquage','du centre O jusqu\'à l\'extrémité','du dos du coude jusqu\'à l\'extrémité','sur le développé'],a:0},
+ {c:'S\'informer, décoder',q:'Rc = 114,3 mm représente :',o:['la distance du centre O à l\'axe du tube du coude','le rayon de l\'extrados','le diamètre du coude','la longueur du coude'],a:0},
+ {c:'Préparer, organiser',q:'Où rabat-on les sections du coude et du piquage ?',o:['Sous l\'extrémité du coude, en deux cercles de même centre','Au milieu du coude','Sur le développé','On ne les rabat pas'],a:0},
+ {c:'Préparer, organiser',q:'Où pique-t-on le compas pour transporter les points jusqu\'aux génératrices ?',o:['Au centre des sections rabattues','Au centre de cintrage O','Sur le dos du coude','Au point n°0'],a:1},
+ {c:'Réaliser',q:'Longueur du développé du piquage 2″ (gabarit enroulé sur le tube) :',o:['94,7 mm','189,4 mm','279,3 mm','359,1 mm'],a:1},
+ {c:'Réaliser',q:'La génératrice la plus longue (n°0, côté extérieur) mesure environ :',o:['100,0 mm','121,9 mm','148,5 mm','214,3 mm'],a:2},
+ {c:'Réaliser',q:'La génératrice la plus courte (n°6, côté centre O) mesure environ :',o:['65,8 mm','79,7 mm','100,0 mm','121,9 mm'],a:1},
+ {c:'Réaliser',q:'Pour reporter les longueurs sur le développé, on :',o:['prend chaque génératrice au compas sur l\'élévation, où elle est en vraie grandeur','mesure sur la section rabattue','multiplie par Rc','prend les longueurs d\'arc du trou'],a:0},
+ {c:'Contrôler',q:'La courbe de découpe d\'un piquage dans le prolongement du coude :',o:['a deux creux identiques, comme un piquage droit','est la plus longue au n°0 (côté extérieur) et la plus courte au n°6 (côté centre O)','est une droite','est un cercle'],a:1},
+ {c:'Contrôler',q:'Quel contrôle valide le travail ?',o:['Le gabarit se recouvre de 2 cm','Gabarit bout à bout, piquage posé sans jour et dans l\'axe de la branche d\'arrivée','Le trou est rond','Le piquage est parallèle à la branche de sortie'],a:1}
+];
+$('q4').innerHTML=SUM.map((q,k)=>`<div class="q"><p>${k+1}. ${q.q}</p>${q.o.map((o,j)=>`<label><input type="radio" name="s_${k}" value="${j}"><span>${o}</span></label>`).join('')}<div class="fb" id="s_fb${k}"></div></div>`).join('');
+let lastScore=null;
+$('sumBtn').onclick=()=>{
+  const ans=SUM.map((q,k)=>{const s=document.querySelector(`input[name="s_${k}"]:checked`);return s?+s.value:-1;});
+  if(ans.includes(-1)){$('sumRes').hidden=false;$('sumRes').innerHTML='<p class="bad">Réponds aux 10 questions avant de valider.</p>';return;}
+  let sc=0;const per={};
+  SUM.forEach((q,k)=>{const ok=ans[k]===q.a;if(ok)sc++;per[q.c]=per[q.c]||[0,0];per[q.c][1]++;if(ok)per[q.c][0]++;
+    const f=$('s_fb'+k);f.className='fb '+(ok?'good':'bad');f.textContent=ok?'Juste.':'Réponse attendue : '+q.o[q.a];});
+  lastScore=sc;const pass=sc>=8;
+  $('sumRes').hidden=false;
+  $('sumRes').innerHTML=`<div class="score">${sc}/10</div><p class="${pass?'good':'bad'}"><b>${pass?'Objectif atteint.':'Objectif non atteint (seuil 8/10) : reprends le mode opératoire et le simulateur, puis recommence.'}</b></p><h3>Bilan par capacité</h3>`+
+    Object.entries(per).map(([c,[a,t]])=>`<p style="margin:8px 0 4px">${c} : ${a}/${t}</p><div class="bar"><i style="width:${a/t*100}%"></i></div>`).join('');
+  $('sumBtn').disabled=true;$('sumAgain').hidden=false;setValid(4);
+};
+$('sumAgain').onclick=()=>{document.querySelectorAll('#q4 input').forEach(i=>i.checked=false);document.querySelectorAll('#q4 .fb').forEach(f=>f.textContent='');$('sumRes').hidden=true;$('sumBtn').disabled=false;$('sumAgain').hidden=true;};
+
+/* ---------- Qualiopi ---------- */
+const SAT=['Les objectifs étaient clairs','Le simulateur m\'a aidé à comprendre la méthode','Le niveau de difficulté était adapté','Je me sens capable de tracer ce piquage sur coude à l\'atelier','Je recommanderais ce module'];
+const SC=['Pas du tout','Plutôt non','Plutôt oui','Tout à fait'];
+$('sat').innerHTML=SAT.map((q,k)=>`<div class="q"><p>${q}</p><div class="stars">${SC.map((l,j)=>`<label><input type="radio" name="sat${k}" value="${j}">${l}</label>`).join('')}</div></div>`).join('');
+const AL=['Difficulté à tracer le coude (Rc, extrados, intrados)','Difficulté sur les sections rabattues et les arcs de centre O','Difficulté sur le report des longueurs au compas','Erreur de calcul (π × d, Pythagore)','Difficulté sur le gabarit du trou','Outillage de traçage manquant en entreprise','Pas de mise en situation possible en entreprise','Besoin d\'une séance de remédiation'];
+$('alerts').innerHTML=AL.map((a,k)=>`<label style="display:flex;gap:8px;align-items:center;min-height:36px"><input type="checkbox" id="al${k}" style="width:18px;height:18px">${a}</label>`).join('');
+$('synB').onclick=()=>{
+  const sat=SAT.map((q,k)=>{const s=document.querySelector(`input[name="sat${k}"]:checked`);return '- '+q+' : '+(s?SC[+s.value]:'non renseigné');}).join('\n');
+  const al=AL.filter((a,k)=>$('al'+k).checked);
+  $('syn').value=`Module : Tracer le développé d'un piquage dans le prolongement d'un coude à 90° (BP MIGCS)
+Apprenant : ${$('fA').value||'—'} · Date : ${$('fD').value||'—'} · Entreprise : ${$('fE').value||'—'}
+Évaluation sommative : ${lastScore===null?'non passée':lastScore+'/10 ('+(lastScore>=8?'objectif atteint':'objectif non atteint')+')'}
+Satisfaction :
+${sat}
+Commentaire apprenant : ${$('satC').value||'—'}
+Alertes terrain : ${al.length?al.join(' ; '):'aucune'}
+Observations formateur : ${$('fO').value||'—'}
+© 2026 Auteur : ${AUT}`;
+};
+$('cpB').onclick=async()=>{if(!$('syn').value)$('synB').click();try{await navigator.clipboard.writeText($('syn').value);$('cpF').textContent='Copié.';}catch(e){$('syn').select();$('cpF').textContent='Sélectionné : fais Ctrl+C.';}};
+
+renderTabs();
+}
+</script>
+<a href="../../" id="agc-home" aria-label="Retour à l'accueil" style="position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:2147483647;display:flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;background:rgba(27,33,39,.88);color:#fff;font:600 14px/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.3)">&#8592; Accueil</a></body>
+</html>

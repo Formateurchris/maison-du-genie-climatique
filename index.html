@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La maison du génie climatique</title>
+<meta name="theme-color" content="#006e76">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Maison GC">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: atelier de plomberie, clair et direct, pour apprentis et formateur
+   IDEA: un collecteur de chauffage ; chaque départ alimente un diplôme
+   PICTURE: collecteur cuivre avec départs rouges cliquables (filtre par diplôme)
+   COLOUR and TYPE: blanc, cuivre, rouge départ, bleu retour ; Barlow Condensed + Barlow
+   LAYOUT: bandeau collecteur, bascule Apprenti/Formateur, grille de fiches */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14181c);--ink:light-dark(#1b2127,#eef1f3);--mut:light-dark(#5a636c,#a3adb6);--line:light-dark(#e1e4e8,#2b3239);--card:light-dark(#f6f7f8,#1c2227);--cu:light-dark(#b5652b,#e0904f);--red:light-dark(#c62f24,#ff6a5c);--blue:light-dark(#1f5fae,#6ea6f0);--band:light-dark(#f3ece5,#1e1a17)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--band);border-bottom:1px solid var(--line)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,4vw,48px);align-items:center}
+.top h1{font-size:clamp(34px,5vw,52px)}
+.top p{color:var(--mut);max-width:46ch;margin:12px 0 20px}
+.seg{display:inline-grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);border-radius:999px;padding:3px;gap:3px;max-width:100%}
+.seg button{border:0;background:none;border-radius:999px;min-height:44px;padding:0 16px;font-weight:600;cursor:pointer;white-space:nowrap}
+@media(max-width:420px){.seg{display:grid}.seg button{padding:0 8px;font-size:15px}}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.ib{margin-top:14px;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--cu);color:#fff;font-weight:600;cursor:pointer}.tip{margin:10px 0 0;font-size:15px;color:var(--ink)}
+.fig{position:relative;min-height:280px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig .br{cursor:pointer}.fig .br:hover .pipe,.fig .br.on .pipe{stroke:var(--red)}
+.fig text{font-family:"Barlow Condensed",sans-serif;font-weight:700;fill:var(--ink)}
+@media(max-width:760px){.top{grid-template-columns:1fr}.fig{min-height:190px}}
+</style>
+<header class="band hero">
+ <div class="wrap top">
+  <div>
+   <h1>La maison du génie climatique</h1>
+   <p>Tous les modules, simulateurs et jeux de chauffage et de sanitaire au même endroit. Choisissez votre diplôme sur le collecteur ou cherchez un module.</p>
+   <div class="seg" role="group" aria-label="Espace">
+    <button id="bA" aria-pressed="true">Espace apprenti</button>
+    <button id="bF" aria-pressed="false">Espace formateur</button>
+   </div>
+   <div id="inst" hidden><button id="bI" class="ib">Installer l’application sur ce téléphone</button><p id="iosTip" class="tip" hidden>Sur iPhone : touchez <b>Partager</b> (le carré avec une flèche) puis <b>Sur l’écran d’accueil</b>.</p></div>
+  </div>
+  <div class="fig" aria-label="Collecteur : un départ par diplôme"><svg id="coll"></svg></div>
+ </div>
+</header>
+
+<style>
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:22px}
+.tools input{flex:1 1 260px;min-height:44px;font-size:16px;border:1.5px solid var(--line);border-radius:10px;padding:0 14px;background:var(--bg)}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-weight:600}
+.chip[aria-pressed=true]{border-color:var(--red);color:var(--red)}
+.sec{margin:26px 0 10px;display:flex;align-items:baseline;gap:10px}
+.sec h2{font-size:30px}.sec span{color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.card h3{font-size:22px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.kind{color:var(--cu);font-size:14px;font-weight:600}
+.card .go{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600}
+.empty{color:var(--mut);padding:20px 0}
+.card .go.soon{background:none;color:var(--mut);border:1.5px dashed var(--line)}.soonf{flex:1 1 100%;color:var(--mut);font-size:14px}
+</style>
+<main class="band"><div class="wrap">
+ <div class="tools">
+  <input id="q" type="search" placeholder="Chercher : cintrage, circulateur, piquage…" aria-label="Chercher un module">
+  <div id="chips" class="tags" style="gap:8px"></div>
+ </div>
+ <div id="app"></div>
+</div></main>
+
+<style>
+.st{font-size:13px;font-weight:600}.st.priv{color:var(--red)}.st.pub{color:var(--blue)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row button,.row a{flex:1 1 120px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.card textarea{width:100%;min-height:64px;border:1.5px solid var(--line);border-radius:10px;padding:8px;font-size:16px;background:var(--bg);resize:vertical}
+.note{background:var(--card);border-left:4px solid var(--cu);border-radius:10px;padding:14px 16px;margin:8px 0 4px;max-width:900px}
+.files{columns:2 320px;padding-left:18px;margin:6px 0}.files li{break-inside:avoid;margin-bottom:6px}
+.stats{display:flex;gap:24px;flex-wrap:wrap;margin:4px 0 8px}
+.stats b{display:block;font:700 40px/1 "Barlow Condensed",sans-serif}
+</style>
+
+<style>
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;text-align:center}
+</style>
+<footer class="band">© 2026 Auteur : Vandermeersch Christophe · Reproduction interdite (art. L122-4 du Code de la propriété intellectuelle)</footer>
+
+<script>
+{
+const U='https://claude.ai/artifact/';
+const DIP={MIT:'CAP MIT',MIS:'CAP MIS',BP:'BP MIGCS'};
+// [titre, lien, diplômes, type, catégorie, partagé]
+// modules dont les fichiers ne sont pas encore dans l'application
+const SOON=[];
+const D=[
+['Réaliser le chapeau de gendarme en cuivre ou en multicouche','chapeau-gendarme',['MIT','MIS'],'Vidéo, simulateur de cintrette, QCM','mod'],
+['Réaliser une baïonnette en cuivre ou en multicouche','baionnette',['MIT','MIS'],'Vidéo, simulateur de cintrette, QCM','mod'],
+['Réaliser des coudes à 90° en cuivre et en multicouche','coudes-90',['MIT','MIS'],'Vidéo, simulateur en étapes, QCM','mod'],
+['Choisir, installer et régler un circulateur','circulateur',['MIT'],'Module, animation, QCM','mod'],
+['Dimensionner les radiateurs à eau chaude','radiateurs',['MIT'],'Simulateur de puissance, QCM','mod'],
+['Identifier et positionner les sécurités hydrauliques','securites-hydrauliques',['MIT'],'Module, QCM','mod'],
+['Chauffe-eau solaire : régulation et schéma','chauffe-eau-solaire',['MIT'],'Simulateur, glisser-déposer','mod'],
+['Utiliser un multimètre','multimetre',['MIT','MIS'],'Module, QCM','mod'],
+['Atelier câblage et dépannage','atelier-cablage',['MIT','MIS'],'Câblage, contrôle chauffe-eau','mod'],
+['Installer une VMC simple flux dans un pavillon','vmc',['MIT','MIS'],'Module, QCM','mod'],
+['Ambassadeurs de la rénovation','ambassadeurs-renovation',['MIT','MIS'],'Petit module','mod'],
+['Développé d\'un piquage par pénétration','piquage-penetration',['BP'],'Simulateur de traçage, QCM','mod'],
+['Développé d\'un piquage oblique','piquage-oblique',['BP'],'Simulateur de traçage, QCM','mod'],
+['Développé d\'un piquage dans le prolongement d\'un coude','piquage-coude',['BP'],'Simulateur de traçage, QCM','mod'],
+['Préparer son chantier (module complet)','preparer-chantier',['BP'],'Module complet','mod'],
+['Préparation de chantier · Module 1 · C1.2','chantier-c12',['BP'],'Module par compétence','mod'],
+['Préparation de chantier · Module 2 · C2.1','chantier-c21',['BP'],'Module par compétence','mod'],
+['Préparation de chantier · Module 3 · C2.2','chantier-c22',['BP'],'Module par compétence','mod'],
+['Préparation de chantier · Module 4 · C2.3','chantier-c23',['BP'],'Module par compétence','mod'],
+['Préparation de chantier · Module 5 · C2.4','chantier-c24',['BP'],'Module par compétence','mod'],
+['Préparation de chantier · Module 6 · C2.5','chantier-c25',['BP'],'Module par compétence','mod'],
+['Circuit de chauffage animé','anim-chauffage',['MIT'],'Animation','anim'],
+['Le circulateur en action','anim-circulateur',['MIT'],'Animation, courbes pompe/réseau','anim'],
+['Circuit solaire animé','anim-solaire',['MIT'],'Animation','anim'],
+['Jeu : les éléments du circuit de chauffage','jeu-circuit',['MIT'],'Quiz et glisser-déposer','jeu'],
+['Mission Symboles Chauffage','jeu-symboles-chauffage',['MIT'],'Jeu ludique','jeu'],
+['Symboles sanitaires','jeu-symboles-sanitaires',['MIS'],'Jeu ludique','jeu'],
+['Progression annuelle – Technologie – CAP MIT 1re année',U+'2G2hSNR3kajLLwz7izm4Mw',['MIT'],'Document (s’ouvre sur claude.ai)','doc'],
+['Progression pédagogique – TP plombier chauffagiste',U+'9bj8QnCFzGhgDpChCB6R9t',['MIT','MIS'],'Document (s’ouvre sur claude.ai)','doc'],
+['Collecteur radiateurs + plancher chauffant – nomenclature',U+'F8CEYAWwk5UfYBUMwz6DxQ',['MIT'],'Document (s’ouvre sur claude.ai)','doc'],
+['Module circulateur – version document',U+'MDHQdRfFqXmdm6Rfyzy3X5',['MIT'],'Document (s’ouvre sur claude.ai)','doc'],
+['Piquage sur coude – valeurs de traçage',U+'CLEEf4Lac7tnswHHAyu8TD',['BP'],'Tableur (s’ouvre sur claude.ai)','doc']
+].map((r,i)=>({i,t:r[0],u:r[4]==='doc'?r[1]:'m/'+r[1]+'/',d:r[2],k:r[3],c:r[4],soon:SOON.includes(r[1])}));
+const FILES=['Paquet SCORM chapeau de gendarme (scorm_chapeau_de_gendarme.zip)','Paquet SCORM baïonnette (MIT_baionnette_SCORM12.zip)','Paquet SCORM coudes à 90° (MIT_MIS_coudes_90_SCORM12.zip, vidéo à part)','Paquet SCORM circulateur','Paquet SCORM atelier câblage (Atelier_cablage_IMTB_SCORM12.zip)','6 paquets SCORM préparation de chantier BP MIGCS (un par compétence)','Évaluations sommatives SCORM CAP MIS et CAP MIT (intervenants, risques, EPI, déchets)','Modules PowerPoint ludiques + dossiers de travail et ressources Word (CAP MIS, CAP MIT)','Dossier projet installation pédagogique PAC air/eau'];
+const SEC={mod:'Modules de formation',anim:'Animations',jeu:'Jeux et quiz',doc:'Documents formateur'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let mode=location.hash==='#formateur'?'F':'A',dip=ls.get('agc-dip',''),notes=ls.get('agc-notes',{});
+const app=document.getElementById('app'),q=document.getElementById('q'),chips=document.getElementById('chips'),svg=document.getElementById('coll');
+function drawColl(){
+ const W=svg.clientWidth,H=svg.clientHeight,keys=Object.keys(DIP),n=keys.length,x0=W*.06,x1=W*.94,y=Math.min(H*.3,40),step=(x1-x0)/n;
+ let s=`<rect x="${x0-8}" y="${y-16}" width="${x1-x0+16}" height="32" rx="16" fill="var(--cu)"/><rect x="${x0}" y="${y-10}" width="${x1-x0}" height="6" rx="3" fill="#fff" opacity=".35"/>`;
+ s+=`<path d="M${x0-8} ${y} H${Math.max(0,x0-40)}" stroke="var(--red)" stroke-width="14"/>`;
+ keys.forEach((k,j)=>{const cx=x0+step*(j+.5),on=dip===k?' on':'';
+  s+=`<g class="br${on}" data-k="${k}" tabindex="0" role="button" aria-label="${DIP[k]}"><rect x="${cx-step/2}" y="${y}" width="${step}" height="${H-y}" fill="transparent"/>
+  <line class="pipe" x1="${cx}" y1="${y+16}" x2="${cx}" y2="${H-56}" stroke="${on?'var(--red)':'var(--mut)'}" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="${cx}" cy="${y+38}" r="11" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/><line x1="${cx-7}" y1="${y+38}" x2="${cx+7}" y2="${y+38}" stroke="var(--ink)" stroke-width="3" transform="rotate(${on?90:0} ${cx} ${y+38})"/>
+  <text x="${cx}" y="${H-22}" text-anchor="middle" font-size="${W<420?15:19}">${DIP[k]}</text>
+  <text x="${cx}" y="${H-4}" text-anchor="middle" font-size="13" style="font-family:Barlow;font-weight:500;fill:var(--mut)">${D.filter(d=>d.d.includes(k)&&(mode==='F'||d.c!=='doc')).length} supports</text></g>`});
+ svg.innerHTML=s;
+}
+const ro=new ResizeObserver(drawColl);ro.observe(svg);
+svg.addEventListener('click',e=>{const g=e.target.closest('.br');if(g)setDip(g.dataset.k)});
+svg.addEventListener('keydown',e=>{const g=e.target.closest('.br');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();setDip(g.dataset.k)}});
+function setDip(k){dip=dip===k?'':k;ls.set('agc-dip',dip);render()}
+function card(d){
+ const tags=d.d.map(k=>`<span class="tag">${DIP[k]}</span>`).join('');
+ if(mode==='A')return `<article class="card"><span class="kind">${esc(d.k)}</span><h3>${esc(d.t)}</h3><div class="tags">${tags}</div>${d.soon?'<span class="go soon">Bientôt dans l’application</span>':`<a class="go" href="${d.u}">Ouvrir le module</a>`}</article>`;
+ return `<article class="card"><span class="kind">${esc(d.k)}</span><h3>${esc(d.t)}</h3><div class="tags">${tags}</div>
+ <textarea data-n="${d.i}" placeholder="Mes notes (groupe, date, remarques…)" aria-label="Notes">${esc(notes[d.i]||'')}</textarea>
+ <div class="row">${d.soon?'<span class="soonf">Bientôt dans l’application</span>':`<a href="${d.u}"${d.c==='doc'?' target="_blank" rel="noopener"':''}>Ouvrir</a><button data-c="${d.i}">Copier le lien</button>`}</div></article>`;
+}
+function render(){
+ document.getElementById('bA').setAttribute('aria-pressed',mode==='A');document.getElementById('bF').setAttribute('aria-pressed',mode==='F');
+ chips.innerHTML=[['','Tous'],...Object.entries(DIP)].map(([k,l])=>`<button class="chip" data-k="${k}" aria-pressed="${dip===k}">${l}</button>`).join('');
+ const s=q.value.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+ const list=D.filter(d=>(mode==='F'||d.c!=='doc')&&(!dip||d.d.includes(dip))&&(!s||(d.t+' '+d.k).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').includes(s)));
+ let h='';
+ if(mode==='F')h+=`<div class="stats"><div><b>${D.filter(d=>d.c!=='doc'&&!d.soon).length}</b>modules dans l’application</div><div><b>${D.filter(d=>d.c==='doc').length}</b>documents formateur</div></div>
+  <div class="note">Les modules sont rangés dans l’application et marchent sans compte. Les documents formateur s’ouvrent sur claude.ai, avec votre compte. Vos notes restent sur cet appareil.</div>`;
+ for(const c of Object.keys(SEC)){const it=list.filter(d=>d.c===c);if(!it.length)continue;
+  h+=`<div class="sec"><h2>${SEC[c]}</h2><span>${it.length}</span></div><div class="grid">${it.map(card).join('')}</div>`}
+ if(!list.length)h+=`<p class="empty">Aucun support ne correspond. Essayez un autre mot ou « Tous ».</p>`;
+ if(mode==='F')h+=`<div class="sec"><h2>Fichiers et paquets hors ligne</h2><span>${FILES.length}</span></div><p style="color:var(--mut);margin:0">Livrés en fichiers (sur votre ordinateur ou dans le LMS), pas en page en ligne.</p><ul class="files">${FILES.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`;
+ app.innerHTML=h;drawColl();
+}
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){dip=b.dataset.k;ls.set('agc-dip',dip);render()}});
+q.addEventListener('input',render);
+app.addEventListener('input',e=>{const t=e.target.closest('textarea[data-n]');if(t){notes[t.dataset.n]=t.value;ls.set('agc-notes',notes)}});
+app.addEventListener('click',async e=>{const b=e.target.closest('button[data-c]');if(!b)return;try{await navigator.clipboard.writeText(new URL(D[b.dataset.c].u,location.href).href);b.textContent='Lien copié'}catch(err){b.textContent='Copie refusée'}setTimeout(()=>b.textContent='Copier le lien',1600)});
+const go=m=>{mode=m;history.replaceState(null,'',m==='F'?'#formateur':'#apprenti');render()};
+document.getElementById('bA').onclick=()=>go('A');document.getElementById('bF').onclick=()=>go('F');
+addEventListener('hashchange',()=>{mode=location.hash==='#formateur'?'F':'A';render()});
+const inst=document.getElementById('inst'),bI=document.getElementById('bI'),tip=document.getElementById('iosTip');
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+let deferred=null;
+if(!standalone&&ios){inst.hidden=false;bI.hidden=true;tip.hidden=false}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(!standalone)inst.hidden=false});
+bI.addEventListener('click',async()=>{if(!deferred)return;deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;inst.hidden=true});
+addEventListener('appinstalled',()=>{inst.hidden=true});
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+render();
+}
+</script>
+</body>
+</html>

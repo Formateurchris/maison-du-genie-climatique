@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Réaliser des coudes à 90° en cuivre et en multicouche</title>
+<style>
+:root{--bg:#fff;--fg:#1c2530;--mu:#5b6676;--card:#f3f5f8;--ac:#b4561f;--ok:#1f8a4c;--ko:#c0392b;--bd:#d5dae1;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161b22;--fg:#e8ecf1;--mu:#9aa5b4;--card:#202833;--ac:#e08a52;--ok:#4cc380;--ko:#ef7b6d;--bd:#33404f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#161b22;--fg:#e8ecf1;--mu:#9aa5b4;--card:#202833;--ac:#e08a52;--ok:#4cc380;--ko:#ef7b6d;--bd:#33404f;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+header{padding:16px 18px 8px;max-width:860px;margin:auto}h1{font-size:1.3rem;margin:0 0 4px}header p{margin:0;color:var(--mu);font-size:.9rem}
+nav{display:flex;gap:6px;overflow-x:auto;padding:8px 18px;max-width:860px;margin:auto}
+nav button{flex:none;border:1px solid var(--bd);background:var(--card);color:var(--fg);padding:8px 12px;border-radius:20px;font:inherit;font-size:.85rem;cursor:pointer}
+nav button.on{background:var(--ac);color:#fff;border-color:var(--ac)}nav button.done::after{content:" ✓";color:var(--ok)}nav button.on.done::after{color:#fff}
+nav button:disabled{opacity:.45;cursor:not-allowed}
+main{max-width:860px;margin:auto;padding:6px 18px 40px}section{display:none}section.on{display:block}
+h2{font-size:1.15rem;margin:14px 0 8px}.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;margin:10px 0}
+.card b{color:var(--ac)}ol,ul{padding-left:20px}li{margin:4px 0}
+video{width:100%;max-height:70vh;background:#000;border-radius:10px}
+.q{margin:14px 0;padding:12px;border:1px solid var(--bd);border-radius:12px}.q p{margin:0 0 8px;font-weight:600}
+.q label{display:block;padding:7px 10px;margin:4px 0;border:1px solid var(--bd);border-radius:8px;cursor:pointer}
+.q label.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,transparent)}.q label.ko{border-color:var(--ko);background:color-mix(in srgb,var(--ko) 15%,transparent)}
+.fb{font-size:.88rem;color:var(--mu);margin-top:6px}
+.btn{border:0;background:var(--ac);color:#fff;padding:10px 18px;border-radius:10px;font:inherit;font-weight:600;cursor:pointer;margin:6px 6px 0 0}.btn:disabled{opacity:.4;cursor:not-allowed}
+.sc{font-size:1.1rem;font-weight:700}svg{max-width:100%;height:auto;display:block;margin:auto}
+table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{border:1px solid var(--bd);padding:6px 8px;text-align:left}
+.sim{background:#ece3d3;border-radius:12px;padding:10px;color:#222}.sim p{margin:2px 8px;color:#222;font-size:1rem}.sim svg{width:100%}
+.f input[type=text],.f input[type=date],.f textarea,.f select{width:100%;font:inherit;padding:8px;margin:2px 0;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--fg)}.sc5 label{display:inline-block!important;margin:4px 6px 0 0!important;padding:6px 14px!important}
+pre{white-space:pre-wrap;font:inherit;font-size:.9rem;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px;display:none}
+@media print{nav,header,.btn{display:none!important}}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.13;background:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='460' height='260'%3E%3Ctext x='60' y='140' transform='rotate(-25 230 130)' font-family='sans-serif' font-size='17' font-weight='700' fill='%23888'%3EAuteur : Vandermeersch Christophe%3C/text%3E%3C/svg%3E")}
+.cp{max-width:860px;margin:0 auto;padding:12px 18px 28px;font-size:.78rem;color:var(--mu);border-top:1px solid var(--bd);text-align:center}
+</style></head><body>
+<header><h1>Réaliser des coudes à 90° en cuivre et en multicouche</h1>
+<p>Public : CAP Monteur en installations thermiques (MIT) et CAP Monteur en installations sanitaires (MIS)</p><p>Cintrage à la cintrette Virax</p></header>
+<nav id="nav"></nav>
+<main>
+
+<section id="tpos"><h2>1 · Test de positionnement</h2>
+<div class="card">Avant de commencer, réponds à ces questions pour situer ton niveau de départ. <b>Ce test n’est pas noté</b> : il sert à adapter l’accompagnement. Si tu ne sais pas, choisis « Je ne sais pas ».</div>
+<div id="pos"></div>
+<button class="btn" id="pv">Voir mon résultat</button><p class="sc" id="pr"></p>
+<button class="btn" data-next disabled id="pn">Commencer le module</button></section>
+<section id="t0"><h2>2 · Vidéo d’atelier</h2>
+<div class="card">Regardez la vidéo en entier une première fois, puis passez aux onglets suivants.</div>
+<video id="vp" controls playsinline preload="metadata" style="margin-top:10px" src="video/coude_90.mp4"></video>
+<h2>Objectifs</h2>
+<ul><li>Lire un plan de tube coté (cote à l’axe).</li><li>Tracer le point de cintrage au crayon ou au feutre.</li><li>Cintrer un coude à 90° à la cintrette, en adoptant la bonne posture.</li><li>Contrôler l’équerrage puis la cote avec l’équerre, le niveau et le mètre.</li></ul>
+<div class="card"><b>Prérequis :</b> savoir lire un mètre en mm, couper un tube au coupe-tube, connaître les règles de sécurité de l’atelier.</div>
+<button class="btn" data-next>Suivant</button></section>
+
+<section id="t1"><h2>3 · Outils et lecture du plan</h2>
+<div class="card"><b>Outils nécessaires :</b> la cintrette, un crayon ou un feutre (pointe fine), un mètre, une équerre.</div>
+<svg viewBox="0 0 320 150" role="img" aria-label="Plan d’un coude à 90 degrés coté 200 mm"><g fill="none" stroke="var(--fg)" stroke-width="2"><path d="M20 40H220q40 0 40 40V135" stroke="var(--ac)" stroke-width="10" opacity=".5"/><path d="M20 40H220q40 0 40 40V135" stroke-dasharray="8 4 2 4"/><path d="M20 20H260M20 14V26M260 14V26" stroke-width="1.5"/></g><text x="140" y="14" text-anchor="middle" fill="var(--fg)" font-size="14">200</text><text x="270" y="110" fill="var(--mu)" font-size="12">axe</text></svg>
+<div class="card">Sur le plan, la cote <b>200 mm = 20 cm</b> est prise de l’extrémité du tube jusqu’à l’<b>axe</b> de la seconde branche (trait mixte). Le plan n°2 montre le même coude avec une cote de 250 mm.</div>
+<div class="q" data-t="1"><p>Sur le plan, la cote 200 correspond à…</p>
+<label><input type="radio" name="a1" value="0"> 200 cm</label><label><input type="radio" name="a1" value="1"> 200 mm, soit 20 cm</label><label><input type="radio" name="a1" value="0"> 20 mm</label><div class="fb">200 mm = 20 cm.</div></div>
+<div class="q" data-t="1"><p>Quel outil sert à contrôler l’angle droit du coude ?</p>
+<label><input type="radio" name="a2" value="0"> Le coupe-tube</label><label><input type="radio" name="a2" value="1"> L’équerre</label><label><input type="radio" name="a2" value="0"> Le crayon</label><div class="fb">L’équerre vérifie l’équerrage.</div></div>
+<button class="btn" data-next disabled>Suivant</button></section>
+
+<section id="t2"><h2>4 · Tracer et cintrer</h2>
+<ol><li><b>Mesurer</b> au mètre depuis l’extrémité du tube : 200 mm pour le coude n°1.</li>
+<li><b>Tracer</b> un trait net au crayon ou au feutre à fine pointe.</li>
+<li><b>Placer</b> le tube dans la cintrette, le trait en face de la graduation 90° de la cintrette (l’angle voulu).</li>
+<li><b>Verrouiller</b> le tube avec le crochet et vérifier que le trait n’a pas bougé.</li>
+<li><b>Cintrer</b> en rabattant le manche mobile jusqu’à lire 90° sur la graduation.</li></ol>
+<div class="card"><b>Posture :</b> un genou au sol, dos droit, on gonfle les pectoraux et on force avec les dorsaux, comme si l’on coinçait une main entre les omoplates.</div>
+<div class="q" data-t="2"><p>Quelle est la bonne posture pour cintrer ?</p>
+<label><input type="radio" name="b1" value="0"> Debout, dos arrondi</label><label><input type="radio" name="b1" value="1"> Un genou au sol, dos droit, on force avec les dorsaux</label><label><input type="radio" name="b1" value="0"> Assis, on force avec les bras seulement</label><div class="fb">Dos droit pour protéger le dos.</div></div>
+<div class="q" data-t="2"><p>Où place-t-on le trait dans la cintrette ?</p>
+<label><input type="radio" name="b2" value="1"> En face de la graduation 90° (l’angle voulu)</label><label><input type="radio" name="b2" value="0"> Dans le crochet</label><label><input type="radio" name="b2" value="0"> Au hasard</label><div class="fb">Le trait se place en face de la graduation de l’angle voulu (90°), puis on cintre jusqu’à 90°.</div></div>
+<button class="btn" data-next disabled>Suivant</button></section>
+
+<section id="t3"><h2>5 · Contrôler le coude</h2>
+<ol><li><b>Équerrage d’abord</b> : poser le coude contre l’équerre, les deux branches doivent la toucher.</li>
+<li><b>Cote ensuite</b> : poser le niveau contre une branche, mesurer au mètre la distance jusqu’à l’axe de l’autre branche.</li>
+<li><b>Comparer</b> avec la cote du plan, puis corriger ou refaire si l’écart est trop grand.</li></ol>
+<div class="q" data-t="3"><p>Que vérifie-t-on en premier ?</p>
+<label><input type="radio" name="c1" value="1"> L’équerrage</label><label><input type="radio" name="c1" value="0"> La couleur du tube</label><label><input type="radio" name="c1" value="0"> Le diamètre du crochet</label><div class="fb">« Vérifier d’abord l’équerrage ».</div></div>
+<div class="q" data-t="3"><p>Avec quels outils mesure-t-on la cote finale ?</p>
+<label><input type="radio" name="c2" value="0"> Équerre seule</label><label><input type="radio" name="c2" value="1"> Niveau et mètre</label><label><input type="radio" name="c2" value="0"> Cintrette</label><div class="fb">Le niveau sert de repère droit, le mètre donne la cote.</div></div>
+<button class="btn" data-next disabled>Suivant</button></section>
+
+<section id="tsim"><h2>6 · Simulateur de cintrage</h2>
+<div class="sim"><p id="i1" class="sc"></p><p id="i2" class="sc"></p><p id="i3" class="sc"></p>
+<svg id="sim" viewBox="0 0 790 540" style="touch-action:none" role="img" aria-label="Simulateur de cintrette Virax" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#222">
+<rect x="72" y="240" width="270" height="38" rx="19" fill="#8e98a5" stroke="#5d6672" stroke-width="2"/><line x1="135" y1="259" x2="235" y2="259" stroke="#111" stroke-width="4"/><path d="M232 248l22 11-22 11z" fill="#111"/>
+<text x="74" y="311">manche fixe (parallèle au tube)</text>
+<circle cx="415" cy="259" r="95" fill="#aab3bf" stroke="#6b7480" stroke-width="3"/><circle cx="415" cy="259" r="80" fill="#b4bcc7"/><g id="gr"></g>
+<text x="400" y="300" fill="#7d8794" font-size="18" transform="rotate(-20 400 300)">VIRAX</text><text x="394" y="378">gabarit Ø16</text>
+<rect x="354" y="123" width="40" height="27" rx="3" fill="#8e98a5" stroke="#555" stroke-width="2"/><circle cx="374" cy="137" r="4" fill="#111"/><text x="374" y="115" text-anchor="middle">crochet</text>
+<path d="M409 139h12l-6 12z" fill="#d11"/><text x="417" y="97" text-anchor="middle">repère</text>
+<line id="gl" y1="94" y2="259" stroke="#e0821a" stroke-width="2" stroke-dasharray="4 3"/><text id="gt" y="79" text-anchor="middle" fill="#b4561f">graduation 90°</text>
+<path id="tb" fill="none" stroke="#b8602a" stroke-width="26" style="cursor:grab"/><path id="tw2" fill="none" stroke="#d98a52" stroke-width="20" pointer-events="none"/><path id="tw3" fill="none" stroke="#efb48a" stroke-width="7" pointer-events="none"/><path id="tw4" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="10 4 2 4" pointer-events="none"/>
+<line id="tr" stroke="#111" stroke-width="3" stroke-dasharray="4 2" pointer-events="none"/>
+<path id="eq" d="M0 0H140V10H10V200H0z" fill="#2f7fd0" fill-opacity=".92" stroke="#1b5a9e" stroke-width="1.5" style="cursor:grab"/><text id="et" font-size="11" fill="#1b5a9e">équerre</text>
+<g id="mg"><line x1="415" y1="259" x2="415" y2="170" stroke="#d11" stroke-width="3"/><line x1="415" y1="259" x2="472" y2="152" stroke="#8e98a5" stroke-width="13" stroke-linecap="round"/><rect x="-15" y="-9" width="30" height="18" rx="3" fill="#8e98a5" stroke="#555" stroke-width="2" transform="translate(472 152) rotate(-20)"/><line x1="472" y1="152" x2="657" y2="85" stroke="#8e98a5" stroke-width="16" stroke-linecap="round"/><circle id="kn" cx="657" cy="85" r="17" fill="#e0521a" style="cursor:grab"/></g>
+<circle cx="415" cy="259" r="6" fill="#111"/><text id="kl" text-anchor="middle">manche mobile (à tirer)</text></svg></div>
+<p class="fb" id="sp"></p>
+<p class="sc" id="sm"></p>
+<div id="rc" class="card" style="display:none"><b>Schéma du coude réalisé</b>
+<svg viewBox="0 0 360 230" role="img" aria-label="Coude à 90 degrés terminé"><path d="M40 80H200A40 40 0 0 1 240 120V205" fill="none" stroke="#c8764a" stroke-width="14"/><path d="M40 80H200A40 40 0 0 1 240 120V205" fill="none" stroke="#efb48a" stroke-width="4"/><path d="M40 80H240V205" fill="none" stroke="var(--fg)" stroke-width="1.2" stroke-dasharray="10 3 2 3"/><path d="M222 80V98H240" fill="none" stroke="var(--fg)" stroke-width="1.5"/><text x="182" y="118" font-size="13" fill="var(--fg)">90°</text><path d="M40 30V75M240 30V75" stroke="var(--mu)" stroke-width="1"/><line x1="40" y1="40" x2="240" y2="40" stroke="var(--fg)" stroke-width="1.5"/><path d="M40 40l10-5v10zM240 40l-10-5v10z" fill="var(--fg)"/><text x="140" y="32" text-anchor="middle" font-size="14" font-weight="700" fill="var(--fg)">cote : <tspan id="rt">200 mm</tspan></text><path d="M257 63H110V73H247V190H257z" fill="#2f7fd0" fill-opacity=".92" stroke="#1b5a9e" stroke-width="1.5"/><text x="112" y="58" font-size="11" font-weight="700" fill="#1b5a9e">équerre</text></svg>
+<p class="fb">L’équerre posée à l’extérieur du coude touche les deux branches : le coude est bien à 90°.</p></div>
+<button class="btn" id="bp">◀ Étape 1</button><button class="btn" id="bn">Passer à l’étape 2</button><button class="btn" id="bl">◀</button><button class="btn" id="br">▶</button><button class="btn" id="bd">Recuire et décintrer (−5°)</button><button class="btn" id="sv">Valider le cintrage</button><button class="btn" id="sr">Recommencer</button>
+<p>Plan : <select id="st"><option value="200">n°1 · cote 200 mm</option><option value="250">n°2 · cote 250 mm</option></select></p>
+<button class="btn" data-next disabled id="sn">Suivant</button></section>
+<section id="tsim2"><h2>7 · Simulateur : double coude à 90° en sens opposés</h2>
+<div class="sim"><p id="i1_2" class="sc"></p><p id="i2_2" class="sc"></p><p id="i3_2" class="sc"></p>
+<svg id="sim_2" viewBox="0 0 790 540" style="touch-action:none" role="img" aria-label="Simulateur de cintrette Virax" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#222">
+<rect x="72" y="240" width="270" height="38" rx="19" fill="#8e98a5" stroke="#5d6672" stroke-width="2"/><line x1="135" y1="259" x2="235" y2="259" stroke="#111" stroke-width="4"/><path d="M232 248l22 11-22 11z" fill="#111"/>
+<text x="74" y="311">manche fixe (parallèle au tube)</text>
+<circle cx="415" cy="259" r="95" fill="#aab3bf" stroke="#6b7480" stroke-width="3"/><circle cx="415" cy="259" r="80" fill="#b4bcc7"/><g id="gr_2"></g>
+<text x="400" y="300" fill="#7d8794" font-size="18" transform="rotate(-20 400 300)">VIRAX</text><text x="394" y="378">gabarit Ø16</text>
+<rect x="354" y="123" width="40" height="27" rx="3" fill="#8e98a5" stroke="#555" stroke-width="2"/><circle cx="374" cy="137" r="4" fill="#111"/><text x="374" y="115" text-anchor="middle">crochet</text>
+<path d="M409 139h12l-6 12z" fill="#d11"/><text x="417" y="97" text-anchor="middle">repère</text>
+<line id="gl_2" y1="94" y2="259" stroke="#e0821a" stroke-width="2" stroke-dasharray="4 3"/><text id="gt_2" y="79" text-anchor="middle" fill="#b4561f">graduation 90°</text>
+<path id="tb_2" fill="none" stroke="#b8602a" stroke-width="26" style="cursor:grab"/><path id="tw2_2" fill="none" stroke="#d98a52" stroke-width="20" pointer-events="none"/><path id="tw3_2" fill="none" stroke="#efb48a" stroke-width="7" pointer-events="none"/><path id="tw4_2" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="10 4 2 4" pointer-events="none"/>
+<line id="tr_2" stroke="#111" stroke-width="3" stroke-dasharray="4 2" pointer-events="none"/>
+<line id="dm_2" stroke="#222" stroke-width="2" pointer-events="none"/><path id="da_2" fill="#222" pointer-events="none"/><line id="dx1_2" stroke="#1b5a9e" stroke-width="1.5" stroke-dasharray="10 3 2 3" pointer-events="none"/><line id="dx2_2" stroke="#e0821a" stroke-width="2" stroke-dasharray="4 3" pointer-events="none"/><text id="dt_2" text-anchor="middle" fill="#222" font-size="13" font-weight="700" pointer-events="none"></text>
+<path id="eq_2" d="M0 0H140V10H10V200H0z" fill="#2f7fd0" fill-opacity=".92" stroke="#1b5a9e" stroke-width="1.5" style="cursor:grab"/><text id="et_2" font-size="11" fill="#1b5a9e">équerre</text>
+<g id="mg_2"><line x1="415" y1="259" x2="415" y2="170" stroke="#d11" stroke-width="3"/><line x1="415" y1="259" x2="472" y2="152" stroke="#8e98a5" stroke-width="13" stroke-linecap="round"/><rect x="-15" y="-9" width="30" height="18" rx="3" fill="#8e98a5" stroke="#555" stroke-width="2" transform="translate(472 152) rotate(-20)"/><line x1="472" y1="152" x2="657" y2="85" stroke="#8e98a5" stroke-width="16" stroke-linecap="round"/><circle id="kn_2" cx="657" cy="85" r="17" fill="#e0521a" style="cursor:grab"/></g>
+<circle cx="415" cy="259" r="6" fill="#111"/><text id="kl_2" text-anchor="middle">manche mobile (à tirer)</text></svg></div>
+<p class="fb" id="sp_2"></p>
+<p class="sc" id="sm_2"></p>
+<div id="rc_2" class="card" style="display:none"><b>Schéma des deux coudes réalisés (sens opposés)</b>
+<svg viewBox="0 0 360 250" role="img" aria-label="Deux coudes à 90 degrés en sens opposés"><path d="M60 30V70A40 40 0 0 0 100 110H260A40 40 0 0 1 300 150V215" fill="none" stroke="#c8764a" stroke-width="14"/><path d="M60 30V70A40 40 0 0 0 100 110H260A40 40 0 0 1 300 150V215" fill="none" stroke="#efb48a" stroke-width="4"/><path d="M60 30V110H300V215" fill="none" stroke="var(--fg)" stroke-width="1.2" stroke-dasharray="10 3 2 3"/><path d="M78 110V92H60M282 110V128H300" fill="none" stroke="var(--fg)" stroke-width="1.5"/><path d="M60 118V243M300 220V243" stroke="var(--mu)" stroke-width="1"/><line x1="60" y1="238" x2="300" y2="238" stroke="var(--fg)" stroke-width="1.5"/><path d="M60 238l10-5v10zM300 238l-10-5v10z" fill="var(--fg)"/><text x="180" y="230" text-anchor="middle" font-size="14" font-weight="700" fill="var(--fg)">cote : <tspan id="rt_2">300 mm</tspan></text><path d="M43 127H200V117H53V35H43z" fill="#2f7fd0" fill-opacity=".92" stroke="#1b5a9e" stroke-width="1.5"/><path d="M317 93H160V103H307V205H317z" fill="#2f7fd0" fill-opacity=".92" stroke="#1b5a9e" stroke-width="1.5"/><text x="206" y="126" font-size="11" font-weight="700" fill="#1b5a9e">équerre</text><text x="156" y="88" text-anchor="end" font-size="11" font-weight="700" fill="#1b5a9e">équerre</text></svg>
+<p class="fb">L’équerre posée à l’extérieur de chaque coude touche les deux branches : les deux coudes sont bien à 90°.</p></div>
+<button class="btn" id="bf_2">Retourner le tube (face dessus/dessous)</button><button class="btn" id="bp_2">◀ Étape 2</button><button class="btn" id="bn_2">Passer à l’étape 2</button><button class="btn" id="bl_2">◀</button><button class="btn" id="br_2">▶</button><button class="btn" id="bd_2">Recuire et décintrer (−5°)</button><button class="btn" id="sv_2">Valider le cintrage</button><button class="btn" id="sr_2">Recommencer</button>
+<p>Plan : <select id="st_2"><option value="300">n°1 · mesure 300 mm</option><option value="350">n°2 · mesure 350 mm</option></select></p>
+<button class="btn" data-next disabled id="sn_2">Suivant</button></section>
+<section id="t4"><h2>8 · Évaluation finale</h2><p>10 questions · seuil de réussite 8/10.</p><div id="fin"></div>
+<button class="btn" id="vb">Valider</button><button class="btn" id="rb" style="display:none">Recommencer</button><p class="sc" id="res"></p></section>
+
+<section id="t5"><h2>9 · Qualiopi et référentiel</h2>
+<table><tr><th>Élément</th><th>Lien</th></tr>
+<tr><td>Positionnement</td><td>Onglet 1 (non noté)</td></tr><tr><td>Diplôme</td><td>CAP MIT / MIS</td></tr>
+<tr><td>Compétence</td><td>Réaliser des travaux de mise en forme de tubes</td></tr>
+<tr><td>Évaluation formative</td><td>QCM des onglets 3 à 5</td></tr>
+<tr><td>Satisfaction de l’apprenti</td><td>Questionnaire ci-dessous</td></tr><tr><td>Évaluation sommative</td><td>Onglet 8 (8/10)</td></tr>
+<tr><td>Objectifs</td><td>Annoncés onglet 2</td></tr></table>
+<h2>Questionnaire de satisfaction</h2>
+<div class="card">Ton avis sur l’approche pédagogique (vidéo, simulateurs, contrôles) nous aide à améliorer le module. <b>1 = pas du tout d’accord · 5 = tout à fait d’accord.</b></div>
+<div id="sat"></div>
+<div class="q f"><p>Ce que j’ai le plus apprécié</p><textarea id="sg" rows="2"></textarea></div>
+<div class="q f"><p>Ce qui pourrait être amélioré</p><textarea id="sb" rows="2"></textarea></div>
+<button class="btn" id="sbtn">Envoyer mon avis</button><button class="btn" id="scp" style="display:none">Copier le récapitulatif</button><p class="sc" id="smsg"></p><pre id="sres"></pre>
+<h2>Fiche formateur (observation en atelier)</h2>
+<div class="card">À remplir par le formateur après le passage en atelier. Un point « non acquis » ou une remarque de terrain déclenche une <b>alerte</b>.</div>
+<div class="q f"><input type="text" id="fa" placeholder="Nom de l’apprenti"><input type="text" id="ff" placeholder="Formateur"><input type="date" id="fd"></div>
+<div id="fiche"></div>
+<div class="q f"><p>Points d’alerte observés sur le terrain</p><textarea id="fo" rows="2"></textarea></div>
+<div class="q f"><p>Remarques du formateur</p><textarea id="fr" rows="2"></textarea></div>
+<button class="btn" id="fbtn">Générer la fiche</button><button class="btn" id="fcp" style="display:none">Copier</button><button class="btn" id="fpr" style="display:none">Imprimer</button>
+<div id="fal" class="card" style="display:none;border-color:var(--ko)"></div><pre id="fres"></pre></section>
+</main>
+<footer class="cp"><b>© 2026 · Auteur : Vandermeersch Christophe</b><br>Reproduction interdite : toute reproduction, même partielle, sans l’autorisation de l’auteur est illégale (art. L.122-4 du Code de la propriété intellectuelle) et constitue une contrefaçon sanctionnée par la loi (art. L.335-2).</footer>
+<script>
+var T=["Positionnement","Vidéo","Préparer","Cintrer","Contrôler","Simulateur","Double coude","Évaluation","Qualiopi"],cur=0,ok={},nav=document.getElementById("nav");
+T.forEach(function(n,i){var b=document.createElement("button");b.textContent=(i+1)+" · "+n;b.onclick=function(){go(i)};nav.appendChild(b)});
+function go(i){cur=i;[].forEach.call(document.querySelectorAll("section"),function(s,j){s.classList.toggle("on",j==i)});[].forEach.call(nav.children,function(b,j){b.classList.toggle("on",j==i);b.classList.toggle("done",!!ok[j])})}
+
+[].forEach.call(document.querySelectorAll(".q[data-t]"),function(q){q.onchange=function(){var s=q.parentNode,qs=s.querySelectorAll(".q[data-t]"),all=true;
+[].forEach.call(qs,function(x){var r=x.querySelector("input:checked");[].forEach.call(x.querySelectorAll("label"),function(l){l.className=""});
+if(r){r.parentNode.className=r.value=="1"?"ok":"ko"}if(!r||r.value!="1")all=false});
+s.querySelector("[data-next]").disabled=!all;if(all){ok[cur]=1;go(cur)}}});
+[].forEach.call(document.querySelectorAll("[data-next]"),function(b){b.onclick=function(){ok[cur]=1;go(cur+1)}});
+var Q=[["La cote 200 sur le plan vaut…",["20 cm","2 cm","200 cm"],0],["Quels outils sont nécessaires ?",["Cintrette, crayon, mètre, équerre","Chalumeau seul","Marteau seul"],0],["Le trait se place…",["en face de la graduation 90°","dans le crochet","sur le manche"],0],["Pour réaliser le 2e coude en sens opposé, que fait-on d’abord ?",["On retourne le tube (face dessus/dessous)","On cintre tout de suite sans rien changer","On change de cintrette"],0],["Posture correcte :",["un genou au sol, dos droit","dos arrondi","debout sur le tube"],0],["On force avec…",["les dorsaux","uniquement les poignets","les jambes tendues"],0],["Premier contrôle :",["l’équerrage","la couleur","le poids"],0],["Pour mesurer la cote on utilise…",["le niveau et le mètre","le crayon","la cintrette"],0],["Le trait est tracé avec…",["un crayon ou un feutre fin","un marteau","une lime"],0],["La méthode est la même pour…",["le cuivre et le multicouche","le cuivre uniquement","aucun des deux"],0]];
+var fin=document.getElementById("fin");
+function build(){fin.innerHTML="";Q.forEach(function(q,i){var d=document.createElement("div");d.className="q";var o=q[1].map(function(t,k){return[t,k]}).sort(function(){return Math.random()-.5});
+d.innerHTML="<p>"+(i+1)+". "+q[0]+"</p>"+o.map(function(x){return'<label><input type="radio" name="f'+i+'" value="'+(x[1]==q[2]?1:0)+'"> '+x[0]+"</label>"}).join("");fin.appendChild(d)});
+document.getElementById("res").textContent="";document.getElementById("rb").style.display="none";document.getElementById("vb").style.display=""}
+build();
+document.getElementById("vb").onclick=function(){var n=0;Q.forEach(function(q,i){var r=document.querySelector('input[name="f'+i+'"]:checked');if(r&&r.value=="1")n++});
+var p=n>=8;SC.score(n,p);document.getElementById("res").innerHTML="Score : "+n+"/10 — "+(p?"réussi ✓":"à revoir, reprenez les onglets 3 à 5");document.getElementById("res").style.color=p?"var(--ok)":"var(--ko)";
+if(p){ok[7]=1;go(7)}document.getElementById("rb").style.display=p?"none":"";};
+document.getElementById("rb").onclick=build;
+var S=document.getElementById("sim"),tx=250,th=0,TT=200,dg=null,off=0,C=Math.PI/180,CX=415,CY=259,R=95,L=460,GX=CX+R,TY=CY-R,OF=Math.atan2(242,174)/C,ex=600,ey=141,qx=0,qy=0,stp=1;
+function $(i){return document.getElementById(i)}
+function SP(e){var p=S.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(S.getScreenCTM().inverse())}
+function at(e,v){for(var k in v)e.setAttribute(k,v[k])}
+var g="";for(var k=0;k<=150;k+=5){var sn=Math.sin(k*C),cs=Math.cos(k*C),r1=k%15?87:80;g+='<line x1="'+(CX+r1*sn)+'" y1="'+(CY-r1*cs)+'" x2="'+(CX+95*sn)+'" y2="'+(CY-95*cs)+'" stroke="#333" stroke-width="1.5"/>';if(k==30||k==45||k==60||k==90||k==120)g+='<text x="'+(CX+60*sn)+'" y="'+(CY-60*cs+4)+'" text-anchor="middle"'+(k==90?' fill="#b4561f"':'')+'>'+k+'</text>'}$("gr").innerHTML=g;
+at($("gl"),{x1:GX,x2:GX});at($("gt"),{x:GX});
+function dr(){var a=th*C,sa=Math.sin(a),ca=Math.cos(a),sx=CX+R*sa,sy=CY-R*ca,Lr=Math.max(0,tx+L-CX-R*a),e=tx+TT-GX,s=tx+TT-CX,x=tx+TT,y=TY,dx=1,dy=0,d;
+d="M"+tx+" "+TY+(th>0?"H"+CX+"A"+R+" "+R+" 0 0 1 "+sx+" "+sy+"l"+Lr*ca+" "+Lr*sa:"H"+(tx+L));["tb","tw2","tw3","tw4"].forEach(function(i){at($(i),{d:d})});
+if(th>0&&s>0){if(s<=R*a){var f=s/R;x=CX+R*Math.sin(f);y=CY-R*Math.cos(f);dx=Math.cos(f);dy=Math.sin(f)}else{x=sx+(s-R*a)*ca;y=sy+(s-R*a)*sa;dx=ca;dy=sa}}
+at($("tr"),{x1:x+dy*18,y1:y-dx*18,x2:x-dy*18,y2:y+dx*18});
+at($("mg"),{transform:"rotate("+th+" "+CX+" "+CY+")"});
+var ox=657-CX,oy=85-CY;at($("kl"),{x:CX+ox*ca-oy*sa,y:CY+ox*sa+oy*ca-30});
+var i=$("i1");i.textContent="Trait / graduation 90° : écart "+Math.abs(e).toFixed(1)+" mm";i.style.color=e==0?"#1a7a3e":"#222";
+$("i2").textContent="Angle : "+th+"° (objectif 90°)";at($("eq"),{transform:"translate("+ex+" "+ey+")"});at($("et"),{x:ex+4,y:ey-6});var dv=stp==2?"":"none";at($("eq"),{display:dv});at($("et"),{display:dv});$("i3").style.display=dv;var q=$("i3"),dG=ex-GX,dT=ex-(tx+TT),m3;if(th>0)m3="Équerre : à utiliser avant de cintrer.";else if(dG==0&&dT==0)m3="Équerre : le trait est dans l’alignement du 90° ✓";else if(dG==0)m3="Équerre sur le 90° : le trait est décalé de "+Math.abs(dT)+" mm";else m3="Équerre : place son bord sur le 90° de la cintrette (ligne orange).";q.textContent=m3;q.style.color=m3.indexOf("✓")>0?"#1a7a3e":"#222";$("bn").disabled=stp==1?e!=0:stp==2&&m3.indexOf("✓")<0;if(stp==1){var sm=$("sm");sm.textContent=e!=0?"Place le trait exactement en face du 90° (écart 0 mm) pour passer à l’étape 2.":"Trait bien placé ✓ : tu peux passer à l’étape 2.";sm.style.color=e!=0?"var(--mu)":"var(--ok)"}}
+S.addEventListener("pointerdown",function(e){var i=e.target.id;if(i=="kn"&&stp==3)dg="h";else if(i=="eq"&&stp==2){dg="e";var p0=SP(e);qx=p0.x-ex;qy=p0.y-ey}else if(i=="tb"&&th==0&&stp<3){dg="t";off=SP(e).x-tx}else return;S.setPointerCapture(e.pointerId);e.preventDefault()});
+S.addEventListener("pointermove",function(e){if(!dg)return;var p=SP(e);if(dg=="e"){ex=Math.max(30,Math.min(650,Math.round(p.x-qx)));ey=Math.max(60,Math.min(330,Math.round(p.y-qy)))}else if(dg=="t")tx=Math.max(150,Math.min(400,Math.round(p.x-off)));else th=Math.max(0,Math.min(110,Math.round(Math.atan2(p.x-CX,-(p.y-CY))/C-OF)));dr()});
+S.addEventListener("pointerup",function(){dg=null});
+function setStep(n){stp=n;$("sm").textContent="";$("sp").textContent=n==1?"Étape 1 : fais glisser le tube (souris ou ◀ ▶) pour placer le trait, tracé à "+TT+" mm de l’extrémité, en face du 90° de la cintrette (ligne orange).":n==2?"Étape 2 : glisse l’équerre bleue pour contrôler que le trait est bien en face du 90° : son bord doit passer par le 90° de la cintrette et par le trait. Si ce n’est pas le cas, reviens à l’étape 1.":"Étape 3 : tire le manche mobile (poignée orange) jusqu’à 90° puis clique sur « Valider le cintrage ». Si tu dépasses : « Recuire et décintrer ».";$("bp").style.display=n==2?"":"none";$("bn").style.display=n<3?"":"none";$("bn").textContent=n==1?"Passer à l’étape 2":"Passer à l’étape 3";dr()}
+function rs(){ex=600;ey=141;tx=Math.round(GX-TT-40);th=0;$("rc").style.display="none";$("sm").textContent="";$("sp").textContent="Étape 1 : fais glisser le tube (souris ou ◀ ▶) pour mettre le trait, tracé à "+TT+" mm de l’extrémité, en face de la graduation 90° (ligne orange), la même que l’angle voulu. Tire le manche mobile (poignée orange) jusqu’à 90° puis clique sur « Valider le cintrage ». Si tu dépasses : « Recuire et décintrer ». Pour vérifier, glisse l’équerre bleue : son bord doit passer par le 90° de la cintrette et par le trait.";setStep(1)}
+$("bn").onclick=function(){if(this.disabled)return;setStep(stp+1)};$("bp").onclick=function(){setStep(1)};
+$("sr").onclick=rs;$("st").onchange=function(){TT=+this.value;rs()};
+$("bl").onclick=function(){if(th==0&&stp<3){tx=Math.max(150,tx-1);dr()}};$("br").onclick=function(){if(th==0&&stp<3){tx=Math.min(400,tx+1);dr()}};
+$("bd").onclick=function(){if(stp<3)return;th=Math.max(0,th-5);dr()};
+$("sv").onclick=function(){var m=$("sm"),e=tx+TT-GX,good=false,r;if(stp<3){m.textContent="Termine d’abord les étapes 1 et 2.";m.style.color="var(--ko)";return}
+if(th<85)r="Angle insuffisant ("+th+"°) : continue à cintrer jusqu’à 90°.";else if(th>95)r="Trop cintré ("+th+"°) : recuis et décintre un peu, ou recommence.";
+else if(Math.abs(e)>3)r="Angle correct, mais le trait était décalé de "+Math.abs(e).toFixed(1)+" mm par rapport à la graduation 90° : la cote est fausse. Recommence.";
+else{r="Coude à 90° réussi, cote "+TT+" mm respectée ✓";good=true}
+m.textContent=r;m.style.color=good?"var(--ok)":"var(--ko)";if(good){$("rc").style.display="block";$("rt").textContent=TT+" mm";$("sn").disabled=false;ok[cur]=1;go(cur)}};
+rs();
+(function(){
+var S=document.getElementById("sim_2"),tx=170,th=0,TT=300,dg=null,off=0,C=Math.PI/180,CX=415,CY=259,R=95,L=460,GX=CX+R,TY=CY-R,OF=Math.atan2(242,174)/C,ex=600,ey=141,qx=0,qy=0,stp=1,fl=0;
+function $(i){return document.getElementById(i)}
+function SP(e){var p=S.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(S.getScreenCTM().inverse())}
+function at(e,v){for(var k in v)e.setAttribute(k,v[k])}
+var g="";for(var k=0;k<=150;k+=5){var sn=Math.sin(k*C),cs=Math.cos(k*C),r1=k%15?87:80;g+='<line x1="'+(CX+r1*sn)+'" y1="'+(CY-r1*cs)+'" x2="'+(CX+95*sn)+'" y2="'+(CY-95*cs)+'" stroke="#333" stroke-width="1.5"/>';if(k==30||k==45||k==60||k==90||k==120)g+='<text x="'+(CX+60*sn)+'" y="'+(CY-60*cs+4)+'" text-anchor="middle"'+(k==90?' fill="#b4561f"':'')+'>'+k+'</text>'}$("gr_2").innerHTML=g;
+at($("gl_2"),{x1:GX,x2:GX});at($("gt_2"),{x:GX});
+function dr(){var a=th*C,sa=Math.sin(a),ca=Math.cos(a),sx=CX+R*sa,sy=CY-R*ca,Lr=Math.max(0,tx+L-CX-R*a),e=tx+TT-GX,s=tx+TT-CX,x=tx+TT,y=TY,dx=1,dy=0,d;
+d=(fl?"M"+tx+" "+(TY-130)+"V"+(TY-R)+"A"+R+" "+R+" 0 0 0 "+(tx+R)+" "+TY:"M"+tx+" "+(TY+130)+"V"+(TY+R)+"A"+R+" "+R+" 0 0 1 "+(tx+R)+" "+TY)+(th>0?"H"+CX+"A"+R+" "+R+" 0 0 1 "+sx+" "+sy+"l"+Lr*ca+" "+Lr*sa:"H"+(tx+L));["tb_2","tw2_2","tw3_2","tw4_2"].forEach(function(i){at($(i),{d:d})});
+if(th>0&&s>0){if(s<=R*a){var f=s/R;x=CX+R*Math.sin(f);y=CY-R*Math.cos(f);dx=Math.cos(f);dy=Math.sin(f)}else{x=sx+(s-R*a)*ca;y=sy+(s-R*a)*sa;dx=ca;dy=sa}}
+at($("tr_2"),{x1:x+dy*18,y1:y-dx*18,x2:x-dy*18,y2:y+dx*18});at($("dm_2"),{x1:tx,y1:44,x2:GX,y2:44});at($("da_2"),{d:"M"+tx+" 44l11 -5v10zM"+GX+" 44l-11 -5v10z"});at($("dx1_2"),{x1:tx,y1:40,x2:tx,y2:TY});at($("dx2_2"),{x1:GX,y1:40,x2:GX,y2:62});at($("dt_2"),{x:(tx+GX)/2,y:34});$("dt_2").textContent="cote : "+(GX-tx)+" mm (voulue : "+TT+" mm)";at($("dt_2"),{fill:e==0?"#1a7a3e":"#222"});
+at($("mg_2"),{transform:"rotate("+th+" "+CX+" "+CY+")"});
+var ox=657-CX,oy=85-CY;at($("kl_2"),{x:CX+ox*ca-oy*sa,y:CY+ox*sa+oy*ca-30});
+var i=$("i1_2");i.textContent="Axe du 1er coude → 90° de la cintrette : "+(GX-tx)+" mm (plan : "+TT+" mm), écart "+Math.abs(e)+" mm";i.style.color=e==0?"#1a7a3e":"#222";
+$("i2_2").textContent="Angle : "+th+"° (objectif 90°)";at($("eq_2"),{transform:"translate("+ex+" "+ey+")"});at($("et_2"),{x:ex+4,y:ey-6});var dv=stp==3?"":"none";at($("eq_2"),{display:dv});at($("et_2"),{display:dv});$("i3_2").style.display=dv;var q=$("i3_2"),dG=ex-GX,dT=ex-(tx+TT),m3;if(th>0)m3="Équerre : à utiliser avant de cintrer.";else if(dG==0&&dT==0)m3="Équerre : le trait est dans l’alignement du 90° ✓";else if(dG==0)m3="Équerre sur le 90° : le trait est décalé de "+Math.abs(dT)+" mm";else m3="Équerre : place son bord sur le 90° de la cintrette (ligne orange).";q.textContent=m3;q.style.color=m3.indexOf("✓")>0?"#1a7a3e":"#222";$("bn_2").disabled=stp==1?!fl:stp==2?e!=0:stp==3&&m3.indexOf("✓")<0;if(stp==2){var sm=$("sm_2");sm.textContent=e!=0?"Place le trait exactement en face du 90° (écart 0 mm) pour passer à l’étape 3.":"Trait bien placé ✓ : tu peux passer à l’étape 3.";sm.style.color=e!=0?"var(--mu)":"var(--ok)"}}
+S.addEventListener("pointerdown",function(e){var i=e.target.id;if(i=="kn_2"&&stp==4)dg="h";else if(i=="eq_2"&&stp==3){dg="e";var p0=SP(e);qx=p0.x-ex;qy=p0.y-ey}else if(i=="tb_2"&&th==0&&stp<4&&stp>1){dg="t";off=SP(e).x-tx}else return;S.setPointerCapture(e.pointerId);e.preventDefault()});
+S.addEventListener("pointermove",function(e){if(!dg)return;var p=SP(e);if(dg=="e"){ex=Math.max(30,Math.min(650,Math.round(p.x-qx)));ey=Math.max(60,Math.min(330,Math.round(p.y-qy)))}else if(dg=="t")tx=Math.max(100,Math.min(255,Math.round(p.x-off)));else th=Math.max(0,Math.min(110,Math.round(Math.atan2(p.x-CX,-(p.y-CY))/C-OF)));dr()});
+S.addEventListener("pointerup",function(){dg=null});
+function setStep(n){stp=n;$("sm_2").textContent="";$("sp_2").textContent=["Étape 1 : le premier coude à 90° est fait, mais il est tourné vers la cintrette. Retourne le tube (face dessus/dessous) pour que ce coude soit du côté opposé à la cintrette : le deuxième coude sera ainsi dans l’autre sens.","Étape 2 : fais glisser le tube (souris ou ◀ ▶) pour que la mesure, prise de l’axe du tube déjà cintré jusqu’au 90° de la cintrette (ligne orange), soit de "+TT+" mm, avec le trait en face du 90°. Le tube déjà cintré reste toujours avant le crochet, jamais dedans.","Étape 3 : glisse l’équerre bleue pour contrôler que le trait est bien en face du 90° : son bord doit passer par le 90° de la cintrette et par le trait. Si ce n’est pas le cas, reviens à l’étape 2.","Étape 4 : tire le manche mobile (poignée orange) jusqu’à 90° puis clique sur « Valider le cintrage ». Si tu dépasses : « Recuire et décintrer »."][n-1];$("bp_2").style.display=n==3?"":"none";$("bf_2").style.display=n==1?"":"none";$("bn_2").style.display=n<4?"":"none";$("bn_2").textContent="Passer à l’étape "+(n+1);dr()}
+function rs(){fl=0;ex=600;ey=141;tx=Math.round(GX-TT-40);th=0;$("rc_2").style.display="none";$("sm_2").textContent="";$("sp_2").textContent="Étape 1 : fais glisser le tube (souris ou ◀ ▶) pour mettre le trait, tracé à "+TT+" mm de l’extrémité, en face de la graduation 90° (ligne orange), la même que l’angle voulu. Tire le manche mobile (poignée orange) jusqu’à 90° puis clique sur « Valider le cintrage ». Si tu dépasses : « Recuire et décintrer ». Pour vérifier, glisse l’équerre bleue : son bord doit passer par le 90° de la cintrette et par le trait.";setStep(1)}
+$("bn_2").onclick=function(){if(this.disabled)return;setStep(stp+1)};$("bp_2").onclick=function(){setStep(2)};
+$("bf_2").onclick=function(){if(stp==1&&th==0){fl=1-fl;dr()}};
+$("sr_2").onclick=rs;$("st_2").onchange=function(){TT=+this.value;rs()};
+$("bl_2").onclick=function(){if(th==0&&stp<4&&stp>1){tx=Math.max(100,tx-1);dr()}};$("br_2").onclick=function(){if(th==0&&stp<4&&stp>1){tx=Math.min(255,tx+1);dr()}};
+$("bd_2").onclick=function(){if(stp<4)return;th=Math.max(0,th-5);dr()};
+$("sv_2").onclick=function(){var m=$("sm_2"),e=tx+TT-GX,good=false,r;if(stp<4){m.textContent="Termine d’abord les étapes 1 à 3.";m.style.color="var(--ko)";return}
+if(th<85)r="Angle insuffisant ("+th+"°) : continue à cintrer jusqu’à 90°.";else if(th>95)r="Trop cintré ("+th+"°) : recuis et décintre un peu, ou recommence.";
+else if(e!=0)r="Angle correct, mais le trait était décalé de "+Math.abs(e).toFixed(1)+" mm par rapport à la graduation 90° : la cote est fausse. Recommence.";
+else{r="Deuxième coude à 90° réussi, en sens opposé au premier, entraxe "+TT+" mm ✓";good=true}
+m.textContent=r;m.style.color=good?"var(--ok)":"var(--ko)";if(good){$("rc_2").style.display="block";$("rt_2").textContent=TT+" mm";$("sn_2").disabled=false;ok[cur]=1;go(cur)}};
+rs();
+})();
+var PQ=[["Quel outil permet de cintrer un tube cuivre sans l’écraser ?",["La cintrette","Une pince multiprise","Un étau"],0],["Une cote de 200 mm correspond à…",["20 cm","2 cm","200 cm"],0],["Quel outil sert à contrôler un angle droit ?",["L’équerre","Le niveau à bulle","Le coupe-tube"],0],["Avant de cintrer, comment repère-t-on l’endroit du coude ?",["Par un trait au crayon ou au feutre fin","Au marteau","On cintre au jugé"],0],["Un coude à 90° forme un angle…",["droit","aigu","plat"],0],["Quel outil sert à mesurer la longueur d’un tube ?",["Le mètre","L’équerre seule","Le serre-joint"],0]];
+(function(){var box=document.getElementById("pos");PQ.forEach(function(q,i){var d=document.createElement("div");d.className="q";var o=q[1].map(function(t,k){return[t,k]}).sort(function(){return Math.random()-.5});o.push(["Je ne sais pas",-1]);d.innerHTML="<p>"+(i+1)+". "+q[0]+"</p>"+o.map(function(x){return'<label><input type="radio" name="p'+i+'" value="'+(x[1]==q[2]?1:0)+'"> '+x[0]+"</label>"}).join("");box.appendChild(d)});
+var d=document.createElement("div");d.className="q";d.innerHTML="<p>Avez-vous déjà cintré un tube cuivre ou multicouche ? (sans note)</p>"+["Jamais","Une ou deux fois","Régulièrement"].map(function(t){return'<label><input type="radio" name="pd"> '+t+"</label>"}).join("");box.appendChild(d);
+document.getElementById("pv").onclick=function(){var n=0,miss=0,res=document.getElementById("pr");PQ.forEach(function(q,i){var r=document.querySelector('input[name="p'+i+'"]:checked');if(!r)miss++;else if(r.value=="1")n++});
+if(miss){res.textContent="Réponds à toutes les questions pour voir ton résultat ("+miss+" restante"+(miss>1?"s":"")+").";res.style.color="var(--ko)";return}
+var lv=n<=2?"découverte du geste : le module te guidera pas à pas":n<=4?"bases en cours d’acquisition : le module va les consolider":"bonnes bases : concentre-toi sur la précision du geste";
+res.textContent="Positionnement : "+n+"/"+PQ.length+" — "+lv+". Ce test ne compte pas dans l’évaluation.";res.style.color="var(--fg)";document.getElementById("pn").disabled=false;ok[cur]=1;go(cur)}})();
+(function(){var $=function(i){return document.getElementById(i)};
+var SA=["Les objectifs du module étaient clairs.","La vidéo m’a aidé à comprendre le geste.","Les simulateurs m’ont aidé à m’entraîner.","Le contrôle à l’équerre m’a permis de vérifier mon travail.","Le niveau de difficulté était adapté.","Je me sens capable de réaliser un coude à 90° en atelier."];
+var FI=["Lit correctement le plan (cote en mm)","Trace le trait à la bonne cote","Place le trait en face du 90° de la cintrette","Contrôle à l’équerre avant de cintrer","Adopte la bonne posture (dos droit)","Réalise un coude à 90° équerré","Réalise deux coudes à 90° en sens opposés"];
+$("sat").innerHTML=SA.map(function(t,i){return'<div class="q"><p>'+(i+1)+'. '+t+'</p><div class="sc5">'+[1,2,3,4,5].map(function(n){return'<label><input type="radio" name="s'+i+'" value="'+n+'"> '+n+'</label>'}).join("")+'</div></div>'}).join("");
+$("fiche").innerHTML='<div class="q f">'+FI.map(function(t,i){return'<p style="font-weight:400;margin:8px 0 2px">'+t+'</p><select id="fi'+i+'"><option>Acquis</option><option>En cours d’acquisition</option><option>Non acquis</option></select>'}).join("")+'</div>';
+$("fd").value=new Date().toISOString().slice(0,10);
+function cp(id){var t=$(id).textContent;try{navigator.clipboard.writeText(t)}catch(e){}}
+$("sbtn").onclick=function(){var tot=0,miss=0,L=[];SA.forEach(function(t,i){var r=document.querySelector('input[name="s'+i+'"]:checked');if(!r)miss++;else{tot+=+r.value;L.push(r.value+"/5 — "+t)}});var m=$("smsg");
+if(miss){m.textContent="Réponds à toutes les questions ("+miss+" restante"+(miss>1?"s":"")+").";m.style.color="var(--ko)";return}
+var mo=(tot/SA.length).toFixed(1);m.textContent="Merci pour ton avis ! Moyenne : "+mo+"/5";m.style.color="var(--ok)";
+var r=$("sres");r.textContent="Questionnaire de satisfaction — Coude à 90° à la cintrette\n"+L.join("\n")+"\nMoyenne : "+mo+"/5\nCe que j’ai apprécié : "+($("sg").value||"—")+"\nÀ améliorer : "+($("sb").value||"—");r.style.display="block";$("scp").style.display="";ok[cur]=1;go(cur)};
+$("scp").onclick=function(){cp("sres")};
+$("fbtn").onclick=function(){var A=[],L=[];FI.forEach(function(t,i){var v=$("fi"+i).value;L.push("["+v+"] "+t);if(v=="Non acquis")A.push(t)});var o=$("fo").value.trim();if(o)A.push("Remarque de terrain : "+o);
+var al=$("fal");if(A.length){al.innerHTML="<b>⚠ Alerte formateur</b><br>"+A.join("<br>");al.style.display="block"}else al.style.display="none";
+var r=$("fres");r.textContent="Fiche formateur — Coude à 90° à la cintrette\nApprenti : "+($("fa").value||"—")+" | Formateur : "+($("ff").value||"—")+" | Date : "+$("fd").value+"\n"+L.join("\n")+"\nAlertes : "+(A.length?A.join(" ; "):"aucune")+"\nRemarques : "+($("fr").value||"—");r.style.display="block";$("fcp").style.display="";$("fpr").style.display=""};
+$("fcp").onclick=function(){cp("fres")};$("fpr").onclick=function(){window.print()};})();
+var SC=(function(){var api=null,t0=Date.now(),ok0=false;
+function find(w){for(var i=0;w&&i<10;i++){if(w.API)return w.API;if(w.parent===w)break;w=w.parent}return null}
+try{api=find(window)||(window.opener?find(window.opener):null)}catch(e){}
+function g(k){try{return String(api.LMSGetValue(k))}catch(e){return ""}}
+function s(k,v){try{api.LMSSetValue(k,String(v))}catch(e){}}
+function cm(){try{api.LMSCommit("")}catch(e){}}
+function tm(ms){var t=Math.floor(ms/1000),h=Math.floor(t/3600),m=Math.floor(t%3600/60),x=t%60;function p(n){return(n<10?"0":"")+n}return p(h)+":"+p(m)+":"+p(x)}
+return{
+init:function(){if(!api)return;try{ok0=String(api.LMSInitialize(""))=="true"}catch(e){}if(!ok0)return;var st=g("cmi.core.lesson_status");if(st==""||st=="not attempted")s("cmi.core.lesson_status","incomplete");cm()},
+load:function(){if(!ok0)return null;try{return JSON.parse(g("cmi.suspend_data"))}catch(e){return null}},
+save:function(c,o){if(!ok0)return;s("cmi.suspend_data",JSON.stringify({cur:c,ok:o}));s("cmi.core.lesson_location",c);cm()},
+score:function(n,pass){if(!ok0)return;if(!pass&&g("cmi.core.lesson_status")=="passed")return;s("cmi.core.score.min",0);s("cmi.core.score.max",100);s("cmi.core.score.raw",n*10);s("cmi.core.lesson_status",pass?"passed":"failed");cm()},
+end:function(){if(!ok0)return;ok0=false;s("cmi.core.session_time",tm(Date.now()-t0));cm();try{api.LMSFinish("")}catch(e){}}
+}})();
+var _go=go;go=function(i){_go(i);SC.save(i,ok)};
+SC.init();var st0=SC.load();if(st0&&st0.ok){ok=st0.ok}
+window.addEventListener("pagehide",SC.end);window.addEventListener("beforeunload",SC.end);
+go(st0&&typeof st0.cur=="number"?st0.cur:0);
+</script><a href="../../" id="agc-home" aria-label="Retour à l'accueil" style="position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:2147483647;display:flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;background:rgba(27,33,39,.88);color:#fff;font:600 14px/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.3)">&#8592; Accueil</a></body></html>

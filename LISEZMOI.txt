@@ -1,0 +1,16 @@
+La maison du génie climatique – application à mettre en ligne sur GitHub Pages
+Auteur : Vandermeersch Christophe
+
+Contenu du dossier
+- index.html ............ page d'accueil (espace apprenti / espace formateur)
+- m/ .................... un dossier par module (25 modules)
+- manifest.webmanifest .. nom et icône de l'application
+- sw.js ................. fait marcher l'application sans connexion
+- icons/ ................ icônes du téléphone
+
+Important : mettre en ligne le CONTENU de ce dossier (index.html à la racine du dépôt),
+pas le dossier lui-même.
+
+Pour modifier un module plus tard : remplacer le fichier m/<module>/index.html
+dans le dépôt GitHub. Les téléphones prennent la nouvelle version à la prochaine
+ouverture avec du réseau.

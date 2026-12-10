@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chauffe-eau solaire : régulation et schéma</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: atelier, didactique et pro. IDEA: le dossier de travail de l'apprenti devenu banc d'essai.
+   PICTURE: l'installation solaire qui fonctionne (capteurs, station, ballon, régulateur) et le schéma page 17 à compléter.
+   COLOUR/TYPE: bandeau beige, encre brun foncé, soleil orange, rouge chaud / bleu froid des tuyauteries ; Barlow Condensed + Barlow.
+   LAYOUT: titre + onglets sur bandeau beige, un onglet à la fois, bouton Suivant en bas de chaque onglet. */
+:root{color-scheme:light dark;--bg:light-dark(#fffdf8,#17140f);--ink:light-dark(#2a2118,#f1e9dc);--mut:light-dark(#6b5c4a,#bfae97);--paper:light-dark(#ffffff,#221d16);--band:light-dark(#eadbc2,#3a2f22);--line:light-dark(#d9c9ae,#4c3f2e);--sun:#f39200;--hot:light-dark(#d62828,#ff5a4f);--cold:light-dark(#1d7fd0,#4fb0ff);--tep:light-dark(#e07b00,#ffb347);--ok:light-dark(#2e7d4f,#5fd08f);--bad:light-dark(#b8322a,#ff7a70)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.08;text-wrap:balance;margin:0 0 .5em}
+h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:21px;margin-top:1.2em}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+.btn{font:600 16px Barlow,sans-serif;min-height:44px;padding:8px 18px;border-radius:8px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer}
+.btn.pri{background:var(--sun);border-color:var(--sun);color:#1d1408}.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+.fig{position:relative;min-height:260px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:var(--band)}
+.wm{position:fixed;inset:-50%;pointer-events:none;z-index:50;display:flex;flex-wrap:wrap;gap:90px 120px;align-content:flex-start;transform:rotate(-30deg);opacity:.06;font:700 26px "Barlow Condensed",sans-serif;color:var(--ink);overflow:hidden}
+.foot{margin-top:36px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wm" aria-hidden="true" id="wm"></div>
+
+<style>
+.top{background:var(--band);padding-bottom:0}
+.top h1{font-size:clamp(30px,4.6vw,48px);margin-bottom:6px}
+.top p{margin:0 0 14px;color:var(--mut)}
+#nav{display:flex;flex-wrap:wrap;gap:6px}
+#nav button{font:600 16px Barlow,sans-serif;min-height:44px;padding:8px 14px;border:0;border-radius:10px 10px 0 0;background:light-dark(#dcc8a6,#4a3c2b);color:var(--ink);cursor:pointer}
+#nav button[aria-selected=true]{background:var(--bg)}#nav button:disabled{opacity:.45;cursor:not-allowed}
+#nav button.ok::after{content:" ✓";color:var(--ok)}
+</style>
+<header class="band top"><div class="wrap">
+<h1>Installer et mettre en service un chauffe-eau solaire individuel</h1>
+<p>CAP Monteur en installations thermiques (MIT) · CAP Monteur en installations sanitaires (MIS) — régulation solaire et schéma de principe</p>
+<nav id="nav" aria-label="Onglets du module">
+<button data-i="0">1. Situation</button><button data-i="1">2. La régulation</button><button data-i="2">3. Simulateur régulation</button><button data-i="3">4. Schéma de principe</button><button data-i="4">5. Évaluation</button><button data-i="5">6. Qualiopi</button>
+</nav></div></header>
+
+<main>
+<!-- ONGLET 1 -->
+<style>
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px;margin:14px 0}
+.fact{background:var(--band);border-radius:10px;padding:10px 14px}.fact b{display:block;font:700 24px "Barlow Condensed",sans-serif}
+.q{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:0 0 12px;background:var(--paper)}
+.q legend{font-weight:600;padding:0 4px}.q label{display:flex;gap:8px;align-items:flex-start;padding:5px 0;cursor:pointer}
+.q input{width:20px;height:20px;margin-top:2px;flex:none}.q.good{border-color:var(--ok)}.q.bad{border-color:var(--bad)}
+.fb{margin:4px 0 0;font-size:15px}.q.good .fb{color:var(--ok)}.q.bad .fb{color:var(--bad)}
+.nextrow{display:flex;justify-content:flex-end;margin-top:24px}
+</style>
+<section class="tab band" id="t0"><div class="wrap">
+<h2>La situation : une famille veut de l’eau chaude solaire</h2>
+<div class="grid2">
+<div class="card">
+<p>Votre entreprise est appelée par une famille de <strong>4 personnes peu économes</strong>, à <strong>Villeneuve-Tolosane</strong>, dans une maison de 1962 mal isolée. Elle souhaite produire son eau chaude sanitaire avec une énergie renouvelable.</p>
+<p>Dans le dossier de travail, vous avez déjà dimensionné l’installation. Dans ce module, vous allez <strong>comprendre la régulation</strong>, la <strong>tester sur un simulateur</strong>, puis <strong>placer les appareils</strong> du schéma de principe (page 17 du dossier).</p>
+<h3>Objectifs</h3>
+<ul><li>Expliquer le fonctionnement d’un régulateur solaire différentiel.</li><li>Régler les différentiels de marche et d’arrêt et en vérifier l’effet.</li><li>Identifier les symboles et placer les appareils sur le schéma de principe.</li><li>Préparer les réglages notés au protocole de mise en service.</li></ul>
+<p><strong>Durée indicative :</strong> 2 h · <strong>Prérequis :</strong> dossier « Installer et mettre en service un chauffe-eau solaire » (calculs de dimensionnement).</p>
+</div>
+<div>
+<div class="facts">
+<div class="fact"><b>200 L/jour</b>50 L × 4 personnes</div>
+<div class="fact"><b>6 049 kWh/an</b>besoin en énergie E.C.S</div>
+<div class="fact"><b>Ballon 200 L</b>solaire, 1 échangeur à tube lisse</div>
+<div class="fact"><b>3 × H145</b>4,02 m² de capteurs · 86 %</div>
+<div class="fact"><b>DN16 · 201 L/h</b>liaison et débit primaire</div>
+<div class="fact"><b>Vases 18 L / 12 L</b>solaire / sanitaire</div>
+</div>
+<p style="color:var(--mut);margin:0">Appoint : chaudière gaz à condensation De Dietrich MC 25 BIC à ballon intégré, alimentée par l’eau préchauffée du ballon solaire.</p>
+</div></div>
+<h3>Positionnement : vérifiez vos prérequis</h3>
+<div id="q0"></div>
+<div class="nextrow"><button class="btn pri next" data-k="0">Suivant ▸</button></div>
+</div></section>
+
+<!-- ONGLET 2 -->
+<style>
+.hy text{font:14px Barlow,sans-serif;fill:var(--ink)}.hy .ax{stroke:var(--mut);stroke-width:1.5}.hy .on{stroke:var(--ok);stroke-width:3;fill:none}.hy .off{stroke:var(--bad);stroke-width:3;fill:none}
+.steps{counter-reset:s;list-style:none;padding:0}.steps li{counter-increment:s;padding:8px 0 8px 44px;position:relative;border-bottom:1px solid var(--line)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:8px;width:32px;height:32px;border-radius:50%;background:var(--sun);color:#1d1408;font-weight:700;display:grid;place-items:center}
+</style>
+<section class="tab band" id="t1" hidden><div class="wrap">
+<h2>Le régulateur compare deux températures et commande le circulateur</h2>
+<div class="grid2">
+<div class="card">
+<h3 style="margin-top:0">Un régulateur différentiel</h3>
+<p>Le régulateur solaire ne regarde pas une seule température : il calcule l’<strong>écart ΔT</strong> entre la sonde <strong>S1 du capteur</strong> et la sonde <strong>S2 du ballon</strong>.</p>
+<p style="font:700 22px 'Barlow Condensed',sans-serif">ΔT = T capteur (S1) − T ballon (S2)</p>
+<ol class="steps">
+<li><strong>ΔT ≥ différentiel de démarrage</strong> (souvent 6 à 8 K) : le capteur est assez chaud, le régulateur met le <strong>circulateur en marche</strong>.</li>
+<li>Le fluide caloporteur transporte la chaleur du capteur vers l’échangeur (serpentin) en bas du ballon.</li>
+<li><strong>ΔT ≤ différentiel d’arrêt</strong> (souvent 2 à 4 K) : il n’y a plus de chaleur à gagner, le <strong>circulateur s’arrête</strong>.</li>
+<li>Par beau temps, circulateur en marche, l’écart capteur / ballon se situe entre <strong>12 et 18 °C</strong> (protocole de mise en service).</li>
+</ol>
+<p style="color:var(--mut);font-size:14px">Les valeurs exactes se lisent dans la notice du régulateur : on les note au protocole de mise en service (partie 3 « Régulation »).</p>
+</div>
+<div class="card">
+<h3 style="margin-top:0">Pourquoi deux réglages ? L’hystérésis</h3>
+<svg class="hy" viewBox="0 0 420 230" role="img" aria-label="Cycle marche arrêt du circulateur en fonction de ΔT">
+<line class="ax" x1="40" y1="190" x2="400" y2="190"/><line class="ax" x1="40" y1="190" x2="40" y2="20"/>
+<text x="400" y="214" text-anchor="end">ΔT (K)</text><text x="34" y="60" text-anchor="end">Marche</text><text x="34" y="174" text-anchor="end">Arrêt</text>
+<path class="off" d="M40,170 H250 V60"/><path class="on" d="M250,60 H390 M390,60 H130 V170"/>
+<text x="250" y="210" text-anchor="middle">7 K marche</text><text x="130" y="210" text-anchor="middle">3 K arrêt</text>
+<line class="ax" x1="250" y1="186" x2="250" y2="194"/><line class="ax" x1="130" y1="186" x2="130" y2="194"/>
+</svg>
+<p>Entre 3 K et 7 K, le circulateur <strong>garde son état</strong>. Sans cet écart, il démarrerait et s’arrêterait sans cesse dès qu’un nuage passe : usure du circulateur et perte de rendement.</p>
+<h3>Les sécurités du régulateur</h3>
+<ul><li><strong>T max ballon</strong> (ex. 60 à 80 °C) : le circulateur s’arrête quand le ballon est chaud.</li><li><strong>Sécurité capteur</strong> (ex. 120 °C) : arrêt pour protéger l’installation ; le capteur monte en <strong>stagnation</strong>, le vase d’expansion récupère la vapeur.</li></ul>
+<h3>Où placer les sondes ?</h3>
+<ul><li><strong>S1</strong> : en sortie du capteur (partie haute, la plus chaude), dans le doigt de gant.</li><li><strong>S2</strong> : dans le ballon, en partie basse, à hauteur de l’échangeur solaire.</li></ul>
+</div></div>
+<h3>QCM formatif</h3>
+<div id="q1"></div>
+<div class="nextrow"><button class="btn pri next" data-k="1">Suivant ▸</button></div>
+</div></section>
+
+<!-- ONGLET 3 -->
+<style>
+.simw{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:900px){.simw{grid-template-columns:minmax(0,1fr)}}
+.sv{width:100%;height:auto;background:var(--paper);border:1px solid var(--line);border-radius:12px;display:block}
+.sv text{font:600 14px Barlow,sans-serif;fill:var(--ink)}.sv .sm{font-size:12px;font-weight:500;fill:var(--mut)}
+.pipe{fill:none;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}.ph{stroke:var(--hot)}.pc{stroke:var(--cold)}.pt{stroke:var(--tep)}
+.fl{fill:none;stroke:#fff;stroke-width:2.2;stroke-dasharray:8 12;opacity:0;stroke-linecap:round}.run .fl{opacity:.85}
+.wire{fill:none;stroke:var(--mut);stroke-width:1.5;stroke-dasharray:4 4}
+.lcd{fill:#1f3b2b}.lcdt{font:600 13px ui-monospace,Menlo,monospace!important;fill:#9df0b8!important}
+.ctl label{display:block;font-weight:600;margin:10px 0 2px}.ctl output{float:right;font-weight:700}
+.ctl input[type=range]{width:100%;height:32px;accent-color:var(--sun)}
+.ctl select{font:16px Barlow,sans-serif;min-height:40px;width:100%;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:4px 8px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.btns .btn{padding:6px 12px;font-size:15px}
+#status{font:700 18px "Barlow Condensed",sans-serif;padding:10px 14px;border-radius:10px;margin:10px 0;background:var(--band)}
+#status.on{background:light-dark(#d6f2e1,#1e3a2a)}
+.leg{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--mut);margin:12px 0 4px}.leg i{display:inline-block;width:18px;height:4px;vertical-align:middle;margin-right:5px;border-radius:2px}
+#chart{min-height:220px;background:var(--paper);border:1px solid var(--line);border-radius:12px}
+#chart .gr{stroke:var(--line);stroke-width:1}#chart .ax{font:12px Barlow,sans-serif;fill:var(--mut)}
+#chart .lc{fill:none;stroke:var(--sun);stroke-width:2.5}#chart .lb{fill:none;stroke:var(--hot);stroke-width:2.5}#chart .pb{fill:var(--ok)}#chart .tm{stroke:var(--hot);stroke-dasharray:5 5;opacity:.6}
+.mis{list-style:none;padding:0;margin:0}.mis li{padding:8px 0 8px 34px;position:relative;border-bottom:1px solid var(--line)}
+.mis li::before{content:"";position:absolute;left:0;top:10px;width:22px;height:22px;border-radius:6px;border:2px solid var(--mut)}
+.mis li.ok::before{background:var(--ok);border-color:var(--ok)}.mis li.ok::after{content:"✓";position:absolute;left:5px;top:8px;color:#fff;font-weight:700}
+#log{font-size:14px;color:var(--mut);margin:6px 0 0;padding-left:18px}
+</style>
+<section class="tab band" id="t2" hidden><div class="wrap">
+<h2>Simulateur : réglez la régulation et observez le circulateur</h2>
+<p>Changez l’ensoleillement et les réglages du régulateur. Le temps défile en accéléré : le graphique montre la température du capteur, celle du ballon et les périodes de marche du circulateur.</p>
+<div class="simw">
+<div>
+<svg class="sv" id="sim" viewBox="0 0 760 400" role="img" aria-label="Installation solaire simulée">
+<g id="sun" transform="translate(64,58)"><circle r="24" fill="var(--sun)"/><g stroke="var(--sun)" stroke-width="4" stroke-linecap="round"><line x1="0" y1="-34" x2="0" y2="-46"/><line x1="0" y1="34" x2="0" y2="46"/><line x1="34" y1="0" x2="46" y2="0"/><line x1="-34" y1="0" x2="-46" y2="0"/><line x1="24" y1="24" x2="33" y2="33"/><line x1="-24" y1="-24" x2="-33" y2="-33"/><line x1="24" y1="-24" x2="33" y2="-33"/><line x1="-24" y1="24" x2="-33" y2="33"/></g></g>
+<path class="pipe ph" id="p1" d="M262,98 H430 V232 H470"/><path class="fl" d="M262,98 H430 V232 H470"/>
+<path class="pipe pc" id="p2" d="M470,300 H140 V246 H102"/><path class="fl" d="M470,300 H140 V246 H102"/>
+<g transform="translate(180,172) rotate(-40)"><rect x="-112" y="-24" width="224" height="48" rx="3" fill="#20364f" stroke="var(--ink)" stroke-width="2"/><g stroke="#6f8fb3" stroke-width="1.2"><line x1="-37" y1="-24" x2="-37" y2="24"/><line x1="37" y1="-24" x2="37" y2="24"/><line x1="-112" y1="0" x2="112" y2="0"/></g></g>
+<text x="30" y="350">Capteurs 3 × H145</text><text x="30" y="368" class="sm">4,02 m²</text>
+<circle cx="262" cy="98" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/><text x="226" y="78">S1</text>
+<rect x="470" y="120" width="120" height="240" rx="14" id="btank" fill="#7aa" stroke="var(--ink)" stroke-width="2.5"/>
+<path d="M470,232 C560,236 560,246 480,250 C560,254 560,266 480,270 C560,274 560,286 480,290 C540,294 520,298 470,300" fill="none" stroke="var(--ink)" stroke-width="3"/>
+<circle cx="470" cy="266" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/><text x="452" y="262" text-anchor="end">S2</text>
+<text x="530" y="150" text-anchor="middle" id="tbt" style="font-size:20px">—</text><text x="530" y="168" text-anchor="middle" class="sm">ballon 200 L</text>
+<path class="pipe pt" d="M530,120 V88 H700"/><text x="560" y="80" class="sm">E.C.S → chaudière</text>
+<path class="pipe pc" d="M700,340 H590"/><text x="604" y="332" class="sm">E.F.S 10 °C</text>
+<g transform="translate(140,272)"><circle r="20" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.5"/><g id="imp"><path d="M0,-14 L4,0 L0,14 L-4,0Z M-14,0 L0,-4 L14,0 L0,4Z" fill="var(--ink)"/></g></g>
+<text x="166" y="266">Circulateur</text>
+<rect x="250" y="140" width="170" height="104" rx="10" fill="var(--band)" stroke="var(--ink)" stroke-width="2"/>
+<text x="335" y="160" text-anchor="middle">Régulateur</text>
+<rect x="262" y="168" width="146" height="66" rx="5" class="lcd"/>
+<text x="270" y="186" class="lcdt" id="l1">S1 --</text><text x="270" y="204" class="lcdt" id="l2">S2 --</text><text x="270" y="222" class="lcdt" id="l3">R1 --</text>
+<path class="wire" d="M262,92 V60 H335 V140"/><path class="wire" d="M462,266 H440 V200 H420"/><path class="wire" d="M160,272 H200 V210 H250"/>
+<text x="700" y="30" text-anchor="end" id="clk" style="font-size:20px">08:00</text>
+<text x="700" y="50" text-anchor="end" class="sm" id="gtx">—</text>
+<text x="180" y="40" id="tct" style="font-size:20px">—</text><text x="180" y="56" class="sm">capteur</text>
+</svg>
+<div id="status" aria-live="polite">—</div>
+<div class="leg"><span><i style="background:var(--sun)"></i>T capteur (S1)</span><span><i style="background:var(--hot)"></i>T ballon (S2)</span><span><i style="background:var(--ok);height:8px"></i>circulateur en marche</span><span><i style="background:var(--hot);opacity:.5"></i>T max ballon</span></div>
+<div class="fig" id="chart"><svg aria-label="Courbes des 8 dernières heures"></svg></div>
+</div>
+<div class="card ctl">
+<label for="mode">Ensoleillement</label>
+<select id="mode"><option value="man">Réglage manuel</option><option value="sun">Journée de grand soleil</option><option value="cloud">Journée avec passages nuageux</option></select>
+<label for="g">Rayonnement solaire <output id="og">700 W/m²</output></label><input type="range" id="g" min="0" max="1000" step="10" value="700">
+<label for="te">Température extérieure <output id="ote">15 °C</output></label><input type="range" id="te" min="-10" max="35" value="15">
+<label for="don">Différentiel de démarrage <output id="odon">7 K</output></label><input type="range" id="don" min="4" max="12" value="7">
+<label for="doff">Différentiel d’arrêt <output id="odoff">3 K</output></label><input type="range" id="doff" min="2" max="6" value="3">
+<label for="tmax">T max ballon <output id="otmax">65 °C</output></label><input type="range" id="tmax" min="50" max="80" value="65">
+<label for="spd">Vitesse du temps</label>
+<select id="spd"><option value="60">1 s = 1 min</option><option value="300" selected>1 s = 5 min</option><option value="900">1 s = 15 min</option></select>
+<div class="btns"><button class="btn pri" id="play">Pause</button><button class="btn" id="draw">Puiser 40 L (douche)</button><button class="btn" id="reset">Réinitialiser</button></div>
+<label>Situations</label>
+<div class="btns" style="margin-top:4px"><button class="btn sc" data-s="0">Matin d’été</button><button class="btn sc" data-s="1">Passages nuageux</button><button class="btn sc" data-s="2">Ballon presque chaud</button><button class="btn sc" data-s="3">Nuit d’hiver</button></div>
+<h3>Missions</h3>
+<ul class="mis"><li id="m0">Faire démarrer le circulateur (ΔT ≥ différentiel de démarrage).</li><li id="m1">Provoquer un arrêt par le différentiel d’arrêt (baissez le rayonnement).</li><li id="m2">Provoquer un arrêt par la T max du ballon.</li></ul>
+<ul id="log"></ul>
+</div></div>
+<h3>Questions sur le simulateur</h3>
+<div id="q2"></div>
+<div class="nextrow"><button class="btn pri next" data-k="2">Suivant ▸</button></div>
+</div></section>
+
+<!-- ONGLET 4 -->
+<style>
+.sch text{font:600 14px Barlow,sans-serif;fill:var(--ink)}.sch .sm{font-size:12px;font-weight:500;fill:var(--mut)}
+.sch .pipe{stroke-width:5}.slot{fill:light-dark(#fff6e3,#3a2f22);stroke:var(--sun);stroke-width:2.5;stroke-dasharray:5 4;cursor:pointer}
+.slot.hot{fill:var(--sun);fill-opacity:.35}.slot.err{stroke:var(--bad);fill:var(--bad);fill-opacity:.25}
+.num{font:700 12px Barlow,sans-serif!important;fill:var(--sun)!important}
+.sym{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round}.sym .f{fill:var(--ink)}
+.disc{fill:var(--paper)}
+.sch.run .fl{opacity:.9;animation:flow 1s linear infinite}@keyframes flow{to{stroke-dashoffset:-40}}
+.pal{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.token{display:flex;flex-direction:column;align-items:center;gap:2px;width:104px;min-height:88px;padding:8px 4px;border:2px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);cursor:grab;touch-action:none;user-select:none;font:500 13px/1.2 Barlow,sans-serif;position:relative}
+.token svg{width:46px;height:46px}.token .nm{display:none;text-align:center}.pal.named .token .nm{display:block}
+.token .c{position:absolute;top:4px;right:6px;font-weight:700;color:var(--sun)}
+.token.sel{border-color:var(--sun);box-shadow:0 0 0 3px var(--sun)}.token:disabled{opacity:.3;cursor:default}
+.ghost{position:fixed;z-index:60;pointer-events:none;transform:translate(-50%,-50%);width:56px;height:56px;color:var(--ink)}
+#msg{min-height:3.2em;padding:10px 14px;border-radius:10px;background:var(--band);margin:10px 0}
+#msg.ok{background:light-dark(#d6f2e1,#1e3a2a)}#msg.bad{background:light-dark(#f8dcd8,#45221e)}
+.lg td:first-child{width:90px;text-align:center}.lg svg{width:48px;height:48px}.lg select{font:16px Barlow,sans-serif;min-height:40px;width:100%;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.lg tr.good select{border:2px solid var(--ok)}.lg tr.bad select{border:2px solid var(--bad)}
+</style>
+<section class="tab band" id="t3" hidden><div class="wrap">
+<h2>Schéma de principe : légende puis glisser-déposer des appareils</h2>
+<h3 style="margin-top:0">Étape A — Compléter le tableau des légendes</h3>
+<div class="scroll"><table class="lg"><thead><tr><th>Symbole</th><th>Désignation</th><th>Symbole</th><th>Désignation</th></tr></thead><tbody id="lgb"></tbody></table></div>
+<div class="btns"><button class="btn pri" id="lgchk">Vérifier la légende</button></div>
+<p id="lgres" aria-live="polite"></p>
+<h3>Étape B — Placer les appareils sur le schéma</h3>
+<p>Glissez chaque symbole sur une pastille orange (ou touchez un symbole puis la pastille). Le chiffre à droite du symbole indique combien il en reste.</p>
+<div class="pal" id="pal"></div>
+<div id="msg" aria-live="polite">Commencez par la station solaire : retour des capteurs, entre la sortie basse du serpentin et l’entrée basse des capteurs.</div>
+<svg class="sv sch" id="sch" viewBox="0 0 1000 650" role="img" aria-label="Schéma de principe du chauffe-eau solaire à compléter">
+<g stroke="var(--sun)" stroke-width="5" stroke-linecap="round"><line x1="20" y1="20" x2="50" y2="52"/><line x1="10" y1="64" x2="40" y2="96"/><line x1="66" y1="8" x2="96" y2="40"/></g>
+<g transform="translate(160,140) rotate(-35)"><rect x="-120" y="-30" width="240" height="60" fill="none" stroke="var(--ink)" stroke-width="2.5"/><line x1="-40" y1="-30" x2="-40" y2="30" stroke="var(--ink)"/><line x1="40" y1="-30" x2="40" y2="30" stroke="var(--ink)"/></g>
+<text x="186" y="244" class="sm">Capteurs 3 × H145 (4,02 m²)</text>
+<rect x="36" y="262" width="252" height="342" rx="10" fill="none" stroke="var(--mut)" stroke-dasharray="6 6"/><text x="46" y="284" class="sm">Station solaire</text>
+<path class="pipe ph" d="M258,71 H320 V380 H360"/><path class="fl" d="M258,71 H320 V380 H360"/>
+<path class="pipe pc" d="M360,440 H170 V250 H62 V212"/><path class="fl" d="M360,440 H170 V250 H62 V212"/>
+<path class="pipe pc" d="M170,440 V480 M60,480 H230 M110,480 V470 M60,480 V526 M230,480 V470"/>
+<path class="wire" d="M252,458 H262 V560"/>
+<rect x="360" y="250" width="110" height="230" fill="none" stroke="var(--ink)" stroke-width="2.5"/>
+<path d="M360,380 L455,388 L375,398 L455,408" fill="none" stroke="var(--hot)" stroke-width="3"/><path d="M455,408 L375,418 L455,428 L360,440" fill="none" stroke="var(--cold)" stroke-width="3"/>
+<text x="415" y="300" text-anchor="middle">Ballon</text><text x="415" y="318" text-anchor="middle">solaire</text><text x="415" y="336" text-anchor="middle" class="sm">200 L</text>
+<g stroke="var(--ink)" stroke-width="2" fill="var(--paper)"><line x1="244" y1="64" x2="256" y2="70"/><circle cx="258" cy="71" r="4"/><line x1="346" y1="412" x2="356" y2="412"/><circle cx="358" cy="412" r="4"/></g>
+<text x="214" y="58">S1</text><text x="338" y="404" text-anchor="end">S2</text>
+<rect x="470" y="110" width="70" height="40" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/><path d="M482,118 L500,130 L482,142 Z" fill="none" stroke="var(--ink)" stroke-width="2"/><text x="550" y="135">Régulateur</text>
+<path class="wire" d="M258,66 V40 H505 V110"/><path class="wire" d="M354,412 H340 V146 H470"/><path class="wire" d="M184,318 H292 V122 H470"/>
+<path class="pipe pt" d="M415,250 V225 H650 V205"/><path class="fl" d="M415,250 V225 H650 V205"/><text x="455" y="216" class="sm">E.C.S préchauffée</text>
+<text x="690" y="22" text-anchor="middle" class="sm">Chaudière condensation gaz naturel</text><text x="690" y="38" text-anchor="middle" class="sm">De Dietrich MC 25 BIC ballon intégré</text>
+<rect x="600" y="50" width="180" height="155" fill="none" stroke="var(--ink)" stroke-width="2.5"/><rect x="680" y="62" width="86" height="110" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
+<path class="pipe ph" d="M760,205 V300 H820 H838 V246 H852"/><path class="fl" d="M760,205 V300 H838 V246 H852"/>
+<rect x="852" y="236" width="112" height="20" rx="5" fill="#c8963e" stroke="var(--ink)" stroke-width="1.5"/>
+<g stroke="var(--ink)" stroke-width="3"><line x1="876" y1="256" x2="876" y2="276"/><line x1="900" y1="256" x2="900" y2="276"/><line x1="924" y1="256" x2="924" y2="276"/><line x1="948" y1="256" x2="948" y2="276"/></g>
+<text x="908" y="226" text-anchor="middle">Nourrice E.C.S</text>
+<path class="pipe pc" d="M990,600 H520 V465 H470 M520,560 H470 V560 M520,500 H575 V508 M820,600 V300"/><path class="fl" d="M990,600 H520 V465 H470"/>
+<path class="wire" d="M448,538 V602"/>
+<text x="990" y="588" text-anchor="end">Arrivée générale E.F.S</text>
+<g id="slots"></g>
+</svg>
+<div class="btns"><button class="btn" id="hint">Indice</button><button class="btn" id="sreset">Recommencer le placement</button><button class="btn pri" id="mes" disabled>Mettre en service (circulation)</button></div>
+<div class="nextrow"><button class="btn pri next" data-k="3">Suivant ▸</button></div>
+</div></section>
+
+<!-- ONGLET 5 -->
+<style>
+#res{margin-top:14px}.big{font:700 clamp(34px,6vw,52px)/1 "Barlow Condensed",sans-serif}
+.stack td{vertical-align:middle}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style>
+<section class="tab band" id="t4" hidden><div class="wrap">
+<h2>Évaluation sommative : 10 questions, réussite à 8/10</h2>
+<p>Répondez à toutes les questions puis validez. Le bilan indique les compétences acquises et les onglets à revoir.</p>
+<div id="q4"></div>
+<button class="btn pri" id="evbtn">Valider l’évaluation</button>
+<div id="res" aria-live="polite"></div>
+<div class="nextrow"><button class="btn pri next" data-k="4">Suivant ▸</button></div>
+</div></section>
+
+<!-- ONGLET 6 -->
+<style>
+.sat td:not(:first-child){text-align:center;width:90px}.sat input{width:22px;height:22px}
+textarea,.qi input[type=text],.qi input[type=date],.qi select{width:100%;font:16px Barlow,sans-serif;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--paper);color:var(--ink)}
+.qi label{display:block;font-weight:600;margin:12px 0 4px}
+</style>
+<section class="tab band" id="t5" hidden><div class="wrap">
+<h2>Qualiopi : traçabilité, appréciation et retour terrain</h2>
+<div class="grid2">
+<div class="card">
+<h3 style="margin-top:0">Indicateurs couverts par le module</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Indicateur</th><th>Dans le module</th></tr></thead><tbody>
+<tr><td>1 — Information du public</td><td>Objectifs, durée, prérequis affichés (onglet 1)</td></tr>
+<tr><td>4 et 8 — Besoin et positionnement</td><td>QCM de positionnement sur les prérequis (onglet 1)</td></tr>
+<tr><td>5 — Objectifs opérationnels</td><td>Objectifs évaluables, liés au protocole de mise en service</td></tr>
+<tr><td>6 — Contenus et modalités</td><td>Cours, simulateur de régulation, glisser-déposer du schéma</td></tr>
+<tr><td>11 — Atteinte des objectifs</td><td>QCM formatifs, missions, évaluation sommative (8/10)</td></tr>
+<tr><td>19 — Ressources pédagogiques</td><td>Dossier « Installer et mettre en service un chauffe-eau solaire », schéma page 17</td></tr>
+<tr><td>30 — Recueil des appréciations</td><td>Questionnaire de satisfaction ci-contre</td></tr>
+<tr><td>32 — Amélioration continue</td><td>Fiche formateur : alertes et retours du terrain</td></tr>
+</tbody></table></div>
+<h3>Lien avec le référentiel CAP MIT / MIS</h3>
+<ul><li>Décoder un dossier technique et un schéma de principe (épreuve d’analyse — EP1).</li><li>Réaliser les raccordements hydrauliques et électriques d’un appareil (épreuve de réalisation — EP2).</li><li>Mettre en service, régler et contrôler le fonctionnement ; informer le client (épreuve de mise en service — EP3).</li></ul>
+</div>
+<div class="card qi">
+<h3 style="margin-top:0">Questionnaire de satisfaction</h3>
+<div class="scroll"><table class="sat"><thead><tr><th>Affirmation</th><th>Pas du tout</th><th>Plutôt non</th><th>Plutôt oui</th><th>Tout à fait</th></tr></thead><tbody id="satb"></tbody></table></div>
+<label for="com">Vos commentaires libres</label><textarea id="com" rows="3"></textarea>
+<h3>Fiche formateur</h3>
+<label for="app">Apprenant</label><input type="text" id="app">
+<label for="dat">Date</label><input type="date" id="dat">
+<label for="niv">Niveau d’alerte</label><select id="niv"><option>Aucune alerte</option><option>Point de vigilance</option><option>Alerte : à reprendre avec le maître d’apprentissage</option></select>
+<label for="obs">Observation du formateur : ce qui nous alerte sur le terrain</label><textarea id="obs" rows="3"></textarea>
+<div class="btns"><button class="btn pri" id="copy">Copier la synthèse</button></div>
+<p id="cpy" aria-live="polite"></p>
+</div></div>
+</div></section>
+</main>
+
+<script>
+{
+const LOCK=true;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const AUT='Auteur : Vandermeersch Christophe';
+$('#wm').innerHTML=Array(80).fill(`<span>${AUT}</span>`).join('');
+$$('.tab .wrap').forEach(w=>w.insertAdjacentHTML('beforeend',`<footer class="foot">© 2026 ${AUT} — Reproduction interdite (article L122-4 du Code de la propriété intellectuelle).</footer>`));
+const tabs=$$('.tab'),navB=$$('#nav button');
+let done=[0,0,0,0,0,0];
+try{const s=JSON.parse(localStorage.getItem('cesi-mod')||'null');if(Array.isArray(s))done=s}catch(e){}
+const save=()=>{try{localStorage.setItem('cesi-mod',JSON.stringify(done))}catch(e){}};
+const canOpen=i=>!LOCK||done.slice(0,i).every(Boolean);
+function refresh(){navB.forEach((b,k)=>{b.disabled=!canOpen(k);b.classList.toggle('ok',!!done[k])});$$('.next').forEach(n=>n.disabled=LOCK&&!done[+n.dataset.k])}
+function show(i){if(!canOpen(i))return;tabs.forEach((t,k)=>t.hidden=k!==i);navB.forEach((b,k)=>b.setAttribute('aria-selected',k===i));refresh();window.scrollTo(0,0);if(i===2)drawChart()}
+function complete(k){if(!done[k]){done[k]=1;save()}refresh()}
+navB.forEach(b=>b.onclick=()=>show(+b.dataset.i));
+$$('.next').forEach(n=>n.onclick=()=>show(+n.dataset.k+1));
+
+function qcm(id,items,onOk){const el=document.getElementById(id);
+el.innerHTML=items.map((it,i)=>`<fieldset class="q"><legend>${i+1}. ${it.q}</legend>${it.o.map((o,j)=>`<label><input type="radio" name="${id}-${i}" value="${j}"><span>${o}</span></label>`).join('')}<p class="fb"></p></fieldset>`).join('')+(onOk?`<button class="btn chk">Vérifier mes réponses</button><p class="score" aria-live="polite"></p>`:'');
+if(onOk)el.querySelector('.chk').onclick=()=>{let g=0;const fs=el.querySelectorAll('.q');items.forEach((it,i)=>{const f=fs[i],r=f.querySelector('input:checked'),fb=f.querySelector('.fb');f.classList.remove('good','bad');if(!r){fb.textContent='Choisissez une réponse.';return}if(+r.value===it.a){g++;f.classList.add('good');fb.textContent='✔ '+it.w}else{f.classList.add('bad');fb.textContent='✘ Ce n’est pas la bonne réponse : relisez le cours et réessayez.'}});
+el.querySelector('.score').textContent=`${g} / ${items.length} bonne(s) réponse(s)`+(g===items.length?' — onglet validé, vous pouvez passer à la suite.':'');if(g===items.length)onOk()};}
+
+qcm('q0',[
+{q:'Quelle est la consommation journalière d’E.C.S de la famille (50 L par personne) ?',o:['100 L','150 L','200 L','300 L'],a:2,w:'50 L × 4 personnes = 200 L par jour : d’où le ballon solaire de 200 L.'},
+{q:'Quelle surface de capteurs a été retenue ?',o:['2 capteurs H145 = 2,68 m² (57 %)','3 capteurs H145 = 4,02 m² (86 %)','2 capteurs H232 = 4,4 m² (94,6 %)'],a:1,w:'86 % de couverture : on ne dépasse pas 90 % pour éviter les surchauffes.'},
+{q:'Quel appareil assure l’appoint quand le soleil ne suffit pas ?',o:['Une résistance électrique dans le ballon solaire','La chaudière gaz à condensation MC 25 BIC à ballon intégré','Le circulateur solaire'],a:1,w:'L’eau préchauffée par le soleil alimente le ballon intégré de la chaudière, qui complète si besoin.'}],()=>complete(0));
+
+qcm('q1',[
+{q:'Le régulateur solaire est un régulateur…',o:['à horloge','différentiel : il compare deux températures','qui mesure uniquement la température du ballon'],a:1,w:'Il compare la sonde capteur (S1) et la sonde ballon (S2).'},
+{q:'Où se place la sonde capteur S1 ?',o:['À l’entrée basse du capteur','En sortie haute du capteur, dans le doigt de gant','Sur le circulateur'],a:1,w:'C’est l’endroit le plus chaud du capteur.'},
+{q:'Où se place la sonde ballon S2 ?',o:['En haut du ballon, près de la sortie E.C.S','En bas du ballon, à hauteur de l’échangeur solaire','Sur l’arrivée d’eau froide'],a:1,w:'On compare le capteur à l’eau qui entoure le serpentin.'},
+{q:'Pourquoi le différentiel d’arrêt (3 K) est-il plus petit que celui de démarrage (7 K) ?',o:['Pour chauffer plus vite','Pour éviter que le circulateur démarre et s’arrête sans cesse','Pour protéger le vase d’expansion'],a:1,w:'C’est l’hystérésis : le circulateur garde son état entre les deux valeurs.'}],()=>complete(1));
+
+/* ---------- SIMULATEUR ---------- */
+const A=4.02,UA=150,Cc=25000,Cb=837000,TSEC=120;
+const S={t:8*3600,tc:18,tb:30,te:15,G:700,p:false,lock:false,on:7,off:3,tmax:65,cf:1,last:''};
+let mode='man',speed=300,running=true,hist=[],miss=[0,0,0],logs=[];
+const fmt=t=>{const h=Math.floor(t/3600)%24,m=Math.floor(t%3600/60);return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')};
+const sunG=t=>{const h=(t/3600)%24;return h<7||h>19?0:900*Math.sin(Math.PI*(h-7)/12)};
+function ev(r){S.last=r;const txt={on:'démarrage (ΔT ≥ '+S.on+' K)',dt:'arrêt par différentiel (ΔT ≤ '+S.off+' K)',tmax:'arrêt : ballon à T max',sec:'arrêt : sécurité capteur 120 °C'}[r];
+logs.unshift(fmt(S.t)+' — circulateur : '+txt);logs=logs.slice(0,5);$('#log').innerHTML=logs.map(l=>`<li>${l}</li>`).join('');
+const m={on:0,dt:1,tmax:2}[r];if(m!==undefined&&!miss[m]){miss[m]=1;$('#m'+m).classList.add('ok');checkT2()}}
+function step(){S.t+=1;
+if(mode!=='man'){let g=sunG(S.t);if(mode==='cloud'){if(S.t%1200===0)S.cf=Math.random()<.45?.12+Math.random()*.2:1;g*=S.cf}S.G=g}
+const gain=A*(.78*S.G-3.5*(S.tc-S.te)),q=S.p?UA*(S.tc-S.tb):0;
+S.tc=Math.min(200,S.tc+(gain-q)/Cc);S.tb+=(q-2.5*(S.tb-20))/Cb;
+const d=S.tc-S.tb;if(S.tc>=TSEC)S.lock=true;else if(S.tc<TSEC-10)S.lock=false;
+if(S.p){if(S.tb>=S.tmax){S.p=false;ev('tmax')}else if(S.lock){S.p=false;ev('sec')}else if(d<=S.off){S.p=false;ev('dt')}}
+else if(d>=S.on&&S.tb<S.tmax-2&&!S.lock){S.p=true;ev('on')}
+if(S.t%60===0){hist.push({t:S.t,tc:S.tc,tb:S.tb,p:S.p});if(hist.length>600)hist.shift()}}
+const col=T=>{const k=Math.max(0,Math.min(1,(T-10)/60));return `rgb(${60+160*k|0},${130-80*k|0},${220-180*k|0})`};
+let ang=0,dash=0;
+function render(dt){const d=S.tc-S.tb;
+$('#tct').textContent=S.tc.toFixed(1)+' °C';$('#tbt').textContent=S.tb.toFixed(1)+' °C';$('#btank').setAttribute('fill',col(S.tb));
+$('#l1').textContent='S1 capteur '+S.tc.toFixed(0).padStart(4)+'°C';$('#l2').textContent='S2 ballon  '+S.tb.toFixed(0).padStart(4)+'°C';$('#l3').textContent='ΔT '+d.toFixed(0).padStart(3)+' K  R1 '+(S.p?'ON':'OFF');
+$('#clk').textContent=fmt(S.t);$('#gtx').textContent=Math.round(S.G)+' W/m² · ext. '+S.te+' °C';$('#sun').style.opacity=.15+.85*Math.min(1,S.G/800);
+if(mode!=='man'){$('#g').value=Math.round(S.G);$('#og').textContent=Math.round(S.G)+' W/m²'}
+const st=$('#status');st.classList.toggle('on',S.p);
+st.textContent=S.p?`Circulateur EN MARCHE — ΔT = ${d.toFixed(1)} K (il s’arrêtera si ΔT ≤ ${S.off} K)`:S.lock?'Circulateur ARRÊTÉ — sécurité capteur : plus de 120 °C, l’installation est en stagnation':(S.tb>=S.tmax-2&&S.last==='tmax')?`Circulateur ARRÊTÉ — le ballon a atteint sa T max (${S.tmax} °C)`:`Circulateur ARRÊTÉ — ΔT = ${d.toFixed(1)} K, inférieur au démarrage (${S.on} K)`;
+$('#sim').classList.toggle('run',S.p);
+if(S.p&&running){ang=(ang+dt*540)%360;dash-=dt*40;$('#imp').setAttribute('transform',`rotate(${ang})`);$$('#sim .fl').forEach(f=>f.style.strokeDashoffset=dash)}}
+const cs=$('#chart svg');
+function drawChart(){const W=cs.clientWidth,H=cs.clientHeight;if(!W||!H)return;const L=34,R=8,T=8,B=22,t1=S.t,t0=t1-8*3600;
+const X=t=>L+(t-t0)/(t1-t0)*(W-L-R),Y=v=>T+(1-Math.max(0,Math.min(v,130))/130)*(H-T-B);let g='';
+for(let v=0;v<=120;v+=20)g+=`<line class="gr" x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}"/><text class="ax" x="${L-5}" y="${Y(v)+4}" text-anchor="end">${v}</text>`;
+const st=W<520?2:1;for(let h=Math.ceil(t0/3600);h*3600<=t1;h++)if(h%st===0)g+=`<text class="ax" x="${X(h*3600)}" y="${H-6}" text-anchor="middle">${(h%24+24)%24} h</text>`;
+g+=`<line class="tm" x1="${L}" x2="${W-R}" y1="${Y(S.tmax)}" y2="${Y(S.tmax)}"/>`;
+const h=hist.filter(p=>p.t>=t0);h.forEach((p,i)=>{if(p.p){const n=h[i+1]?h[i+1].t:t1;g+=`<rect class="pb" x="${X(p.t)}" y="${H-B-7}" width="${Math.max(1,X(n)-X(p.t)+.5)}" height="7"/>`}});
+const ln=k=>h.map(p=>X(p.t).toFixed(1)+','+Y(p[k]).toFixed(1)).join(' ');
+cs.innerHTML=g+`<polyline class="lc" points="${ln('tc')}"/><polyline class="lb" points="${ln('tb')}"/>`}
+const chartRO=new ResizeObserver(drawChart);chartRO.observe(cs);
+function bind(id,out,unit,fn){const i=$('#'+id);i.oninput=()=>{fn(+i.value);$('#'+out).textContent=i.value+unit}}
+bind('g','og',' W/m²',v=>{if(mode==='man')S.G=v});bind('te','ote',' °C',v=>S.te=v);
+bind('don','odon',' K',v=>{S.on=v;if(S.off>v-1){S.off=v-1;$('#doff').value=S.off;$('#odoff').textContent=S.off+' K'}});
+bind('doff','odoff',' K',v=>{if(v>S.on-1){v=S.on-1;$('#doff').value=v;}S.off=v;$('#odoff').textContent=v+' K'});
+bind('tmax','otmax',' °C',v=>S.tmax=v);
+$('#mode').onchange=e=>{mode=e.target.value;$('#g').disabled=mode!=='man';if(mode==='man')S.G=+$('#g').value};
+$('#spd').onchange=e=>speed=+e.target.value;
+$('#play').onclick=()=>{running=!running;$('#play').textContent=running?'Pause':'Lecture'};
+$('#draw').onclick=()=>{S.tb=(160*S.tb+40*10)/200;logs.unshift(fmt(S.t)+' — puisage de 40 L : eau froide à 10 °C en bas du ballon');logs=logs.slice(0,5);$('#log').innerHTML=logs.map(l=>`<li>${l}</li>`).join('')};
+function setUI(){['g','te','don','doff','tmax'].forEach(k=>{});$('#te').value=S.te;$('#ote').textContent=S.te+' °C';$('#tmax').value=S.tmax;$('#otmax').textContent=S.tmax+' °C';$('#g').value=Math.round(S.G);$('#og').textContent=Math.round(S.G)+' W/m²';$('#mode').value=mode;$('#g').disabled=mode!=='man'}
+const SC=[{t:8,tc:18,tb:30,te:18,m:'sun'},{t:11,tc:45,tb:40,te:14,m:'cloud'},{t:12,tc:62,tb:60,te:22,m:'man',G:850,tmax:65},{t:22,tc:2,tb:45,te:0,m:'man',G:0}];
+function load(c){Object.assign(S,{t:c.t*3600,tc:c.tc,tb:c.tb,te:c.te,p:false,lock:false,last:'',cf:1});if(c.tmax)S.tmax=c.tmax;mode=c.m;if(c.G!==undefined)S.G=c.G;else if(mode==='man')S.G=+$('#g').value;hist=[{t:S.t,tc:S.tc,tb:S.tb,p:false}];setUI();drawChart()}
+$$('.sc').forEach(b=>b.onclick=()=>load(SC[+b.dataset.s]));
+$('#reset').onclick=()=>{mode='man';S.G=700;S.on=7;S.off=3;S.tmax=65;['don','doff'].forEach((k,i)=>{$('#'+k).value=[7,3][i];$('#o'+k).textContent=[7,3][i]+' K'});load({t:8,tc:18,tb:30,te:15,m:'man',G:700})};
+hist=[{t:S.t,tc:S.tc,tb:S.tb,p:false}];
+let last=performance.now(),acc=0,ct=0;
+function frame(now){const dt=Math.min(.1,(now-last)/1000);last=now;if(running){acc+=dt*speed;let n=Math.min(6000,Math.floor(acc));acc-=Math.floor(acc);for(let i=0;i<n;i++)step()}
+if(!tabs[2].hidden){render(dt);ct+=dt;if(ct>.3){ct=0;drawChart()}}requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+let q2ok=false;function checkT2(){if(q2ok&&miss.every(Boolean))complete(2);else if(q2ok)$('#q2 .score').textContent+=' Terminez aussi les 3 missions du simulateur.'}
+qcm('q2',[
+{q:'Différentiel de démarrage 7 K, ballon à 30 °C : à quelle température du capteur le circulateur démarre-t-il ?',o:['30 °C','33 °C','37 °C','45 °C'],a:2,w:'30 + 7 = 37 °C.'},
+{q:'Le ciel se couvre et le capteur refroidit. Le circulateur s’arrête quand…',o:['le capteur descend sous 0 °C','ΔT devient inférieur ou égal au différentiel d’arrêt','le ballon atteint 37 °C'],a:1,w:'Avec un arrêt à 3 K, il s’arrête quand le capteur n’a plus que 3 K d’avance sur le ballon.'},
+{q:'En plein soleil, circulateur en marche, l’écart capteur / ballon se stabilise autour de…',o:['0 K','2 à 4 K','12 à 18 K','40 à 50 K'],a:2,w:'C’est la valeur à contrôler au protocole de mise en service.'}],()=>{q2ok=true;checkT2()});
+
+/* ---------- SCHÉMA ---------- */
+const NM={circ:'Circulateur',vase:'Vase d’expansion',debit:'Débitmètre',soupape:'Soupape de sécurité',bac:'Bac de récupération',mano:'Manomètre',vanne:'Vanne d’arrêt',clapet:'Clapet anti-retour',mitigeur:'Mitigeur thermostatique'};
+const SY={
+circ:'<line x1="-22" y1="0" x2="-12" y2="0"/><line x1="12" y1="0" x2="22" y2="0"/><circle r="12"/><polyline points="-6,-10.4 12,0 -6,10.4"/>',
+vase:'<line x1="0" y1="-22" x2="0" y2="-12"/><circle r="12"/><line x1="-12" y1="-1.8" x2="12" y2="-1.8"/><line x1="-12" y1="1.8" x2="12" y2="1.8"/>',
+debit:'<line x1="-22" y1="0" x2="-11" y2="0"/><line x1="11" y1="0" x2="22" y2="0"/><circle r="11"/><path d="M-8,-7 Q0,-1 8,-7 M-8,7 Q0,1 8,7"/>',
+soupape:'<line x1="0" y1="12" x2="0" y2="22"/><line x1="12" y1="0" x2="22" y2="0"/><path d="M-8,12 L8,12 L0,0Z M12,-8 L12,8 L0,0Z"/><polyline points="0,0 0,-4 -5,-6 5,-9 -5,-12 5,-15 0,-17"/>',
+bac:'<path d="M-15,-12 H-12 V12 H12 V-12 H15"/>',
+mano:'<line x1="0" y1="12" x2="0" y2="22"/><circle r="12"/><line x1="-6" y1="6" x2="7" y2="-7"/><polyline points="1,-7 7,-7 7,-1"/>',
+vanne:'<line x1="-22" y1="0" x2="-14" y2="0"/><line x1="14" y1="0" x2="22" y2="0"/><path d="M-14,-9 L14,9 L14,-9 L-14,9Z"/><line x1="-14" y1="-11" x2="-14" y2="11"/><line x1="14" y1="-11" x2="14" y2="11"/>',
+clapet:'<line x1="-22" y1="0" x2="-8" y2="0"/><line x1="8" y1="0" x2="22" y2="0"/><circle r="8"/><line x1="4" y1="-15" x2="11" y2="13"/>',
+mitigeur:'<line x1="-22" y1="0" x2="-14" y2="0"/><line x1="14" y1="0" x2="22" y2="0"/><line x1="0" y1="14" x2="0" y2="22"/><path d="M-14,-9 L14,9 L14,-9 L-14,9Z"/><path class="f" d="M0,0 L-9,14 L9,14Z"/><line x1="0" y1="0" x2="0" y2="-9"/><rect x="-5" y="-19" width="10" height="10"/><path d="M5,-14 H17 V-8" stroke-dasharray="2 2"/><path class="f" d="M14,-8 L20,-8 L17,-3Z"/>'};
+const HT={circ:'un appareil qui met le fluide en mouvement',vase:'un appareil qui absorbe la dilatation de l’eau ou du fluide',debit:'un appareil qui mesure et règle le débit',soupape:'un appareil qui protège contre la surpression',bac:'un récipient qui recueille ce qui sort de la soupape',mano:'un appareil qui affiche la pression',vanne:'un appareil qui permet d’isoler le circuit',clapet:'un appareil qui n’autorise qu’un seul sens de circulation',mitigeur:'un appareil qui mélange eau chaude et eau froide pour limiter la température'};
+const SL=[
+{t:'vanne',x:170,y:410,r:-90,i:'Vanne d’arrêt sur le retour, en sortie de ballon : isole la station solaire pour l’entretien.'},
+{t:'debit',x:170,y:368,r:-90,i:'Débitmètre : règle et contrôle le débit primaire (50 L/h par m² de capteur, soit environ 200 L/h).'},
+{t:'circ',x:170,y:325,r:-90,i:'Circulateur solaire : piloté par le régulateur, il fait circuler le fluide caloporteur vers les capteurs.'},
+{t:'clapet',x:170,y:283,r:-90,i:'Clapet anti-retour : empêche le thermosiphon inverse la nuit (le ballon perdrait sa chaleur dans les capteurs).'},
+{t:'mano',x:110,y:458,r:0,i:'Manomètre : pression du circuit solaire, à contrôler à froid une fois par mois.'},
+{t:'vase',x:60,y:548,r:0,i:'Vase d’expansion solaire 18 L (jusqu’à 5 m² de capteurs) : absorbe la dilatation et la vapeur en stagnation.'},
+{t:'soupape',x:230,y:458,r:0,i:'Soupape de sécurité solaire (6 bar) : protège le circuit primaire contre la surpression.'},
+{t:'bac',x:262,y:572,r:0,i:'Récipient de récupération sous la soupape : le fluide glycolé ne doit pas partir à l’égout.'},
+{t:'vanne',x:930,y:600,r:0,i:'Vanne d’arrêt générale E.F.S : coupe l’alimentation de toute l’installation sanitaire.'},
+{t:'clapet',x:820,y:450,r:-90,i:'Clapet anti-retour sur l’eau froide du mitigeur (KB191) : évite un défaut de circulation.'},
+{t:'mitigeur',x:820,y:300,r:0,i:'Mitigeur thermostatique solaire : limite la température E.C.S envoyée à la nourrice (protection anti-brûlure).'},
+{t:'vase',x:575,y:530,r:0,i:'Vase d’expansion sanitaire 12 L (ballon 200 L à 60 °C) : supprime les pertes d’eau au groupe de sécurité.'},
+{t:'soupape',x:470,y:538,r:0,m:1,i:'Groupe de sécurité sanitaire (7 bar) à l’entrée d’eau froide du ballon solaire.'},
+{t:'bac',x:448,y:614,r:0,i:'Entonnoir / siphon d’évacuation du groupe de sécurité.'}];
+const sym=(t,extra='')=>`<g class="sym" ${extra}>${SY[t]}</g>`;
+const mini=t=>`<svg viewBox="-24 -24 48 48" aria-hidden="true">${sym(t)}</svg>`;
+const TY=Object.keys(NM);
+let filled=SL.map(()=>false),cnt={},sel=null,errs=0,lgOk=false;
+function initCounts(){cnt={};SL.forEach(s=>cnt[s.t]=(cnt[s.t]||0)+1)}
+function drawPal(){$('#pal').innerHTML=TY.map(t=>`<button class="token${sel===t?' sel':''}" data-t="${t}" ${cnt[t]?'':'disabled'} aria-label="${lgOk?NM[t]:'Symbole'} (${cnt[t]} restant)">${mini(t)}<span class="nm">${NM[t]}</span><span class="c">×${cnt[t]}</span></button>`).join('');$('#pal').classList.toggle('named',lgOk)}
+function drawSlots(){$('#slots').innerHTML=SL.map((s,i)=>{const tr=`translate(${s.x},${s.y}) rotate(${s.r})${s.m?' scale(-1,1)':''}`;
+return filled[i]?`<g transform="translate(${s.x},${s.y})"><circle class="disc" r="13"/></g>`+sym(s.t,`transform="${tr}"`):`<circle class="slot" data-i="${i}" cx="${s.x}" cy="${s.y}" r="15" tabindex="0" role="button" aria-label="Emplacement ${i+1}"/><text class="num" x="${s.x+18}" y="${s.y-14}">${i+1}</text>`}).join('')}
+function msg(t,c){const m=$('#msg');m.textContent=t;m.className=c||''}
+function place(t,i){if(filled[i])return;const s=SL[i];
+if(s.t===t){filled[i]=true;cnt[t]--;if(!cnt[t]&&sel===t)sel=null;drawSlots();drawPal();msg('✔ Bien placé (n° '+(i+1)+'). '+s.i,'ok');checkT3()}
+else{errs++;const c=$(`.slot[data-i="${i}"]`);if(c){c.classList.add('err');setTimeout(()=>c.classList.remove('err'),700)}msg('✘ Pas à l’emplacement n° '+(i+1)+'. Il faut ici '+HT[s.t]+'.','bad')}}
+function checkT3(){const all=filled.every(Boolean);$('#mes').disabled=!all;if(all){msg(`Schéma complet avec ${errs} erreur(s) de placement. Cliquez sur « Mettre en service » pour voir circuler les fluides.`,'ok');if(lgOk)complete(3)}}
+let drag=null;const pal=$('#pal');
+pal.addEventListener('pointerdown',e=>{const tk=e.target.closest('.token');if(!tk||tk.disabled)return;drag={t:tk.dataset.t,x:e.clientX,y:e.clientY,g:null};tk.setPointerCapture(e.pointerId)});
+function slotAt(x,y){let best=null,bd=1e9;$$('.slot').forEach(c=>{const r=c.getBoundingClientRect(),d=Math.hypot(r.left+r.width/2-x,r.top+r.height/2-y);if(d<Math.max(30,r.width*1.3)&&d<bd){bd=d;best=+c.dataset.i}});return best}
+pal.addEventListener('pointermove',e=>{if(!drag)return;if(!drag.g&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>6){drag.g=document.createElement('div');drag.g.className='ghost';drag.g.innerHTML=mini(drag.t);document.body.appendChild(drag.g)}
+if(drag.g){drag.g.style.left=e.clientX+'px';drag.g.style.top=e.clientY+'px';const s=slotAt(e.clientX,e.clientY);$$('.slot').forEach(c=>c.classList.toggle('hot',+c.dataset.i===s))}});
+function endDrag(e,ok){if(!drag)return;const d=drag;drag=null;$$('.slot').forEach(c=>c.classList.remove('hot'));if(d.g){d.g.remove();if(ok){const s=slotAt(e.clientX,e.clientY);if(s!=null)place(d.t,s)}}else if(ok){sel=sel===d.t?null:d.t;drawPal();if(sel)msg('Symbole choisi : touchez maintenant une pastille orange du schéma.')}}
+pal.addEventListener('pointerup',e=>endDrag(e,true));pal.addEventListener('pointercancel',e=>endDrag(e,false));
+$('#slots').addEventListener('click',e=>{const c=e.target.closest('.slot');if(!c)return;if(!sel){msg('Choisissez d’abord un symbole au-dessus du schéma.');return}place(sel,+c.dataset.i)});
+$('#slots').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('slot')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+$('#hint').onclick=()=>{const i=filled.indexOf(false);if(i<0)return;msg('Indice pour l’emplacement n° '+(i+1)+' : il faut '+HT[SL[i].t]+'.');const c=$(`.slot[data-i="${i}"]`);if(c){c.classList.add('hot');setTimeout(()=>c.classList.remove('hot'),1500)}};
+$('#sreset').onclick=()=>{filled=SL.map(()=>false);initCounts();sel=null;errs=0;$('#sch').classList.remove('run');drawSlots();drawPal();checkT3();msg('Placement remis à zéro.')};
+$('#mes').onclick=()=>{const r=$('#sch').classList.toggle('run');$('#mes').textContent=r?'Arrêter la circulation':'Mettre en service (circulation)'};
+const OPT=[...Object.values(NM),'Purgeur d’air automatique','Réducteur de pression','Thermomètre','Filtre à tamis'].sort((a,b)=>a.localeCompare(b,'fr'));
+const LG=['circ','mano','vase','vanne','debit','clapet','soupape','mitigeur','bac'];
+const cell=t=>`<td>${t?mini(t):''}</td><td>${t?`<select data-t="${t}" aria-label="Désignation du symbole"><option value="">— choisir —</option>${OPT.map(o=>`<option>${o}</option>`).join('')}</select>`:''}</td>`;
+let rows='';for(let i=0;i<LG.length;i+=2)rows+=`<tr>${cell(LG[i])}${cell(LG[i+1])}</tr>`;$('#lgb').innerHTML=rows;
+$('#lgchk').onclick=()=>{let g=0;$$('#lgb select').forEach(s=>{const ok=s.value===NM[s.dataset.t];g+=ok;s.style.borderColor=ok?'var(--ok)':'var(--bad)';s.style.borderWidth='2px'});lgOk=g===LG.length;
+$('#lgres').textContent=lgOk?'✔ Légende complète : les noms s’affichent maintenant sous les symboles à placer.':`${g} / ${LG.length} désignation(s) correcte(s). Corrigez les cases en rouge.`;drawPal();checkT3()};
+initCounts();drawSlots();drawPal();
+
+/* ---------- ÉVALUATION ---------- */
+const EV=[
+{q:'Le régulateur solaire commande le circulateur en comparant…',o:['la température extérieure et celle du ballon','la température du capteur (S1) et celle du bas du ballon (S2)','la pression et la température du capteur'],a:1,c:'R'},
+{q:'Différentiel de démarrage 8 K, ballon à 40 °C : le circulateur démarre quand le capteur atteint…',o:['40 °C','44 °C','48 °C','52 °C'],a:2,c:'R'},
+{q:'Pourquoi règle-t-on un différentiel d’arrêt plus petit que le différentiel de démarrage ?',o:['Pour éviter les marches et arrêts répétés du circulateur','Pour augmenter la pression','Pour remplir plus vite le circuit'],a:0,c:'R'},
+{q:'Par beau temps, circulateur en marche, l’écart capteur / ballon normal est de…',o:['2 à 4 °C','12 à 18 °C','30 à 40 °C'],a:1,c:'R'},
+{q:'Que fait le régulateur quand le ballon atteint sa température maximale ?',o:['Il accélère le circulateur','Il arrête le circulateur','Il ouvre la soupape de sécurité'],a:1,c:'R'},
+{q:'Quel est le rôle du clapet anti-retour sur le circuit solaire ?',o:['Régler le débit','Empêcher la circulation inverse par thermosiphon la nuit','Protéger contre la surpression'],a:1,c:'S'},
+{q:'Quel vase d’expansion solaire pour 4,02 m² de capteurs ?',o:['12 L','18 L','25 L','35 L'],a:1,c:'S'},
+{q:'Quel vase sanitaire pour un ballon de 200 L à 60 °C ?',o:['5 L','8 L','12 L','18 L'],a:2,c:'S'},
+{q:'Où place-t-on le mitigeur thermostatique ?',o:['Sur le retour des capteurs','En sortie E.C.S, avant la nourrice, avec un clapet anti-retour sur son eau froide','Sous la soupape de sécurité'],a:1,c:'S'},
+{q:'Quand peut-on remplir le circuit solaire ?',o:['Par grand soleil pour bien dégazer','Par ciel très couvert ou capteurs recouverts, sans risque de gel','La nuit en hiver'],a:1,c:'M'}];
+const CP={R:['Expliquer et régler la régulation','onglets 2 et 3'],S:['Décoder le schéma de principe','onglet 4'],M:['Préparer la mise en service','dossier, partie mise en service']};
+qcm('q4',EV,null);
+$('#evbtn').onclick=()=>{const fs=$$('#q4 .q');if(fs.some(f=>!f.querySelector('input:checked'))){$('#res').innerHTML='<p>Répondez à toutes les questions avant de valider.</p>';return}
+let sc=0,by={};EV.forEach((it,i)=>{const ok=+fs[i].querySelector('input:checked').value===it.a;sc+=ok;fs[i].classList.toggle('good',ok);fs[i].classList.toggle('bad',!ok);fs[i].querySelector('.fb').textContent=ok?'✔ Bonne réponse':'✘ Réponse attendue : '+it.o[it.a];by[it.c]=by[it.c]||[0,0];by[it.c][0]+=ok;by[it.c][1]++});
+window.evScore=sc;const pass=sc>=8;
+$('#res').innerHTML=`<p class="big" style="color:var(${pass?'--ok':'--bad'})">${sc} / 10 — ${pass?'Acquis':'Non acquis'}</p><div class="scroll"><table class="stack"><thead><tr><th>Compétence</th><th>Résultat</th><th>À revoir</th></tr></thead><tbody>${Object.keys(CP).map(k=>{const [g,n]=by[k];const a=g===n;return`<tr><td>${CP[k][0]}</td><td>${g} / ${n} — ${a?'acquise':'en cours'}</td><td>${a?'':CP[k][1]}</td></tr>`}).join('')}</tbody></table></div>${pass?'':'<p>Revoyez les onglets indiqués puis repassez l’évaluation.</p>'}`;
+if(pass)complete(4)};
+
+/* ---------- QUALIOPI ---------- */
+const SAT=['Les objectifs du module étaient clairs.','Le simulateur de régulation m’a aidé à comprendre le circulateur.','Le glisser-déposer m’a aidé à lire le schéma de principe.','Je saurai régler un régulateur solaire sur chantier.','Le module est adapté à mon niveau.'];
+$('#satb').innerHTML=SAT.map((s,i)=>`<tr><td>${s}</td>${[1,2,3,4].map(v=>`<td><input type="radio" name="s${i}" value="${v}" aria-label="${s} : ${v}"></td>`).join('')}</tr>`).join('');
+$('#dat').value=(d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`)(new Date());
+$('#copy').onclick=async()=>{const lab=['Pas du tout','Plutôt non','Plutôt oui','Tout à fait'];
+const txt=['Module : Installer et mettre en service un chauffe-eau solaire individuel (régulation et schéma)','Apprenant : '+($('#app').value||'—'),'Date : '+$('#dat').value,'Évaluation sommative : '+(window.evScore!=null?window.evScore+' / 10':'non passée'),'Erreurs de placement sur le schéma : '+errs,'',...SAT.map((s,i)=>{const r=document.querySelector(`input[name=s${i}]:checked`);return s+' : '+(r?lab[r.value-1]:'—')}),'Commentaires : '+($('#com').value||'—'),'','Fiche formateur — '+$('#niv').value,'Observation : '+($('#obs').value||'—'),'',`© 2026 ${AUT}`].join('\n');
+try{await navigator.clipboard.writeText(txt);$('#cpy').textContent='Synthèse copiée : collez-la dans votre dossier de suivi.'}catch(e){$('#cpy').textContent='La copie automatique est bloquée ici : sélectionnez le texte des champs à la main.'}};
+
+refresh();show(0);
+}
+</script>
+<a href="../../" id="agc-home" aria-label="Retour à l'accueil" style="position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:2147483647;display:flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;background:rgba(27,33,39,.88);color:#fff;font:600 14px/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.3)">&#8592; Accueil</a></body>
+</html>

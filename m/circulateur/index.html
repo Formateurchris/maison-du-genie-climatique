@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Choisir, installer et régler un circulateur de chauffage central</title>
+<style>
+:root{--ink:#12252f;--bg:#eef3f6;--card:#fff;--eau:#1f6f8b;--cu:#a8581e;--ok:#1c7a4d;--ko:#b3261e;--line:#c9d6dd;--soft:#dfe8ed;--mute:#4b6573;--hd:#12252f;--hdt:#fff;--bx:#f7f1ea;--gd:#e3f4ea;--bd:#fbe6e4;--go:#1f6f8b;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root{--ink:#e6eef2;--bg:#0f1b21;--card:#16262e;--eau:#7cc3dc;--cu:#e3a56f;--ok:#5fd29a;--ko:#ff8a80;--line:#2f4652;--hd:#0a1318;--bx:#2a2118;--gd:#16382a;--bd:#3d1f1c;--soft:#22363f;--mute:#9db3bf;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 "Segoe UI","Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:var(--hd);color:var(--hdt);padding:20px 20px 0}h1{font-size:1.35rem;margin:0 0 4px;max-width:46rem}header p{margin:0 0 14px;color:#b9cdd6;font-size:.9rem}
+#nav{display:flex;gap:2px;overflow-x:auto}#nav button{flex:1 0 auto;border:0;padding:10px 14px;background:#24404d;color:#cfe0e7;font:inherit;font-size:.9rem;cursor:pointer;border-radius:6px 6px 0 0}
+#nav button[aria-current=true]{background:var(--bg);color:var(--ink);font-weight:600}#nav button:disabled{opacity:.45;cursor:not-allowed}#nav button.done::after{content:" ✓";color:#7fd6a6}
+main{max-width:50rem;margin:0 auto;padding:20px}h2{margin-top:0;color:var(--eau)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 22px}.panel[hidden]{display:none}
+.box{border-left:4px solid var(--cu);background:var(--bx);padding:8px 12px;margin:12px 0}
+.q{border-top:1px solid var(--line);padding:14px 0}.qt{font-weight:600;margin:0 0 8px}
+.opt{display:block;width:100%;text-align:left;margin:4px 0;padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--eau)}.opt.good{background:var(--gd);border-color:var(--ok)}.opt.bad{background:var(--bd);border-color:var(--ko)}
+label.opt{display:flex;gap:8px;align-items:flex-start}input[type=number],select,textarea{background:var(--card);color:var(--ink);width:7rem;padding:8px;font:inherit;border:1px solid var(--line);border-radius:6px}
+.fb{margin:6px 0 0;font-size:.95rem}.fb.good{color:var(--ok)}.fb.bad{color:var(--ko)}
+.go{background:var(--go);color:#fff;border:0;border-radius:6px;padding:10px 18px;font:inherit;font-weight:600;cursor:pointer}.go:disabled{background:#9fb6c0;cursor:not-allowed}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap}.hint{font-size:.88rem;color:#4b6573}
+.calc{display:flex;gap:12px;flex-wrap:wrap;align-items:end}.calc label{font-size:.9rem}.calc output{font-weight:700;color:var(--cu);font-size:1.1rem}
+button:focus-visible,input:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+
+body::before{content:"Vandermeersch Christophe";position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-size:min(9vw,4.5rem);font-weight:700;color:currentColor;opacity:.045;transform:rotate(-24deg);pointer-events:none;z-index:0;white-space:nowrap}
+header,main,footer{position:relative;z-index:1}
+footer{max-width:50rem;margin:0 auto;padding:6px 20px 24px;font-size:.82rem;color:#4b6573;text-align:center}
+#nav button:disabled{opacity:1;cursor:pointer}
+
+.an .ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.an .seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card)}
+.an .seg button{border:0;border-right:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;padding:9px 16px;cursor:pointer}
+.an .seg button:last-child{border-right:0}
+.an .seg button[aria-pressed=true]{background:var(--eau);color:#fff;font-weight:600}
+.an .seg button:hover:not([aria-pressed=true]){background:var(--soft)}
+.an .pause{border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;padding:9px 14px;cursor:pointer}
+.an .card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:10px}
+.an svg{display:block;width:100%;height:auto}
+.an svg text{fill:var(--ink);font-family:inherit}
+.an .msg{margin:12px 0;padding:10px 14px;border-left:4px solid var(--cu);background:var(--bx);border-radius:0 8px 8px 0;min-height:3.2em}
+.an .bars{display:grid;gap:8px}
+.an .row{display:grid;grid-template-columns:minmax(9rem,14rem) 1fr 3.2rem;gap:10px;align-items:center;font-size:.92rem}
+.an .track{height:14px;background:var(--soft);border-radius:7px;overflow:hidden}
+.an .fill{height:100%;background:var(--eau);border-radius:7px;transition:width .35s}
+.an .row:nth-child(2) .fill{background:var(--cu)}.an .row:nth-child(3) .fill{background:#8a5fb0}
+.an .row b{text-align:right}
+.an .note{font-size:.84rem;color:var(--mute);margin:10px 0 0}
+@media (max-width:520px){.an .row{grid-template-columns:1fr 3.2rem}.an .row .track{grid-column:1/-1;order:3}}
+.an .ro{margin:8px 0 0;font-weight:600}
+.an .ttl{margin:0 0 6px;font-weight:700}
+.an .rr{display:grid;grid-template-columns:minmax(11rem,16rem) 1fr;gap:4px 14px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.an .rr input[type=range]{width:100%;accent-color:var(--eau)}
+.an .rv{grid-column:1/-1;font-size:.9rem;color:var(--mute)}
+.an .bal{margin:10px 0;padding:8px 12px;border-radius:6px;background:var(--soft);font-weight:600;border-left:4px solid var(--line)}
+.an .bal.ok{border-left-color:var(--ok)}.an .bal.ko{border-left-color:var(--ko)}
+@media (max-width:520px){.an .rr{grid-template-columns:1fr}}
+.an .te{cursor:ns-resize;touch-action:none;outline:none}
+.an .te .ring{opacity:0;transition:opacity .15s}
+.an .te:hover .ring,.an .te:focus-visible .ring{opacity:1}
+</style></head><body>
+<header><h1>Choisir, installer et régler un circulateur de chauffage central</h1>
+<p>CAP Monteur en installations thermiques. Compétences travaillées : C2.1, C2.2, C3.7, C4.2, C4.3, C4.4.</p><nav id="nav" aria-label="Étapes du module"></nav></header>
+<main id="main"></main>
+<footer>© Vandermeersch Christophe · Module CAP MIT : le circulateur</footer>
+<script>
+function S(){}
+
+/* ---- Contenu ---- */
+var T=[
+{title:"1. Présentation",html:`<p><b>Objectif :</b> à la fin du module, vous savez choisir, installer et régler un circulateur sur une installation de chauffage central simple.</p>
+<div class="box"><b>Référentiel du CAP MIT</b> (arrêté du 11 avril 2018)<br>Compétences : C2.1 décoder un dossier technique ; C2.2 choisir les matériels ; C3.7 raccorder les réseaux ; C4.2 réaliser une mise en service ; C4.3 maintenance préventive ; C4.4 maintenance corrective.<br>Savoirs : S9.1 unités, S9.2 hydraulique, S9.7 pertes de charge, S11.4 organes des réseaux, S15 mise en service, S16 maintenance.</div>
+<p><b>Déroulé :</b> pas à pas, animation du circuit de chauffage, méthodologie avec simulateur, quiz d’entraînement de 10 questions corrigées au fil de l’eau, évaluation sommative de 8 questions (réussite à 70 %), puis un court questionnaire sur le module.</p>
+<p>Ce module prépare aux situations d’évaluation en contrôle en cours de formation (EP1, EP3) sans s’y substituer.</p>`,qs:[]},
+{title:"2. Pas à pas",html:`<ol>
+<li><b>Comprendre le besoin.</b> L’eau circule grâce à un écart de pression ; le circulateur compense les pertes de charge du circuit le plus défavorisé.</li>
+<li><b>Calculer le débit.</b> Qv = P ÷ (Δt × 1,16) pour chaque émetteur, puis on additionne sur le circuit.</li>
+<li><b>Estimer la HMT.</b> Longueur × ratio, plus les pertes des équipements.</li>
+<li><b>Choisir les tubes.</b> Vitesse de 0,3 à 0,5 m/s en habitation, 15 mmCE/m au plus.</li>
+<li><b>Choisir le circulateur et sa vitesse.</b> On place le point (débit ; HMT) sur la courbe constructeur.</li>
+<li><b>Installer.</b> Rincer, flèche dans le sens de l’eau, jamais sans eau, vannes d’isolement.</li>
+<li><b>Mettre en service et vérifier.</b> Remplir, purger, mesurer la HMT au kit (refoulement − aspiration).</li>
+<li><b>Équilibrer.</b> Brider les émetteurs favorisés jusqu’à un écart entrée/sortie semblable partout.</li>
+<li><b>Entretenir.</b> Après un long arrêt, débloquer l’arbre moteur en sécurité.</li></ol>`,
+qs:[{q:"Quelle étape vient juste avant le choix du circulateur ?",o:["Équilibrer les radiateurs","Estimer la HMT et le débit","Débloquer l’arbre moteur"],a:1,fb:"Le choix se fait sur le point (débit ; HMT)."},
+{q:"Quand mesure-t-on la HMT au kit ?",o:["Avant le rinçage","À la mise en service, pour vérifier le point de fonctionnement","Seulement en maintenance corrective"],a:1,fb:"Elle donne le débit réel sur la courbe."},
+{q:"Quelle étape se fait avec un thermomètre de contact ou infrarouge ?",o:["L’équilibrage","Le rinçage","Le choix des tubes"],a:0,fb:"On compare les températures d’entrée et de sortie des émetteurs."}]},
+{title:"3. Animation",html:`<p>Changez la vitesse du circulateur : regardez le rotor tourner et l’eau circuler dans le réseau, du départ (chaud) au retour (refroidi). Ensuite, bridez les tés de réglage des radiateurs et observez la réaction : cliquez directement sur un té (le carré jaune au bas d’un radiateur) pour le fermer par paliers, ou faites-le glisser vers le haut pour ouvrir et vers le bas pour brider.</p>
+<div class="an">
+<div class="ctrl">
+ <div class="seg" role="group" aria-label="Vitesse du circulateur">
+  <button type="button" data-l="0" aria-pressed="false">Arrêt</button>
+  <button type="button" data-l="1" aria-pressed="false">Vitesse 1</button>
+  <button type="button" data-l="2" aria-pressed="true">Vitesse 2</button>
+  <button type="button" data-l="3" aria-pressed="false">Vitesse 3</button>
+ </div>
+ <button type="button" class="pause" id="an-pause" aria-pressed="false">Mettre en pause</button>
+</div>
+
+<div class="card">
+<svg viewBox="0 0 760 480" role="img" aria-labelledby="an-st an-sd">
+ <title id="an-st">Schéma d’une installation de chauffage central avec circulateur</title>
+ <desc id="an-sd">Une chaudière, un circulateur entre deux vannes d’isolement, trois radiateurs en parallèle avec robinet thermostatique et té de réglage, un filtre, un vase d’expansion, une soupape de sécurité et un purgeur. L’eau chaude part de la chaudière par le haut et revient refroidie par le bas.</desc>
+ <defs>
+  <linearGradient id="an-gr1" gradientUnits="userSpaceOnUse" x1="0" y1="110" x2="0" y2="390">
+   <stop offset="0" stop-color="#e2573a"/><stop offset=".32" stop-color="#e2573a"/><stop id="an-ge1" offset="1" stop-color="#3f8fc7"/>
+  </linearGradient>
+  <linearGradient id="an-gr2" gradientUnits="userSpaceOnUse" x1="0" y1="110" x2="0" y2="390">
+   <stop offset="0" stop-color="#e2573a"/><stop offset=".32" stop-color="#e2573a"/><stop id="an-ge2" offset="1" stop-color="#3f8fc7"/>
+  </linearGradient>
+  <linearGradient id="an-gr3" gradientUnits="userSpaceOnUse" x1="0" y1="110" x2="0" y2="390">
+   <stop offset="0" stop-color="#e2573a"/><stop offset=".32" stop-color="#e2573a"/><stop id="an-ge3" offset="1" stop-color="#3f8fc7"/>
+  </linearGradient>
+  <clipPath id="an-vclip"><circle cx="190" cy="448" r="26"/></clipPath>
+ </defs>
+
+ <!-- Chaudière -->
+ <rect x="40" y="200" width="110" height="150" rx="8" fill="var(--soft)" stroke="#5b6b75" stroke-width="3"/>
+ <text x="95" y="236" text-anchor="middle" font-size="14" font-weight="700">Chaudière</text>
+ <path d="M95,334 C79,322 81,306 92,292 C93,301 99,303 101,297 C112,311 114,326 95,334 Z" fill="#f08a2d"/>
+
+ <!-- Radiateurs -->
+ <g id="an-rads"></g>
+
+ <!-- Tuyauteries -->
+ <g fill="none" stroke-width="9" stroke-linejoin="round">
+  <path d="M95,200 V110 H600" stroke="#e2573a"/>
+  <path d="M600,390 H95 V350" stroke="#3f8fc7"/>
+  <path d="M360,110 V390" stroke="url(#an-gr1)"/>
+  <path d="M480,110 V390" stroke="url(#an-gr2)"/>
+  <path d="M600,110 V390" stroke="url(#an-gr3)"/>
+ </g>
+ <g fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 15" id="an-flows">
+  <path class="flow" data-k="t" d="M95,200 V110 H360"/>
+  <path class="flow" data-k="23" d="M360,110 H480"/>
+  <path class="flow" data-k="3" d="M480,110 H600"/>
+  <path class="flow" data-k="1" d="M360,110 V390"/>
+  <path class="flow" data-k="2" d="M480,110 V390"/>
+  <path class="flow" data-k="3" d="M600,110 V390"/>
+  <path class="flow" data-k="3" d="M600,390 H480"/>
+  <path class="flow" data-k="23" d="M480,390 H360"/>
+  <path class="flow" data-k="t" d="M360,390 H95 V350"/>
+ </g>
+
+ <!-- Robinets thermostatiques et tés de réglage -->
+ <g id="an-acc"></g>
+ <text font-size="11"><tspan x="388" y="134">robinet</tspan><tspan x="388" y="146">thermostatique</tspan></text>
+ <text font-size="11" text-anchor="end"><tspan x="334" y="362">té de</tspan><tspan x="334" y="374">réglage</tspan></text>
+
+ <!-- Soupape de sécurité -->
+ <path d="M95,170 H122" fill="none" stroke="#5b6b75" stroke-width="5"/>
+ <rect x="122" y="161" width="16" height="18" rx="3" fill="#c9a227" stroke="#5b6b75" stroke-width="2"/>
+ <text font-size="11"><tspan x="144" y="166">Soupape</tspan><tspan x="144" y="179">de sécurité</tspan></text>
+
+ <!-- Purgeur -->
+ <path d="M600,110 V90" fill="none" stroke="#5b6b75" stroke-width="5"/>
+ <rect x="592" y="77" width="16" height="13" rx="3" fill="#8aa0ad" stroke="#5b6b75" stroke-width="2"/>
+ <text x="600" y="68" text-anchor="middle" font-size="11">Purgeur</text>
+
+ <!-- Vase d'expansion -->
+ <path d="M190,390 V422" fill="none" stroke="#5b6b75" stroke-width="5"/>
+ <circle cx="190" cy="448" r="26" fill="var(--soft)" stroke="#5b6b75" stroke-width="3"/>
+ <rect x="164" y="448" width="52" height="26" fill="#3f8fc7" opacity=".55" clip-path="url(#an-vclip)"/>
+ <circle cx="190" cy="448" r="26" fill="none" stroke="#5b6b75" stroke-width="3"/>
+ <text font-size="11"><tspan x="222" y="445">Vase d’</tspan><tspan x="222" y="458">expansion</tspan></text>
+
+ <!-- Filtre -->
+ <rect x="316" y="379" width="28" height="22" rx="4" fill="var(--soft)" stroke="#5b6b75" stroke-width="2"/>
+ <path d="M322,383 L338,397 M322,397 L338,383" stroke="#5b6b75" stroke-width="1.5"/>
+ <text font-size="11" text-anchor="middle"><tspan x="330" y="418">Filtre</tspan><tspan x="330" y="431">(désemboueur)</tspan></text>
+
+ <!-- Circulateur -->
+ <rect x="212" y="58" width="36" height="32" rx="5" fill="#5b6b75"/>
+ <rect x="218" y="64" width="24" height="5" rx="2" fill="#8aa0ad"/>
+ <g>
+  <polygon points="161,103 179,117 179,103 161,117" fill="#5b6b75"/>
+  <path d="M170,110 V98 M165,98 H175" stroke="#5b6b75" stroke-width="3" fill="none"/>
+  <polygon points="281,103 299,117 299,103 281,117" fill="#5b6b75"/>
+  <path d="M290,110 V98 M285,98 H295" stroke="#5b6b75" stroke-width="3" fill="none"/>
+ </g>
+ <circle cx="230" cy="110" r="25" fill="var(--card)" stroke="#5b6b75" stroke-width="3"/>
+ <g transform="translate(230,110)"><g id="an-rotor"></g><circle r="4.5" fill="var(--cu)"/></g>
+ <text x="230" y="48" text-anchor="middle" font-size="14" font-weight="700">Circulateur</text>
+ <text x="230" y="150" text-anchor="middle" font-size="11">vannes d’isolement</text>
+
+ <!-- Repères -->
+ <text x="430" y="98" font-size="12" fill="#e2573a" style="fill:#e2573a" font-weight="600" text-anchor="middle">Départ : eau chaude</text>
+ <text x="470" y="412" font-size="12" style="fill:#3f8fc7" font-weight="600" text-anchor="middle">Retour : eau refroidie</text>
+</svg>
+</div>
+<p class="msg" id="an-msg" aria-live="polite"></p>
+
+<div class="card">
+ <p class="ttl">Équilibrage : bridez les tés de réglage</p>
+ <p class="note" style="margin:0 0 6px">Le radiateur 1, le plus proche du circulateur, est naturellement le plus irrigué. Fermez un peu son té de réglage et regardez ce qui change : débit dans chaque radiateur, températures, circulation de l’eau, point de fonctionnement.</p>
+ <div class="rr"><label for="an-s1">Radiateur 1 : té ouvert à <b id="an-p1">100 %</b></label><input type="range" id="an-s1" min="10" max="100" step="5" value="100"><div class="rv" id="an-r1"></div></div>
+ <div class="rr"><label for="an-s2">Radiateur 2 : té ouvert à <b id="an-p2">100 %</b></label><input type="range" id="an-s2" min="10" max="100" step="5" value="100"><div class="rv" id="an-r2"></div></div>
+ <div class="rr"><label for="an-s3">Radiateur 3 : té ouvert à <b id="an-p3">100 %</b></label><input type="range" id="an-s3" min="10" max="100" step="5" value="100"><div class="rv" id="an-r3"></div></div>
+ <p class="bal" id="an-bal" aria-live="polite"></p>
+ <button type="button" class="pause" id="an-reset">Tout rouvrir</button>
+ <p class="note">Modèle simplifié : le débit d’un radiateur est proportionnel à l’ouverture de son té ; eau à 70 °C à l’entrée, local à 20 °C.</p>
+</div>
+<div class="card">
+<svg viewBox="0 0 760 410" role="img" aria-labelledby="an-ct an-cd">
+ <title id="an-ct">Courbes du circulateur et point de fonctionnement</title>
+ <desc id="an-cd">Graphique de la HMT en fonction du débit : trois courbes de pompe, une par vitesse, et la courbe du réseau. Le point de fonctionnement se trouve à l’intersection de la courbe de la vitesse choisie et de la courbe du réseau.</desc>
+ <g id="an-cgrid"></g>
+ <g id="an-ccurves"></g>
+ <line id="an-gx" stroke-width="2" stroke-dasharray="5 4" style="stroke:var(--mute)"/>
+ <line id="an-gy" stroke-width="2" stroke-dasharray="5 4" style="stroke:var(--mute)"/>
+ <circle id="an-oph" r="15" fill="#e2573a" opacity=".22"/>
+ <circle id="an-op" r="7" fill="#e2573a" stroke="#fff" stroke-width="2"/>
+ <text id="an-ot" font-size="12" font-weight="700" style="paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round">Point de fonctionnement</text>
+</svg>
+<p class="ro" id="an-ro" aria-live="polite"></p>
+<p class="note">Courbes d’exemple, à but pédagogique : ce ne sont pas celles d’un fabricant. Le point de fonctionnement est à l’intersection de la courbe de la pompe (vitesse choisie) et de la courbe du réseau. Sur le chantier, on lit la courbe du constructeur et on mesure la HMT avec le kit.</p>
+</div>
+
+<div class="card">
+ <div class="bars">
+  <div class="row"><span>Débit d’eau</span><div class="track"><div class="fill" id="an-b1"></div></div><b id="an-v1"></b></div>
+  <div class="row"><span>Pertes de charge à vaincre</span><div class="track"><div class="fill" id="an-b2"></div></div><b id="an-v2"></b></div>
+  <div class="row"><span>Puissance électrique</span><div class="track"><div class="fill" id="an-b3"></div></div><b id="an-v3"></b></div>
+ </div>
+ <p class="note">Valeurs relatives à la vitesse 3 (100 %), à titre d’ordre de grandeur. Règle du cours : si le débit est divisé par 2, les pertes de charge sont divisées par 4 et la puissance électrique par 8 environ. On choisit la vitesse la plus proche du point de fonctionnement calculé (débit ; HMT).</p>
+</div>
+</div>`,
+qs:[{q:"Vous passez de la vitesse 3 à la vitesse 1. Que devient le débit ?",o:["Il augmente","Il diminue","Il ne change pas"],a:1,fb:"La vitesse du circulateur règle le débit : vitesse plus basse, débit plus faible."},
+{q:"À faible débit, l’eau qui sort d’un radiateur est :",o:["plus chaude qu’à fort débit","plus froide qu’à fort débit : elle a le temps de se refroidir","à la même température"],a:1,fb:"L’eau passe lentement, elle cède plus de chaleur et ressort plus froide."},
+{q:"Avec la vitesse 3, quel risque observe-t-on dans une petite installation ?",o:["Des bruits de circulation et une consommation inutile","Des radiateurs toujours froids","Un vase d’expansion vide"],a:0,fb:"Un débit trop fort provoque des bruits et consomme de l’électricité pour rien."},
+{q:"Sur le graphique, vous passez de la vitesse 3 à la vitesse 1. Le point de fonctionnement :",o:["monte vers la droite","descend vers la gauche, le long de la courbe du réseau","reste en place"],a:1,fb:"Moins de débit, donc moins de pertes de charge à vaincre : le point glisse vers le bas et la gauche sur la courbe du réseau."},
+{q:"Vous bridez le té de réglage du radiateur 1. Que devient le débit dans ce radiateur ?",o:["Il augmente","Il diminue","Il ne change pas"],a:1,fb:"Le té ajoute une résistance : moins d’eau passe dans ce radiateur, donc davantage dans les autres."},
+{q:"Pour équilibrer l’installation, quel radiateur faut-il brider ?",o:["Celui dont l’écart de température entre entrée et sortie est le plus faible","Celui dont l’écart de température est le plus grand","Toujours le plus éloigné du circulateur"],a:0,fb:"Un écart faible veut dire que l’eau passe vite : il est trop irrigué. On le bride pour pousser l’eau vers les autres."}]},
+{title:"4. Méthodologie et simulateur",html:`<p><b>Débit :</b> Qv (l/h) = P (W) ÷ (Δt (K) × 1,16). Δt : 20 K pour un radiateur, 10 K pour un plancher chauffant.</p>
+<p><b>HMT :</b> longueur du circuit le plus défavorisé × ratio (villa 10, petit immeuble 15, bâtiment industriel 20 mmCE/m), plus les équipements : robinet thermostatique 300, chaudière à condensation 200, filtre 50 mmCE.</p>
+<p><b>Tube cuivre en habitation :</b> vitesse de 0,3 à 0,5 m/s, 15 mmCE/m au plus, Ø intérieur de 10 mm au moins.</p>
+<div class="box calc"><b>Débit</b><label>P (W)<br><input id="sP" type="number" value="1500" oninput="sim()"></label><label>Δt (K)<br><input id="sD" type="number" value="20" oninput="sim()"></label><div>→ <output id="oQ"></output></div></div>
+<div class="box calc"><b>HMT</b><label>Longueur (m)<br><input id="sL" type="number" value="80" oninput="sim()"></label><label>Ratio<br><select id="sR" onchange="sim()"><option value="10">Villa : 10</option><option value="15">Petit immeuble : 15</option><option value="20">Industriel : 20</option></select></label><label>Équipements (mmCE)<br><input id="sE" type="number" value="100" oninput="sim()"></label><div>→ <output id="oH"></output></div></div>
+<div class="box calc"><b>Vitesse</b><label>Débit (l/h)<br><input id="sV" type="number" value="540" oninput="sim()"></label><label>Ø intérieur (mm)<br><input id="sI" type="number" value="20" oninput="sim()"></label><div>→ <output id="oV"></output></div></div>`,
+qs:[{q:"Exercice 1. Radiateur de 1 200 W, Δt de 20 K. Quel débit en l/h (arrondi à l’unité) ?",n:1,a:52,tol:1,u:"l/h",fb:"1 200 ÷ (20 × 1,16) ≈ 51,7, soit 52 l/h."},
+{q:"Exercice 2. Petit immeuble, circuit le plus défavorisé de 120 m, avec un robinet thermostatique, une chaudière à condensation et un filtre. Quelle HMT en mmCE ?",n:1,a:2350,tol:10,u:"mmCE",fb:"120 × 15 = 1 800, plus 300 + 200 + 50 = 550. Total : 2 350 mmCE, soit environ 2,35 mCE."},
+{q:"Exercice 3. Débit de 300 l/h dans un logement. Quel tube cuivre retenir ?",o:["12 × 1 (v ≈ 1,0 m/s)","14 × 1 (v ≈ 0,74 m/s)","16 × 1 (v ≈ 0,54 m/s)","18 × 1 (v ≈ 0,41 m/s)"],a:3,fb:"Seul le 18 × 1 reste sous 0,5 m/s."}]},
+{title:"5. Quiz d’entraînement",html:`<p>10 questions. Vous pouvez réessayer jusqu’à la bonne réponse.</p>`,
+qs:[{q:"Pour que l’eau circule de A vers B, il faut :",o:["la même pression en A et en B","une pression supérieure en A","uniquement une chaudière"],a:1,fb:"Sans écart de pression, l’eau ne se déplace pas."},
+{q:"À quoi sert le circulateur ?",o:["À créer de la chaleur","À compenser les pertes de charge du circuit le plus défavorisé","À augmenter la température de la chaudière"],a:1,fb:"Il remonte la pression perdue par les frottements."},
+{q:"Si on divise le débit par 2, les pertes de charge sont divisées par :",o:["2","4","8"],a:1,fb:"Les pertes de charge varient comme le carré du débit."},
+{q:"Les pertes de charge singulières sont dues :",o:["à la longueur des tubes","aux coudes, piquages et appareils","à la température de l’eau"],a:1,fb:"La longueur des tubes donne les pertes linéiques."},
+{q:"Quelle affirmation est fausse ?",o:["Rincer l’installation avant la pose","Monter la flèche à contre-sens","Ne jamais faire tourner la pompe sans eau"],a:1,fb:"La flèche suit le sens de circulation de l’eau."},
+{q:"Un radiateur proche de la pompe a un faible écart entre entrée et sortie. Que faire ?",o:["Brider son té de réglage","L’ouvrir en grand","Changer le circulateur"],a:0,fb:"L’eau y passe trop vite : on la force vers les radiateurs éloignés."},
+{q:"Avant de débloquer l’arbre moteur, on commence par :",o:["Dévisser le bouchon tout de suite","Couper et consigner l’alimentation, fermer les vannes d’isolement","Monter la vitesse de la pompe"],a:1,fb:"Sécurité d’abord : électricité, eau chaude et pression résiduelle."},
+{q:"Radiateurs proches très chauds, radiateurs éloignés tièdes. Cause probable ?",o:["Chaudière trop petite","Installation mal équilibrée","Arbre moteur bloqué"],a:1,fb:"Il faut brider les émetteurs favorisés."},
+{q:"Bruit de circulation dans une petite villa bien isolée, pompe déjà en vitesse mini. Que penser ?",o:["La pompe est trop puissante pour le réseau","Le filtre est neuf","Le vase d’expansion est vide"],a:0,fb:"Vérifier la notice et envisager un circulateur à vitesse variable."},
+{q:"Après un long arrêt, la pompe ne tourne pas alors qu’elle est alimentée. Première piste ?",o:["Arbre moteur bloqué : le débloquer en sécurité","Remplacer le radiateur","Augmenter la HMT"],a:0,fb:"On consigne, puis on tourne l’arbre à la lame de tournevis."}]}
+];
+var FINAL=[
+{q:"Débit d’un radiateur de 1 500 W, Δt de 20 K :",o:["43 l/h","65 l/h","130 l/h","1 500 l/h"],a:1},
+{q:"Δt de calcul pour un plancher chauffant :",o:["5 K","10 K","20 K"],a:1},
+{q:"1 mCE correspond à environ :",o:["98 kPa","9,81 kPa","0,98 bar"],a:1},
+{q:"Petit immeuble (15 mmCE/m), circuit de 200 m : perte de charge du réseau :",o:["0,3 mCE","3 mCE","30 mCE"],a:1},
+{q:"Vitesse à ne pas dépasser dans un tube en habitation :",o:["0,5 m/s","1,5 m/s","3 m/s"],a:0},
+{q:"La HMT se mesure avec :",o:["refoulement + aspiration","refoulement − aspiration","aspiration seule"],a:1},
+{q:"Avant de démonter un circulateur :",o:["on ferme seulement le robinet du radiateur","on consigne l’alimentation et on ferme les vannes d’isolement","on monte la vitesse"],a:1},
+{q:"Un radiateur est mal irrigué quand l’écart entre entrée et sortie est :",o:["grand : ne pas le brider","faible : le brider","nul : changer la pompe"],a:0}];
+
+
+function initAnim(){
+var root=document.querySelector(".an"),NS="http://www.w3.org/2000/svg",$=function(i){return document.getElementById("an-"+i)};
+function el(tag,attrs,parent){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+var dec=function(x,n){return x.toFixed(n).replace(".",",")};
+function mix(a,b,t){t=Math.max(0,Math.min(1,t));var p=function(h,i){return parseInt(h.substr(1+i*2,2),16)};var o="#";for(var i=0;i<3;i++){var v=Math.round(p(a,i)+(p(b,i)-p(a,i))*t);o+=("0"+v.toString(16)).slice(-2)}return o}
+
+/* Rotor */
+var rotor=$("rotor");
+for(var k=0;k<6;k++)el("path",{d:"M4,0 Q13,-9 20,-3",fill:"none",stroke:"#1f6f8b","stroke-width":4,"stroke-linecap":"round",transform:"rotate("+(k*60)+")"},rotor);
+
+/* Paramètres du modèle (exemple pédagogique) */
+var TIN=70,TA=20,KRAD=232.6,CI=[.26,.23,.2028],GFULL=.6928,OPEN=[1,1,1],HOT="#e2573a",COLD="#3f8fc7";
+var F=[0,.4,.7,1],RPM=[0,110,250,420],H0=4,CC=0.69444;
+
+/* Radiateurs et accessoires */
+var warms=[],tes=[],tgrp=[],tlab=[];
+[360,480,600].forEach(function(cx,i){
+ var g=el("g",{transform:"translate("+(cx-32)+",170)"},$("rads"));
+ el("rect",{width:64,height:170,rx:7,fill:"var(--card)",stroke:"#5b6b75","stroke-width":3},g);
+ warms[i]=el("rect",{width:64,height:170,rx:7,fill:"#f08a5d",opacity:0},g);
+ [42,52].forEach(function(x){el("path",{d:"M"+x+",14 V156",stroke:"#8aa0ad","stroke-width":3,"stroke-linecap":"round"},g)});
+ var t=el("text",{transform:"translate(18,85) rotate(-90)","text-anchor":"middle","font-size":12},g);t.textContent="Radiateur "+(i+1);
+ el("rect",{x:cx-10,y:131,width:20,height:15,rx:3,fill:"#5b6b75"},$("acc"));
+ el("circle",{cx:cx+16,cy:138,r:6,fill:"#8aa0ad",stroke:"#5b6b75","stroke-width":2},$("acc"));
+ el("path",{d:"M"+(cx+10)+",138 H"+(cx+12),stroke:"#5b6b75","stroke-width":3},$("acc"));
+ var tg_=el("g",{"class":"te",tabindex:0,role:"slider","aria-label":"Té de réglage du radiateur "+(i+1),"aria-valuemin":10,"aria-valuemax":100,"aria-valuenow":100},$("acc"));
+ tgrp[i]=tg_;
+ el("circle",{"class":"ring",cx:cx,cy:365,r:17,fill:"none","stroke-width":3,style:"stroke:var(--eau)"},tg_);
+ tes[i]=el("rect",{x:cx-9,y:356,width:18,height:18,rx:3,fill:"#c9a227",stroke:"#5b6b75","stroke-width":2},tg_);
+ el("path",{d:"M"+(cx-9)+",374 L"+(cx+9)+",356",stroke:"#5b6b75","stroke-width":2},tg_);
+ el("circle",{cx:cx,cy:365,r:20,fill:"transparent"},tg_);
+ tlab[i]=el("text",{x:cx+21,y:370,"font-size":12,"font-weight":700,"pointer-events":"none"},$("acc"));
+ tlab[i].textContent="100 %";
+ (function(i){var drag=null,STEPS=[100,75,50,25,10];
+  function cycle(){var v=Math.round(OPEN[i]*100),nx=100;for(var k=0;k<STEPS.length;k++)if(STEPS[k]<v){nx=STEPS[k];break}setOpen(i,nx)}
+  tg_.addEventListener("pointerdown",function(e){drag={x:e.clientX,y:e.clientY,v:OPEN[i]*100,moved:false};try{tg_.setPointerCapture(e.pointerId)}catch(x){}tg_.focus({preventScroll:true});e.preventDefault()});
+  tg_.addEventListener("pointermove",function(e){if(!drag)return;var d=(drag.y-e.clientY)+(e.clientX-drag.x);if(Math.abs(d)>5)drag.moved=true;if(drag.moved)setOpen(i,drag.v+d*.8)});
+  tg_.addEventListener("pointerup",function(){if(drag&&!drag.moved)cycle();drag=null});
+  tg_.addEventListener("pointercancel",function(){drag=null});
+  tg_.addEventListener("keydown",function(e){var v=Math.round(OPEN[i]*100),h=true;
+   if(e.key==="ArrowRight"||e.key==="ArrowUp")setOpen(i,v+5);else if(e.key==="ArrowLeft"||e.key==="ArrowDown")setOpen(i,v-5);
+   else if(e.key==="Home")setOpen(i,100);else if(e.key==="End")setOpen(i,10);else if(e.key==="Enter"||e.key===" ")cycle();else h=false;
+   if(h)e.preventDefault()});
+ })(i);
+});
+
+/* Graphique : courbes pompe / réseau */
+var QS=1.2;
+var CX=function(q){return 70+260*q},CY=function(h){return 360-73.333*h};
+(function(){var G=$("cgrid"),i,x,h;
+ for(i=0;i<=5;i++){x=i*.5;el("line",{x1:CX(x),y1:30,x2:CX(x),y2:360,style:"stroke:var(--line)","stroke-width":1},G);
+  var t=el("text",{x:CX(x),y:380,"text-anchor":"middle","font-size":12},G);t.textContent=x%1?dec(x,1):String(x)}
+ for(h=0;h<=4;h++){el("line",{x1:70,y1:CY(h),x2:720,y2:CY(h),style:"stroke:var(--line)","stroke-width":1},G);
+  var u=el("text",{x:62,y:CY(h)+4,"text-anchor":"end","font-size":12},G);u.textContent=String(h)}
+ el("path",{d:"M70,30 V360 H720",fill:"none",stroke:"#5b6b75","stroke-width":2},G);
+ var a=el("text",{x:395,y:402,"text-anchor":"middle","font-size":13,"font-weight":600},G);a.textContent="Débit (m³/h)";
+ var b=el("text",{transform:"translate(16,195) rotate(-90)","text-anchor":"middle","font-size":13,"font-weight":600},G);b.textContent="HMT (mCE)";
+ var C=$("ccurves");
+ [.4,.7,1].forEach(function(r,k){var d="",q;for(q=0;q<=2.4*r+1e-9;q+=.02){var hh=Math.max(0,H0*r*r-CC*q*q);d+=(d?"L":"M")+CX(q).toFixed(1)+","+CY(hh).toFixed(1)}
+  el("path",{id:"an-pc"+(k+1),d:d,fill:"none","stroke-linecap":"round",style:"stroke:var(--eau)"},C);
+  var l=el("text",{x:CX(0)+8,y:CY(H0*r*r)-8,"font-size":12,"font-weight":600,style:"fill:var(--eau)"},C);l.textContent="Vitesse "+(k+1)});
+ el("path",{id:"an-net",fill:"none","stroke-width":3,"stroke-dasharray":"8 5",style:"stroke:var(--cu)"},C);
+ var n=el("text",{id:"an-netl","font-size":12,"font-weight":600,style:"fill:var(--cu)"},C);
+ el("tspan",{y:40},n).textContent="Courbe du réseau";el("tspan",{y:54},n).textContent="(pertes de charge)"})();
+var cu={q:0,h:0},tg={q:0,h:0};
+function place(){var x=CX(cu.q),y=CY(cu.h);
+ $("op").setAttribute("cx",x);$("op").setAttribute("cy",y);$("oph").setAttribute("cx",x);$("oph").setAttribute("cy",y);
+ $("gx").setAttribute("x1",x);$("gx").setAttribute("x2",x);$("gx").setAttribute("y1",y);$("gx").setAttribute("y2",360);
+ $("gy").setAttribute("x1",70);$("gy").setAttribute("x2",x);$("gy").setAttribute("y1",y);$("gy").setAttribute("y2",y);
+ $("ot").setAttribute("x",x+16);$("ot").setAttribute("y",y-14)}
+function tween(dt){var k=Math.min(1,dt*7);cu.q+=(tg.q-cu.q)*k;cu.h+=(tg.h-cu.h)*k;place()}
+
+/* Modèle hydraulique et thermique */
+var level=2,paused=false,ang=0,last=null,S=null;
+function solve(){var G=0,i;for(i=0;i<3;i++)G+=CI[i]*OPEN[i];
+ var k=1/(G*G),r=F[level],Q=r*Math.sqrt(H0/(CC+k)),Hh=k*Q*Q,qi=[],to=[],pw=[];
+ for(i=0;i<3;i++){qi[i]=Q*CI[i]*OPEN[i]/G;var qc=qi[i]*1163;to[i]=qc>0?TA+(TIN-TA)*Math.exp(-KRAD/qc):TA;pw[i]=qc*(TIN-to[i])}
+ return{k:k,G:G,Q:Q,H:Hh,qi:qi,to:to,pw:pw}}
+var MSG=["Circulateur à l’arrêt : l’eau ne circule plus. Les radiateurs se refroidissent.",
+"Vitesse 1 : débit faible. L’eau se refroidit beaucoup dans les radiateurs ; les radiateurs éloignés risquent d’être mal alimentés.",
+"Vitesse 2 : dans cet exemple, le débit couvre les besoins sans excès. C’est le réglage visé.",
+"Vitesse 3 : débit fort. L’eau passe vite et se refroidit peu ; risque de bruits de circulation et d’électricité consommée pour rien."];
+function apply(){var i,l=level,dts=[];S=solve();
+ [].forEach.call(root.querySelectorAll(".seg button"),function(b){b.setAttribute("aria-pressed",+b.dataset.l===l)});
+ for(i=0;i<3;i++){var dt=TIN-S.to[i];dts.push(dt);
+  $("ge"+(i+1)).setAttribute("stop-color",mix(COLD,HOT,(S.to[i]-TA)/(TIN-TA)));
+  warms[i].setAttribute("opacity",(Math.min(1,S.pw[i]/9000)*.55).toFixed(2));
+  tes[i].setAttribute("fill",mix("#c9a227","#c0392b",1-OPEN[i]));
+  $("p"+(i+1)).textContent=Math.round(OPEN[i]*100)+" %";
+  tlab[i].textContent=Math.round(OPEN[i]*100)+" %";tgrp[i].setAttribute("aria-valuenow",Math.round(OPEN[i]*100));
+  $("s"+(i+1)).value=Math.round(OPEN[i]*100);
+  $("r"+(i+1)).textContent=l?"Débit "+Math.round(S.qi[i]*1000)+" l/h · entrée "+TIN+" °C · sortie "+dec(S.to[i],1)+" °C · écart "+dec(dt,1)+" K":"Pas de circulation : l’eau ne passe pas."}
+ $("flows").style.opacity=l?1:0;
+ var v=[S.Q/QS,S.H/3,S.Q*S.H/(QS*3)].map(function(x){return Math.round(x*100)});
+ for(i=0;i<3;i++){$("b"+(i+1)).style.width=Math.min(100,v[i])+"%";$("v"+(i+1)).textContent=v[i]+" %"}
+ $("msg").textContent=MSG[l];
+ var bal=$("bal");
+ if(!l){bal.className="bal";bal.textContent="Circulateur à l’arrêt : rien à équilibrer."}
+ else{var mn=Math.min.apply(null,dts),mx=Math.max.apply(null,dts),imn=dts.indexOf(mn),imx=dts.indexOf(mx);
+  if(mx-mn<=2){bal.className="bal ok";bal.textContent="Installation équilibrée : les écarts de température sont proches ("+dec(mn,1)+" à "+dec(mx,1)+" K)."}
+  else{bal.className="bal ko";bal.textContent="Installation déséquilibrée : écarts de "+dec(mn,1)+" à "+dec(mx,1)+" K. Le radiateur "+(imn+1)+" est le plus irrigué (écart le plus faible) : bridez son té. Le radiateur "+(imx+1)+" est le moins irrigué."}}
+ var qmax=Math.min(2.4,Math.sqrt(4.5/S.k)),d="",j;
+ for(j=0;j<=60;j++){var q=qmax*j/60;d+=(d?"L":"M")+CX(q).toFixed(1)+","+CY(S.k*q*q).toFixed(1)}
+ $("net").setAttribute("d",d);
+ [].forEach.call($("netl").childNodes,function(t){t.setAttribute("x",Math.max(CX(qmax)+8,170))});
+ tg.q=S.Q;tg.h=S.H;
+ for(i=1;i<=3;i++){var p=$("pc"+i),on=(i===l);p.setAttribute("stroke-width",on?5:2);p.setAttribute("opacity",on?1:.4)}
+ var bridé=S.G<GFULL-.001;
+ $("ro").textContent=l?"Point de fonctionnement : débit "+dec(S.Q,2)+" m³/h ("+Math.round(S.Q*1000)+" l/h), HMT "+dec(S.H,2)+" mCE (environ "+Math.round(S.H*9.81)+" kPa)."+(bridé?" Les tés sont bridés : la courbe du réseau se redresse.":""):"À l’arrêt : débit nul, aucune pression fournie."}
+
+/* Boucle d'animation : chaque tronçon avance selon son débit */
+var flows=[].slice.call(root.querySelectorAll(".flow")),offs=flows.map(function(){return 0});
+try{paused=window.matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
+var sec=root.closest("section");
+function frame(t){if(last===null)last=t;var dt=Math.min(.05,(t-last)/1000);last=t;
+ if(!sec.hidden){tween(dt);
+  if(!paused&&level){ang=(ang+RPM[level]*dt)%360;
+   for(var i=0;i<flows.length;i++){var kk=flows[i].getAttribute("data-k"),q=kk==="t"?S.Q:kk==="23"?S.qi[1]+S.qi[2]:S.qi[+kk-1];
+    offs[i]=(offs[i]-96*q*dt)%16;flows[i].style.strokeDashoffset=offs[i]}
+   rotor.setAttribute("transform","rotate("+ang.toFixed(1)+")")}}
+ requestAnimationFrame(frame)}
+
+function setOpen(i,v){v=Math.max(10,Math.min(100,Math.round(v/5)*5));if(OPEN[i]*100===v)return;OPEN[i]=v/100;apply()}
+/* Commandes */
+[].forEach.call(root.querySelectorAll(".seg button"),function(b){b.onclick=function(){level=+b.dataset.l;apply()}});
+[1,2,3].forEach(function(n){$("s"+n).oninput=function(){OPEN[n-1]=this.value/100;apply()}});
+$("reset").onclick=function(){[1,2,3].forEach(function(n){$("s"+n).value=100;OPEN[n-1]=1});apply()};
+$("pause").onclick=function(){paused=!paused;this.setAttribute("aria-pressed",paused);this.textContent=paused?"Reprendre":"Mettre en pause"};
+if(paused){$("pause").setAttribute("aria-pressed","true");$("pause").textContent="Reprendre"}
+apply();requestAnimationFrame(frame);
+}
+
+/* ---- Moteur ---- */
+var cur=0,ok=[],nav=document.getElementById("nav"),main=document.getElementById("main"),N=T.length+2;
+function h(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
+function fmt(n){return n.toLocaleString("fr-FR")}
+function sim(){var g=function(i){return +document.getElementById(i).value},o=function(i,t){document.getElementById(i).textContent=t};
+var p=g("sP"),dt=g("sD");o("oQ",p>0&&dt>0?fmt(Math.round(p/(dt*1.16)))+" l/h":"–");
+var H=g("sL")*g("sR")+g("sE");o("oH",H>=0?fmt(Math.round(H))+" mmCE, soit "+(H/1000).toFixed(2).replace(".",",")+" mCE ou "+(H/1000*9.81).toFixed(1).replace(".",",")+" kPa":"–");
+var q=g("sV"),di=g("sI");if(q>0&&di>0){var v=q/3.6e6/(Math.PI*Math.pow(di/1000,2)/4);o("oV",v.toFixed(2).replace(".",",")+" m/s : "+(v<=0.5?"adapté à l’habitation":"trop rapide en habitation (0,5 m/s max)"))}else o("oV","–")}
+function show(i){cur=i;[].forEach.call(main.children,function(s,k){s.hidden=k!==i});[].forEach.call(nav.children,function(b,k){b.setAttribute("aria-current",k===i)});window.scrollTo(0,0)}
+function unlock(i){ok[i]=true;refreshNav()}
+function refreshNav(){[].forEach.call(nav.children,function(b,k){b.disabled=false;b.classList.toggle("done",!!ok[k])})}
+function nextBar(i,label){var b=h("div","bar"),t=h("span","hint","Réussissez toutes les questions pour continuer."),g=h("button","go",label||"Suivant");g.disabled=true;g.onclick=function(){show(i+1)};b.append(t,g);return{bar:b,btn:g,hint:t}}
+
+function buildTab(t,i){
+ var s=h("section","panel");s.append(h("h2",null,t.title.replace(/^\d\.\s/,"")),h("div",null,t.html));
+ var nb=nextBar(i),left=t.qs.length;if(!left){unlock(i);nb.btn.disabled=false;nb.hint.textContent=""}
+ t.qs.forEach(function(q){
+  var d=h("div","q"),fb=h("p","fb");fb.setAttribute("aria-live","polite");d.append(h("p","qt",q.q));
+  function win(){fb.className="fb good";fb.textContent="Correct. "+q.fb;if(--left===0){unlock(i);nb.btn.disabled=false;nb.hint.textContent="Étape validée."}}
+  if(q.n){var inp=h("input"),go=h("button","go","Vérifier");inp.type="number";inp.setAttribute("aria-label","Votre réponse en "+q.u);
+   var row=h("div","calc");row.append(inp,h("span",null,q.u),go);d.append(row);
+   go.onclick=function(){if(inp.disabled)return;if(Math.abs(+inp.value-q.a)<=q.tol){inp.disabled=go.disabled=true;win()}else{fb.className="fb bad";fb.textContent="Pas encore. Revoyez la formule et vos unités."}}
+  }else q.o.forEach(function(o,k){var b=h("button","opt",o);b.type="button";b.onclick=function(){if(b.classList.contains("good"))return;
+   if(k===q.a){[].forEach.call(d.querySelectorAll(".opt"),function(x){x.disabled=true});b.classList.add("good");win()}else{b.classList.add("bad");fb.className="fb bad";fb.textContent="Ce n’est pas la bonne réponse, essayez encore."}};d.append(b)});
+  d.append(fb);s.append(d)});
+ s.append(nb.bar);return s}
+
+function buildFinal(i){
+ var s=h("section","panel");s.append(h("h2",null,"Évaluation sommative"),h("p",null,"8 questions, une seule réponse possible par question. Réussite à partir de 6 bonnes réponses (70 %). Vous pouvez recommencer."));
+ FINAL.forEach(function(q,k){var d=h("div","q");d.append(h("p","qt",(k+1)+". "+q.q));q.o.forEach(function(o,j){var l=h("label","opt"),r=h("input");r.type="radio";r.name="f"+k;r.value=j;l.append(r,document.createTextNode(o));d.append(l)});s.append(d)});
+ var res=h("p","fb");res.setAttribute("aria-live","polite");var bar=h("div","bar"),v=h("button","go","Valider l’évaluation"),nx=h("button","go","Suivant");nx.disabled=true;nx.onclick=function(){show(i+1)};bar.append(v,nx);s.append(res,bar);
+ v.onclick=function(){var good=0,blank=0;FINAL.forEach(function(q,k){var c=s.querySelector("input[name=f"+k+"]:checked");if(!c)blank++;else if(+c.value===q.a)good++});
+  if(blank){res.className="fb bad";res.textContent="Répondez aux "+blank+" question(s) restante(s) avant de valider.";return}
+  var sc=Math.round(good*100/FINAL.length),pass=sc>=70;S("cmi.core.score.min",0);S("cmi.core.score.max",100);S("cmi.core.score.raw",sc);S("cmi.core.lesson_status",pass?"passed":"failed");
+  res.className="fb "+(pass?"good":"bad");res.textContent=good+" bonnes réponses sur "+FINAL.length+" ("+sc+" %). "+(pass?"Évaluation réussie.":"Seuil de 70 % non atteint : revoyez les étapes 2 à 4 puis recommencez.");
+  if(pass){unlock(i);nx.disabled=false}};
+ return s}
+
+function buildBilan(i){
+ var s=h("section","panel");s.append(h("h2",null,"Votre avis sur ce module"),h("p",null,"Ces réponses servent à améliorer le module. Échelle de 1 (pas du tout d’accord) à 4 (tout à fait d’accord)."));
+ var Q=["Les objectifs étaient clairs.","Les exemples et exercices m’ont aidé à comprendre le calcul du débit et de la HMT.","Ce que j’ai vu me sert en entreprise.","Le niveau de difficulté était adapté."];
+ Q.forEach(function(q,k){var d=h("div","q");d.append(h("p","qt",q));var row=h("div","calc");[1,2,3,4].forEach(function(n){var l=h("label","opt"),r=h("input");r.type="radio";r.name="b"+k;r.value=n;l.append(r,document.createTextNode(n));row.append(l)});d.append(row);s.append(d)});
+ var ta=h("textarea");ta.rows=3;ta.style.cssText="width:100%;font:inherit;padding:8px";ta.setAttribute("aria-label","Un passage trop difficile ou une amélioration à proposer");s.append(h("p","qt","Un passage trop difficile ou une amélioration à proposer (facultatif)"),ta);
+ var msg=h("p","fb"),bar=h("div","bar"),go=h("button","go","Envoyer et terminer");bar.append(go);s.append(msg,bar);
+ go.onclick=function(){var a=[];for(var k=0;k<Q.length;k++){var c=s.querySelector("input[name=b"+k+"]:checked");if(!c){msg.className="fb bad";msg.textContent="Répondez aux 4 questions.";return}a.push(c.value)}
+  S("cmi.suspend_data","avis:"+a.join("")+"|"+ta.value.slice(0,500));msg.className="fb good";msg.textContent="Merci. Le module est terminé.";go.disabled=true;ok[i]=true;refreshNav()};
+ return s}
+
+T.forEach(function(t,i){main.append(buildTab(t,i))});main.append(buildFinal(T.length));main.append(buildBilan(T.length+1));
+T.map(function(t){return t.title}).concat(["6. Évaluation sommative","7. Votre avis"]).forEach(function(n,i){var b=h("button",null,n);b.type="button";b.onclick=function(){show(i)};nav.append(b)});
+refreshNav();show(0);sim();initAnim();
+</script><a href="../../" id="agc-home" aria-label="Retour à l'accueil" style="position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:2147483647;display:flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;background:rgba(27,33,39,.88);color:#fff;font:600 14px/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.3)">&#8592; Accueil</a></body></html>
