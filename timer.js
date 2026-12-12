@@ -72,7 +72,7 @@
       var prenom = ecran.querySelector('#agc-p').value.trim(), nom = ecran.querySelector('#agc-n').value.trim();
       if (!prenom || !nom) { info('Écris ton prénom et ton nom.', 'err'); return; }
       if (!SCRIPT_URL) { info('Demande impossible pour l’instant : préviens ton formateur.', 'err'); return; }
-      btn.disabled = true; info('Envoi…');
+      btn.disabled = true; btn.textContent = 'Demander du temps'; info('Envoi…');
       var id = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2)).replace(/-/g, '');
       fetch(SCRIPT_URL + '?action=demande&id=' + id + '&prenom=' + encodeURIComponent(prenom) + '&nom=' + encodeURIComponent(nom))
         .then(function (r) { return r.json(); })
@@ -87,10 +87,13 @@
 
   function suivre(id, info, btn) {
     clearInterval(attente);
+    var echecs = 0, debut = Date.now();
     var verifie = function () {
+      if (Date.now() - debut > 120000 && btn.disabled) { btn.disabled = false; btn.textContent = 'Renvoyer la demande'; }
       fetch(SCRIPT_URL + '?action=etat&id=' + id + '&t=' + Date.now())
         .then(function (r) { return r.json(); })
         .then(function (r) {
+          echecs = 0;
           if (r.statut === 'accord') {
             clearInterval(attente);
             st = lit() || st; st.fin = Date.now() + r.minutes * 60000; delete st.demande; ecrit(st);
@@ -101,7 +104,15 @@
             btn.disabled = false;
             info(r.statut === 'refus' ? 'Ton formateur a refusé la demande pour l’instant.' : 'Demande expirée : renvoie-la.', 'err');
           }
-        }).catch(function () {});
+        }).catch(function () {
+          echecs++;
+          if (echecs >= 3) {
+            clearInterval(attente);
+            st = lit() || st; delete st.demande; ecrit(st);
+            btn.disabled = false; btn.textContent = 'Demander du temps';
+            info('Le service de demande ne répond pas. Réessaie plus tard ou préviens ton formateur.', 'err');
+          }
+        });
     };
     verifie(); attente = setInterval(verifie, 8000);
   }
