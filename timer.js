@@ -31,6 +31,7 @@
 
   function libelle(ms) {
     var m = Math.max(0, Math.ceil(ms / 60000));
+    if (m >= 1440) { var j = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60); return j + ' j ' + String(h).padStart(2, '0') + ' h'; }
     return m >= 60 ? Math.floor(m / 60) + ' h ' + String(m % 60).padStart(2, '0') : m + ' min';
   }
 
