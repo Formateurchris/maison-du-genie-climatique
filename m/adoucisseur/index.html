@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Traiter l’eau : l’adoucisseur – CAP MIS</title>
+<meta name="claude:search" content="Module de formation numérique pour apprentis de CAP Monteur en installations sanitaires sur le traitement de l’eau et l’adoucisseur. L’apprenant passe un positionnement, suit des onglets de cours avec schémas à légender, animations et simulateurs (dureté, régénération, mise en service, by-pass), répond à des QCM puis à une évaluation sommative. Fiche synthèse et onglet Qualiopi avec questionnaire de satisfaction et fiche formateur.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f2,#14181c);--ink:light-dark(#1d2226,#e9ecef);--muted:light-dark(#5b6268,#a9b1b8);--band:light-dark(#e8dbc2,#3a3226);--band2:light-dark(#d9c7a5,#4a3f30);--card:light-dark(#ffffff,#1d2328);--line:light-dark(#ddd3c2,#33393f);--blue:light-dark(#0b5d9e,#5fb0f0);--cyan:light-dark(#0f9bb5,#4fd0e6);--acc:light-dark(#c2410c,#fb923c);--ok:light-dark(#15803d,#4ade80);--ko:light-dark(#b91c1c,#f87171);--okbg:light-dark(#e6f6ea,#163222);--kobg:light-dark(#fdeaea,#3a1c1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.1;margin:0 0 .5em}
+h2{font-size:clamp(26px,4vw,36px)}h3{font-size:21px;margin-top:1.4em}
+button,select,input,textarea{font:inherit;font-size:16px}
+pre,.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#wm{position:fixed;inset:0;pointer-events:none;z-index:50;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='260'%3E%3Ctext x='20' y='170' transform='rotate(-28 210 130)' font-family='Arial' font-size='20' fill='%23888' fill-opacity='0.13'%3EAuteur : Vandermeersch Christophe%3C/text%3E%3C/svg%3E")}
+header{background:var(--band);border-bottom:3px solid var(--band2)}
+.hin{max-width:1240px;margin:0 auto;padding:22px 16px 0}
+header h1{font-size:clamp(28px,4.6vw,46px);margin:.15em 0 .25em}
+.pub{font-weight:600;color:var(--muted);font-size:15px}
+#tabs{display:flex;gap:6px;overflow-x:auto;padding:14px 0 0;scrollbar-width:thin}
+#tabs button{flex:none;border:0;border-radius:10px 10px 0 0;padding:10px 14px;min-height:44px;background:var(--band2);color:var(--ink);font-weight:700;cursor:pointer}
+#tabs button[aria-selected=true]{background:var(--bg);color:var(--blue)}
+#tabs button.done::after{content:" ✓";color:var(--ok)}
+main{max-width:1240px;margin:0 auto;padding:26px 16px 40px}
+section.tab{display:none}section.tab.on{display:block}
+.lead{font-size:19px;max-width:70ch}
+.ctx{background:var(--card);border-left:5px solid var(--acc);padding:12px 16px;border-radius:8px;margin:14px 0;max-width:80ch}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:22px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card h3{margin-top:0}
+table{border-collapse:collapse;width:100%;background:var(--card)}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--band)}
+.btn{border:0;border-radius:10px;padding:10px 18px;min-height:44px;background:var(--blue);color:#fff;font-weight:700;cursor:pointer}
+.btn.alt{background:var(--band2);color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.tag{display:inline-block;background:var(--band);border-radius:6px;padding:1px 8px;font-size:14px;font-weight:700;margin:2px 4px 2px 0}
+.note{font-size:14px;color:var(--muted)}
+.foot{margin-top:34px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.next{margin-top:26px;display:flex;justify-content:flex-end;gap:10px;align-items:center;flex-wrap:wrap}
+.ok{color:var(--ok);font-weight:700}.ko{color:var(--ko);font-weight:700}
+.scale{display:flex;border-radius:10px;overflow:hidden;margin:10px 0}
+.scale div{flex:1;padding:8px 6px;font-size:14px;font-weight:700;color:#fff;text-align:center}
+</style>
+<div id="wm" aria-hidden="true"></div>
+<header><div class="hin">
+<div class="pub">CAP Monteur en installations sanitaires · Traitement de l’eau</div>
+<h1>Traiter l’eau : choisir, mettre en service et entretenir un adoucisseur</h1>
+<nav id="tabs" role="tablist"></nav>
+</div></header>
+
+<main>
+
+<!-- ============ 0 POSITIONNEMENT ============ -->
+<section class="tab" id="t0">
+<h2>Positionnement : ce que tu sais déjà</h2>
+<p class="lead">Avant de commencer, réponds à ces 6 questions. Il n’y a pas de note : le résultat sert à toi et à ton formateur pour savoir par où commencer.</p>
+<div class="g2">
+<div class="card"><h3>Objectifs du module</h3>
+<p>À la fin du module, tu seras capable de :</p>
+<ul>
+<li>expliquer à un client d’où vient le calcaire (cycle de l’eau, éléments contenus dans l’eau) ;</li>
+<li>lire et classer une dureté d’eau (TH) et un pH ;</li>
+<li>décrire la composition et le principe de fonctionnement d’un adoucisseur ;</li>
+<li>expliquer les étapes de la régénération ;</li>
+<li>mettre en service un adoucisseur à l’aide de sa notice (PERMO DS16) ;</li>
+<li>citer les autres traitements : inhibiteurs, systèmes physiques, filtres, osmoseur inverse.</li>
+</ul></div>
+<div class="card"><h3>Compétences du référentiel CAP MIS</h3>
+<p><span class="tag">C1.2</span> Échanger et rendre compte oralement<br>
+<span class="tag">C2.1</span> Décoder un dossier technique d’installation sanitaire<br>
+<span class="tag">C2.2</span> Choisir les matériels et les outillages<br>
+<span class="tag">C4.2</span> Réaliser une mise en service<br>
+<span class="tag">C4.3</span> Appliquer une procédure de maintenance préventive</p>
+<p><b>Savoirs associés :</b> <span class="tag">S9.7</span> Le traitement de l’eau (causes de l’entartrage) · <span class="tag">S13.3</span> Le traitement de l’eau (principe, systèmes pour l’habitat individuel)</p>
+<p class="note">Durée indicative : 3 h · Prérequis : notions d’unités (litre, m³), lecture d’un tableau.</p></div>
+</div>
+<h3>Test de positionnement</h3>
+<div id="q0"></div>
+<div id="pos-res"></div>
+</section>
+
+<!-- ============ 1 EAU ============ -->
+<section class="tab" id="t1">
+<style>
+.dz{position:relative;width:100%;max-width:900px;margin:0 auto}
+.dz svg{display:block;width:100%;height:auto}
+.slot{position:absolute;border:2px dashed var(--blue);border-radius:8px;background:light-dark(rgba(255,255,255,.88),rgba(20,24,28,.88));display:flex;align-items:center;justify-content:center;font-size:clamp(10px,1.6vw,14px);font-weight:700;text-align:center;cursor:pointer;line-height:1.05;padding:1px}
+.slot.good{border:2px solid var(--ok);background:var(--okbg)}.slot.bad{border:2px solid var(--ko);background:var(--kobg)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{border:2px solid var(--blue);background:var(--card);color:var(--ink);border-radius:20px;padding:6px 14px;min-height:40px;font-weight:700;cursor:grab}
+.chip.sel{background:var(--blue);color:#fff}.chip.used{opacity:.35}
+</style>
+<h2>L’eau : d’où vient-elle et que contient-elle ?</h2>
+<div class="ctx"><b>Situation :</b> un client constate la formation de calcaire au niveau de ses robinets d’appareils sanitaires. Il te demande de lui expliquer la raison de la présence de ce calcaire.</div>
+<h3>Le cycle naturel de l’eau — à toi de légender</h3>
+<p>Clique sur une étiquette, puis sur la case où elle va (ou fais-la glisser). Ensuite, appuie sur « Vérifier ».</p>
+<div class="dz" id="dz1">
+<svg viewBox="0 0 800 460" aria-label="Schéma du cycle naturel de l’eau">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe3f7"/><stop offset="1" stop-color="#eef8fd"/></linearGradient>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0b5d9e"/></marker></defs>
+<rect width="800" height="300" fill="url(#sky)"/>
+<circle cx="90" cy="70" r="32" fill="#fbbf24"/>
+<g fill="#fff" stroke="#9fb3c2"><ellipse cx="470" cy="80" rx="70" ry="28"/><ellipse cx="520" cy="65" rx="55" ry="26"/><ellipse cx="610" cy="88" rx="60" ry="24"/></g>
+<g stroke="#2b7bc0" stroke-width="3" stroke-linecap="round"><line x1="560" y1="120" x2="548" y2="150"/><line x1="590" y1="125" x2="578" y2="155"/><line x1="620" y1="118" x2="608" y2="148"/><line x1="650" y1="122" x2="638" y2="152"/><line x1="575" y1="165" x2="563" y2="195"/><line x1="635" y1="168" x2="623" y2="198"/></g>
+<path d="M300 300 L470 230 L560 175 L650 120 L740 200 L800 220 L800 460 L300 460Z" fill="#a3b18a"/>
+<path d="M300 300 L800 300 L800 460 L300 460Z" fill="#b08a5a" opacity=".55"/>
+<rect x="300" y="395" width="500" height="40" fill="#3b82c4" opacity=".75"/>
+<rect x="0" y="300" width="300" height="160" fill="#2f78bd"/>
+<path d="M0 300 Q40 292 80 300 T160 300 T240 300 T300 300" fill="none" stroke="#bfe3f7" stroke-width="3"/>
+<path d="M640 130 Q600 200 560 220 Q480 270 420 285 Q360 295 300 302" fill="none" stroke="#1d6fb8" stroke-width="7" stroke-linecap="round"/>
+<g fill="none" stroke="#0b5d9e" stroke-width="3" stroke-dasharray="6 6" marker-end="url(#ar)"><path d="M120 290 Q140 230 200 150 T330 70"/><path d="M200 290 Q230 220 290 160 T400 80"/></g>
+<g stroke="#0b5d9e" stroke-width="3" marker-end="url(#ar)"><line x1="690" y1="305" x2="690" y2="380"/><line x1="740" y1="305" x2="740" y2="380"/></g>
+</svg>
+</div>
+<div class="chips" id="ch1"></div>
+<p><button class="btn" id="v1">Vérifier le schéma</button> <button class="btn alt" id="r1">Recommencer</button> <span id="m1"></span></p>
+
+<h3>Les éléments rencontrés dans l’eau</h3>
+<p>En traversant l’air et les sols, l’eau se charge d’éléments. Au contact de l’atmosphère, elle capte du CO₂ et devient légèrement acide : en traversant le sol, elle dissout la roche calcaire (CaCO₃). Quand l’eau chauffe, ce carbonate de calcium se dépose sur les parois : c’est le tartre.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>État des éléments</th><th>Nature</th><th>Effets indésirables</th></tr></thead>
+<tbody>
+<tr><td>Gaz dissous</td><td>Oxygène, gaz carbonique, azote…</td><td>Agressivité et corrosion</td></tr>
+<tr><td>En suspension</td><td>Sable, argile, boues diverses, bactéries…</td><td>Dépôt et corrosion</td></tr>
+<tr><td>Sels minéraux</td><td>Nitrates, <b>calcium</b>, <b>magnésium</b>, sodium, potassium…</td><td>Excès de sel et <b>entartrage</b></td></tr>
+</tbody></table></div>
+<p class="ctx"><b>Ce que tu réponds au client :</b> « L’eau de votre réseau a traversé des roches calcaires et contient beaucoup de calcium et de magnésium. Quand elle chauffe ou s’évapore sur la robinetterie, ces sels se déposent : c’est le calcaire. »</p>
+<h3>QCM formatif</h3>
+<div id="q1"></div>
+</section>
+
+<!-- ============ 2 pH TH ============ -->
+<section class="tab" id="t2">
+<style>
+.jar{width:120px;height:170px;border:4px solid var(--muted);border-top:0;border-radius:0 0 14px 14px;position:relative;margin:auto;background:var(--card)}
+.jar div{position:absolute;left:0;right:0;bottom:0;background:repeating-linear-gradient(45deg,#e7e2d4,#e7e2d4 6px,#d6cfbc 6px,#d6cfbc 12px);transition:height .4s}
+.big{font-family:Archivo;font-size:clamp(30px,5vw,44px);font-weight:800;color:var(--blue);line-height:1}
+.range{width:100%;accent-color:var(--blue)}
+.ph{height:26px;border-radius:8px;background:linear-gradient(90deg,#d7263d,#f46036,#f9c80e,#62c370,#2e86ab,#3b3b98,#6a0572)}
+</style>
+<h2>Les grandeurs caractéristiques de l’eau : pH et TH</h2>
+<div class="g2">
+<div class="card"><h3>Le potentiel hydrogène (pH)</h3>
+<p>Le pH détermine l’<b>acidité</b> d’une eau. Il va de 0 à 14 :</p>
+<div class="ph"></div>
+<div style="display:flex;justify-content:space-between;font-weight:700;font-size:14px"><span>0 acide</span><span>7 neutre</span><span>14 alcalin (basique)</span></div>
+<p><b>Trois façons de le mesurer :</b></p>
+<ul><li><b>papier pH</b> : ruban qui change de couleur selon le pH ;</li>
+<li><b>colorimétrie</b> : on ajoute un colorant à l’eau et on compare la couleur à une réglette de teintes ;</li>
+<li><b>pH-mètre</b> : lecture directe.</li></ul></div>
+<div class="card"><h3>Le titre hydrotimétrique (TH)</h3>
+<p>Le TH mesure la totalité des sels dissous de <b>calcium (Ca⁺⁺)</b> et de <b>magnésium (Mg⁺⁺)</b> : la dureté de l’eau. Ce sont eux qui forment le tartre (calcaire).</p>
+<p><b>Unité :</b> le degré français (°f). <span class="big" style="font-size:26px">1 °f = 10 g de calcaire par m³</span> (soit 10 mg/L).</p>
+<p><b>Mesure :</b> le distributeur d’eau peut fournir la valeur ; sinon, kit de mesure (bandelettes ou gouttes) ou pharmacien. La méthode normalisée est la <b>complexométrie</b> : 100 cm³ d’eau + solution tampon, puis indicateur coloré (noir ériochrome T) goutte à goutte jusqu’au virage du <b>rouge vineux au bleu</b> ; le nombre de gouttes donne le TH.</p></div>
+</div>
+<h3>Classer une eau selon son TH</h3>
+<div class="scale"><div style="background:#0f9bb5">0 à 8 °f<br>très douce (agressive)</div><div style="background:#2f8f4e">8 à 15 °f<br>douce</div><div style="background:#d08a10">15 à 30 °f<br>dure (calcaire)</div><div style="background:#b4321a">plus de 30 °f<br>très dure</div></div>
+<p class="note">Aucune réglementation ne fixe d’échelle officielle : les sources varient un peu. Celle-ci est la plus utilisée dans le métier et s’accorde avec la suite du module (eau corrosive sous 8 °f, adoucisseur utile au-dessus de 30 °f).</p>
+
+<h3>Simulateur : combien de calcaire passe dans la maison ?</h3>
+<div class="card g2" style="align-items:center">
+<div>
+<label for="th">TH de l’eau : <b id="thv"></b> °f</label>
+<input class="range" type="range" id="th" min="2" max="50" value="32">
+<label for="cs">Consommation annuelle : <b id="csv"></b> m³/an</label>
+<input class="range" type="range" id="cs" min="20" max="400" step="10" value="200">
+<p id="thc" style="font-weight:700;font-size:19px"></p>
+<p>Calcul : <span id="thcalc"></span></p>
+<p class="big" id="thkg"></p>
+</div>
+<div><div class="jar"><div id="jarf"></div></div><p class="note" style="text-align:center">Calcaire contenu dans l’eau sur un an</p></div>
+</div>
+<p class="ctx"><b>Exemple de ta leçon :</b> une famille de 4 personnes consomme 200 m³/an d’une eau à 32 °f → 200 × 32 × 10 = 64 000 g, soit <b>64 kg de calcaire par an</b>.</p>
+<h3>Pourquoi le calcaire pose problème</h3>
+<ul>
+<li>obturation de la robinetterie sanitaire ;</li>
+<li>problème de chauffe des ballons électriques (3 mm de tartre sur un serpentin de chauffe-eau = environ 18 % d’efficacité en moins) ;</li>
+<li>mauvais fonctionnement des circuits de chauffage ;</li>
+<li>entartrage de l’électroménager (lave-linge, bouilloire, machine à café, fer à repasser) ;</li>
+<li>le savon mousse mal : on consomme plus de savon et de détergents.</li>
+</ul>
+<h3>QCM formatif</h3>
+<div id="q2"></div>
+</section>
+
+<!-- ============ 3 ADOUCISSEUR ============ -->
+<section class="tab" id="t3">
+<style>
+.anim{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.anim svg{width:100%;height:auto;display:block}
+.site{transition:fill .4s}
+.ion{transition:transform .8s ease-in-out}
+</style>
+<h2>L’adoucisseur : composition et principe</h2>
+<div class="ctx"><b>Situation :</b> un client rencontre des problèmes d’entartrage au niveau de ses robinetteries. Suite à tes conseils, il souhaite installer un adoucisseur. Il te demande de lui expliquer sa composition et son principe de fonctionnement.</div>
+<h3>Schéma de principe — à toi de légender</h3>
+<div class="dz" id="dz3">
+<svg viewBox="0 0 800 520" aria-label="Schéma de principe d’un adoucisseur">
+<g id="lead3" stroke="#7a8590" stroke-width="1.5"></g>
+<rect x="60" y="330" width="170" height="155" fill="none" stroke="#333" stroke-width="5"/>
+<rect x="63" y="372" width="164" height="110" fill="#cfe8f7"/>
+<g fill="#fff" stroke="#999"><rect x="80" y="440" width="18" height="12"/><rect x="104" y="446" width="18" height="12"/><rect x="128" y="440" width="18" height="12"/><rect x="92" y="458" width="18" height="12"/><rect x="118" y="462" width="18" height="12"/><rect x="146" y="456" width="18" height="12"/></g>
+<rect x="178" y="300" width="26" height="182" fill="none" stroke="#333" stroke-width="3"/>
+<path d="M191 470 V110 H340" fill="none" stroke="#222" stroke-width="7"/>
+<rect x="300" y="205" width="160" height="270" rx="28" fill="#eef1f4" stroke="#333" stroke-width="3"/>
+<g id="beads"></g>
+<rect x="330" y="125" width="100" height="80" fill="#dde3e8" stroke="#333" stroke-width="3"/>
+<line x1="380" y1="205" x2="380" y2="455" stroke="#222" stroke-width="9"/>
+<rect x="362" y="452" width="36" height="14" fill="#222"/>
+<rect x="398" y="216" width="32" height="12" fill="#222"/>
+<path d="M430 150 H800" stroke="#1d4ed8" stroke-width="12"/>
+<path d="M430 185 H800" stroke="#22d3ee" stroke-width="12"/>
+<path d="M540 150 V185" stroke="#888" stroke-width="10"/>
+<g transform="translate(540 168)"><path d="M-9 -9 L9 9 M-9 9 L9 -9" stroke="#2563eb" stroke-width="3"/><circle r="5" fill="#2563eb"/></g>
+<g transform="translate(500 150)"><path d="M-9 -9 L9 9 M-9 9 L9 -9" stroke="#2563eb" stroke-width="3"/></g>
+<g transform="translate(500 185)"><path d="M-9 -9 L9 9 M-9 9 L9 -9" stroke="#2563eb" stroke-width="3"/></g>
+<path d="M380 125 V80 H650 V470" fill="none" stroke="#222" stroke-width="7"/>
+<path d="M630 470 H670 L655 495 H645Z" fill="#222"/>
+</svg>
+</div>
+<div class="chips" id="ch3"></div>
+<p><button class="btn" id="v3">Vérifier le schéma</button> <button class="btn alt" id="r3">Recommencer</button> <span id="m3"></span></p>
+
+<div class="g2">
+<div><h3>Le principe : la permutation ionique</h3>
+<p>Les résines de l’adoucisseur sont des millions de petites billes chargées en <b>ions sodium (Na⁺)</b>. Au contact de l’eau dure, elles <b>capturent les ions calcium et magnésium</b> et <b>libèrent les ions sodium</b>. Le sodium libéré passe dans l’eau mais ne forme pas de tartre : même quand l’eau chauffe, il ne se dépose pas.</p>
+<p>Quand tous les sodiums de la résine ont été échangés contre des calciums et des magnésiums, l’échange ne peut plus se faire : la résine est <b>saturée</b>. Il faut alors la <b>régénérer</b> avec de la saumure (sel + eau). La réaction est réversible indéfiniment.</p>
+<p class="note">Réaction (pour aller plus loin) : Na₂Z + Ca⁺⁺ → CaZ + 2 Na⁺ · régénération : CaZ + 2 NaCl → Na₂Z + CaCl₂</p></div>
+<div class="anim"><svg viewBox="0 0 520 300" id="pi"></svg>
+<p><button class="btn" id="piGo">Faire passer de l’eau dure</button> <button class="btn alt" id="piReg">Régénérer (saumure)</button></p>
+<p id="piMsg" style="font-weight:700"></p></div>
+</div>
+
+<h3>Avantages, inconvénients et bonnes pratiques</h3>
+<div class="g2">
+<div class="card"><h3 style="color:var(--ok)">Ce que l’adoucisseur apporte</h3><ul>
+<li>protège robinetterie, chauffe-eau, chaudière et électroménager du tartre ;</li>
+<li>confort de l’eau douce, moins de produits de nettoyage (savon, lessive, assouplissant).</li></ul></div>
+<div class="card"><h3 style="color:var(--ko)">Points de vigilance</h3><ul>
+<li><b>surconsommation d’eau</b> de 5 à 10 % (rinçage des résines) et rejets salés ;</li>
+<li><b>eau trop adoucie = eau agressive</b> qui corrode les canalisations métalliques (et dissout le plomb d’anciens tuyaux) : ne pas descendre sous <b>15 °f</b>, grâce au réglage ou à la vanne by-pass qui mélange eau dure et eau adoucie ;</li>
+<li><b>risque bactérien</b> si le débit est faible ou à l’arrêt (vacances) ;</li>
+<li>eau chargée en <b>sodium</b> : déconseillée pour la boisson et la cuisine (personnes au régime sans sel, nourrissons…), toxique pour les plantes.</li></ul></div>
+</div>
+<div class="ctx"><b>Bonnes pratiques à retenir :</b> vérifier la dureté réelle avant d’installer (adoucisseur utile surtout au-delà de 30 °f) · garder un <b>robinet d’eau non adoucie</b> pour boire et cuisiner · ne pas arroser le jardin à l’eau adoucie · nettoyer et désinfecter la résine <b>une fois par an</b> ou après une longue période d’arrêt · changer les filtres régulièrement.</div>
+<h3>QCM formatif</h3>
+<div id="q3"></div>
+</section>
+
+<!-- ============ 4 REGENERATION ============ -->
+<section class="tab" id="t4">
+<style>
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.steps button{border:2px solid var(--blue);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 14px;min-height:44px;font-weight:700;cursor:pointer}
+.steps button.on{background:var(--blue);color:#fff}
+.flow{fill:none;stroke-width:6;stroke-dasharray:12 10;animation:fl 1s linear infinite;opacity:0;transition:opacity .3s}
+.flow.on{opacity:1}
+@keyframes fl{to{stroke-dashoffset:-22}}
+.ord{display:grid;gap:8px;max-width:520px}
+.ord button{text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 14px;min-height:44px;font-weight:700;cursor:pointer}
+.ord button b{display:inline-block;width:28px;color:var(--acc)}
+</style>
+<h2>La régénération de l’adoucisseur</h2>
+<p class="lead">La régénération consiste à <b>recharger les résines en sodium</b> à l’aide de la saumure. Pour cela, la tête de l’adoucisseur suit un cycle défini en <b>5 étapes</b>.</p>
+<div class="g2">
+<div class="anim">
+<div class="steps" id="rgSteps"></div>
+<svg viewBox="0 0 600 400" aria-label="Animation des étapes de régénération">
+<rect x="30" y="230" width="130" height="140" fill="none" stroke="#333" stroke-width="4"/>
+<rect x="33" y="270" width="124" height="97" fill="#cfe8f7"/>
+<text x="95" y="390" text-anchor="middle" font-size="15" fill="currentColor">Bac à sel</text>
+<rect x="240" y="150" width="130" height="220" rx="24" fill="#eef1f4" stroke="#333" stroke-width="3"/>
+<g id="rgBeads"></g>
+<rect x="260" y="80" width="90" height="70" fill="#dde3e8" stroke="#333" stroke-width="3"/>
+<text x="305" y="120" text-anchor="middle" font-size="14" fill="#222">Tête</text>
+<line x1="305" y1="150" x2="305" y2="350" stroke="#222" stroke-width="7"/>
+<path d="M350 100 H590" stroke="#1d4ed8" stroke-width="9"/><text x="470" y="90" font-size="14" fill="currentColor">Arrivée eau dure</text>
+<path d="M350 135 H590" stroke="#22d3ee" stroke-width="9"/><text x="470" y="160" font-size="14" fill="currentColor">Sortie vers le réseau</text>
+<path d="M305 80 V40 H520 V360" fill="none" stroke="#222" stroke-width="5"/><text x="530" y="380" font-size="14" fill="currentColor">Égout</text>
+<path d="M140 360 V60 H260" fill="none" stroke="#555" stroke-width="5"/>
+<path class="flow" data-s="0 1 2 3 4" stroke="#1d4ed8" d="M590 100 H352"/>
+<path class="flow" data-s="4" stroke="#1d4ed8" d="M330 150 V200 Q330 260 330 330"/>
+<path class="flow" data-s="4" stroke="#22d3ee" d="M305 340 V160 M352 135 H590"/>
+<path class="flow" data-s="0" stroke="#1d4ed8" d="M305 160 V345 M280 340 Q270 260 280 165"/>
+<path class="flow" data-s="0 1 2 3" stroke="#7c3aed" d="M305 78 V40 H520 V355"/>
+<path class="flow" data-s="1" stroke="#ea580c" d="M140 355 V60 H258 M285 150 Q280 250 285 340"/>
+<path class="flow" data-s="2 3" stroke="#0891b2" d="M285 160 Q275 250 285 340"/>
+</svg>
+<p id="rgTxt" style="font-weight:600;min-height:3em"></p>
+<p class="note">Animation simplifiée : seuls le sens des grandes circulations et les organes en service sont représentés.</p>
+</div>
+<div class="card"><h3>Les 5 étapes</h3>
+<ol>
+<li><b>Détassage</b> : détassage des résines à contre-courant.</li>
+<li><b>Saumurage</b> : aspiration de la saumure et régénération des résines.</li>
+<li><b>Rinçage lent</b> : rinçage des résines.</li>
+<li><b>Rinçage rapide</b> : rinçage des résines.</li>
+<li><b>Marche normale</b> : reprise du fonctionnement normal de l’adoucisseur.</li>
+</ol>
+<p>Les ions calcium et magnésium retirés sont <b>évacués à l’égout</b> avec les eaux de rinçage.</p>
+<p class="ctx"><b>Attention à la propreté du sel :</b> si des impuretés tombent dans le bac à sel (bac resté ouvert…), elles nourrissent les bactéries, en particulier la légionelle. Le bac reste fermé, la cheminée avec son couvercle.</p></div>
+</div>
+<h3>Jeu : remets les étapes dans l’ordre</h3>
+<p>Clique sur les étapes dans l’ordre du cycle.</p>
+<div class="ord" id="ord"></div>
+<p><button class="btn alt" id="ordR">Recommencer</button> <span id="ordM"></span></p>
+<h3>QCM formatif</h3>
+<div id="q4"></div>
+</section>
+
+<!-- ============ 5 MISE EN SERVICE ============ -->
+<section class="tab" id="t5">
+<style>
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}
+.res div{background:var(--band);border-radius:10px;padding:10px}
+.res b{display:block;font-family:Archivo;font-size:24px;color:var(--blue)}
+.fld{display:flex;flex-wrap:wrap;gap:14px;align-items:end}
+.fld label{display:grid;gap:4px;font-weight:600}
+select,input[type=number],input[type=text],textarea{padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
+.valve{cursor:pointer}
+.valve .h{transition:transform .3s}
+</style>
+<h2>Mettre en service un adoucisseur : PERMO DS16</h2>
+<div class="ctx"><b>Situation (sujet d’examen) :</b> suite aux résultats de l’analyse d’eau, un adoucisseur PERMO modèle <b>DS16</b> a été installé. Tu dois procéder aux différents paramétrages pour la mise en service. Le client a une eau à <b>24 °f</b>.</div>
+<div class="g2">
+<div class="card"><h3>Raccordements sur la tête</h3>
+<ol><li><b>Entrée eau de ville filtrée</b> : embout fileté 1″, arrière gauche.</li>
+<li><b>Sortie eau adoucie</b> : embout fileté 1″, arrière droit.</li>
+<li><b>Évacuation des eaux de régénération</b> : embout cannelé coudé Ø16 mm, à gauche.</li>
+<li><b>Liaison avec le régulateur de saumure</b> (dans le bac à sel) : embout avec écrou à ailettes, à droite.</li></ol>
+<p><b>Important :</b> pour protéger l’appareil en cas de surpression ou de coup de bélier, le fabricant conseille le montage sur <b>flexibles</b> (kit flexibles et kit by-pass en option).</p></div>
+<div class="card"><h3>Bac à sel et mise en service</h3>
+<ol><li>Relier l’adoucisseur au régulateur de saumure avec le tuyau gris souple 6/8 (écrou serré à la main, extrémités coupées bien droites).</li>
+<li>Régler le <b>flotteur</b> du régulateur de saumure à la <b>cote X</b> du tableau, tige tirée vers le haut.</li>
+<li>Mettre un sac de <b>25 kg de sel en pastilles</b> spécial adoucisseur ; vérifier que le couvercle de la cheminée est en place.</li>
+<li>Ajouter <b>10 à 30 litres d’eau</b> (suivant le modèle) ; attendre <b>30 minutes</b> pour une bonne dilution du sel.</li></ol></div>
+</div>
+
+<h3>Simulateur de la notice PERMO</h3>
+<div class="card">
+<div class="fld">
+<label>Modèle <select id="sMod"></select></label>
+<label>Régime <select id="sReg"><option value="s">Standard</option><option value="e">Économique</option></select></label>
+<label>TH de l’eau (°f) <select id="sTh"></select></label>
+</div>
+<div class="g2" style="margin-top:12px">
+<div class="res" id="sRes"></div>
+<svg viewBox="0 0 270 300" style="max-width:280px;margin:auto;display:block" aria-label="Réglage du flotteur, cote X">
+<rect x="96" y="20" width="10" height="250" fill="#9aa5ae"/><rect x="92" y="10" width="40" height="10" fill="#6b7680"/>
+<rect x="70" y="265" width="64" height="22" rx="6" fill="#6b7680"/>
+<rect id="fl" x="82" y="120" width="38" height="44" rx="6" fill="#0f9bb5"/>
+<line id="xl1" x1="150" y1="164" x2="150" y2="265" stroke="currentColor" stroke-width="2"/>
+<line x1="140" y1="265" x2="160" y2="265" stroke="currentColor" stroke-width="2"/><line id="xl2" x1="140" y1="164" x2="160" y2="164" stroke="currentColor" stroke-width="2"/>
+<text id="xt" x="160" y="220" font-size="16" font-weight="700" fill="currentColor">X</text>
+<text x="20" y="140" font-size="13" fill="currentColor">Flotteur</text>
+</svg>
+</div>
+<p class="note">Valeurs reprises de la notice PERMO Data 7 (annexe 3 du sujet). Le volume produit entre deux régénérations correspond à la capacité d’échange (°f·m³) divisée par le TH.</p>
+</div>
+
+<h3>Simulateur : les vannes du by-pass</h3>
+<p>Clique sur les vannes pour les ouvrir ou les fermer, puis vérifie pour la situation choisie.</p>
+<div class="card">
+<div class="fld"><label>Situation <select id="bpMode"><option value="n">Fonctionnement normal</option><option value="b">Adoucisseur isolé (intervention) : by-pass</option></select></label>
+<button class="btn" id="bpChk">Vérifier mes vannes</button><span id="bpMsg"></span></div>
+<svg viewBox="0 0 640 260" id="bp" aria-label="By-pass de l’adoucisseur avec trois vannes"><defs><marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<path id="pTop" d="M20 60 H620" stroke="#b87333" stroke-width="16" fill="none"/>
+<path id="pL" d="M140 60 V200 H260" stroke="#b87333" stroke-width="14" fill="none"/>
+<path id="pR" d="M380 200 H500 V60" stroke="#b87333" stroke-width="14" fill="none"/>
+<rect x="260" y="150" width="120" height="100" rx="14" fill="#3a3f45"/><text x="320" y="205" text-anchor="middle" fill="#fff" font-size="15">Adoucisseur</text>
+<path id="wTop" class="flow on" stroke="#3b82f6" d="M20 60 H620"/>
+<path id="wAd" class="flow on" stroke="#22d3ee" d="M140 60 V200 H260 M380 200 H500 V60 H620"/>
+<path d="M560 30 H610" stroke="currentColor" stroke-width="3" marker-end="url(#ar2)"/>
+<text x="20" y="30" font-size="14" fill="currentColor">Arrivée eau</text><text x="530" y="100" font-size="14" fill="currentColor">Vers le réseau</text>
+</svg>
+</div>
+<h3>QCM formatif (questions du sujet)</h3>
+<div id="q5"></div>
+</section>
+
+<!-- ============ 6 AUTRES ============ -->
+<section class="tab" id="t6">
+<style>.osm rect{transition:height .8s,y .8s}</style>
+<h2>Les autres traitements de l’eau</h2>
+<div class="g2">
+<div class="card"><h3>Les inhibiteurs de tartre</h3>
+<p>On injecte un produit chimique, comme le <b>polyphosphate</b>, qui enrobe chaque ion calcium d’un « manteau » de phosphate. Le calcium reste dans l’eau mais la croissance des cristaux est freinée et ils collent moins aux parois.</p>
+<p><b>Limites :</b> le produit est bu avec l’eau, le dosage doit être rigoureux ; les polyphosphates n’agissent plus si l’eau est trop chaude.</p></div>
+<div class="card"><h3>Les systèmes physiques ou magnétiques</h3>
+<p>L’appareil agit par effet électrique et/ou magnétique et transforme le calcaire en <b>aragonite</b>, une forme plus stable qui se dépose moins.</p>
+<p><b>Limites :</b> les effets sont réels pour certains, mais varient avec la température, le débit, l’intensité électrique : le résultat est difficile à prévoir.</p></div>
+<div class="card"><h3>Anti-calcaire et filtres (mémento Polar)</h3>
+<ul><li><b>Anti-calcaire</b> : protège ballon, chauffe-eau, chaudière ; l’eau reste potable ; peu ou pas d’entretien.</li>
+<li><b>Filtre « by-pass »</b> : traite le calcaire et filtre ; cartouche changée environ tous les 10 mois, entretien sans couper l’eau.</li>
+<li><b>Filtre duo</b> : deux cartouches changées tous les 6 mois.</li>
+<li><b>Adoucisseur</b> : confort de l’eau douce, efficacité maximum.</li></ul>
+<p class="note">Selon le mémento, une eau sous 8 °f est agressive : on la traite plutôt contre la <b>corrosion</b> ; une eau dure, contre le <b>calcaire</b>.</p></div>
+</div>
+
+<h3>L’osmoseur inverse</h3>
+<div class="g2">
+<div>
+<p><b>L’osmose :</b> deux solutions sont séparées par une <b>membrane semi-perméable</b>. Les sels ne la traversent pas : c’est l’eau la moins chargée qui passe vers la plus chargée, jusqu’à l’équilibre (la pression osmotique).</p>
+<p><b>L’osmose inverse :</b> on applique sur la solution chargée une pression <b>supérieure à la pression osmotique</b> : seule l’eau retraverse la membrane dans l’autre sens. On obtient une filtration très poussée. Une fuite contrôlée vers l’égout évite que les sels s’accumulent devant la membrane.</p>
+<p><b>Vocabulaire :</b> <span class="tag">alimentation</span> l’eau à épurer · <span class="tag">perméat</span> l’eau qui traverse la membrane · <span class="tag">concentrat</span> le rejet.</p>
+<p><b>Composition :</b> en amont un <b>adoucisseur</b> pour protéger l’osmoseur, puis filtre d’entrée, pressostat de sécurité, manomètre, pompe de mise en pression, membranes, contrôles de débits et de pressions ; en aval, contrôle du débit de concentrat et <b>conductimètre</b> (qualité de l’eau en µS/cm).</p>
+</div>
+<div class="anim"><svg viewBox="0 0 420 260" class="osm" aria-label="Animation osmose et osmose inverse">
+<rect x="40" y="40" width="340" height="190" fill="none" stroke="#333" stroke-width="3"/>
+<rect id="oL" x="42" y="130" width="167" height="98" fill="#9fd3f5"/>
+<rect id="oR" x="211" y="130" width="167" height="98" fill="#8fb7d9"/>
+<line x1="210" y1="40" x2="210" y2="230" stroke="#e11d48" stroke-width="4" stroke-dasharray="6 5"/>
+<rect id="pist" x="215" y="20" width="160" height="12" fill="#555" opacity="0"/>
+<g fill="#7c2d12"><circle cx="250" cy="200" r="4"/><circle cx="290" cy="180" r="4"/><circle cx="330" cy="205" r="4"/><circle cx="270" cy="215" r="4"/><circle cx="350" cy="185" r="4"/><circle cx="310" cy="215" r="4"/></g>
+<text x="125" y="255" text-anchor="middle" font-size="14" fill="currentColor">Eau peu chargée</text><text x="295" y="255" text-anchor="middle" font-size="14" fill="currentColor">Eau + sels</text>
+<text x="210" y="16" text-anchor="middle" font-size="13" fill="#e11d48">membrane</text>
+</svg>
+<p><button class="btn alt" id="oN">Osmose naturelle</button> <button class="btn" id="oI">Osmose inverse (pression)</button> <button class="btn alt" id="o0">Départ</button></p>
+<p id="oM" style="font-weight:700"></p></div>
+</div>
+<h3>La conductivité : contrôler la qualité de l’eau</h3>
+<p>La conductivité (en <b>µS/cm</b>, donnée à 20 °C) traduit la minéralisation totale de l’eau : en gros, la valeur en µS/cm correspond à la salinité en mg/L. Niveau guide pour une eau destinée à la consommation humaine : <b>400 µS/cm</b>.</p>
+<div class="card fld"><label>Conductivité mesurée (µS/cm) <input type="number" id="cond" value="520" min="0" max="5000"></label><p id="condR" style="font-weight:700;font-size:19px;margin:0"></p></div>
+<h3>QCM formatif</h3>
+<div id="q6"></div>
+</section>
+
+<!-- ============ 7 EVALUATION ============ -->
+<section class="tab" id="t7">
+<h2>Évaluation sommative</h2>
+<p class="lead">10 questions. Le module est validé à partir de <b>8/10</b>. Tu obtiens ensuite un bilan par compétence du référentiel.</p>
+<div class="card fld" style="margin-bottom:14px"><label>Prénom et nom <input type="text" id="evNom" autocomplete="name"></label></div>
+<div id="q7"></div>
+<div id="evRes"></div>
+</section>
+
+<!-- ============ 8 FICHE SYNTHESE ============ -->
+<section class="tab" id="t8">
+<style>.fs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}.fs .card h3{color:var(--blue);font-size:19px}</style>
+<h2>Fiche synthèse : l’adoucisseur</h2>
+<p><button class="btn alt" id="fsCopy">Copier la fiche</button> <span id="fsMsg" class="note"></span></p>
+<div class="fs" id="fsBox">
+<div class="card"><h3>D’où vient le calcaire ?</h3><p>L’eau capte du CO₂ dans l’air, devient légèrement acide et dissout la roche calcaire du sol. Calcium (Ca⁺⁺) et magnésium (Mg⁺⁺) se déposent quand l’eau chauffe : c’est le tartre.</p></div>
+<div class="card"><h3>pH</h3><p>Acidité de l’eau, de 0 à 14 : 7 = neutre, moins de 7 = acide, plus de 7 = basique. Mesure : papier pH, colorimétrie, pH-mètre.</p></div>
+<div class="card"><h3>TH (dureté)</h3><p>Calcium + magnésium, en degré français. <b>1 °f = 10 g/m³</b>. 0–8 très douce (agressive) · 8–15 douce · 15–30 dure · &gt; 30 très dure.<br>Calcaire par an = m³ × TH × 10 (en g).</p></div>
+<div class="card"><h3>Composition</h3><p>Tête (vanne de commande), corps (bouteille), résines, tube plongeur, crépines haute et basse, bac à sel avec cheminée, saumure, vanne by-pass, égout.</p></div>
+<div class="card"><h3>Principe</h3><p>Permutation ionique : les résines chargées en Na⁺ captent Ca⁺⁺ et Mg⁺⁺ et libèrent Na⁺. Résine saturée → régénération à la saumure.</p></div>
+<div class="card"><h3>Régénération (5 étapes)</h3><p>1 détassage (contre-courant) → 2 saumurage → 3 rinçage lent → 4 rinçage rapide → 5 marche normale. Ca et Mg partent à l’égout.</p></div>
+<div class="card"><h3>Mise en service (PERMO DS16)</h3><p>16 L de résine · cote X flotteur 100 mm (standard) · 75 kg de sel au premier chargement · 4 000 L entre deux régénérations à 24 °f (standard) · by-pass : vannes 1 et 3 ouvertes, 2 fermée.</p></div>
+<div class="card"><h3>Vigilance</h3><p>Ne pas descendre sous 15 °f (eau agressive) · robinet d’eau non adoucie pour boire · pas d’arrosage · bac à sel fermé et propre · désinfection de la résine 1 fois/an ou après arrêt prolongé.</p></div>
+<div class="card"><h3>Autres traitements</h3><p>Inhibiteurs (polyphosphates, inactifs à chaud) · systèmes magnétiques (effets variables) · filtres anti-calcaire · osmoseur inverse : membrane + pression, perméat / concentrat, conductivité en µS/cm (guide : 400).</p></div>
+</div>
+</section>
+
+<!-- ============ 9 QUALIOPI ============ -->
+<section class="tab" id="t9">
+<style>.stars{display:flex;gap:6px;flex-wrap:wrap}.stars label{border:2px solid var(--line);border-radius:8px;padding:6px 12px;min-height:40px;cursor:pointer;font-weight:700}.stars input{position:absolute;opacity:0}.stars input:checked+span{color:var(--blue)}.stars label:has(input:checked){border-color:var(--blue);background:var(--band)}.qrow{padding:10px 0;border-bottom:1px solid var(--line)}</style>
+<h2>Qualiopi : traçabilité et amélioration</h2>
+<h3>Indicateurs du référentiel national qualité couverts par ce module</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Indicateur</th><th>Exigence</th><th>Preuve dans le module</th></tr></thead><tbody>
+<tr><td>Ind. 5 (critère 2)</td><td>Objectifs de la prestation définis</td><td>Objectifs opérationnels et compétences affichés dans l’onglet Positionnement</td></tr>
+<tr><td>Ind. 8 (critère 2)</td><td>Positionnement à l’entrée</td><td>Test de positionnement de 6 questions avec résultat et conseil</td></tr>
+<tr><td>Ind. 10 (critère 3)</td><td>Adaptation de la prestation</td><td>Parcours conseillé selon le positionnement, QCM formatifs rejouables, simulateurs</td></tr>
+<tr><td>Ind. 11 (critère 3)</td><td>Évaluation de l’atteinte des objectifs</td><td>QCM formatif par onglet, évaluation sommative (seuil 8/10) et bilan par compétence</td></tr>
+<tr><td>Ind. 19 (critère 4)</td><td>Ressources pédagogiques à disposition</td><td>Module numérique, fiche synthèse, notice constructeur exploitée</td></tr>
+<tr><td>Ind. 30 (critère 7)</td><td>Recueil des appréciations</td><td>Questionnaire de satisfaction ci-dessous</td></tr>
+<tr><td>Ind. 32 (critère 7)</td><td>Amélioration continue</td><td>Commentaires libres et fiche formateur exploités pour faire évoluer le module</td></tr>
+</tbody></table></div>
+<h3>Lien avec le référentiel CAP MIS</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Compétence</th><th>Bloc</th><th>Mise en œuvre dans le module</th></tr></thead><tbody>
+<tr><td>C1.2 Échanger et rendre compte oralement</td><td>Bloc 3</td><td>Expliquer au client l’origine du calcaire et les précautions d’usage de l’eau adoucie</td></tr>
+<tr><td>C2.1 Décoder un dossier technique d’installation sanitaire</td><td>Bloc 1</td><td>Lire TH, pH, schéma de principe et notice PERMO</td></tr>
+<tr><td>C2.2 Choisir les matériels et les outillages</td><td>Bloc 1</td><td>Choisir le traitement adapté à la dureté de l’eau</td></tr>
+<tr><td>C4.2 Réaliser une mise en service</td><td>Bloc 3</td><td>Réglage du flotteur, sel, eau, position des vannes du by-pass</td></tr>
+<tr><td>C4.3 Appliquer une procédure de maintenance préventive</td><td>Bloc 3</td><td>Cycle de régénération, propreté du sel, désinfection annuelle</td></tr>
+</tbody></table></div>
+<p class="note">Savoirs associés : S9.7 et S13.3 « Le traitement de l’eau ».</p>
+
+<h3>Questionnaire de satisfaction (apprenant)</h3>
+<div class="card" id="sat"></div>
+<p><button class="btn" id="satCopy">Copier mes réponses</button> <span id="satMsg" class="note"></span></p>
+
+<h3>Fiche formateur : points d’alerte terrain</h3>
+<div class="card">
+<div class="fld"><label>Apprenant <input type="text" id="ffNom"></label><label>Date <input type="text" id="ffDate"></label><label>Entreprise <input type="text" id="ffEnt"></label></div>
+<p style="margin-top:14px"><b>Ce module nous alerte sur :</b></p>
+<div id="ffAlert"></div>
+<label style="display:grid;gap:4px;margin-top:10px;font-weight:600">Observations, actions à mener en entreprise ou au centre de formation<textarea id="ffObs" rows="4"></textarea></label>
+<p id="ffScore" class="note"></p>
+<p><button class="btn" id="ffCopy">Copier la fiche formateur</button> <span id="ffMsg" class="note"></span></p>
+</div>
+</section>
+
+</main>
+
+<script>
+{
+const LOCK=false; // passer à true pour bloquer « Suivant » tant que le QCM de l’onglet n’est pas juste
+const AUT="© 2026 Auteur : Vandermeersch Christophe — Reproduction interdite (article L122-4 du Code de la propriété intellectuelle)";
+const TABS=["Positionnement","1 · L’eau","2 · pH et TH","3 · L’adoucisseur","4 · Régénération","5 · Mise en service","6 · Autres traitements","Évaluation","Fiche synthèse","Qualiopi"];
+const KEY="mis_adoucisseur_v1";
+let st={};try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ---------- onglets ---------- */
+const nav=$("tabs");
+nav.innerHTML=TABS.map((t,i)=>`<button role="tab" id="b${i}" aria-controls="t${i}">${t}</button>`).join("");
+function show(i){document.querySelectorAll("section.tab").forEach((s,k)=>s.classList.toggle("on",k===i));
+ nav.querySelectorAll("button").forEach((b,k)=>b.setAttribute("aria-selected",k===i));
+ $("b"+i).scrollIntoView({block:"nearest",inline:"center"});window.scrollTo(0,0);st.tab=i;save()}
+nav.addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(+b.id.slice(1))});
+document.querySelectorAll("section.tab").forEach((s,i)=>{
+ const n=document.createElement("div");n.className="next";
+ if(i<TABS.length-1){n.innerHTML=`<span class="note" id="nx${i}"></span><button class="btn" id="nb${i}">Suivant : ${TABS[i+1]} →</button>`}
+ s.appendChild(n);const f=document.createElement("div");f.className="foot";f.textContent=AUT;s.appendChild(f);
+ const b=$("nb"+i);if(b)b.addEventListener("click",()=>show(i+1));
+});
+function markDone(i,ok){$("b"+i).classList.toggle("done",ok);const b=$("nb"+i);
+ if(LOCK&&b){b.disabled=!ok;$("nx"+i).textContent=ok?"":"Réponds juste à tout le QCM pour continuer."}}
+
+/* ---------- QCM ---------- */
+const Q={
+q0:[
+{q:"D’où vient le calcaire qui se dépose sur les robinets ?",o:["Des tuyaux en cuivre","De l’eau qui a traversé des roches calcaires","Du chlore ajouté dans l’eau","De l’air de la salle de bain"],a:1,e:"L’eau dissout la roche calcaire du sol ; le calcaire se dépose ensuite quand l’eau chauffe ou s’évapore."},
+{q:"Où trouve-t-on souvent du tartre dans une maison ?",o:["Dans le disjoncteur","Dans la VMC","Sur la résistance du chauffe-eau électrique","Sur les tuiles"],a:2,e:"Le tartre se forme surtout là où l’eau chauffe : résistance du chauffe-eau, bouilloire, lave-linge."},
+{q:"Une eau de pH 7 est :",o:["acide","neutre","basique","dure"],a:1,e:"7 est le milieu de l’échelle de pH : l’eau est neutre."},
+{q:"À quoi sert un adoucisseur ?",o:["À retirer le calcium et le magnésium de l’eau","À chauffer l’eau","À augmenter la pression","À désinfecter l’eau"],a:0,e:"L’adoucisseur retire les ions calcium et magnésium, responsables du tartre."},
+{q:"Dans « TH = 30 °f », que veut dire °f ?",o:["Degré Fahrenheit","Degré français","Force de l’eau","Filtre"],a:1,e:"La dureté s’exprime en degré français (°f)."},
+{q:"L’eau de pluie, en traversant l’air, capte du CO₂ et devient :",o:["très calcaire","salée","légèrement acide","boueuse"],a:2,e:"Le CO₂ rend l’eau légèrement acide : c’est ce qui lui permet de dissoudre le calcaire du sol."}],
+q1:[
+{q:"Comment appelle-t-on le passage de l’eau des mers et océans vers l’atmosphère ?",o:["La condensation","L’évaporation","L’infiltration","Le ruissellement"],a:1,e:"Sous l’effet du soleil, l’eau s’évapore."},
+{q:"L’eau de pluie qui pénètre dans le sol, c’est :",o:["le ruissellement","la condensation","l’infiltration","la précipitation"],a:2,e:"L’infiltration alimente les nappes aquifères ; le ruissellement coule en surface."},
+{q:"Les gaz dissous (oxygène, gaz carbonique) provoquent :",o:["l’entartrage","l’agressivité et la corrosion","un dépôt de sable","un excès de sel"],a:1,e:"Les gaz dissous rendent l’eau agressive et favorisent la corrosion."},
+{q:"Le sable, l’argile et les boues sont des éléments :",o:["dissous","en suspension","gazeux","minéraux dissous"],a:1,e:"Ils sont en suspension et provoquent dépôt et corrosion."},
+{q:"Quels sels minéraux provoquent l’entartrage ?",o:["Le calcium et le magnésium","L’oxygène et l’azote","Le sable et l’argile","Le chlore et l’ozone"],a:0,e:"Calcium et magnésium forment le tartre."},
+{q:"Pourquoi l’eau peut-elle dissoudre la roche calcaire ?",o:["Parce qu’elle est chaude","Parce qu’elle a capté du CO₂ et qu’elle est légèrement acide","Parce qu’elle contient du sable","Parce qu’elle est salée"],a:1,e:"Le CO₂ capté dans l’air rend l’eau légèrement acide."}],
+q2:[
+{q:"Une eau de pH 5 est :",o:["basique","neutre","acide","très dure"],a:2,e:"En dessous de 7, l’eau est acide."},
+{q:"Le TH mesure la quantité de :",o:["sodium et potassium","calcium et magnésium","chlore","nitrates"],a:1,e:"Le TH = sels dissous de calcium et de magnésium."},
+{q:"1 °f correspond à :",o:["1 g de calcaire par m³","10 g de calcaire par m³","100 g de calcaire par m³","10 g par litre"],a:1,e:"1 °f = 10 g/m³ = 10 mg/L."},
+{q:"Une eau à 35 °f est :",o:["très douce","douce","dure","très dure"],a:3,e:"Au-delà de 30 °f, l’eau est très dure."},
+{q:"Une famille consomme 150 m³/an d’une eau à 30 °f. Quelle masse de calcaire ?",o:["4,5 kg","45 kg","450 kg","4 500 g"],a:1,e:"150 × 30 × 10 = 45 000 g = 45 kg."},
+{q:"La méthode normalisée de mesure du TH est :",o:["le papier pH","la complexométrie (virage rouge vineux → bleu)","le conductimètre","le manomètre"],a:1,e:"Complexométrie : on compte les gouttes jusqu’au virage du rouge vineux au bleu."},
+{q:"Une eau très douce (moins de 8 °f) est :",o:["agressive, elle peut corroder les tuyaux","idéale pour toutes les installations","très entartrante","interdite à la consommation"],a:0,e:"Une eau trop douce dissout les dépôts protecteurs et attaque les métaux."}],
+q3:[
+{q:"Les résines neuves (ou régénérées) sont chargées en :",o:["ions calcium","ions sodium (Na⁺)","chlore","magnésium"],a:1,e:"Les billes de résine portent des ions sodium."},
+{q:"Au passage de l’eau dure, la résine :",o:["capte Ca⁺⁺ et Mg⁺⁺ et libère Na⁺","capte Na⁺ et libère Ca⁺⁺","filtre le sable","chauffe l’eau"],a:0,e:"C’est la permutation ionique."},
+{q:"Quand tous les sodiums ont été échangés, la résine est :",o:["neuve","saturée","détassée","rincée"],a:1,e:"Résine saturée : il faut la régénérer."},
+{q:"Quelle vanne permet d’isoler l’adoucisseur ou de mélanger eau dure et eau adoucie ?",o:["La vanne de chasse","La vanne by-pass","Le clapet anti-retour","Le réducteur de pression"],a:1,e:"Le by-pass permet le mélange et l’isolement de l’appareil."},
+{q:"On conseille de ne pas adoucir l’eau en dessous de :",o:["0 °f","5 °f","15 °f","30 °f"],a:2,e:"Sous 15 °f, l’eau trop adoucie devient agressive."},
+{q:"Pourquoi garder un robinet d’eau non adoucie à la cuisine ?",o:["Pour avoir plus de pression","Parce que l’eau adoucie, chargée en sodium, est déconseillée pour la boisson et la cuisine","Pour économiser le sel","C’est obligatoire pour le lave-vaisselle"],a:1,e:"L’eau adoucie contient du sodium : on garde une eau non adoucie pour boire et cuisiner."},
+{q:"Quel risque si l’adoucisseur reste longtemps sans débit (vacances) ?",o:["Le gel","La prolifération bactérienne","La surpression","Un excès de calcaire"],a:1,e:"À l’arrêt, les bactéries se développent dans la résine : nettoyage et désinfection conseillés."}],
+q4:[
+{q:"La régénération sert à :",o:["recharger les résines en sodium","retirer le sodium de l’eau","chauffer la saumure","vidanger le bac à sel"],a:0,e:"On recharge les résines en sodium avec la saumure."},
+{q:"La saumure, c’est :",o:["de l’eau adoucie","du sel + de l’eau","de la résine usagée","de l’eau de rinçage"],a:1,e:"Sel + eau = saumure."},
+{q:"Quelle est la première étape du cycle ?",o:["Le saumurage","Le rinçage rapide","Le détassage","La marche normale"],a:2,e:"On commence par détasser les résines."},
+{q:"Le détassage se fait :",o:["à contre-courant","dans le sens normal","sans eau","avec de la saumure"],a:0,e:"Détassage des résines à contre-courant."},
+{q:"À quelle étape la saumure est-elle aspirée ?",o:["Détassage","Saumurage","Rinçage lent","Marche normale"],a:1,e:"Saumurage : aspiration de la saumure et régénération des résines."},
+{q:"Où partent le calcium et le magnésium retirés de la résine ?",o:["Dans le réseau d’eau adoucie","À l’égout avec les eaux de rinçage","Dans le bac à sel","Ils restent dans la résine"],a:1,e:"Ils sont évacués à l’égout."},
+{q:"Pourquoi le bac à sel doit-il rester fermé et propre ?",o:["Pour que le sel ne fonde pas","Les impuretés nourrissent les bactéries, dont la légionelle","Pour garder la saumure chaude","Pour éviter le bruit"],a:1,e:"Des impuretés dans le sel servent de nutriments aux bactéries."}],
+q5:[
+{q:"Quelle est la capacité de résine du DS16 ?",o:["10 L","16 L","28 L","96 L"],a:1,e:"Tableau des caractéristiques : volume de résine 16 L."},
+{q:"Cote X du flotteur pour le DS16 en régime standard :",o:["70 mm","100 mm","135 mm","60 mm"],a:1,e:"Tableau des cotes X : DS16, régime standard = 100 mm."},
+{q:"Eau à 24 °f, DS16 en régime standard : quantité d’eau produite entre deux régénérations ?",o:["2 660 L","4 000 L","4 800 L","5 830 L"],a:1,e:"Tableau « Cycle de l’adoucisseur » : 4 000 L."},
+{q:"Position des vannes en fonctionnement normal (2 = vanne du by-pass) :",o:["1 fermée, 2 ouverte, 3 fermée","1 ouverte, 2 fermée, 3 ouverte","Toutes ouvertes","Toutes fermées"],a:1,e:"L’eau doit passer par l’adoucisseur : 1 et 3 ouvertes, by-pass 2 fermé."},
+{q:"Premier chargement de sel du DS16 :",o:["25 kg","34 kg","75 kg","150 kg"],a:2,e:"Premier chargement de sel : 75 kg."},
+{q:"Pression maximale admise par l’appareil :",o:["1,5 bar","3 bar","7 bar en statique","10 bar"],a:2,e:"Pression maximale : 7 bar en statique (minimale 1,5 bar en dynamique)."},
+{q:"Pourquoi le fabricant conseille-t-il un montage sur flexibles ?",o:["Pour aller plus vite","Pour protéger l’appareil en cas de surpression ou de coup de bélier","Pour adoucir davantage","Pour le by-pass"],a:1,e:"Les flexibles protègent l’appareil des surpressions et coups de bélier."}],
+q6:[
+{q:"Comment agit un inhibiteur de tartre au polyphosphate ?",o:["Il retire le calcium","Il enrobe le calcium et freine la formation des cristaux","Il chauffe l’eau","Il ajoute du sodium"],a:1,e:"Il forme un « manteau » de phosphate autour du calcium."},
+{q:"Quelle est une limite des polyphosphates ?",o:["Ils n’agissent plus si l’eau est trop chaude","Ils rendent l’eau salée","Ils colmatent la résine","Ils consomment beaucoup d’eau"],a:0,e:"Les polyphosphates n’agissent plus à forte température."},
+{q:"Les systèmes magnétiques :",o:["donnent toujours le même résultat","ont des effets variables, difficiles à prévoir","remplacent la régénération","produisent de l’eau pure"],a:1,e:"Leurs effets dépendent de la température, du débit, de l’intensité électrique…"},
+{q:"Dans l’osmose inverse, on applique sur l’eau chargée une pression :",o:["inférieure à la pression osmotique","supérieure à la pression osmotique","nulle","égale à la pression atmosphérique"],a:1,e:"Une pression supérieure à la pression osmotique fait repasser l’eau seule à travers la membrane."},
+{q:"Le perméat, c’est :",o:["le rejet à l’égout","l’eau qui a traversé la membrane","l’eau d’alimentation","la saumure"],a:1,e:"Perméat = eau épurée ; concentrat = rejet."},
+{q:"Que place-t-on en amont d’un osmoseur pour le protéger ?",o:["Un adoucisseur","Un chauffe-eau","Un vase d’expansion","Un disconnecteur seul"],a:0,e:"Un adoucisseur réduit le calcium et le magnésium avant les membranes."},
+{q:"Niveau guide de conductivité d’une eau de consommation :",o:["15 µS/cm","400 µS/cm","1 500 µS/cm","4 000 µS/cm"],a:1,e:"Niveau guide : 400 µS/cm à 20 °C."}],
+q7:[
+{c:"C1.2",q:"Un client te demande pourquoi il a du calcaire sur ses robinets. Ta réponse :",o:["« Vos tuyaux en cuivre s’usent »","« Votre eau est riche en calcium et magnésium ; ils se déposent quand l’eau chauffe ou s’évapore »","« Le chlore de l’eau forme du calcaire »","« C’est l’humidité de la pièce »"],a:1,e:"Calcium et magnésium dissous dans l’eau se déposent : c’est le tartre."},
+{c:"C2.1",q:"L’analyse d’eau indique TH = 28 °f. L’eau est :",o:["très douce","douce","dure","très dure"],a:2,e:"Entre 15 et 30 °f : eau dure."},
+{c:"C2.1",q:"Consommation 120 m³/an, TH 25 °f. Calcaire contenu dans l’eau sur un an :",o:["3 kg","30 kg","300 kg","2,5 kg"],a:1,e:"120 × 25 × 10 = 30 000 g = 30 kg."},
+{c:"C2.2",q:"Une maison a une eau à 34 °f et le client veut protéger tout le réseau et ses appareils du tartre. Quel matériel proposes-tu ?",o:["Un osmoseur seul sur le robinet de cuisine","Un adoucisseur avec by-pass, réglé pour ne pas descendre sous 15 °f","Un pot de désembouage","Rien, l’eau est douce"],a:1,e:"Au-delà de 30 °f, un adoucisseur est utile ; on règle l’eau adoucie pour qu’elle ne soit pas agressive."},
+{c:"C2.1",q:"Notice PERMO : DS28 en régime standard, eau à 30 °f. Volume produit entre deux régénérations ?",o:["3 730 L","4 660 L","5 000 L","8 300 L"],a:1,e:"Tableau « Cycle de l’adoucisseur » : D28/DS28 standard à 30 °f = 4 660 L."},
+{c:"C4.2",q:"Cote X du flotteur pour un DS10 en régime économique :",o:["40 mm","60 mm","70 mm","100 mm"],a:0,e:"Tableau des cotes X : DS10 économique = 40 mm."},
+{c:"C4.2",q:"À la mise en service du bac à sel, que fais-tu ?",o:["Je remplis le bac d’eau à ras bord","Je mets un sac de 25 kg de sel en pastilles, j’ajoute 10 à 30 L d’eau et j’attends 30 minutes","Je mets du sel de cuisine fin","Je lance tout de suite une régénération sans eau"],a:1,e:"Sel en pastilles spécial adoucisseur, 10 à 30 L d’eau, 30 min de dilution."},
+{c:"C4.3",q:"Quel est l’ordre du cycle de régénération ?",o:["Saumurage → détassage → rinçage → marche normale","Détassage → saumurage → rinçage lent → rinçage rapide → marche normale","Rinçage rapide → saumurage → détassage → marche normale","Détassage → rinçage → saumurage → marche normale"],a:1,e:"Détassage, saumurage, rinçage lent, rinçage rapide, marche normale."},
+{c:"C4.3",q:"Quel entretien préventif est conseillé sur la résine ?",o:["Aucun","Nettoyage et désinfection une fois par an ou après une longue période d’arrêt","Remplacement tous les mois","Vidange de la résine à chaque régénération"],a:1,e:"Nettoyage de la résine 1 fois par an ou après un arrêt prolongé (vacances)."},
+{c:"C1.2",q:"Le client demande s’il peut boire l’eau adoucie et arroser son jardin avec. Tu réponds :",o:["« Oui, aucun problème »","« C’est déconseillé : gardez un robinet d’eau non adoucie pour boire et cuisiner, et n’arrosez pas avec l’eau adoucie »","« Seulement l’arrosage est interdit »","« Il faut la faire bouillir »"],a:1,e:"L’eau adoucie est chargée en sodium : déconseillée pour la boisson et toxique pour les plantes."}]
+};
+function quiz(id,tab,sum){
+ const qs=Q[id],box=$(id);
+ box.innerHTML=qs.map((x,i)=>`<fieldset class="card" style="margin:0 0 12px;border:1px solid var(--line)"><legend style="font-weight:700;padding:0 6px">${i+1}. ${x.q}${x.c?` <span class="tag">${x.c}</span>`:""}</legend>${x.o.map((o,k)=>`<label style="display:flex;gap:10px;align-items:center;min-height:40px;cursor:pointer"><input type="radio" name="${id}_${i}" value="${k}" style="width:20px;height:20px">${o}</label>`).join("")}<p class="fb" id="${id}_f${i}" style="margin:6px 0 0"></p></fieldset>`).join("")+
+ `<p><button class="btn" id="${id}_ok">Valider mes réponses</button> <button class="btn alt" id="${id}_re">Recommencer</button> <b id="${id}_sc"></b></p>`;
+ $(id+"_ok").addEventListener("click",()=>{
+  let n=0;const per={};
+  qs.forEach((x,i)=>{const c=box.querySelector(`input[name="${id}_${i}"]:checked`),good=c&&+c.value===x.a;if(good)n++;
+   if(x.c){per[x.c]=per[x.c]||[0,0];per[x.c][1]++;if(good)per[x.c][0]++}
+   const f=$(`${id}_f${i}`);f.className=good?"ok":"ko";f.textContent=(good?"✓ Juste. ":c?"✗ Faux. ":"✗ Pas de réponse. ")+x.e});
+  $(id+"_sc").textContent=`Score : ${n} / ${qs.length}`;
+  st[id]=n;save();
+  if(tab!=null)markDone(tab,n===qs.length);
+  if(sum)sum(n,per);
+ });
+ $(id+"_re").addEventListener("click",()=>{box.querySelectorAll("input").forEach(r=>r.checked=false);box.querySelectorAll(".fb").forEach(f=>f.textContent="");$(id+"_sc").textContent=""});
+ if(tab!=null)markDone(tab,st[id]===qs.length);
+}
+quiz("q0",0,n=>{$("pos-res").innerHTML=`<div class="ctx"><b>Résultat : ${n}/6.</b> ${n>=5?"Tu as de bonnes bases : suis le module à ton rythme et concentre-toi sur la mise en service (onglet 5).":n>=3?"Quelques notions sont là. Prends le temps de bien faire les onglets 1 et 2 avant l’adoucisseur.":"Pas de souci, c’est fait pour ça : commence tranquillement par l’onglet 1 et fais chaque QCM jusqu’à tout avoir juste."}</div>`;markDone(0,true)});
+for(let i=1;i<=6;i++)quiz("q"+i,i);
+quiz("q7",7,(n,per)=>{
+ const nom=$("evNom").value.trim();st.evNom=nom;st.evPer=per;save();
+ const lib={"C1.2":"Échanger et rendre compte oralement","C2.1":"Décoder un dossier technique","C2.2":"Choisir les matériels","C4.2":"Réaliser une mise en service","C4.3":"Maintenance préventive"};
+ $("evRes").innerHTML=`<div class="card" style="border:3px solid ${n>=8?"var(--ok)":"var(--ko)"}"><h3 style="margin-top:0">${esc(nom||"Apprenant")} : ${n}/10 — ${n>=8?"<span class='ok'>module validé</span>":"<span class='ko'>non validé (seuil 8/10)</span>"}</h3>
+ <table><thead><tr><th>Compétence</th><th>Résultat</th><th>Niveau</th></tr></thead><tbody>${Object.keys(lib).map(k=>{const p=per[k]||[0,0],r=p[1]?p[0]/p[1]:0;return `<tr><td><b>${k}</b> ${lib[k]}</td><td>${p[0]}/${p[1]}</td><td class="${r===1?"ok":r>=.5?"":"ko"}">${r===1?"Acquis":r>=.5?"En cours d’acquisition":"Non acquis"}</td></tr>`}).join("")}</tbody></table>
+ <p class="note">${n>=8?"Bravo. Relis la fiche synthèse avant ta prochaine intervention.":"Revois les onglets liés aux compétences non acquises, puis recommence l’évaluation."}</p></div>`;
+ ffScore();
+});
+
+/* ---------- glisser-déposer générique ---------- */
+function dnd(dzId,chId,slots,vb,vId,rId,mId,tab){
+ const dz=$(dzId),ch=$(chId);let sel=null;const place={};
+ dz.insertAdjacentHTML("beforeend",slots.map((s,i)=>`<div class="slot" data-i="${i}" style="left:${s.x/vb[0]*100}%;top:${s.y/vb[1]*100}%;width:${(s.w||150)/vb[0]*100}%;height:${(s.h||34)/vb[1]*100}%"></div>`).join(""));
+ const order=slots.map((s,i)=>i).sort(()=>Math.random()-.5);
+ ch.innerHTML=order.map(i=>`<button class="chip" draggable="true" data-i="${i}">${slots[i].t}</button>`).join("");
+ const put=(slotEl,ci)=>{const si=slotEl.dataset.i;
+  for(const k in place)if(place[k]==ci){delete place[k];dz.querySelector(`.slot[data-i="${k}"]`).textContent=""}
+  if(place[si]!=null)ch.querySelector(`.chip[data-i="${place[si]}"]`).classList.remove("used");
+  place[si]=ci;slotEl.textContent=slots[ci].t;slotEl.classList.remove("good","bad");
+  ch.querySelector(`.chip[data-i="${ci}"]`).classList.add("used");};
+ ch.addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;ch.querySelectorAll(".chip").forEach(x=>x.classList.remove("sel"));sel=+c.dataset.i;c.classList.add("sel")});
+ ch.addEventListener("dragstart",e=>{const c=e.target.closest(".chip");if(c)e.dataTransfer.setData("text",c.dataset.i)});
+ dz.addEventListener("dragover",e=>{if(e.target.closest(".slot"))e.preventDefault()});
+ dz.addEventListener("drop",e=>{const s=e.target.closest(".slot");if(s){e.preventDefault();put(s,+e.dataTransfer.getData("text"))}});
+ dz.addEventListener("click",e=>{const s=e.target.closest(".slot");if(s&&sel!=null){put(s,sel);sel=null;ch.querySelectorAll(".chip").forEach(x=>x.classList.remove("sel"))}});
+ $(vId).addEventListener("click",()=>{let n=0;dz.querySelectorAll(".slot").forEach(s=>{const ok=place[s.dataset.i]==s.dataset.i;if(ok)n++;s.classList.toggle("good",ok);s.classList.toggle("bad",!ok&&place[s.dataset.i]!=null)});
+  const m=$(mId);m.className=n===slots.length?"ok":"ko";m.textContent=n===slots.length?"Bravo, schéma complet !":`${n} / ${slots.length} bien placées.`});
+ $(rId).addEventListener("click",()=>{for(const k in place)delete place[k];dz.querySelectorAll(".slot").forEach(s=>{s.textContent="";s.classList.remove("good","bad")});ch.querySelectorAll(".chip").forEach(c=>c.classList.remove("used","sel"));$(mId).textContent=""});
+}
+dnd("dz1","ch1",[{t:"Évaporation",x:150,y:190},{t:"Condensation",x:415,y:14},{t:"Précipitations",x:640,y:160},{t:"Ruissellement",x:330,y:240},{t:"Infiltration",x:560,y:330},{t:"Nappes aquifères",x:470,y:398},{t:"Mers et océans",x:40,y:390}],[800,460],"v1","r1","m1");
+
+/* schéma adoucisseur : billes + traits de rappel */
+{let b="";for(let r=0;r<6;r++)for(let c=0;c<7;c++){const x=318+c*20+(r%2)*10,y=345+r*20;if(x<445&&!(x>366&&x<394))b+=`<circle cx="${x}" cy="${y}" r="9" fill="#fff" stroke="#888"/>`}$("beads").innerHTML=b}
+const S3=[{t:"Tête de l’adoucisseur",x:120,y:118,a:[330,150]},{t:"Vanne by-pass",x:470,y:222,a:[540,172]},{t:"Eau dure",x:650,y:110,a:[700,150]},{t:"Eau adoucie",x:650,y:200,a:[720,185]},{t:"Corps",x:490,y:290,a:[458,300]},{t:"Résines",x:490,y:380,a:[440,385]},{t:"Crépine haute",x:470,y:20,a:[420,222]},{t:"Tube plongeur",x:120,y:225,a:[378,300]},{t:"Crépine basse",x:320,y:482,a:[380,465]},{t:"Bac à sel",x:20,y:282,a:[70,335]},{t:"Cheminée",x:150,y:488,w:120,a:[191,478]},{t:"Saumure (sel + eau)",x:66,y:385,w:110,a:[110,430]},{t:"Égout",x:670,y:440,w:110,a:[652,480]}];
+$("lead3").innerHTML=S3.map(s=>`<line x1="${s.x+(s.w||150)/2}" y1="${s.y+17}" x2="${s.a[0]}" y2="${s.a[1]}"/><circle cx="${s.a[0]}" cy="${s.a[1]}" r="3" fill="#7a8590"/>`).join("");
+dnd("dz3","ch3",S3,[800,520],"v3","r3","m3");
+
+/* ---------- simulateur TH ---------- */
+function thUp(){const th=+$("th").value,cs=+$("cs").value;$("thv").textContent=th;$("csv").textContent=cs;
+ const cl=th<8?["très douce : eau agressive, risque de corrosion","#0f9bb5"]:th<15?["douce","#2f8f4e"]:th<=30?["dure : eau calcaire","#d08a10"]:["très dure : un adoucisseur est conseillé","#b4321a"];
+ $("thc").innerHTML=`Eau <span style="color:${cl[1]}">${cl[0]}</span>`;
+ const g=cs*th*10;$("thcalc").textContent=`${cs} m³ × ${th} °f × 10 g = ${g.toLocaleString("fr-FR")} g`;
+ $("thkg").textContent=`${(g/1000).toLocaleString("fr-FR")} kg de calcaire par an`;$("jarf").style.height=Math.min(100,g/1000/200*100)+"%"}
+$("th").addEventListener("input",thUp);$("cs").addEventListener("input",thUp);thUp();
+
+/* ---------- permutation ionique ---------- */
+const PI={sites:[],ca:0};
+function piDraw(){let s=`<text x="10" y="22" font-size="15" fill="currentColor">Eau dure (Ca⁺⁺) ↓</text><rect x="150" y="40" width="220" height="210" rx="16" fill="none" stroke="currentColor" stroke-width="2"/>`;
+ for(let i=0;i<6;i++){const cx=200+(i%3)*60,cy=95+Math.floor(i/3)*90;s+=`<circle cx="${cx}" cy="${cy}" r="26" fill="#f1e9d6" stroke="#a8946a"/>`;
+  for(let k=0;k<2;k++){const id=i*2+k,x=cx-11+k*22;s+=`<circle class="site" id="ps${id}" cx="${x}" cy="${cy}" r="9" fill="${PI.sites[id]?"#dc2626":"#eab308"}"/><text x="${x}" y="${cy+4}" font-size="8" text-anchor="middle" fill="#fff" pointer-events="none" id="pt${id}">${PI.sites[id]?"Ca":"Na"}</text>`}}
+ s+=`<text x="380" y="270" font-size="15" fill="currentColor">↓ eau adoucie</text><circle class="ion" id="pion" cx="260" cy="20" r="9" fill="#dc2626" opacity="0"/>`;
+ s+=`<g font-size="13" fill="currentColor"><circle cx="420" cy="60" r="8" fill="#eab308"/><text x="434" y="65">Na⁺ sodium</text><circle cx="420" cy="90" r="8" fill="#dc2626"/><text x="434" y="95">Ca⁺⁺ calcium</text></g>`;
+ $("pi").innerHTML=s}
+for(let i=0;i<12;i++)PI.sites.push(false);piDraw();
+$("piGo").addEventListener("click",()=>{const k=PI.sites.indexOf(false);
+ if(k<0){$("piMsg").innerHTML="<span class='ko'>Résine saturée : plus aucun sodium à échanger, l’eau sort dure. Il faut régénérer !</span>";return}
+ const ion=$("pion"),t=$("ps"+k);ion.setAttribute("opacity","1");ion.style.transform="translate(0,0)";
+ requestAnimationFrame(()=>{ion.style.transform=`translate(${t.getAttribute("cx")-260}px,${t.getAttribute("cy")-20}px)`});
+ setTimeout(()=>{PI.sites[k]=true;piDraw();const left=PI.sites.filter(x=>!x).length;$("piMsg").textContent=`Un ion calcium est capté, deux ions sodium partent dans l’eau. Sites sodium restants : ${left}/12.`},850)});
+$("piReg").addEventListener("click",()=>{PI.sites=PI.sites.map(()=>false);piDraw();$("piMsg").textContent="La saumure (riche en sodium) chasse le calcium vers l’égout : la résine est rechargée en Na⁺."});
+
+/* ---------- régénération ---------- */
+const RG=[["Détassage","Les résines sont détassées à contre-courant : l’eau remonte à travers les billes pour les décompacter, puis part à l’égout."],["Saumurage","La saumure est aspirée depuis le bac à sel et traverse les résines : le sodium remplace le calcium et le magnésium, qui partent à l’égout."],["Rinçage lent","Les résines sont rincées pour évacuer la saumure restante."],["Rinçage rapide","Rinçage des résines ; l’eau de rinçage part à l’égout."],["Marche normale","Reprise du fonctionnement normal : l’eau dure traverse les résines régénérées et sort adoucie vers le réseau."]];
+{let b="";for(let r=0;r<6;r++)for(let c=0;c<5;c++){const x=258+c*22+(r%2)*8;if(Math.abs(x-305)>12&&x<358)b+=`<circle cx="${x}" cy="${240+r*20}" r="9" fill="#fff" stroke="#888"/>`}$("rgBeads").innerHTML=b}
+$("rgSteps").innerHTML=RG.map((r,i)=>`<button data-i="${i}">${i+1}. ${r[0]}</button>`).join("");
+function rg(i){$("rgSteps").querySelectorAll("button").forEach((b,k)=>b.classList.toggle("on",k===i));
+ document.querySelectorAll("#t4 .flow").forEach(p=>p.classList.toggle("on",p.dataset.s.split(" ").includes(String(i))));$("rgTxt").textContent=RG[i][1]}
+$("rgSteps").addEventListener("click",e=>{const b=e.target.closest("button");if(b)rg(+b.dataset.i)});rg(4);
+let ordN=0;function ordInit(){ordN=0;const o=RG.map((r,i)=>i).sort(()=>Math.random()-.5);$("ord").innerHTML=o.map(i=>`<button data-i="${i}"><b></b>${RG[i][0]}</button>`).join("");$("ordM").textContent=""}
+$("ord").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;
+ if(+b.dataset.i===ordN){b.querySelector("b").textContent=ordN+1;b.disabled=true;b.style.borderColor="var(--ok)";ordN++;
+  if(ordN===5){$("ordM").className="ok";$("ordM").textContent="Parfait, le cycle est dans l’ordre !"}}
+ else{$("ordM").className="ko";$("ordM").textContent=`Non : « ${RG[b.dataset.i][0]} » ne vient pas en position ${ordN+1}.`}});
+$("ordR").addEventListener("click",ordInit);ordInit();
+
+/* ---------- notice PERMO ---------- */
+const M=[{n:"D10 / DS10",v:10,cs:60,ce:40,ss:1.8,se:1,as:50,ae:100,xs:60,xe:40,sel:75,pe:27,dim:"46×46×96",ve:0.2,ch:120,dm:2},
+{n:"D16 / DS16",v:16,cs:96,ce:64,ss:2.9,se:1.6,as:26,ae:56,xs:100,xe:70,sel:75,pe:34,dim:"46×46×125",ve:0.28,ch:130,dm:2},
+{n:"D28 / DS28",v:28,cs:140,ce:112,ss:3.5,se:2.6,as:43,ae:58,xs:135,xe:100,sel:150,pe:52,dim:"49×49×163",ve:0.39,ch:150,dm:2.4},
+{n:"D50 / DS50",v:50,cs:250,ce:200,ss:6.25,se:4.5,as:25,ae:34,xs:160,xe:100,sel:150,pe:79,dim:"49×49×180",ve:0.44,ch:300,dm:2.6},
+{n:"D75 / DS75",v:75,cs:375,ce:375,ss:9.4,se:9.4,as:22,ae:22,xs:140,xe:null,sel:200,pe:110,dim:"46×46×164 + 75×75×65",ve:0.84,ch:350,dm:3}];
+$("sMod").innerHTML=M.map((m,i)=>`<option value="${i}"${i===1?" selected":""}>${m.n}</option>`).join("");
+let o="";for(let t=18;t<=50;t+=2)o+=`<option${t===24?" selected":""}>${t}</option>`;$("sTh").innerHTML=o;
+const f=x=>String(x).replace(".",",");
+function sim(){const m=M[$("sMod").value],e=$("sReg").value==="e",th=+$("sTh").value;
+ const cap=e?m.ce:m.cs,X=e?m.xe:m.xs,lit=Math.floor(cap*1000/th/10)*10;
+ const it=[["Volume de résine",m.v+" L"],["Capacité d’échange",cap+" °f·m³"],["Eau produite entre 2 régénérations",lit.toLocaleString("fr-FR")+" L"],["Sel par régénération",f(e?m.se:m.ss)+" kg"],["Cote X du flotteur",X==null?"non prévu":X+" mm"],["Autonomie du bac à sel",(e?m.ae:m.as)+" régénérations"],["Premier chargement de sel",m.sel+" kg"],["Poids d’expédition",m.pe+" kg"],["Dimensions d’emballage",m.dim+" cm"],["Volume d’emballage",f(m.ve)+" m³"],["Charge au sol en marche",m.ch+" kg"],["Débit maximum",f(m.dm)+" m³/h"]];
+ $("sRes").innerHTML=it.map(x=>`<div>${x[0]}<b>${x[1]}</b></div>`).join("");
+ const y=265-(X||0)*0.6;$("fl").setAttribute("y",y-44);$("xl1").setAttribute("y1",y);$("xl2").setAttribute("y1",y);$("xl2").setAttribute("y2",y);$("xt").setAttribute("y",(y+265)/2+5);$("xt").textContent=X==null?"—":"X = "+X+" mm"}
+["sMod","sReg","sTh"].forEach(id=>$(id).addEventListener("change",sim));sim();
+
+/* ---------- by-pass ---------- */
+const V=[{x:140,y:110,v:true},{x:320,y:60,v:false},{x:500,y:110,v:true}];
+V[0].v=false;V[2].v=false;V[1].v=true; // départ : à régler par l’apprenant
+$("bp").insertAdjacentHTML("beforeend",V.map((v,i)=>`<g class="valve" data-i="${i}" transform="translate(${v.x} ${v.y})" tabindex="0" role="button" aria-label="Vanne ${i+1}"><circle r="20" fill="#dc2626" stroke="#7f1d1d" stroke-width="2"/><rect class="h" x="-26" y="-5" width="52" height="10" rx="4" fill="#fff"/><text x="${i===1?0:-46}" y="${i===1?-30:6}" text-anchor="middle" font-size="18" font-weight="700" fill="currentColor">${i+1}</text></g>`).join(""));
+function bpDraw(){document.querySelectorAll("#bp .valve").forEach((g,i)=>{const h=g.querySelector(".h"),vert=i!==1;const along=V[i].v;h.setAttribute("transform",`rotate(${(vert?90:0)+(along?0:90)})`)});
+ const ad=V[0].v&&V[2].v,by=V[1].v;$("wAd").classList.toggle("on",ad);$("wTop").classList.toggle("on",by)}
+$("bp").addEventListener("click",e=>{const g=e.target.closest(".valve");if(g){V[g.dataset.i].v=!V[g.dataset.i].v;bpDraw();$("bpMsg").textContent=""}});
+$("bp").addEventListener("keydown",e=>{const g=e.target.closest(".valve");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();V[g.dataset.i].v=!V[g.dataset.i].v;bpDraw()}});
+$("bpChk").addEventListener("click",()=>{const n=$("bpMode").value==="n",want=n?[true,false,true]:[false,true,false],ok=V.every((v,i)=>v.v===want[i]);
+ $("bpMsg").className=ok?"ok":"ko";$("bpMsg").textContent=ok?(n?"Juste : l’eau traverse l’adoucisseur (1 et 3 ouvertes, by-pass 2 fermé).":"Juste : l’adoucisseur est isolé, l’eau passe par le by-pass (2 ouverte, 1 et 3 fermées)."):"Pas encore : regarde par où passe l’eau.";});
+bpDraw();
+
+/* ---------- osmose ---------- */
+function osm(l,r,p,m){$("oL").setAttribute("y",228-l);$("oL").setAttribute("height",l);$("oR").setAttribute("y",228-r);$("oR").setAttribute("height",r);$("pist").setAttribute("opacity",p);$("pist").setAttribute("y",p?220-r-14:20);$("oM").textContent=m}
+$("oN").addEventListener("click",()=>osm(60,136,0,"L’eau peu chargée traverse la membrane vers l’eau salée, jusqu’à l’équilibre : le niveau monte côté sels."));
+$("oI").addEventListener("click",()=>osm(150,46,1,"On pousse sur l’eau salée plus fort que la pression osmotique : seule l’eau repasse, épurée (le perméat). Les sels restent (le concentrat)."));
+$("o0").addEventListener("click",()=>osm(98,98,0,""));
+
+/* ---------- conductivité ---------- */
+function cond(){const v=+$("cond").value;const r=v<15?"qualité eau de stérilisation":v<50?"eau très peu minéralisée":v<=400?"qualité excellente":v<=750?"bonne qualité":v<=1500?"qualité médiocre mais eau utilisable":"minéralisation excessive";$("condR").textContent=`→ ${r} (résistivité ≈ ${v?Math.round(1e6/v).toLocaleString("fr-FR"):"—"} Ω·cm)`}
+$("cond").addEventListener("input",cond);cond();
+
+/* ---------- fiche synthèse ---------- */
+$("fsCopy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("fsBox").innerText+"\n\n"+AUT);$("fsMsg").textContent="Fiche copiée."}catch(e){$("fsMsg").textContent="Copie refusée par le navigateur : sélectionne le texte à la main."}});
+
+/* ---------- Qualiopi ---------- */
+const SAT=["Les objectifs du module étaient clairs","Les explications et schémas m’ont aidé à comprendre","Les simulateurs étaient utiles","Les QCM m’ont permis de savoir où j’en étais","Je me sens capable de mettre en service un adoucisseur","Le module est utile pour mon travail en entreprise"];
+const NIV=["Pas du tout","Un peu","Plutôt","Tout à fait"];
+st.sat=st.sat||{};
+$("sat").innerHTML=SAT.map((q,i)=>`<div class="qrow"><p style="margin:0 0 6px;font-weight:600">${q}</p><div class="stars">${NIV.map((n,k)=>`<label><input type="radio" name="sat${i}" value="${k}"${st.sat[i]==k?" checked":""}><span>${n}</span></label>`).join("")}</div></div>`).join("")+
+`<label style="display:grid;gap:4px;margin-top:12px;font-weight:600">Ce que j’ai aimé<textarea id="satA" rows="2"></textarea></label><label style="display:grid;gap:4px;margin-top:10px;font-weight:600">Ce qu’il faudrait améliorer<textarea id="satB" rows="2"></textarea></label>`;
+$("satA").value=st.satA||"";$("satB").value=st.satB||"";
+$("sat").addEventListener("change",e=>{const m=e.target.name&&e.target.name.match(/^sat(\d)$/);if(m)st.sat[m[1]]=+e.target.value;st.satA=$("satA").value;st.satB=$("satB").value;save()});
+$("sat").addEventListener("input",()=>{st.satA=$("satA").value;st.satB=$("satB").value;save()});
+$("satCopy").addEventListener("click",async()=>{const t="Satisfaction – module Adoucisseur (CAP MIS)\n"+SAT.map((q,i)=>`${q} : ${st.sat[i]!=null?NIV[st.sat[i]]:"—"}`).join("\n")+`\nJ’ai aimé : ${$("satA").value}\nÀ améliorer : ${$("satB").value}`;
+ try{await navigator.clipboard.writeText(t);$("satMsg").textContent="Réponses copiées : colle-les dans le mail ou le formulaire de ton formateur."}catch(e){$("satMsg").textContent="Copie refusée par le navigateur."}});
+const AL=["Difficulté à lire ou classer une dureté (TH)","Erreur de calcul sur la masse de calcaire","Difficulté à lire la notice constructeur (tableaux)","Confusion sur la position des vannes du by-pass","Méconnaissance des risques sanitaires (eau adoucie bue, légionelle, bac à sel)","Cycle de régénération mal maîtrisé","Pas d’adoucisseur à voir en entreprise : prévoir une mise en situation à l’atelier","Besoin d’accompagnement renforcé (lecture, vocabulaire)"];
+st.ff=st.ff||{};
+$("ffAlert").innerHTML=AL.map((a,i)=>`<label style="display:flex;gap:10px;align-items:center;min-height:40px"><input type="checkbox" data-i="${i}" style="width:20px;height:20px"${st.ff[i]?" checked":""}>${a}</label>`).join("");
+["ffNom","ffDate","ffEnt","ffObs"].forEach(id=>{$(id).value=st[id]||"";$(id).addEventListener("input",()=>{st[id]=$(id).value;save()})});
+$("ffAlert").addEventListener("change",e=>{st.ff[e.target.dataset.i]=e.target.checked;save()});
+function ffScore(){$("ffScore").textContent=`Résultats enregistrés sur ce poste : positionnement ${st.q0??"—"}/6 · QCM ${[1,2,3,4,5,6].map(i=>(st["q"+i]??"—")+"/"+Q["q"+i].length).join(" · ")} · évaluation ${st.q7??"—"}/10`}ffScore();
+$("ffCopy").addEventListener("click",async()=>{const t=`Fiche formateur – module Adoucisseur (CAP MIS)\nApprenant : ${$("ffNom").value}\nDate : ${$("ffDate").value}\nEntreprise : ${$("ffEnt").value}\nCe module nous alerte sur :\n${AL.filter((a,i)=>st.ff[i]).map(a=>"- "+a).join("\n")||"- rien de particulier"}\nObservations : ${$("ffObs").value}\n${$("ffScore").textContent}\n${AUT}`;
+ try{await navigator.clipboard.writeText(t);$("ffMsg").textContent="Fiche copiée."}catch(e){$("ffMsg").textContent="Copie refusée par le navigateur."}});
+
+show(Number.isInteger(st.tab)?st.tab:0);
+}
+</script>
+<a href="../../" id="agc-home" aria-label="Retour à l'accueil" style="position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:2147483647;display:flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;background:rgba(27,33,39,.88);color:#fff;font:600 14px/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.3)">&#8592; Accueil</a><script src="../../timer.js"></script></body>
+</html>

@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dimensionner une installation sanitaire</title>
+<meta name="claude:search" content="Module de formation numérique en onglets pour apprentis de CAP Monteur en installations sanitaires : dimensionner les tubes d'alimentation en eau en cuivre, multicouche et PER avec la méthode des unités et l'abaque du DTU 60.11. Positionnement, lecture du tableau des appareils, méthode pas à pas, abaque interactif, simulateur intégré dans un schéma de maison où l'on active les appareils et choisit le tube de chaque tronçon, évaluation sommative et onglet Qualiopi. Tuyaux cuivre, eau froide en bleu, tableau surligné jaune.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: atelier, clair et didactique, ton de formateur.
+   IDEA: la fiche technique sanitaire : tableau des appareils surligné jaune, tubes cuivre, plan de maison.
+   PICTURE: le schéma de distribution d'une maison où l'on allume les appareils et dimensionne chaque tronçon.
+   COLOUR and TYPE: cuivre, bleu eau froide, jaune fiche, pastilles orange ; Barlow Condensed + Barlow.
+   LAYOUT: bandeau titre + onglets, un onglet à la fois, bouton Suivant en bas. */
+:root{color-scheme:light dark;--bg:light-dark(#f6f5f2,#16191c);--card:light-dark(#fff,#21262b);--ink:light-dark(#1d2226,#e9ecee);--mut:light-dark(#5b646b,#a3adb5);--line:light-dark(#d9dcdf,#39414a);--cu:light-dark(#b8692e,#e0915a);--ef:light-dark(#1f78c8,#6fb8f0);--efl:light-dark(#d8ecfb,#1d3a50);--room:light-dark(#f1ede6,#262b30);--or:#f39200;--ye:light-dark(#ffe600,#c9b400);--red:light-dark(#b31b12,#e0685e);--ok:light-dark(#1e7a3c,#5fd08a);--ko:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.08;text-wrap:balance;margin:0 0 .5em}
+h2{font-size:clamp(28px,4vw,40px)}h3{font-size:22px}
+.band{padding:clamp(20px,3.5vw,48px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+[hidden]{display:none!important}
+.scroll{overflow-x:auto}button,select,input,textarea{font:inherit;font-size:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#wm{position:fixed;inset:0;pointer-events:none;z-index:50;display:grid;place-items:center;overflow:hidden}
+#wm span{transform:rotate(-32deg);font:700 clamp(28px,6vw,72px)/1 "Barlow Condensed",sans-serif;color:var(--ink);opacity:.06;white-space:nowrap}
+header{background:var(--efl);border-bottom:6px solid var(--cu)}
+.hd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end;padding-top:clamp(20px,3vw,36px)}
+.hd h1{font-size:clamp(32px,5vw,52px);margin:0}
+.hd p{margin:.4em 0 0;color:var(--mut);max-width:62ch}
+.tag{display:inline-block;background:var(--or);color:#fff;font:600 14px Barlow;padding:3px 10px;border-radius:99px;margin-bottom:10px}
+.prog{font:600 15px Barlow;color:var(--mut);text-align:right;white-space:nowrap}
+.prog b{display:block;font:700 34px "Barlow Condensed";color:var(--ink)}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+nav button{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px 6px 8px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px 10px 0 0;cursor:pointer;font-weight:600}
+nav button i{font-style:normal;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--or);color:#fff;font-size:14px}
+nav button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+nav button.done i{background:var(--ok)}
+nav button:disabled{opacity:.45;cursor:not-allowed}
+nav button:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+</style>
+<div id="wm" aria-hidden="true"><span>Auteur : Vandermeersch Christophe</span></div>
+<header>
+ <div class="wrap band" style="padding-bottom:0">
+  <div class="hd">
+   <div>
+    <span class="tag">CAP Monteur en installations sanitaires</span>
+    <h1>Dimensionner une installation sanitaire</h1>
+    <p>Choisir le diamètre des tubes d'alimentation en cuivre, en multicouche et en PER : tableau des unités, puis abaque du DTU 60.11 (diamètre intérieur en fonction de la somme des coefficients).</p>
+   </div>
+   <div class="prog" aria-live="polite"><b id="pct">0 %</b>du module validé</div>
+  </div>
+  <nav id="nav" role="tablist" aria-label="Onglets du module"></nav>
+ </div>
+</header>
+
+<style>
+main{border-top:1px solid var(--line)}
+.tab{display:none}.tab.on{display:block;animation:fi .25s ease}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.4vw,26px)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.lead{font-size:17px;max-width:70ch}
+.obj{border-left:6px solid var(--or);padding:10px 16px;background:var(--card);border-radius:0 10px 10px 0;margin:0 0 22px}
+.obj ul{margin:.3em 0 0;padding-left:1.2em}
+.def{border-radius:12px;padding:14px 16px;border:1px solid var(--line);background:var(--card)}
+.def h3{font-size:20px;margin-bottom:.25em}.def p{margin:0;color:var(--mut)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.steps li{counter-increment:s;position:relative;padding:12px 14px 12px 58px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.steps li::before{content:counter(s);position:absolute;left:12px;top:12px;width:34px;height:34px;border-radius:50%;background:var(--or);color:#fff;display:grid;place-items:center;font:700 18px "Barlow Condensed"}
+.steps b{display:block;font-size:17px}
+.note{background:light-dark(#fff8d6,#3a3418);border:1px solid light-dark(#efd77a,#6d6022);border-radius:10px;padding:10px 14px;margin:14px 0}
+table{border-collapse:collapse;width:100%;background:var(--card)}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:light-dark(#b31b12,#7a1a14);color:#fff;font-family:"Barlow Condensed";font-size:17px}
+th.y,td.y{background:light-dark(#fff6a8,#3b3510);color:var(--ink);font-weight:600;text-align:right;white-space:nowrap}
+td.n{text-align:right;white-space:nowrap}td.sub{padding-left:30px;color:var(--mut)}
+.foot{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:16px}
+.btn{min-height:44px;padding:8px 20px;border-radius:10px;border:0;background:var(--ink);color:var(--bg);font-weight:600;cursor:pointer}
+.btn.or{background:var(--or);color:#fff}.btn.gh{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.copy{font-size:13px;color:var(--mut);margin-top:22px;text-align:center}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}.hd{grid-template-columns:1fr}.prog{text-align:left}}
+.qcm{display:grid;gap:14px;margin-top:10px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.q.good{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok)}.q.bad{border-color:var(--ko);box-shadow:inset 4px 0 0 var(--ko)}
+.q p.t{font-weight:600;margin:0 0 8px}
+.q label{display:flex;gap:10px;align-items:flex-start;padding:7px 8px;border-radius:8px;cursor:pointer;min-height:40px}
+.q label:hover{background:light-dark(#f0f2f4,#2a3036)}
+.q input{width:20px;height:20px;margin-top:2px;accent-color:var(--or);flex:none}
+.q .fb{margin:8px 0 0;font-size:15px}.q.good .fb{color:var(--ok)}.q.bad .fb{color:var(--ko)}
+.q .ct{font-size:13px;color:var(--mut);margin:0 0 4px}
+.res{font-weight:600;margin-top:10px}
+</style>
+<main class="wrap band">
+
+<!-- ONGLET 1 -->
+<section class="tab" id="t0">
+ <h2>Positionnement : vérifier les prérequis</h2>
+ <div class="obj"><b>Avant de commencer</b>
+  <ul><li>Ce test ne compte pas dans la note : il sert à repérer ce que tu sais déjà.</li>
+  <li>Prérequis : additionner des nombres à virgule, lire un tableau, reconnaître les appareils sanitaires, savoir lire la désignation d'un tube cuivre (12x1, 14x1…).</li>
+  <li>Réponds à toutes les questions puis clique sur « Vérifier ». Le formateur adapte la suite selon ton résultat.</li></ul></div>
+ <div class="qcm" data-q="pos"></div>
+ <div class="res" id="r-pos"></div>
+ <div class="foot"><button class="btn or" onclick="chk('pos')">Vérifier</button><button class="btn" data-next>Suivant ›</button></div>
+</section>
+
+<!-- ONGLET 2 -->
+<style>
+.tube{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center}
+.tube svg{width:120px;height:120px}
+</style>
+<section class="tab" id="t1">
+ <h2>Lire le tableau des appareils</h2>
+ <div class="obj"><b>Objectifs</b><ul><li>Lire, pour chaque appareil sanitaire, son débit, le tube qui l'alimente et son nombre d'unités.</li><li>Comprendre la désignation d'un tube cuivre.</li></ul></div>
+ <div class="grid2">
+  <div class="card tube">
+   <svg viewBox="0 0 120 120" aria-label="Coupe d'un tube cuivre 12x1"><circle cx="60" cy="60" r="54" style="fill:var(--cu)"/><circle cx="60" cy="60" r="45" style="fill:var(--efl)"/><path d="M6 60h108" style="stroke:var(--ink)" stroke-width="1.5" stroke-dasharray="4 3"/><text x="60" y="52" text-anchor="middle" style="fill:var(--ink);font:700 15px Barlow">Ø int 10</text><text x="60" y="80" text-anchor="middle" style="fill:var(--ink);font:600 13px Barlow">Ø ext 12</text></svg>
+   <div><h3>Lire « 12x1 »</h3><p style="margin:0">Le premier nombre est le <b>diamètre extérieur</b> (12 mm), le second l'<b>épaisseur</b> de la paroi (1 mm). Le diamètre intérieur vaut donc 12 − 2 × 1 = <b>10 mm</b>. C'est bien ce que donne la fiche : Ø int 10 → tube 12x1.</p></div>
+  </div>
+  <div class="card">
+   <h3>Les colonnes du tableau</h3>
+   <p style="margin:0"><b>Débit (l/s)</b> : quantité d'eau demandée par l'appareil. <b>Ø int du tube</b> et <b>désignation</b> : le tube qui alimente l'appareil seul. <b>Nombre d'unités</b> (colonne jaune) : la valeur qu'on additionne pour dimensionner les tubes qui alimentent plusieurs appareils.</p>
+  </div>
+ </div>
+ <h3 style="margin-top:22px">Tableau 1 : appareils sanitaires</h3>
+ <table class="stack"><thead><tr><th>Appareils sanitaires</th><th>Débit l/s</th><th>Ø int du tube (mm)</th><th>Désignation du tube</th><th class="y" style="background:var(--ye);color:#1d2226">Nombre d'unités</th></tr></thead><tbody id="tb1"></tbody></table>
+ <div class="note"><b>Cas particulier :</b> le WC avec robinet de chasse demande 1,50 l/s et un tube de 42 (Ø int 40). Il n'a pas de nombre d'unités dans la fiche : il ne rentre pas dans l'addition et ne figure pas dans le simulateur.</div>
+ <h3 style="margin-top:26px">QCM formatif</h3>
+ <div class="qcm" data-q="tab"></div>
+ <div class="res" id="r-tab"></div>
+ <div class="foot"><button class="btn or" onclick="chk('tab')">Vérifier</button><button class="btn" data-next>Suivant ›</button></div>
+</section>
+
+<!-- ONGLET 3 -->
+<section class="tab" id="t2">
+ <h2>Méthode : additionner les unités</h2>
+ <div class="obj"><b>Objectifs</b><ul><li>Additionner le nombre d'unités des appareils alimentés par un tube.</li><li>Lire le diamètre intérieur sur le graphique du DTU 60.11, puis choisir le tube cuivre.</li></ul></div>
+ <div class="grid2">
+  <ol class="steps">
+   <li><b>Repérer les appareils</b>Sur le plan ou le dossier, liste tous les appareils de l'installation. Pour une baignoire, relève sa contenance (ou ses dimensions).</li>
+   <li><b>Tube de chaque appareil</b>Le tube qui alimente un seul appareil se lit directement dans le tableau 1 (colonne « désignation »).</li>
+   <li><b>Additionner les unités</b>Pour un tube qui alimente plusieurs appareils, additionne le nombre d'unités de <b style="display:inline">tous les appareils situés après ce tube</b>. Plus on se rapproche du compteur, plus le total augmente.</li>
+   <li><b>Lire le graphique</b>Pars du total sur l'axe horizontal (somme des coefficients), monte jusqu'à la courbe, puis lis le diamètre intérieur sur l'axe vertical.</li>
+   <li><b>Choisir le tube</b>Dans le tableau du cuivre, prends le premier tube dont le diamètre intérieur est égal ou supérieur au diamètre lu : qui peut le plus peut le moins.</li>
+   <li><b>Vérifier</b>Contrôle tes additions et vérifie que le tube ne diminue jamais en remontant vers le compteur.</li>
+  </ol>
+  <div class="card">
+   <h3>Exemple : une salle de bain</h3>
+   <table><tbody>
+    <tr><td>Lavabo</td><td class="y">1,5</td></tr>
+    <tr><td>Bidet</td><td class="y">1</td></tr>
+    <tr><td>Baignoire 180 litres (170x80)</td><td class="y">3,3</td></tr>
+    <tr><td><b>Total</b></td><td class="y">5,8</td></tr>
+   </tbody></table>
+   <p>5,8 unités : sur le graphique, on lit <b>14,9 mm</b>. Le 16x1 (Ø int 14 mm) est trop petit ; le premier tube qui convient est le <b>18x1</b> (Ø int 16 mm) pour alimenter la salle de bain.</p>
+  </div>
+ </div>
+ <h3 style="margin-top:22px">Le graphique du DTU 60.11 : diamètre intérieur en fonction de la somme des coefficients</h3>
+ <div class="abq">
+  <div class="card" style="padding:10px"><svg class="gr" id="gm" viewBox="0 0 620 350" role="img" aria-label="Graphique du DTU 60.11 : diamètre intérieur en mm en fonction de la somme des coefficients"></svg></div>
+  <div class="card">
+   <label class="rng">Total des unités : <span id="gmv">5,8</span><input type="range" id="gmr" min="0" max="15" step="0.1" value="5.8"></label>
+   <p style="margin:4px 0 0;font-size:14px;color:var(--mut)">Fais glisser le curseur ou clique sur le graphique.</p>
+   <div class="lu" aria-live="polite">Ø intérieur lu : <b id="gmlu">—</b></div>
+   <div class="mres" id="gmc"></div>
+   <table style="margin-top:12px"><thead><tr><th>Tube cuivre</th><th>Ø int (mm)</th></tr></thead><tbody id="tbm"></tbody></table>
+  </div>
+ </div>
+ <div class="note">La ligne verte montre le Ø intérieur du tube choisi : il doit être <b>au-dessus ou au niveau</b> du point rouge. Au-delà de 15 unités, le graphique ne donne plus de diamètre : demande au formateur.</div>
+ <h3 style="margin-top:26px">QCM formatif</h3>
+ <div class="qcm" data-q="met"></div>
+ <div class="res" id="r-met"></div>
+ <div class="foot"><button class="btn or" onclick="chk('met')">Vérifier</button><button class="btn" data-next>Suivant ›</button></div>
+</section>
+
+<!-- ONGLET 4 : ABAQUE -->
+<style>
+.mats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.mats figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.mats img{display:block;width:100%;height:150px;object-fit:cover}
+.mats figcaption{padding:10px 14px;font:700 20px "Barlow Condensed"}
+.abq{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:860px){.abq{grid-template-columns:1fr}}
+.gr{width:100%;height:auto;display:block;cursor:crosshair;touch-action:none}
+.gr .ax{font:600 13px Barlow;fill:var(--mut)}.gr .tt{font:600 14px Barlow;fill:var(--ink)}
+.rng{display:grid;gap:6px;font-weight:600}
+.rng input[type=range]{width:100%;accent-color:var(--red);min-height:32px}
+.lu{background:var(--ye);color:#1d2226;border-radius:12px;padding:10px 14px;margin:10px 0}
+.lu b{font:700 clamp(30px,4vw,40px)/1 "Barlow Condensed"}
+.mres{display:grid;gap:8px}
+.mres div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:baseline;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--card)}
+.mres b{font:700 24px "Barlow Condensed";white-space:nowrap}.mres small{grid-column:1/-1;color:var(--mut);font-size:14px}
+.tb3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.tb3 td.on,#tbm td.on{outline:3px solid var(--red);outline-offset:-3px}
+</style>
+<section class="tab" id="t3">
+ <h2>L'abaque du DTU 60.11 : cuivre, multicouche et PER</h2>
+ <div class="obj"><b>Situation</b><ul><li>Tu dois réaliser l'alimentation générale d'eau froide sanitaire (EFS) d'une salle de bain. Trois possibilités d'installation s'offrent à toi : en tube cuivre, en tube PER ou en tube multicouche.</li><li>Objectifs : additionner les coefficients des appareils, lire le diamètre intérieur sur l'abaque, puis choisir le tube dans le tableau du matériau.</li></ul></div>
+ <div class="mats">
+  <figure><img alt="Tubes cuivre" src="data:image/jpeg;base64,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"><figcaption>En tube cuivre</figcaption></figure>
+  <figure><img alt="Couronnes de tube PER" src="data:image/jpeg;base64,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"><figcaption>En tube PER</figcaption></figure>
+  <figure><img alt="Couronnes de tube multicouche et pince à sertir" src="data:image/jpeg;base64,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"><figcaption>En tube multicouche</figcaption></figure>
+ </div>
+ <div class="grid2" style="margin-top:22px">
+  <div>
+   <h3>Tableau des coefficients du DTU 60.11</h3>
+   <table><thead><tr><th>Appareils</th><th class="y" style="background:var(--ye);color:#1d2226">Coefficients</th></tr></thead><tbody>
+    <tr><td>W.C</td><td class="y">0,5</td></tr><tr><td>Bidet, lave-vaisselle, lave-linge</td><td class="y">1</td></tr><tr><td>Lavabo, vasque</td><td class="y">1,5</td></tr><tr><td>Douche, robinet de puisage</td><td class="y">2</td></tr><tr><td>Évier</td><td class="y">2,5</td></tr><tr><td>Baignoire &lt; 150 litres</td><td class="y">3</td></tr><tr><td>Baignoire &gt; 150 litres</td><td class="y" style="white-space:normal">3 + 0,1 par tranche supplémentaire de 10 litres</td></tr>
+   </tbody></table>
+  </div>
+  <ol class="steps">
+   <li><b>Additionner les coefficients</b>Pour chaque appareil alimenté, relève son coefficient et fais le total.</li>
+   <li><b>Lire l'abaque</b>Pars du total sur l'axe horizontal, monte jusqu'à la courbe, puis lis le diamètre intérieur sur l'axe vertical.</li>
+   <li><b>Choisir le tube</b>Dans le tableau du matériau, prends le premier tube dont le diamètre intérieur est égal ou supérieur au diamètre lu : qui peut le plus peut le moins.</li>
+   <li><b>Nommer le tube</b>Selon la norme française NF, un tube se désigne par son Ø extérieur et son épaisseur (par exemple 16x1).</li>
+  </ol>
+ </div>
+ <h3 style="margin-top:24px">Lire l'abaque : diamètre intérieur en fonction de la somme des coefficients</h3>
+ <div class="abq">
+  <div class="card" style="padding:10px"><svg class="gr" id="ga" viewBox="0 0 620 350" role="img" aria-label="Abaque du DTU 60.11 : diamètre intérieur en mm en fonction de la somme des coefficients"></svg></div>
+  <div class="card">
+   <label class="rng">Somme des coefficients : <span id="gav">8,5</span><input type="range" id="gar" min="0" max="15" step="0.1" value="8.5"></label>
+   <p style="margin:4px 0 0;font-size:14px;color:var(--mut)">Fais glisser le curseur ou clique sur l'abaque.</p>
+   <div class="lu" aria-live="polite">Ø intérieur lu : <b id="galu">16,75 mm</b></div>
+   <div class="mres" id="gam"></div>
+  </div>
+ </div>
+ <div class="note"><b>Exemple de la fiche d'aide :</b> baignoire de 150 litres (3) + bidet (1) + lavabo (1,5) + évier (2,5) + WC (0,5) = <b>8,5</b>. Mets le curseur sur 8,5 pour lire le diamètre intérieur et voir le tube de chaque matériau.</div>
+ <h3 style="margin-top:22px">Diamètre et épaisseur des tubes</h3>
+ <div class="tb3" id="tb3"></div>
+ <h3 style="margin-top:26px">QCM formatif</h3>
+ <div class="qcm" data-q="abq"></div>
+ <div class="res" id="r-abq"></div>
+ <div class="foot"><button class="btn or" onclick="chk('abq')">Vérifier</button><button class="btn" data-next>Suivant ›</button></div>
+</section>
+
+<!-- ONGLET 4 : SIMULATEUR -->
+<style>
+.simw{display:grid;gap:18px}
+.ctl{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));align-items:start}
+.ctl .wide{grid-column:1/-1}
+.fig{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.fig svg{display:block;width:100%;height:auto}
+.app{cursor:pointer}.app.off{opacity:.28}.app:focus-visible rect.hl{stroke:var(--or);stroke-width:3}
+.pp{fill:none;stroke-linecap:round}
+.flow{fill:none;stroke:var(--ef);stroke-dasharray:6 10;animation:fl 1s linear infinite}
+@keyframes fl{to{stroke-dashoffset:-16}}
+.st{font:600 13px Barlow;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:4px}
+.tl{cursor:pointer}.tl rect{fill:var(--card);stroke:var(--ink);stroke-width:1.5}.tl text{font:700 14px Barlow;fill:var(--ink)}
+.tl.ok rect{stroke:var(--ok);stroke-width:3}.tl.ko rect{stroke:var(--ko);stroke-width:3}.tl.sel rect{fill:var(--ye)}.tl.sel text{fill:#1d2226}
+.ctl{display:grid;gap:10px}
+.ctl label{display:grid;gap:4px;font-weight:600;font-size:15px}
+.ctl select,.trow select,.trow input{min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:40px;padding:6px 12px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--ink);cursor:pointer;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.trows{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.trow{display:grid;grid-template-columns:minmax(0,1fr) 78px 104px;gap:8px;align-items:center;padding:6px 8px;border-radius:10px;border:1px solid var(--line)}
+.trow.ok{border-color:var(--ok);background:light-dark(#e9f6ee,#173222)}.trow.ko{border-color:var(--ko);background:light-dark(#fdecea,#3a1d1b)}.trow.sel{outline:3px solid var(--or)}
+.trow b{display:block;font-size:15px}.trow small{color:var(--mut);font-size:13px}
+.trow .u{text-align:right;font-weight:700;white-space:nowrap}
+.trow input{width:78px;text-align:right}
+.tot{background:var(--ye);color:#1d2226;border-radius:12px;padding:10px 14px;font-weight:600}
+.tot b{font:700 30px "Barlow Condensed"}
+</style>
+<section class="tab" id="t4">
+ <h2>Simulateur : dimensionner la maison</h2>
+ <div class="obj"><b>Consigne</b><ul><li>Clique sur les appareils du schéma pour les mettre en service ou les retirer. Choisis la contenance de la baignoire.</li><li>Choisis le matériau : cuivre, multicouche ou PER. Le tube de chaque tronçon se choisit avec le graphique du DTU 60.11.</li><li>Pour chaque tronçon (M1 à M4 sur la conduite principale, N1 à N4 vers les nourrices des pièces), trouve le nombre d'unités (somme des coefficients), lis le graphique, puis choisis le tube.</li><li>Clique sur « Valider ». L'onglet est validé quand tous les tronçons sont justes.</li></ul></div>
+ <div class="simw">
+  <div class="fig">
+   <svg id="sv" viewBox="0 0 900 540" role="img" aria-label="Schéma de distribution d'eau froide d'une maison : compteur, conduite principale, nourrices et appareils sanitaires"></svg>
+  </div>
+  <div class="card ctl">
+   <div><span style="font-weight:600;font-size:15px">Niveau</span>
+    <div class="seg" id="lvl"><button data-l="1" aria-pressed="true">Guidé</button><button data-l="2" aria-pressed="false">Expert</button><button data-l="0" aria-pressed="false">Correction</button></div>
+    <p style="margin:6px 0 0;font-size:14px;color:var(--mut)" id="lvlt"></p></div>
+   <div><span style="font-weight:600;font-size:15px">Matériau</span>
+    <div class="seg" id="mat"><button data-m="cu" aria-pressed="true">Cuivre</button><button data-m="mc" aria-pressed="false">Multicouche</button><button data-m="per" aria-pressed="false">PER</button></div></div>
+   <label>Baignoire<select id="bain"></select></label>
+   <div class="tot" aria-live="polite">Installation complète : <b id="tot">0</b> unités</div>
+   <div class="wide" id="gsw" hidden><div class="abq">
+    <div style="border:1px solid var(--line);border-radius:12px;padding:6px"><svg class="gr" id="gs" viewBox="0 0 620 350" role="img" aria-label="Abaque du DTU 60.11 dans le simulateur"></svg></div>
+    <div><p style="margin:0 0 6px;font-weight:600" id="gst">Clique sur un tronçon pour lire l'abaque.</p>
+     <label class="rng" id="gsrl" hidden>Lire l'abaque : <span id="gsv">0</span><input type="range" id="gsr" min="0" max="15" step="0.1" value="0"></label>
+     <div class="lu" aria-live="polite">Ø intérieur lu : <b id="gslu">—</b></div>
+     <div class="mres" id="gsm"></div></div>
+   </div></div>
+   <div class="trows wide" id="trows"></div>
+   <div style="display:flex;flex-wrap:wrap;gap:8px">
+    <button class="btn or" id="bval">Valider</button>
+    <button class="btn gh" id="bdef">Nouvelle maison</button>
+   </div>
+   <p class="res wide" id="r-sim" aria-live="polite"></p>
+  </div>
+ </div>
+ <div class="foot"><span style="color:var(--mut)" id="simnote">En cuivre, les tubes des appareils seuls sont lus dans le tableau 1.</span><button class="btn" data-next>Suivant ›</button></div>
+</section>
+
+<!-- ONGLET 5 -->
+<style>
+.bil{display:grid;gap:8px;margin-top:12px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 60px;gap:10px;align-items:center}
+.bar .tr{height:12px;border-radius:6px;background:var(--line);overflow:hidden;grid-column:1/-1}
+.bar .tr i{display:block;height:100%;background:var(--ok)}
+.score{font:700 clamp(44px,7vw,68px)/1 "Barlow Condensed"}
+</style>
+<section class="tab" id="t5">
+ <h2>Évaluation sommative</h2>
+ <div class="obj"><b>Consignes</b><ul><li>12 questions, une seule bonne réponse par question. Tu peux utiliser les tableaux et l'abaque.</li><li>Seuil de réussite : 10/12. Une seule validation : relis-toi avant de cliquer.</li><li>Le bilan par compétence s'affiche à la fin.</li></ul></div>
+ <div class="qcm" data-q="som"></div>
+ <div class="foot"><button class="btn or" id="bsom" onclick="som()">Valider mon évaluation</button><button class="btn" data-next>Suivant ›</button></div>
+ <div class="card" id="bilan" style="display:none;margin-top:18px"></div>
+</section>
+
+<!-- ONGLET 6 -->
+<style>
+.ind{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.ind .card b{display:block;font:700 20px "Barlow Condensed";color:var(--or)}
+.lik{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.lik label{display:flex;align-items:center;gap:6px;min-height:40px;padding:4px 10px;border:1px solid var(--line);border-radius:99px;cursor:pointer}
+.lik input{accent-color:var(--or)}
+textarea{width:100%;min-height:90px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.fld{display:grid;gap:4px;font-weight:600;margin-bottom:10px}
+.fld input,.fld select{min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-weight:400}
+</style>
+<section class="tab" id="t6">
+ <h2>Qualiopi : traçabilité et amélioration continue</h2>
+ <h3>Lien avec le référentiel du CAP MIS</h3>
+ <table class="stack"><thead><tr><th>Bloc de compétences</th><th>Compétence mobilisée</th><th>Où dans le module</th></tr></thead><tbody>
+  <tr><td>Bloc 1 – Étude et préparation d'une intervention</td><td>Décoder un dossier technique d'installation sanitaire</td><td>Lecture du tableau des appareils, des coefficients et de l'abaque du DTU 60.11, schéma de distribution</td></tr>
+  <tr><td>Bloc 1 – Étude et préparation d'une intervention</td><td>Choisir les matériels et les outillages</td><td>Choix des tubes en cuivre, multicouche et PER (méthode, abaque, simulateur)</td></tr>
+  <tr><td>Bloc 2 – Réalisation d'un ouvrage courant</td><td>Déterminer les fournitures nécessaires à la réalisation</td><td>Désignation des tubes par tronçon (simulateur)</td></tr>
+  <tr><td>Bloc 2 – Réalisation d'un ouvrage courant</td><td>Contrôler le travail réalisé</td><td>Vérification des additions et des diamètres</td></tr>
+ </tbody></table>
+ <p style="color:var(--mut);font-size:15px">Intitulés des blocs et compétences repris de la fiche RNCP 30952 (CAP Monteur en installations sanitaires), remplacée depuis par la fiche RNCP 38305.</p>
+ <h3 style="margin-top:22px">Indicateurs du Référentiel national qualité couverts</h3>
+ <div class="ind">
+  <div class="card"><b>Indicateur 5</b>Objectifs opérationnels et évaluables annoncés en tête de chaque onglet.</div>
+  <div class="card"><b>Indicateur 8</b>Positionnement à l'entrée (onglet 1) pour repérer les prérequis.</div>
+  <div class="card"><b>Indicateur 10</b>Adaptation du parcours : QCM formatifs corrigés, simulateur à trois niveaux.</div>
+  <div class="card"><b>Indicateur 11</b>Évaluation de l'atteinte des objectifs : évaluation sommative et bilan par compétence.</div>
+  <div class="card"><b>Indicateur 30</b>Recueil des appréciations de l'apprenti (questionnaire ci-dessous).</div>
+  <div class="card"><b>Indicateur 32</b>Amélioration continue : fiche formateur et alertes terrain.</div>
+ </div>
+ <div class="grid2" style="margin-top:22px">
+  <div class="card">
+   <h3>Questionnaire de satisfaction (apprenti)</h3>
+   <div id="sat"></div>
+   <label class="fld">Ce que je retiens / ce qui m'a manqué<textarea id="satc"></textarea></label>
+  </div>
+  <div class="card">
+   <h3>Fiche formateur</h3>
+   <label class="fld">Apprenti (prénom, nom)<input id="fa"></label>
+   <label class="fld">Date<input id="fd" type="date"></label>
+   <label class="fld">Résultat sommative<input id="fs" readonly placeholder="Rempli après l'évaluation"></label>
+   <label class="fld">Alerte terrain<select id="fal"><option>Aucune</option><option>Difficulté de lecture de tableau</option><option>Additions de nombres à virgule</option><option>Confusion Ø intérieur / Ø extérieur</option><option>Tronçons mal repérés</option><option>Lecture de l'abaque</option><option>Choix du tube selon le matériau</option><option>À revoir en atelier</option></select></label>
+   <label class="fld">Observations du formateur<textarea id="fo"></textarea></label>
+  </div>
+ </div>
+ <div class="foot"><span id="cpm" style="color:var(--mut)"></span><button class="btn or" onclick="cp()">Copier la fiche complète</button></div>
+</section>
+
+<p class="copy">© 2026 Auteur : Vandermeersch Christophe — Reproduction interdite (article L122-4 du Code de la propriété intellectuelle)</p>
+</main>
+
+<script>
+{
+const TABS=['Positionnement','Le tableau','Méthode','Abaque et matériaux','Simulateur','Évaluation','Qualiopi'];
+const LOCK=false; // false = onglets libres pour le contrôle formateur
+const N=TABS.length,LAST=N-1;
+const val=[false,false,false,false,false,false,true];
+let cur=0;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fr=n=>String(Math.round(n*10)/10).replace('.',',');
+
+// ---- données de la fiche
+const APP=[['Évier','0,20','12','14x1','2,5'],['Lavabo','0,20','10','12x1','1,5'],['Bidet','0,20','10','12x1','1'],['Baignoire','0,33','14','16x1',''],
+['≤150 litres (170x70)','','','','3',1],['180 litres (170x80)','','','','3,3',1],['240 litres (170x85)','','','','3,9',1],['260 litres (170x85)','','','','4,1',1],['300 litres (150x115)','','','','4,5',1],
+['Douche','0,20','12','14x1','2'],['Poste d\'eau 1/2″','0,33','12','14x1','2'],['Poste d\'eau 3/4″','0,42','14','16x1','2'],['WC avec réservoir de chasse','0,12','10','12x1','0,5'],['WC avec robinet de chasse','1,50','40','42','–'],
+['Urinoir avec robinet individuel','0,15','10','12x1','0,5'],['Urinoir à action siphonique','0,50','12','14x1','0,5'],['Lave-mains','0,10','10','12x1','0,5'],['Bac à laver','0,33','14','16x1','2'],['Machine à laver','0,20','10','12x1','1'],['Lave-vaisselle','0,10','10','12x1','1']];
+$('#tb1').innerHTML=APP.map(r=>r[5]?`<tr><td class="sub" colspan="4">${esc(r[0])}</td><td class="y">${r[4]}</td></tr>`:`<tr><td>${esc(r[0])}</td><td class="n">${r[1]}</td><td class="n">${r[2]}</td><td><b>${r[3]}</b></td><td class="y">${r[4]}</td></tr>`).join('');
+const TUBES=['12x1','14x1','16x1','18x1','22x1'];
+const tube=u=>u<=0?'':u<=1.5?'12x1':u<=2.5?'14x1':u<=4.5?'16x1':u<=6.5?'18x1':u<=15?'22x1':'hors';
+const BAINS=[['≤150 litres (170x70)',3],['180 litres (170x80)',3.3],['240 litres (170x85)',3.9],['260 litres (170x85)',4.1],['300 litres (150x115)',4.5]];
+
+const Q={
+pos:[
+{q:"2,5 + 1,5 + 0,5 = ?",o:["4","4,5","3,5","5,5"],a:1,e:"2,5 + 1,5 = 4 ; 4 + 0,5 = 4,5."},
+{q:"Dans la désignation d'un tube cuivre « 14x1 », 14 est :",o:["le diamètre intérieur","le diamètre extérieur","la longueur en mètres","le débit"],a:1,e:"14 = diamètre extérieur en mm, 1 = épaisseur en mm."},
+{q:"Quel est le diamètre intérieur d'un tube 14x1 ?",o:["13 mm","12 mm","14 mm","15 mm"],a:1,e:"14 − 2 × 1 = 12 mm."},
+{q:"L'unité « l/s » mesure :",o:["une pression","un débit","une vitesse","une température"],a:1,e:"Litres par seconde : c'est un débit."},
+{q:"Lequel de ces appareils n'est PAS un appareil sanitaire ?",o:["Lave-mains","Radiateur","Bidet","Évier"],a:1,e:"Le radiateur est un émetteur de chauffage."},
+{q:"Le nombre 3,9 est compris entre :",o:["2 et 2,5","3 et 4,5","5 et 6,5","0,5 et 1,5"],a:1,e:"3 ≤ 3,9 ≤ 4,5."}],
+tab:[
+{q:"Combien d'unités compte un lavabo ?",o:["1","1,5","2","2,5"],a:1,e:"Lavabo : 1,5 unité."},
+{q:"Quel tube alimente un évier seul ?",o:["12x1","14x1","16x1","18x1"],a:1,e:"Évier : Ø int 12, tube 14x1."},
+{q:"Une baignoire de 240 litres (170x85) compte :",o:["3 unités","3,3 unités","3,9 unités","4,5 unités"],a:2,e:"240 litres : 3,9 unités."},
+{q:"Quel est le débit d'un WC avec réservoir de chasse ?",o:["0,10 l/s","0,12 l/s","0,20 l/s","1,50 l/s"],a:1,e:"WC avec réservoir de chasse : 0,12 l/s."},
+{q:"Quel tube alimente un poste d'eau 3/4″ ?",o:["12x1","14x1","16x1","22x1"],a:2,e:"Poste d'eau 3/4″ : Ø int 14, tube 16x1."},
+{q:"Le WC avec robinet de chasse :",o:["compte 0,5 unité","compte 2 unités","n'a pas de nombre d'unités, il est alimenté en 42","s'alimente en 12x1"],a:2,e:"1,50 l/s, Ø int 40, tube 42, pas de nombre d'unités."}],
+met:[
+{q:"Total : 3 unités. Quel diamètre intérieur lis-tu sur le graphique ?",o:["11,1 mm","12,5 mm","13,5 mm","15 mm"],a:1,e:"Pour 3, la courbe donne 12,5 mm."},
+{q:"Un tube alimente un évier et un lave-vaisselle. Total et tube ?",o:["3,5 u → 16x1","3,5 u → 14x1","2,5 u → 14x1","3 u → 18x1"],a:0,e:"2,5 + 1 = 3,5 unités ; le graphique donne 13 mm ; le 14x1 (Ø int 12) est trop petit, le 16x1 (Ø int 14) convient."},
+{q:"Pour un tube qui alimente plusieurs appareils, on additionne les unités :",o:["de tous les appareils de la maison","des appareils situés après ce tube","de l'appareil le plus gros seulement","des appareils situés avant ce tube"],a:1,e:"On additionne les appareils que ce tube alimente, c'est-à-dire situés après lui."},
+{q:"Une installation compte 10 unités au total. Tube après le compteur ?",o:["16x1","18x1","22x1","Hors graphique"],a:2,e:"Pour 10, on lit 17,6 mm ; le 18x1 (Ø int 16) est trop petit, le 22x1 (Ø int 20) convient."},
+{q:"On a lu 14,9 mm sur le graphique. Quel tube cuivre choisir ?",o:["14x1","16x1","18x1","22x1"],a:2,e:"16x1 a un Ø int de 14 mm, plus petit que 14,9 mm : on prend le 18x1 (Ø int 16 mm)."},
+{q:"En remontant vers le compteur, le diamètre des tubes :",o:["diminue","ne diminue jamais","est toujours 12x1","dépend de la couleur du tube"],a:1,e:"Le total d'unités augmente vers le compteur : le tube ne peut pas diminuer."}],
+abq:[
+{q:"Quel est le coefficient d'une douche ou d'un robinet de puisage ?",o:["1","1,5","2","2,5"],a:2,e:"Douche, robinet de puisage : 2."},
+{q:"Quel est le coefficient d'une baignoire de 200 litres ?",o:["3","3,2","3,5","5"],a:2,e:"200 − 150 = 50 litres, soit 5 tranches de 10 litres : 3 + 5 × 0,1 = 3,5."},
+{q:"Somme des coefficients : 8,5. Quel diamètre intérieur lis-tu sur l'abaque ?",o:["15 mm","16,75 mm","17,6 mm","20 mm"],a:1,e:"8,5 est entre 8 (16,5 mm) et 9 (17 mm) : on lit 16,75 mm."},
+{q:"On a lu 15 mm sur l'abaque. Quel tube multicouche choisir ?",o:["16x2","20x2,25","25x2,5","32x3"],a:1,e:"16x2 a un Ø int de 12 mm (trop petit) ; 20x2,25 a 15,5 mm, égal ou supérieur à 15 mm."},
+{q:"On a lu 15 mm sur l'abaque. Quel tube PER choisir ?",o:["12x1,1","16x1,5","20x1,9","25x2,3"],a:2,e:"16x1,5 a 13 mm (trop petit) ; 20x1,9 a 16,2 mm."},
+{q:"« Qui peut le plus peut le moins » veut dire :",o:["prendre le tube dont le Ø int est égal ou supérieur au Ø lu","prendre le tube juste en dessous","prendre toujours le plus gros tube","arrondir le Ø lu à l'unité inférieure"],a:0,e:"Le tube choisi doit avoir un Ø intérieur au moins égal au Ø lu sur l'abaque."},
+{q:"Selon la norme NF, la désignation d'un tube s'effectue avec :",o:["son Ø intérieur et sa longueur","son Ø extérieur et son épaisseur","son poids","sa couleur"],a:1,e:"Ø extérieur × épaisseur, par exemple 20x1,9 en PER."}],
+som:[
+{q:"Un bidet compte :",o:["0,5 unité","1 unité","1,5 unité","2 unités"],a:1,c:"Décoder un dossier technique d'installation sanitaire",e:"Bidet : 1 unité."},
+{q:"Une douche demande un débit de :",o:["0,10 l/s","0,20 l/s","0,33 l/s","0,42 l/s"],a:1,c:"Décoder un dossier technique d'installation sanitaire",e:"Douche : 0,20 l/s."},
+{q:"Une baignoire de 300 litres (150x115) compte :",o:["3 unités","3,9 unités","4,1 unités","4,5 unités"],a:3,c:"Décoder un dossier technique d'installation sanitaire",e:"300 litres : 4,5 unités."},
+{q:"Quel tube alimente un bac à laver seul ?",o:["12x1","14x1","16x1","18x1"],a:2,c:"Choisir les matériels et les outillages",e:"Bac à laver : Ø int 14, tube 16x1."},
+{q:"WC avec réservoir + lave-mains : total et tube ?",o:["1 u → 12x1","1 u → 14x1","0,5 u → 12x1","2 u → 14x1"],a:0,c:"Choisir les matériels et les outillages",e:"0,5 + 0,5 = 1 unité ; le graphique donne 10 mm ; le 12x1 (Ø int 10) convient."},
+{q:"Salle de bain : lavabo, bidet, douche. Tube d'alimentation ?",o:["16x1","18x1","14x1","22x1"],a:0,c:"Choisir les matériels et les outillages",e:"1,5 + 1 + 2 = 4,5 unités ; le graphique donne 14 mm ; le 16x1 (Ø int 14) convient."},
+{q:"Cuisine (évier, lave-vaisselle) + buanderie (machine à laver) : tube commun ?",o:["16x1","18x1","22x1","14x1"],a:0,c:"Déterminer les fournitures nécessaires à la réalisation",e:"2,5 + 1 + 1 = 4,5 unités ; le graphique donne 14 mm → 16x1."},
+{q:"Une maison totalise 12,3 unités. Tube à commander après le compteur ?",o:["18x1","22x1","16x1","Hors graphique"],a:1,c:"Déterminer les fournitures nécessaires à la réalisation",e:"Pour 12,3, on lit environ 18,5 mm ; le 22x1 (Ø int 20) convient."},
+{q:"Un collègue a posé un tube 14x1 pour alimenter évier + lave-vaisselle (3,5 unités) :",o:["c'est conforme","le tube est trop petit, il faut du 16x1","le tube est trop gros","il faut du 12x1"],a:1,c:"Contrôler le travail réalisé",e:"3,5 unités → 13 mm lu : le 14x1 (Ø int 12) est sous-dimensionné, il faut du 16x1."},
+{q:"Somme des coefficients : 6. Avec l'abaque (15 mm), quel tube PER choisir ?",o:["16x1,5","20x1,9","12x1,1","32x2,9"],a:1,c:"Choisir les matériels et les outillages",e:"Ø lu 15 mm : 16x1,5 (13 mm) est trop petit, 20x1,9 (16,2 mm) convient."},
+{q:"Quel est le diamètre intérieur d'un tube multicouche 25x2,5 ?",o:["25 mm","22,5 mm","20 mm","15,5 mm"],a:2,c:"Décoder un dossier technique d'installation sanitaire",e:"25 − 2 × 2,5 = 20 mm, comme dans le tableau du multicouche."},
+{q:"Sur un plan, un tube 18x1 alimente un tube 22x1 placé après lui. C'est :",o:["normal","une erreur : le tube ne doit pas grossir en s'éloignant du compteur","obligatoire","sans importance"],a:1,c:"Contrôler le travail réalisé",e:"Après un tube, il y a moins d'appareils, donc moins d'unités : le diamètre ne peut pas augmenter."}]
+};
+
+$$('.qcm').forEach(box=>{const k=box.dataset.q;box.innerHTML=Q[k].map((x,i)=>`<div class="q" id="${k}${i}">${x.c?`<p class="ct">${esc(x.c)}</p>`:''}<p class="t">${i+1}. ${esc(x.q)}</p>${x.o.map((o,j)=>`<label><input type="radio" name="${k}${i}" value="${j}"><span>${esc(o)}</span></label>`).join('')}<p class="fb"></p></div>`).join('')});
+const tabOf={pos:0,tab:1,met:2,abq:3};
+window.chk=k=>{let n=0,ans=0;Q[k].forEach((x,i)=>{const el=$('#'+k+i),r=el.querySelector('input:checked'),fb=el.querySelector('.fb');el.classList.remove('good','bad');if(!r){fb.textContent='Réponds à cette question.';return}ans++;const g=+r.value===x.a;if(g)n++;el.classList.add(g?'good':'bad');fb.textContent=g?'Juste. '+x.e:'Pas encore. Relis la partie du cours et réessaie.'});
+ const out=$('#r-'+k),t=Q[k].length;
+ if(k==='pos'){out.textContent=ans<t?`Réponds aux ${t} questions.`:`Résultat du positionnement : ${n}/${t}. ${n>=5?'Prérequis acquis.':n>=3?'Prérequis à consolider : signale-le au formateur.':'Prérequis non acquis : le formateur va reprendre les bases avec toi.'}`;if(ans===t){val[0]=true;try{localStorage.setItem('dimsan-pos',n)}catch(e){}}}
+ else{out.textContent=`${n}/${t} bonne(s) réponse(s)`+(n===t?' : onglet validé.':'. Corrige les réponses en rouge.');val[tabOf[k]]=n===t}
+ upd()};
+
+function upd(){$$('#nav button').forEach((b,i)=>{b.classList.toggle('done',val[i]&&i<LAST);b.disabled=LOCK&&i>0&&!val.slice(0,i).every(Boolean)&&i!==cur;b.setAttribute('aria-selected',i===cur)});
+ $$('.tab').forEach((s,i)=>s.classList.toggle('on',i===cur));
+ $$('[data-next]').forEach(b=>{const i=+b.closest('.tab').id.slice(1);b.disabled=LOCK&&!val[i];b.style.display=i===LAST?'none':''});
+ $('#pct').textContent=Math.round(val.slice(0,LAST).filter(Boolean).length/LAST*100)+' %'}
+$('#nav').innerHTML=TABS.map((t,i)=>`<button role="tab" data-i="${i}"><i>${i+1}</i>${t}</button>`).join('');
+$('#nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;cur=+b.dataset.i;upd();scrollTo({top:0,behavior:'smooth'})});
+$$('[data-next]').forEach(b=>b.addEventListener('click',()=>{cur=Math.min(LAST,+b.closest('.tab').id.slice(1)+1);upd();scrollTo({top:0,behavior:'smooth'})}));
+
+// ---- ABAQUE DTU 60.11 (courbe de la fiche, segments droits)
+const AB=[9,10,11.1,12.5,13.5,14.5,15,15.8,16.5,17,17.6,18.3,19,19.5,20,20.5];
+const lire=c=>{if(c<0||c>15.0001)return null;const i=Math.min(14,Math.floor(c));return Math.round((AB[i]+(AB[i+1]-AB[i])*(c-i))*100)/100};
+const fr2=n=>String(Math.round(n*100)/100).replace('.',',');
+const MAT={cu:{n:'Cuivre',T:[['12x1',12,10],['14x1',14,12],['16x1',16,14],['18x1',18,16],['22x1',22,20],['28x1',28,26],['35x1',35,33],['42x1',42,40],['54x1,5',54,51],['76,1x2',76.1,72.1],['88,9x2',88.9,84.9],['108x2,5',108,103]]},
+ mc:{n:'Multicouche',T:[['16x2',16,12],['20x2,25',20,15.5],['25x2,5',25,20],['26x3',26,20],['32x3',32,26],['40x4',40,32],['50x4,5',50,41],['63x6',63,51],['90x8,5',90,73],['100x10',100,80]]},
+ per:{n:'PER',T:[['12x1,1',12,9.8],['16x1,5',16,13],['20x1,9',20,16.2],['25x2,3',25,20.4],['32x2,9',32,26.2]]}};
+const choisir=(m,d)=>MAT[m].T.find(x=>x[2]>=d-1e-9);
+const GX=c=>56+c*(548/15),GY=d=>300-(d-8)*(284/14);
+function drawAb(svg,c,opt={}){const d=c==null?null:lire(c);let s='';
+ for(let x=0;x<=15;x++)s+=`<line x1="${GX(x)}" y1="16" x2="${GX(x)}" y2="300" style="stroke:var(--line)"/><text class="ax" x="${GX(x)}" y="318" text-anchor="middle">${x}</text>`;
+ for(let y=8;y<=22;y+=2)s+=`<line x1="56" y1="${GY(y)}" x2="604" y2="${GY(y)}" style="stroke:var(--line)"/><text class="ax" x="48" y="${GY(y)+4}" text-anchor="end">${y}</text>`;
+ s+=`<text class="tt" x="330" y="344" text-anchor="middle">Somme des coefficients</text><text class="tt" transform="translate(16 158) rotate(-90)" text-anchor="middle">Diamètre intérieur en mm</text>`;
+ if(opt.di){s+=`<line x1="56" y1="${GY(opt.di)}" x2="604" y2="${GY(opt.di)}" style="stroke:var(--ok)" stroke-width="2.5" stroke-dasharray="8 5"/><text class="tt" x="600" y="${GY(opt.di)-6}" text-anchor="end" style="fill:var(--ok)">Ø int du tube : ${fr2(opt.di)} mm</text>`}
+ s+=`<polyline points="${AB.map((v,i)=>GX(i)+','+GY(v)).join(' ')}" fill="none" style="stroke:var(--ef)" stroke-width="3.5" stroke-linejoin="round"/>`;
+ if(d!=null){const x=GX(c),y=GY(d);s+=`<path d="M${x} 300V${y}H56" fill="none" style="stroke:var(--red)" stroke-width="2" stroke-dasharray="6 4"/><circle cx="${x}" cy="${y}" r="7" style="fill:var(--red);stroke:var(--card)" stroke-width="2"/><text class="tt" x="${Math.min(x+12,470)}" y="${y-12}" style="fill:var(--red)">${fr2(d)} mm</text>`}
+ svg.innerHTML=s}
+const gxToC=(svg,e)=>{const r=svg.getBoundingClientRect(),x=(e.clientX-r.left)*620/r.width;return Math.max(0,Math.min(15,Math.round((x-56)/(548/15)*10)/10))};
+function mresHTML(d){return ['cu','mc','per'].map(m=>{const t=d==null?null:choisir(m,d);const alt=t&&m==='mc'&&t[0]==='25x2,5'?' (ou 26x3)':'';return `<div><span>${MAT[m].n}</span><b>${t?t[0]+alt:d==null?'—':'hors tableau'}</b><small>${t?'Nouveau Ø intérieur : '+fr2(t[2])+' mm':''}</small></div>`}).join('')}
+function abq(){const c=+$('#gar').value,d=lire(c);$('#gav').textContent=fr(c);$('#galu').textContent=fr2(d)+' mm';$('#gam').innerHTML=mresHTML(d);drawAb($('#ga'),c);
+ $$('#tb3 td.on').forEach(x=>x.classList.remove('on'));['cu','mc','per'].forEach(m=>{const t=choisir(m,d);if(t)$$(`#tb3 [data-m="${m}"][data-t="${t[0]}"]`).forEach(x=>x.classList.add('on'))})}
+$('#tb3').innerHTML=['cu','mc','per'].map(m=>`<div><h3 style="font-size:19px">Tube ${MAT[m].n.toLowerCase()}</h3><table><thead><tr><th>Ø ext (mm)</th><th>Ø int (mm)</th><th>Épaisseur (mm)</th></tr></thead><tbody>${MAT[m].T.map(t=>`<tr><td class="n" data-m="${m}" data-t="${t[0]}">${fr2(t[1])}</td><td class="n" data-m="${m}" data-t="${t[0]}">${fr2(t[2])}</td><td class="n">${t[0].split('x')[1]}</td></tr>`).join('')}</tbody></table></div>`).join('');
+$('#gar').addEventListener('input',abq);
+$('#ga').addEventListener('pointerdown',e=>{$('#gar').value=gxToC($('#ga'),e);abq()});
+abq();
+$('#tbm').innerHTML=MAT.cu.T.slice(0,8).map(t=>`<tr><td data-c="${t[0]}"><b>${t[0]}</b></td><td class="n" data-c="${t[0]}">${fr2(t[2])}</td></tr>`).join('');
+function meth(){const c=+$('#gmr').value,d=lire(c),t=choisir('cu',d);$('#gmv').textContent=fr(c);$('#gmlu').textContent=fr2(d)+' mm';
+ drawAb($('#gm'),c,{di:t?t[2]:null});$('#gmc').innerHTML=`<div><span>Tube cuivre</span><b>${t?t[0]:'hors tableau'}</b><small>${t?'Ø intérieur '+fr2(t[2])+' mm, égal ou supérieur à '+fr2(d)+' mm':''}</small></div>`;
+ $$('#tbm td').forEach(x=>x.classList.toggle('on',!!t&&x.dataset.c===t[0]))}
+$('#gmr').addEventListener('input',meth);
+$('#gm').addEventListener('pointerdown',e=>{$('#gmr').value=gxToC($('#gm'),e);meth()});
+meth();
+
+// ---- SIMULATEUR
+// pièces : x0,x1 du local, x du té sur la conduite principale
+const ROOMS=[{n:'Cuisine',x0:84,x1:268,t:176},{n:'Salle de bain',x0:284,x1:566,t:425},{n:'WC',x0:582,x1:694,t:638},{n:'Buanderie',x0:710,x1:884,t:797}];
+// appareils : pièce, nom, x, unités, tube, type de dessin
+const AP=[
+{r:0,n:'Évier',x:130,u:2.5,tb:'14x1',k:'ev',on:1},{r:0,n:'Lave-vaisselle',x:222,u:1,tb:'12x1',k:'lv',on:1},
+{r:1,n:'Lavabo',x:316,u:1.5,tb:'12x1',k:'lav',on:1},{r:1,n:'Bidet',x:372,u:1,tb:'12x1',k:'bid',on:0},{r:1,n:'Baignoire',x:450,u:3,tb:'16x1',k:'bain',on:1},{r:1,n:'Douche',x:530,u:2,tb:'14x1',k:'dou',on:0},
+{r:2,n:'WC',x:614,u:.5,tb:'12x1',k:'wc',on:1},{r:2,n:'Lave-mains',x:668,u:.5,tb:'12x1',k:'lm',on:1},
+{r:3,n:'Machine à laver',x:742,u:1,tb:'12x1',k:'ml',on:1},{r:3,n:'Bac à laver',x:800,u:2,tb:'16x1',k:'bac',on:0},{r:3,n:'Poste d\'eau 1/2″',x:848,u:2,tb:'14x1',k:'pe',on:0}];
+const YM=460,YN=330,YA=262,XC=40;
+let lvl=1,selT=null,checked=false,mode='cu';
+const expT=u=>{if(mode==='tr')return tube(u);const d=lire(u);if(d==null)return 'hors';return choisir(mode,d)[0]};
+const okT=(u,t)=>{if(mode==='tr')return t===tube(u);const d=lire(u);if(d==null)return t==='hors';const e=choisir(mode,d);return MAT[mode].T.some(x=>x[0]===t&&x[2]===e[2])};
+const OPTS=()=>mode==='tr'?TUBES:MAT[mode].T.map(x=>x[0]);
+const roomU=r=>AP.filter(a=>a.r===r&&a.on).reduce((s,a)=>s+a.u,0);
+// tronçons : M1..M4 conduite principale, N1..N4 vers nourrices
+function troncons(){const ru=ROOMS.map((_,i)=>roomU(i));const T=[];
+ const xs=[XC+30,...ROOMS.map(r=>r.t)];
+ for(let i=0;i<4;i++){T.push({id:'M'+(i+1),d:i===0?'Compteur → cuisine':`${SH[i-1]} → ${SH[i]}`,u:Math.round(ru.slice(i).reduce((a,b)=>a+b,0)*10)/10,x1:xs[i],x2:xs[i+1],m:1})}
+ ROOMS.forEach((r,i)=>T.push({id:'N'+(i+1),d:'Nourrice '+SH[i].toLowerCase(),u:Math.round(ru[i]*10)/10,x:r.t,m:0}));
+ return T}
+const SH=['Cuisine','Salle de bain','WC','Buanderie'];
+const ans={};// id -> {u:'',t:''}
+const W=t=>t==='hors'?14:t?Math.min(15,1.5+parseFloat(t.replace(',','.'))*.36):3;
+
+function sym(a){const x=a.x,y=YA;switch(a.k){
+ case 'ev':return `<rect x="${x-34}" y="${y-6}" width="68" height="16" rx="5" fill="#fff" stroke="currentColor"/><rect x="${x-2}" y="${y-22}" width="4" height="16" fill="currentColor"/><path d="M${x} ${y-22}h10" stroke="currentColor" stroke-width="3"/>`;
+ case 'lv':case 'ml':return `<rect x="${x-24}" y="${y-58}" width="48" height="62" rx="4" fill="#fff" stroke="currentColor"/>${a.k==='ml'?`<circle cx="${x}" cy="${y-24}" r="14" fill="none" stroke="currentColor" stroke-width="3"/>`:`<path d="M${x-16} ${y-44}h32M${x-16} ${y-30}h32" stroke="currentColor" stroke-width="2"/>`}`;
+ case 'lav':case 'lm':{const w=a.k==='lav'?44:30;return `<rect x="${x-w/2}" y="${y-4}" width="${w}" height="12" rx="6" fill="#fff" stroke="currentColor"/><rect x="${x-2}" y="${y-18}" width="4" height="14" fill="currentColor"/><path d="M${x-6} ${y+8}h12l-3 30h-6z" fill="#fff" stroke="currentColor"/>`}
+ case 'bid':return `<path d="M${x-20} ${y+2}h40v10l-8 26h-24l-8-26z" fill="#fff" stroke="currentColor"/><rect x="${x-2}" y="${y-12}" width="4" height="14" fill="currentColor"/>`;
+ case 'bain':return `<path d="M${x-52} ${y}h104q-4 38-52 38t-52-38z" fill="#fff" stroke="currentColor"/><rect x="${x-34}" y="${y-18}" width="4" height="18" fill="currentColor"/><path d="M${x-34} ${y-18}h12" stroke="currentColor" stroke-width="3"/>`;
+ case 'dou':return `<path d="M${x-24} ${y+30}h48v8h-48z" fill="#fff" stroke="currentColor"/><path d="M${x+14} ${y+30}V${y-60}h-14" fill="none" stroke="currentColor" stroke-width="3"/><path d="M${x-8} ${y-60}h16l-4 8h-8z" fill="currentColor"/>`;
+ case 'wc':return `<rect x="${x+2}" y="${y-30}" width="22" height="28" fill="#fff" stroke="currentColor"/><path d="M${x-26} ${y-2}h50v10h-8l-4 28h-28l-4-28h-6z" fill="#fff" stroke="currentColor"/>`;
+ case 'bac':return `<rect x="${x-24}" y="${y-4}" width="48" height="26" fill="#fff" stroke="currentColor"/><path d="M${x-20} ${y+22}v24M${x+20} ${y+22}v24" stroke="currentColor" stroke-width="3"/><rect x="${x-2}" y="${y-18}" width="4" height="14" fill="currentColor"/>`;
+ case 'pe':return `<rect x="${x-3}" y="${y-30}" width="6" height="22" fill="currentColor"/><path d="M${x} ${y-30}h16v8" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="${x}" cy="${y-38}" r="7" fill="none" stroke="currentColor" stroke-width="3"/><path d="M${x+16} ${y-18}q4 18 0 40" fill="none" style="stroke:var(--ef)" stroke-width="2" stroke-dasharray="3 4"/>`}}
+
+function chosen(id){const t=troncons().find(z=>z.id===id);if(lvl===0)return t.u>0?expT(t.u):'';return(ans[id]||{}).t||''}
+function draw(){const T=troncons();let s='';
+ // sol, pièces
+ s+=`<rect x="0" y="0" width="900" height="540" style="fill:var(--card)"/>`;
+ ROOMS.forEach(r=>{s+=`<rect x="${r.x0}" y="60" width="${r.x1-r.x0}" height="${YN+40-60}" style="fill:var(--room);stroke:var(--line)"/><text x="${(r.x0+r.x1)/2}" y="84" text-anchor="middle" style="font:700 18px 'Barlow Condensed';fill:var(--ink)">${r.n} · ${fr(roomU(ROOMS.indexOf(r)))} u</text>`});
+ s+=`<rect x="0" y="${YN+40}" width="900" height="8" style="fill:var(--line)"/>`;
+ // compteur
+ s+=`<rect x="${XC-26}" y="${YM-24}" width="52" height="48" rx="8" style="fill:var(--efl);stroke:var(--ink)"/><circle cx="${XC}" cy="${YM}" r="13" fill="#fff" style="stroke:var(--ink)"/><path d="M${XC} ${YM}l7-7" style="stroke:var(--red)" stroke-width="2.5"/><text x="${XC}" y="${YM+44}" text-anchor="middle" class="st">Compteur</text>`;
+ // conduite principale
+ T.filter(t=>t.m).forEach(t=>{const c=chosen(t.id),on=t.u>0;s+=`<path class="pp" d="M${t.x1} ${YM}H${t.x2}" style="stroke:var(--cu)" stroke-width="${on?W(c)+4:3}" ${on?'':'stroke-dasharray="4 6" opacity=".5"'}/>`+(on?`<path class="flow" d="M${t.x1} ${YM}H${t.x2}" stroke-width="2"/>`:'')});
+ // montées vers nourrices + nourrices
+ ROOMS.forEach((r,i)=>{const t=T.find(z=>z.id==='N'+(i+1)),c=chosen(t.id),on=t.u>0;
+  s+=`<path class="pp" d="M${r.t} ${YM}V${YN}" style="stroke:var(--cu)" stroke-width="${on?W(c)+4:3}" ${on?'':'stroke-dasharray="4 6" opacity=".5"'}/>`+(on?`<path class="flow" d="M${r.t} ${YM}V${YN}" stroke-width="2"/>`:'');
+  const xs=AP.filter(a=>a.r===i).map(a=>a.x),a0=Math.min(...xs,r.t)-8,a1=Math.max(...xs,r.t)+8;
+  s+=`<rect x="${a0}" y="${YN-7}" width="${a1-a0}" height="14" rx="4" style="fill:var(--cu);stroke:var(--ink)" stroke-width=".8"/>`;
+  s+=`<circle cx="${r.t}" cy="${YM}" r="6" style="fill:var(--cu);stroke:var(--ink)"/>`});
+ s+=`<text x="${ROOMS[1].x0+6}" y="${YN+30}" class="st" style="font-size:12px">nourrice</text>`;
+ // appareils
+ AP.forEach((a,i)=>{const yb=a.k==='lv'||a.k==='ml'?YA-58:a.k==='dou'?YA+30:a.k==='wc'?YA-30:YA-6;
+  s+=`<g class="app${a.on?'':' off'}" data-a="${i}" tabindex="0" role="button" aria-pressed="${!!a.on}" aria-label="${esc(a.n)} : ${a.on?'en service':'retiré'}" style="color:var(--ink)">`;
+  const atb=mode==='cu'?a.tb:expT(a.u);
+  s+=`<path class="pp" d="M${a.x} ${YN-7}V${yb+10}" style="stroke:var(--cu)" stroke-width="${a.on?W(atb)+2:2}"/>`+(a.on?`<path class="flow" d="M${a.x} ${YN-7}V${yb+10}" stroke-width="1.5"/>`:'');
+  s+=`<rect class="hl" x="${a.x-30}" y="96" width="60" height="${YN-100}" fill="transparent" stroke="none"/>`+sym(a);
+  const ly=AP.filter(b=>b.r===a.r).indexOf(a)%2?142:110;
+  s+=`<text x="${a.x}" y="${ly}" text-anchor="middle" class="st" style="font-size:12px">${esc(a.n.replace(' 1/2″',''))}</text><text x="${a.x}" y="${ly+14}" text-anchor="middle" class="st" style="font-size:12px;fill:var(--mut)">${fr(a.u)} u · ${atb}</text></g>`});
+ // étiquettes de tronçons
+ T.forEach(t=>{const x=t.m?(t.x1+t.x2)/2:t.x+6,y=t.m?YM+30:YN+70,c=chosen(t.id),st=checked&&lvl?((ans[t.id]||{}).ok?' ok':' ko'):'';
+  const lab=t.id+(t.u>0?(c?' · '+(c==='hors'?(mode==='tr'?'hors fiche':'hors abaque'):c):' · ?'):' · —');
+  const w=lab.length*7.6+16;
+  s+=`<g class="tl${st}${selT===t.id?' sel':''}" data-t="${t.id}" tabindex="0" role="button" aria-label="Tronçon ${t.id}"><rect x="${t.m?x-w/2:x}" y="${y-14}" width="${w}" height="26" rx="13"/><text x="${t.m?x:x+w/2}" y="${y+4}" text-anchor="middle">${lab}</text></g>`});
+ s+=`<text x="890" y="530" text-anchor="end" class="st" style="font-size:12px;fill:var(--mut)">Clique sur un appareil pour le mettre en service ou le retirer</text>`;
+ $('#sv').innerHTML=s;
+ $('#tot').textContent=fr(T[0].u)}
+
+function rows(){const T=troncons();
+ $('#trows').innerHTML=T.map(t=>{const a=ans[t.id]||{};const st=checked&&lvl&&t.u>0?(a.ok?' ok':' ko'):'';
+  const uc=lvl===2?`<input type="text" inputmode="decimal" data-u="${t.id}" value="${esc(a.u||'')}" aria-label="Unités du tronçon ${t.id}">`:`<span class="u">${t.u>0?fr(t.u):'—'}</span>`;
+  const ex=t.u>0?expT(t.u):'';const tc=lvl===0?`<span class="u" style="text-align:left">${t.u>0?(ex==='hors'?'> 15':ex+(mode==='mc'&&ex==='25x2,5'?' / 26x3':'')):'—'}</span>`:`<select data-s="${t.id}" aria-label="Tube du tronçon ${t.id}" ${t.u>0?'':'disabled'}><option value="">…</option>${OPTS().map(x=>`<option${a.t===x?' selected':''}>${x}</option>`).join('')}<option value="hors"${a.t==='hors'?' selected':''}>&gt; 15</option></select>`;
+  return `<div class="trow${st}${selT===t.id?' sel':''}" data-row="${t.id}"><div><b>${t.id}</b><small>${esc(t.d)}</small></div>${uc}${tc}</div>`}).join('')}
+
+function gsim(){const on=mode!=='tr';$('#gsw').hidden=!on;if(!on)return;
+ const T=troncons(),t=T.find(z=>z.id===selT);let c=null,txt='Clique sur un tronçon (schéma ou liste) pour lire l\'abaque.';
+ $('#gsrl').hidden=lvl!==2;
+ if(lvl===2){c=+$('#gsr').value;$('#gsv').textContent=fr(c);txt=t?`Tronçon ${t.id} : place le curseur sur la somme des coefficients que tu as calculée.`:'Place le curseur sur la somme des coefficients que tu as calculée.'}
+ else if(t){c=t.u>0&&t.u<=15?t.u:null;txt=t.u>15?`Tronçon ${t.id} : ${fr(t.u)} — au-delà de l'abaque (15), demande au formateur.`:`Tronçon ${t.id} : somme des coefficients ${fr(t.u)}.`}
+ const d=c==null?null:lire(c);const sel=t&&chosen(t.id);const ti=sel&&sel!=='hors'?MAT[mode].T.find(x=>x[0]===sel):null;
+ drawAb($('#gs'),c,{di:ti?ti[2]:null});$('#gst').textContent=txt;$('#gslu').textContent=d==null?'—':fr2(d)+' mm';
+ $('#gsm').innerHTML=lvl===0&&d!=null?mresHTML(d):`<p style="margin:0;font-size:14px;color:var(--mut)">${MAT[mode].n} : prends le premier tube dont le Ø intérieur est égal ou supérieur au Ø lu. La ligne verte montre le Ø intérieur du tube que tu as choisi.</p>`}
+function render(){draw();rows();gsim()}
+function reset(){for(const k in ans)delete ans[k];checked=false;$('#r-sim').textContent=''}
+$('#bain').innerHTML=BAINS.map((b,i)=>`<option value="${i}">${b[0]} – ${fr(b[1])} u</option>`).join('');
+$('#bain').addEventListener('change',e=>{AP[4].u=BAINS[+e.target.value][1];checked=false;render()});
+function toggle(i){AP[i].on=AP[i].on?0:1;checked=false;$('#r-sim').textContent='';render();const g=$(`.app[data-a="${i}"]`);g&&g.focus()}
+function pick(id){selT=id;render();const el=$(`[data-s="${id}"]`)||$(`[data-u="${id}"]`);el&&!el.disabled&&el.focus()}
+$('#sv').addEventListener('click',e=>{const a=e.target.closest('.app'),t=e.target.closest('.tl');if(t)pick(t.dataset.t);else if(a)toggle(+a.dataset.a)});
+$('#sv').addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const a=e.target.closest('.app'),t=e.target.closest('.tl');if(a||t){e.preventDefault();t?pick(t.dataset.t):toggle(+a.dataset.a)}});
+$('#trows').addEventListener('change',e=>{const s=e.target.dataset.s;if(s){(ans[s]=ans[s]||{}).t=e.target.value;selT=s;checked=false;draw();gsim();$$('.trow').forEach(r=>r.classList.toggle('sel',r.dataset.row===s))}});
+$('#trows').addEventListener('focusin',e=>{const r=e.target.closest('.trow');if(r&&selT!==r.dataset.row){selT=r.dataset.row;draw();gsim();$$('.trow').forEach(x=>x.classList.toggle('sel',x===r))}});
+$('#gsr').addEventListener('input',gsim);
+$('#gs').addEventListener('pointerdown',e=>{if(lvl!==2)return;$('#gsr').value=gxToC($('#gs'),e);gsim()});
+$('#mat').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;$$('#mat button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#simnote').textContent=mode==='cu'?'En cuivre, les tubes des appareils seuls sont lus dans le tableau 1.':'En multicouche et en PER, le tube de chaque appareil seul est lu sur le graphique avec son coefficient.';reset();render()});
+$('#trows').addEventListener('input',e=>{const u=e.target.dataset.u;if(u){(ans[u]=ans[u]||{}).u=e.target.value;checked=false}});
+const LT={1:'Les unités (ou coefficients) de chaque tronçon sont affichées : choisis le tube.',2:'Calcule toi-même les unités (ou coefficients) de chaque tronçon, lis l\'abaque avec le curseur, puis choisis le tube.',0:'Toutes les réponses sont affichées : sers-t\'en pour vérifier ou pour la démonstration au tableau.'};
+$('#lvl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lvl=+b.dataset.l;$$('#lvl button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#lvlt').textContent=LT[lvl];$('#bval').style.display=lvl?'':'none';reset();render()});
+$('#lvlt').textContent=LT[1];
+$('#bval').addEventListener('click',()=>{const T=troncons().filter(t=>t.u>0);let ok=0,miss=0;
+ T.forEach(t=>{const a=ans[t.id]=ans[t.id]||{};const uOk=lvl===2?Math.abs(parseFloat(String(a.u||'').replace(',','.'))-t.u)<.01:true;if(!a.t||(lvl===2&&!a.u))miss++;a.ok=uOk&&okT(t.u,a.t);if(a.ok)ok++});
+ checked=true;render();
+ const m=$('#r-sim');
+ if(miss){m.style.color='var(--ko)';m.textContent=`Complète tous les tronçons (${miss} incomplet${miss>1?'s':''}).`;return}
+ if(ok===T.length){m.style.color='var(--ok)';m.textContent=`Bravo : les ${T.length} tronçons sont justes. Onglet validé. Essaie une autre maison ou le niveau Expert.`;val[4]=true;upd()}
+ else{m.style.color='var(--ko)';m.textContent=`${ok}/${T.length} tronçons justes. Reprends les tronçons en rouge : refais l'addition des appareils situés après le tronçon`+(mode==='tr'?'.':', relis l\'abaque et vérifie que le Ø intérieur du tube est égal ou supérieur au Ø lu.')}});
+$('#bdef').addEventListener('click',()=>{AP.forEach(a=>a.on=Math.random()<.55?1:0);if(!AP.some(a=>a.on))AP[0].on=1;const b=Math.floor(Math.random()*BAINS.length);$('#bain').value=b;AP[4].u=BAINS[b][1];reset();selT=null;render()});
+render();
+
+// ---- sommative
+window.som=()=>{const k='som';let n=0,ans2=0;const per={};
+ Q[k].forEach((x,i)=>{if($('#'+k+i).querySelector('input:checked'))ans2++});
+ if(ans2<12){$('#bilan').style.display='block';$('#bilan').textContent='Réponds aux 12 questions avant de valider.';return}
+ Q[k].forEach((x,i)=>{const el=$('#'+k+i),r=el.querySelector('input:checked'),g=+r.value===x.a;per[x.c]=per[x.c]||[0,0];per[x.c][1]++;if(g){n++;per[x.c][0]++}el.classList.add(g?'good':'bad');el.querySelector('.fb').textContent=(g?'Juste. ':'Faux. ')+x.e;el.querySelectorAll('input').forEach(z=>z.disabled=true)});
+ $('#bsom').disabled=true;const ok=n>=10;val[5]=true;
+ $('#bilan').style.display='block';
+ $('#bilan').innerHTML=`<div class="score" style="color:${ok?'var(--ok)':'var(--ko)'}">${n}/12</div><p style="font-weight:600">${ok?'Objectif atteint : module validé.':'Objectif non atteint (seuil 10/12) : le formateur organise une remédiation.'}</p><h3>Bilan par compétence</h3><div class="bil">${Object.entries(per).map(([c,[a,t]])=>`<div class="bar"><span>${esc(c)}</span><b style="text-align:right">${a}/${t}</b><div class="tr"><i style="width:${a/t*100}%"></i></div></div>`).join('')}</div>`;
+ $('#fs').value=`${n}/12 – ${ok?'acquis':'non acquis'}`;try{localStorage.setItem('dimsan-som',n)}catch(e){}upd()};
+
+// ---- qualiopi
+const SAT=['Les objectifs étaient clairs','Les explications pas à pas m\'ont aidé','Le schéma et le simulateur m\'ont aidé','Je saurai choisir un tube sur le chantier','Je suis satisfait du module'];
+const LK=['Pas du tout','Peu','Plutôt','Tout à fait'];
+$('#sat').innerHTML=SAT.map((s,i)=>`<p style="margin:.2em 0;font-weight:600">${s}</p><div class="lik">${LK.map(l=>`<label><input type="radio" name="sat${i}" value="${l}">${l}</label>`).join('')}</div>`).join('');
+const d=new Date();$('#fd').value=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+window.cp=async()=>{let pos='non fait';try{const p=localStorage.getItem('dimsan-pos');if(p!==null)pos=p+'/6'}catch(e){}
+ const txt=['Module : Dimensionner une installation sanitaire (cuivre, multicouche, PER) – CAP MIS','Apprenti : '+$('#fa').value,'Date : '+$('#fd').value,'Positionnement : '+pos,'Sommative : '+($('#fs').value||'non faite'),'Satisfaction :',...SAT.map((s,i)=>' - '+s+' : '+(document.querySelector(`input[name=sat${i}]:checked`)?.value||'—')),'Commentaire apprenti : '+$('#satc').value,'Alerte terrain : '+$('#fal').value,'Observations formateur : '+$('#fo').value,'Auteur : Vandermeersch Christophe'].join('\n');
+ try{await navigator.clipboard.writeText(txt);$('#cpm').textContent='Fiche copiée : colle-la dans ton suivi.'}catch(e){$('#cpm').textContent='Copie refusée par le navigateur.'}};
+
+upd();
+}
+</script>
+<!-- Onglet Synthèse : 5 points clés à retenir -->
+<script id="syn-js">
+(function(){var C={"nav": "#nav", "hide": "main", "active": "", "before": "valuation", "label": "📌 Synthèse", "color": "#b8692e", "html": "<div class=\"syn-card\"><h2>📌 Synthèse : les 5 points clés à retenir<\/h2><p class=\"syn-sub\">Dimensionner une installation sanitaire<\/p><ol><li><span class=\"syn-n\">1<\/span><div><span class=\"syn-t\">Lire la désignation d’un tube<\/span>« 12x1 » = <b>Ø extérieur 12 mm × épaisseur 1 mm<\/b>. Ø intérieur = 12 − 2 × 1 = 10 mm.<\/div><\/li><li><span class=\"syn-n\">2<\/span><div><span class=\"syn-t\">Le tube d’un seul appareil<\/span>Il se lit <b>directement dans le tableau<\/b> des appareils (colonne « désignation »).<\/div><\/li><li><span class=\"syn-n\">3<\/span><div><span class=\"syn-t\">Additionner les unités<\/span>Pour un tube qui alimente plusieurs appareils, on additionne les unités (coefficients) de <b>tous les appareils situés après ce tube<\/b>. Exemple : lavabo 1,5 + bidet 1 + baignoire 180 L 3,3 = 5,8.<\/div><\/li><li><span class=\"syn-n\">4<\/span><div><span class=\"syn-t\">Lire l’abaque du DTU 60.11<\/span>Partir du total sur l’axe horizontal, monter jusqu’à la courbe, lire le <b>Ø intérieur<\/b> sur l’axe vertical (5,8 → 14,9 mm). Au-delà de 15 unités, demander au formateur.<\/div><\/li><li><span class=\"syn-n\">5<\/span><div><span class=\"syn-t\">Choisir le tube<\/span>Prendre le <b>premier tube dont le Ø intérieur est égal ou supérieur<\/b> au Ø lu : qui peut le plus peut le moins (14,9 mm → 18x1). Même méthode en cuivre, multicouche et PER. Le tube ne diminue jamais en remontant vers le compteur.<\/div><\/li><\/ol><div class=\"syn-bar\"><button type=\"button\" class=\"syn-pr\">🖨️ Imprimer la fiche synthèse<\/button><button type=\"button\" class=\"syn-go\">Suivant →<\/button><\/div><\/div><p class=\"syn-legal\">© 2026 Auteur : Vandermeersch Christophe. Reproduction interdite (article L122-4 du Code de la propriété intellectuelle).<\/p>", "css": "#syn-panel{display:none;max-width:900px;margin:0 auto 24px;padding:16px;box-sizing:border-box;color:inherit;font-family:inherit;line-height:1.5}\nbody.syn-on #syn-panel{display:block}\n#syn-panel .syn-card{border:1px solid rgba(127,127,127,.35);border-radius:14px;padding:16px;background:rgba(127,127,127,.05)}\n#syn-panel h2{margin:0 0 4px;font-size:1.25rem}\n#syn-panel .syn-sub{margin:0 0 14px;opacity:.75;font-size:.92rem}\n#syn-panel ol{list-style:none;padding:0;margin:0;display:grid;gap:10px}\n#syn-panel li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid rgba(127,127,127,.3);border-left:5px solid var(--syn-c);border-radius:10px;background:rgba(127,127,127,.04)}\n#syn-panel .syn-n{flex:none;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;background:var(--syn-c);font-size:1.05rem}\n#syn-panel .syn-t{display:block;font-weight:700;margin-bottom:2px}\n#syn-panel .syn-bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}\n#syn-panel .syn-bar button{font:inherit;padding:10px 14px;border-radius:10px;border:1px solid rgba(127,127,127,.5);background:transparent;color:inherit;cursor:pointer;min-height:44px}\n#syn-panel .syn-bar button.syn-go{background:var(--syn-c);color:#fff;border-color:var(--syn-c);font-weight:600}\n#syn-panel .syn-legal{text-align:center;opacity:.7;font-size:.78rem;margin:12px 0 0}\n@media print{body.syn-on *{visibility:hidden!important}body.syn-on #syn-panel,body.syn-on #syn-panel *{visibility:visible!important}body.syn-on #syn-panel{position:absolute;left:0;top:0;width:100%;max-width:none}#syn-panel .syn-bar{display:none!important}#syn-panel li{break-inside:avoid}}"};
+var A=C.active,R=C.before?new RegExp(C.before,'i'):null,seen=false,btn,panel,prev=[];
+function q(s){return document.querySelector(s)}
+function nav(){return q(C.nav)}
+function isAct(b){return !!b&&((A&&b.classList.contains(A))||['aria-current','aria-selected','aria-pressed'].some(function(k){var v=b.getAttribute(k);return v==='true'||v==='page'}))}
+function others(){var n=nav();return n?[].filter.call(n.children,function(b){return b!==btn}):[]}
+function somm(){if(!R)return null;var o=others();for(var i=0;i<o.length;i++)if(R.test(o[i].textContent))return o[i];return null}
+function setAct(b,on){if(A)b.classList.toggle(A,on);['aria-current','aria-selected','aria-pressed'].forEach(function(k){if(b.hasAttribute(k))b.setAttribute(k,on?'true':'false')})}
+function place(){var n=nav();if(!n)return;if(btn.parentNode!==n)n.appendChild(btn);var o=others(),s=somm(),k=s?o.indexOf(s):o.length;
+ var d=getComputedStyle(n).display;if(d.indexOf('flex')<0&&d.indexOf('grid')<0){n.style.display='flex';n.style.flexWrap='wrap';if(!n.style.gap)n.style.gap='6px'}
+ o.forEach(function(b,i){b.style.order=i<k?0:2});btn.style.order=1;
+ if(document.body.classList.contains('syn-on')){o.forEach(function(b){if(isAct(b))setAct(b,false)});setAct(btn,true)}}
+function show(){prev=others().filter(isAct);prev.forEach(function(b){setAct(b,false)});setAct(btn,true);document.body.classList.add('syn-on');
+ [].forEach.call(document.querySelectorAll('video,audio'),function(v){try{v.pause()}catch(e){}});window.scrollTo(0,0)}
+function hide(restore){if(!document.body.classList.contains('syn-on'))return;document.body.classList.remove('syn-on');setAct(btn,false);if(restore)prev.forEach(function(b){if(b.isConnected)setAct(b,true)})}
+function init(){var n=nav(),h=q(C.hide.split(',')[0]);if(!n||!h)return;
+ var st=document.createElement('style');st.textContent=C.css+C.hide.split(',').map(function(s){return 'body.syn-on '+s.trim()}).join(',')+'{display:none!important}';document.head.appendChild(st);
+ btn=document.createElement('button');btn.type='button';btn.id='syn-tab';btn.textContent=C.label;var o=others();if(o[0]){btn.className=o[0].className;if(A)btn.classList.remove(A);btn.classList.remove('done','v')}
+ if(o[0]&&o[0].getAttribute('role'))btn.setAttribute('role',o[0].getAttribute('role'));
+ btn.addEventListener('click',function(e){e.stopPropagation();e.preventDefault();show()});
+ panel=document.createElement('div');panel.id='syn-panel';panel.style.setProperty('--syn-c',C.color);panel.innerHTML=C.html;h.parentNode.insertBefore(panel,h);
+ var g=panel.querySelector('.syn-go');if(g){var s=somm();if(!s)g.style.display='none';else g.textContent='Suivant : '+s.textContent.replace(/^[\d\s.·]+|\s+$/g,'')+' →';
+  g.onclick=function(){var s=somm();seen=true;hide(true);if(s)s.click();window.scrollTo(0,0)}}
+ panel.querySelector('.syn-pr').onclick=function(){window.print()};
+ n.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button,a,[role=tab]');if(b&&b!==btn){seen=seen||b===somm();hide(false)}},true);
+ var was=false;document.addEventListener('click',function(){was=isAct(somm())},true);
+ document.addEventListener('click',function(e){var t=e.target;if(!R||seen||(nav()&&nav().contains(t))||panel.contains(t))return;setTimeout(function(){if(!was&&isAct(somm()))show()},0)});
+ new MutationObserver(place).observe(document.body,{childList:true,subtree:true});
+ place()}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(init,0)});else setTimeout(init,0)})();
+</script>
+<a href="../../" id="agc-home" aria-label="Retour à l'accueil" style="position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:2147483647;display:flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;background:rgba(27,33,39,.88);color:#fff;font:600 14px/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.3)">&#8592; Accueil</a><script src="../../timer.js"></script></body>
+</html>

@@ -1,0 +1,1154 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Atelier photovoltaïque</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Mise en page : bandeau "panneau solaire" en tête, parcours en 5 étapes, contenu en une colonne, atelier = plaque d'essai + pupitre */
+:root{
+  --bg:#edf1f6; --surface:#ffffff; --surface2:#f6f8fb; --ink:#16213a; --muted:#56627a; --line:#d2dae5;
+  --sun:#f2a900; --sun-ink:#6e4b00; --sun-soft:#fff2cc; --deep:#1c3f7a; --deep-soft:#e3ebf8;
+  --ok:#12804a; --ok-soft:#dcf3e6; --bad:#c62828; --bad-soft:#fde3e3;
+  --hero:#13284f; --hero-ink:#ffffff;
+  --f-disp:"Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --f-body:"Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, Consolas, monospace;
+  --r:14px;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0e1525; --surface:#162136; --surface2:#1b2840; --ink:#e7edf7; --muted:#9eabc2; --line:#2b3b59;
+  --sun:#ffc233; --sun-ink:#ffd775; --sun-soft:#3a2f10; --deep:#9dbcff; --deep-soft:#1f2f50;
+  --ok:#3fd18a; --ok-soft:#123826; --bad:#ff7070; --bad-soft:#431a1d; --hero:#0b1a36; --hero-ink:#ffffff; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#0e1525; --surface:#162136; --surface2:#1b2840; --ink:#e7edf7; --muted:#9eabc2; --line:#2b3b59;
+  --sun:#ffc233; --sun-ink:#ffd775; --sun-soft:#3a2f10; --deep:#9dbcff; --deep-soft:#1f2f50;
+  --ok:#3fd18a; --ok-soft:#123826; --bad:#ff7070; --bad-soft:#431a1d; --hero:#0b1a36; --hero-ink:#ffffff; color-scheme:dark }
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 var(--f-body);margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+h1,h2,h3{font-family:var(--f-disp);text-wrap:balance;line-height:1.15;margin:0}
+h2{font-size:clamp(1.5rem,3.4vw,2.1rem);font-weight:800}
+h3{font-size:1.25rem;font-weight:600}
+p{margin:0}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+
+/* Bandeau */
+.hero{background:var(--hero);color:var(--hero-ink);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(140,180,255,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(140,180,255,.16) 1px,transparent 1px);background-size:34px 30px;transform:skewX(-18deg);transform-origin:0 0;opacity:.9}
+.hero .wrap{position:relative;padding-block:26px 22px;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center}
+.hero h1{font-size:clamp(2rem,6vw,3.4rem);font-weight:800;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:#ffc233}
+.hero .sub{margin-top:6px;color:#c9d6f0;font-size:1.02rem}
+.hero .sunb{width:92px;height:92px}
+@media (max-width:560px){.hero .sunb{display:none}.hero .wrap{grid-template-columns:1fr}}
+
+/* Identité */
+.ident{background:var(--surface);border-bottom:1px solid var(--line)}
+.ident .wrap{padding-block:12px;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end}
+.ident label{display:flex;flex-direction:column;font-size:.8rem;font-weight:700;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;gap:3px;flex:1 1 150px;min-width:0}
+.ident input,.ident select{font:inherit;font-size:1rem;padding:9px 11px;border:2px solid var(--line);border-radius:10px;background:var(--surface2);color:var(--ink);width:100%}
+.ident .who{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-weight:700}
+.ident .who span.tag{background:var(--deep-soft);color:var(--deep);border-radius:99px;padding:3px 12px;font-size:.9rem}
+.btn{border:0;border-radius:11px;padding:10px 18px;font-weight:700;background:var(--deep);color:var(--surface);transition:transform .1s}
+:root .btn{background:#1c3f7a;color:#fff}
+.btn:active{transform:translateY(1px)}
+.btn.sun{background:var(--sun);color:#2b1d00}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn.small{padding:6px 12px;font-size:.9rem}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+
+/* Parcours */
+.steps{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.steps .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:10px;scrollbar-width:thin}
+.steps button{flex:1 0 auto;border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:8px 14px;display:flex;align-items:center;gap:8px;font-weight:700;white-space:nowrap}
+.steps button .n{font-family:var(--f-mono);font-size:.8rem;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--surface2);border:1.5px solid var(--line)}
+.steps button.on{border-color:var(--sun);background:var(--sun-soft)}
+.steps button.done .n{background:var(--ok);border-color:var(--ok);color:var(--surface)}
+.steps button[disabled]{opacity:.5;cursor:not-allowed}
+
+main .wrap{padding-block:26px 40px;display:flex;flex-direction:column;gap:26px}
+.lead{color:var(--muted);max-width:68ch;margin-top:6px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.eyebrow{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--sun-ink);font-weight:700}
+.keep{background:var(--sun-soft);border-radius:var(--r);padding:16px 18px;border:2px dashed var(--sun)}
+.keep h3{margin-bottom:6px}
+.keep ul{margin:6px 0 0;padding-left:20px}
+.keep li{margin:3px 0}
+.danger{background:var(--bad-soft);border-radius:var(--r);padding:14px 16px;border-left:6px solid var(--bad)}
+.danger b{color:var(--bad)}
+
+/* Vocabulaire */
+.vocab{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.voc{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.voc .pic{background:#e9eef4;height:150px;display:grid;place-items:center;border-bottom:1px solid var(--line)}
+.voc .pic svg{width:100%;height:100%}
+.voc .txt{padding:10px 12px}
+.voc b{font-family:var(--f-disp);font-size:1.08rem;display:block}
+.voc span{font-size:.92rem;color:var(--muted)}
+
+/* Labo série / parallèle */
+.lab{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px}
+@media (max-width:760px){.lab{grid-template-columns:1fr}}
+.seg{display:inline-flex;border:2px solid var(--line);border-radius:11px;overflow:hidden}
+.seg button{border:0;background:var(--surface);color:var(--ink);padding:7px 13px;font-weight:700}
+.seg button.on{background:var(--deep);color:var(--surface)}
+:root .seg button.on{background:#1c3f7a;color:#fff}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.ctl label{font-weight:700}
+input[type=range]{accent-color:var(--sun);width:min(260px,100%)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.tile{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.tile small{display:block;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.tile b{font-family:var(--f-mono);font-size:1.35rem;font-variant-numeric:tabular-nums}
+.chip{display:inline-block;border-radius:99px;padding:2px 10px;font-weight:700;font-size:.85rem}
+.chip.tbt{background:var(--ok-soft);color:var(--ok)}
+.chip.bta{background:var(--sun-soft);color:var(--sun-ink)}
+.chip.btb{background:var(--bad-soft);color:var(--bad)}
+.formula{font-family:var(--f-mono);background:var(--deep-soft);color:var(--deep);border-radius:10px;padding:8px 12px;display:inline-block}
+
+/* Oscillos */
+.scope{background:#0d1a12;border-radius:12px;padding:8px;color:#9ff0b8;font-family:var(--f-mono);font-size:.8rem}
+.scope canvas{width:100%;height:120px;display:block}
+
+/* Jeux sécurité */
+.classify{display:flex;flex-direction:column;gap:8px}
+.cl-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.cl-row .q{flex:1 1 220px;font-weight:700;min-width:0}
+.cl-row .opts{display:flex;gap:6px}
+.cl-row .opts button{border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:9px;padding:5px 12px;font-weight:700}
+.cl-row.good{border-color:var(--ok);background:var(--ok-soft)}
+.cl-row.bad{border-color:var(--bad);background:var(--bad-soft)}
+.cl-row .fb{flex-basis:100%;font-size:.92rem}
+.order{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.pool,.placed{display:flex;flex-direction:column;gap:8px;min-height:60px}
+.pool button{text-align:left;border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:11px;padding:10px 12px;font-weight:700}
+.pool button.shake{animation:shake .4s;border-color:var(--bad)}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.placed div{border:2px solid var(--ok);background:var(--ok-soft);border-radius:11px;padding:10px 12px;font-weight:700;display:flex;gap:10px}
+.placed div i{font-style:normal;font-family:var(--f-mono);color:var(--ok)}
+.labels{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.lbl{background:#ffd60a;color:#111;border:3px solid #111;border-radius:8px;padding:12px 12px 12px 58px;font-weight:700;position:relative;font-size:.95rem}
+.lbl::before{content:"";position:absolute;left:12px;top:50%;width:34px;height:30px;transform:translateY(-50%);background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 30'%3E%3Cpath d='M17 1 33 29H1z' fill='%23111'/%3E%3Cpath d='M17 5 29.5 27h-25z' fill='%23ffd60a'/%3E%3Cpath d='M19 9l-6 9h4l-2 7 7-10h-4l2-6z' fill='%23111'/%3E%3C/svg%3E")}
+.check{display:flex;flex-direction:column;gap:6px}
+.check label{display:flex;gap:10px;align-items:flex-start;background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.check input{width:20px;height:20px;accent-color:var(--ok);flex:none;margin-top:3px}
+
+/* Atelier */
+.ctabs{display:flex;gap:8px;flex-wrap:wrap}
+.ctabs button{border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:9px 14px;font-weight:700;display:flex;gap:8px;align-items:center}
+.ctabs button.on{border-color:var(--deep);background:var(--deep-soft);color:var(--deep)}
+.ctabs button .dot{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.ctabs button.done .dot{background:var(--ok)}
+.bench{display:flex;flex-direction:column;gap:14px}
+.boardbox{border-radius:var(--r);overflow-x:auto;border:1px solid var(--line);background:#c8a278;position:relative}
+.boardbox svg{display:block;min-width:760px;width:100%;height:auto;user-select:none;-webkit-user-select:none}
+.side{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;align-items:start}
+.side>.col{display:flex;flex-direction:column;gap:12px;min-width:0}
+.msg{border-radius:12px;padding:12px 14px;background:var(--surface);border:2px solid var(--line);min-height:64px;font-size:.98rem}
+.msg.ok{border-color:var(--ok);background:var(--ok-soft)}
+.msg.bad{border-color:var(--bad);background:var(--bad-soft)}
+.msg.info{border-color:var(--deep);background:var(--deep-soft)}
+.counter{display:flex;gap:10px;flex-wrap:wrap}
+.counter .tile{flex:1 1 80px}
+.tasks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.tasks li{display:flex;gap:10px;align-items:flex-start;background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:.95rem}
+.tasks li::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;border:2px solid var(--muted);margin-top:3px}
+.tasks li.ok{border-color:var(--ok);background:var(--ok-soft)}
+.tasks li.ok::before{background:var(--ok);border-color:var(--ok);box-shadow:inset 0 0 0 3px var(--ok-soft)}
+.sim{display:flex;flex-direction:column;gap:12px}
+.sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.sw button{border:2px solid var(--line);border-radius:12px;padding:10px;background:var(--surface);color:var(--ink);font-weight:700;text-align:left}
+.sw button small{display:block;font-weight:700;font-size:.8rem;letter-spacing:.05em}
+.sw button.on{border-color:var(--ok);background:var(--ok-soft)}
+.sw button.on small{color:var(--ok)}
+.sw button.off small{color:var(--bad)}
+.mat{font-size:.95rem;color:var(--muted)}
+.mat b{color:var(--ink)}
+.legend{display:inline-flex;flex-wrap:wrap;gap:4px 10px;background:#eef2f6;border-radius:8px;padding:5px 9px;margin-bottom:4px}
+.swipe{display:none;font-size:.9rem;color:var(--muted);margin:-6px 0 0}
+@media (max-width:800px){.swipe{display:block}}
+/* Fils et animation du courant */
+.wire{fill:none;stroke-linecap:round}
+.flow{fill:none;stroke:#fff;stroke-width:2.4;stroke-dasharray:2 16;stroke-linecap:round;opacity:0}
+.flow.on{opacity:.95;animation:run var(--spd,1s) linear infinite}
+.flow.on.rev{animation-direction:reverse}
+@keyframes run{to{stroke-dashoffset:-36}}
+.term{cursor:pointer}
+.term .dot{transition:r .12s}
+.term:hover .dot,.term.sel .dot{r:12}
+.term.sel .halo{opacity:1}
+.term .halo{opacity:0;fill:none;stroke:#f2a900;stroke-width:4}
+.term.hint .halo{opacity:1;animation:pulse 1s infinite}
+@keyframes pulse{50%{stroke-width:9;opacity:.4}}
+.swh{cursor:pointer}
+.panel-click{cursor:pointer}
+.boardbox.arc{animation:arcflash 1.1s}
+@keyframes arcflash{0%,30%,60%{background:#fff7d6}15%,45%{background:#ff9d2e}100%{background:#c8a278}}
+.bolt{opacity:0}
+.boardbox.storm .bolt{animation:bolt 1.6s}
+.boardbox.storm [data-fg="pe"]{animation:peglow 1.6s}
+@keyframes bolt{0%,8%{opacity:0}10%,22%{opacity:1}26%{opacity:0}30%,40%{opacity:1}55%,100%{opacity:0}}
+@keyframes peglow{0%,35%{stroke:#1f9d3a}45%,80%{stroke:#ffe14d;stroke-width:9}100%{stroke:#1f9d3a}}
+.wrong{animation:wr .6s}
+@keyframes wr{0%,100%{opacity:0}20%,60%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.flow.on{animation:none;opacity:.6}.boardbox.arc,.boardbox.storm .bolt{animation-duration:.01s}}
+
+/* Quiz */
+.quiz{display:flex;flex-direction:column;gap:14px}
+.qq{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.qq h3{font-family:var(--f-body);font-weight:700;font-size:1.05rem;margin-bottom:10px}
+.qq .n{font-family:var(--f-mono);color:var(--sun-ink);margin-right:6px}
+.qq .opts{display:grid;gap:8px}
+.qq .opts button{text-align:left;border:2px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:10px;padding:9px 12px}
+.qq .opts button.good{border-color:var(--ok);background:var(--ok-soft);font-weight:700}
+.qq .opts button.badc{border-color:var(--bad);background:var(--bad-soft)}
+.qq .ex{margin-top:10px;font-size:.95rem;color:var(--muted)}
+
+/* Bilan */
+.cert{background:var(--surface);border:3px solid var(--deep);border-radius:18px;padding:24px;display:grid;gap:16px}
+.cert .big{font-family:var(--f-disp);font-size:clamp(2.6rem,9vw,4.4rem);font-weight:800;line-height:1;color:var(--deep)}
+table.res{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+table.res td,table.res th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left}
+table.res td:last-child,table.res th:last-child{text-align:right;font-family:var(--f-mono)}
+.tblw{overflow-x:auto}
+table.dom{border-collapse:collapse;width:100%;min-width:420px}
+table.dom th,table.dom td{border:1px solid var(--line);padding:8px 10px;text-align:center}
+table.dom th{background:var(--surface2)}
+
+.wm{position:fixed;inset:0;pointer-events:none;z-index:4;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27560%27%20height%3D%27300%27%3E%3Ctext%20x%3D%27280%27%20y%3D%27155%27%20text-anchor%3D%27middle%27%20transform%3D%27rotate%28-22%20280%20150%29%27%20font-family%3D%27Atkinson%20Hyperlegible%2CSegoe%20UI%2CArial%2Csans-serif%27%20font-size%3D%2716%27%20font-weight%3D%27700%27%20fill%3D%27%236b7a90%27%20fill-opacity%3D%270.16%27%3ER%C3%A9alisation%20%3A%20Henrique%20De%20Andrade%20%26amp%3B%20Christophe%20Vandermeersch%3C/text%3E%3C/svg%3E");background-repeat:repeat}
+@media print{.wm{position:absolute}}
+footer{border-top:1px solid var(--line);background:var(--surface)}
+footer .wrap{padding-block:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:.92rem;color:var(--muted)}
+footer b{color:var(--ink)}
+.lock{display:flex;flex-direction:column;gap:12px;align-items:flex-start;background:var(--surface);border:2px dashed var(--sun);border-radius:var(--r);padding:22px}
+</style>
+
+<div class="wm" aria-hidden="true"></div>
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow" style="color:#ffc233">Module ENR Électricité</div>
+      <h1>Le <em>photovoltaïque</em>, du panneau au réseau</h1>
+      <p class="sub">Théorie, sécurité en courant continu, atelier de câblage de 5 installations et quiz.</p>
+    </div>
+    <svg class="sunb" viewBox="0 0 100 100" aria-hidden="true"><g fill="#ffc233"><circle cx="50" cy="50" r="20"/><g stroke="#ffc233" stroke-width="6" stroke-linecap="round"><path d="M50 8v12M50 80v12M8 50h12M80 50h12M20 20l9 9M71 71l9 9M80 20l-9 9M29 71l-9 9"/></g></g></svg>
+  </div>
+</header>
+
+<section class="ident" aria-label="Identité de l'élève">
+  <div class="wrap" id="identBox"></div>
+</section>
+
+<nav class="steps" aria-label="Parcours">
+  <div class="wrap" id="stepsNav"></div>
+</nav>
+
+<main>
+  <div class="wrap" id="view"></div>
+</main>
+
+<footer>
+  <div class="wrap"><span>Cours réalisé par <b>Henrique De Andrade</b>, en partenariat avec <b>Christophe Vandermeersch</b> · © Reproduction interdite</span><span id="footWho"></span></div>
+</footer>
+
+<script>
+"use strict";
+/* ============ SCORM 1.2 ============ */
+const SC={api:null,
+  find(){let w=window,n=0;try{while(w&&n<15){if(w.API)return w.API;if(w.parent===w)break;w=w.parent;n++}}catch(e){}
+    try{let o=window.opener;n=0;while(o&&n<15){if(o.API)return o.API;if(o.parent===o)break;o=o.parent;n++}}catch(e){}return null},
+  init(){this.api=this.find();if(this.api){try{if(String(this.api.LMSInitialize(""))!=="true"&&this.api.LMSInitialize("")!==true){}}catch(e){this.api=null}}return !!this.api},
+  get(k){try{return this.api?String(this.api.LMSGetValue(k)||""):""}catch(e){return ""}},
+  set(k,v){try{if(this.api)this.api.LMSSetValue(k,String(v))}catch(e){}},
+  commit(){try{if(this.api)this.api.LMSCommit("")}catch(e){}},
+  finish(){try{if(this.api){this.api.LMSCommit("");this.api.LMSFinish("")}}catch(e){}this.api=null}
+};
+
+/* ============ État ============ */
+const PANEL={voc:45,vmp:37.5,isc:14,imp:13.3,wc:500};
+const ST={id:null,step:0,circ:0,
+  sec:{cls:{},ord:[],ordErr:0,chk:{}},
+  quiz:{},
+  c:[0,1,2,3,4].map(()=>({d:[],e:0,a:0,t:{}}))
+};
+// état de simulation (non sauvegardé)
+const SIM=[0,1,2,3,4].map(()=>({sun:0.8,load:1200,sw:{sdc:false,ac:false,bat:false},shade:{},soc:60,scorch:{}}));
+
+function save(){
+  const data=JSON.stringify({i:ST.id,s:ST.step,k:ST.circ,x:ST.sec,q:ST.quiz,c:ST.c});
+  if(SC.api){SC.set("cmi.suspend_data",data.slice(0,4000));SC.set("cmi.core.lesson_location",String(ST.step));
+    const sc=scores();SC.set("cmi.core.score.min","0");SC.set("cmi.core.score.max","100");SC.set("cmi.core.score.raw",String(sc.total));
+    SC.set("cmi.core.lesson_status",sc.complete?"completed":"incomplete");SC.commit()}
+  try{localStorage.setItem("pv-imtb-v1",data)}catch(e){}
+}
+function load(){
+  let raw="";
+  if(SC.api)raw=SC.get("cmi.suspend_data");
+  if(!raw){try{raw=localStorage.getItem("pv-imtb-v1")||""}catch(e){}}
+  if(!raw)return;
+  try{const o=JSON.parse(raw);ST.id=o.i||null;ST.step=o.s||0;ST.circ=o.k||0;ST.sec=Object.assign(ST.sec,o.x||{});ST.quiz=o.q||{};if(Array.isArray(o.c))o.c.forEach((x,i)=>{if(i<ST.c.length&&x&&Array.isArray(x.d))ST.c[i]=x})}catch(e){}
+}
+
+/* ============ Outils ============ */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=(v,d=0)=>Number(v).toLocaleString("fr-FR",{minimumFractionDigits:d,maximumFractionDigits:d});
+function domain(v,dc){ if(dc){return v<=120?"tbt":v<=750?"bta":"btb"} return v<=50?"tbt":v<=500?"bta":"btb" }
+const DOMLAB={tbt:"TBT (très basse tension)",bta:"BTA (basse tension A)",btb:"BTB (basse tension B)"};
+
+/* ============ Dessins des composants (SVG, rendu réaliste) ============ */
+const WCOL={"+":"#d62828","-":"#161616",L:"#8a4b1f",N:"#1f5fbf",PE:"#1f9d3a",AC:"#4b5563"};
+const FONT="Atkinson Hyperlegible,sans-serif";
+function labelSVG(x,y,t,anchor="middle",size=14,col="#1b2536",weight=700){return `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="${size}" font-weight="${weight}" fill="${col}" font-family="${FONT}">${t}</text>`}
+function tagSVG(x,y,t,anchor="middle",size=13){const w=t.length*size*0.56+14;const x0=anchor==="middle"?x-w/2:anchor==="end"?x-w:x;
+  return `<rect x="${x0}" y="${y-size-3}" width="${w}" height="${size+9}" rx="5" fill="#fffdf6" stroke="#b9a27f" stroke-width="1" opacity=".95"/><text x="${x0+w/2}" y="${y}" text-anchor="middle" font-size="${size}" font-weight="700" fill="#1b2536" font-family="${FONT}">${t}</text>`}
+function boxSVG(x,y,w,h,fill,stroke,rx=10){return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`}
+function screw(cx,cy,r=4){return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#gScrew)" stroke="#6b7480" stroke-width=".8"/><path d="M${cx-r*.6} ${cy}h${r*1.2}" stroke="#4b5563" stroke-width="1.2"/>`}
+function enclosure(x,y,w,h){
+  // coffret gris en polycarbonate, porte fumée, 4 vis
+  let s=`<g filter="url(#fSh)"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="url(#gGray)" stroke="#8b939d" stroke-width="1.6"/></g>`;
+  s+=`<rect x="${x+5}" y="${y+5}" width="${w-10}" height="${h-10}" rx="7" fill="#d9dde2" stroke="#b3bac3"/>`;
+  s+=screw(x+11,y+11)+screw(x+w-11,y+11)+screw(x+11,y+h-11)+screw(x+w-11,y+h-11);
+  return s;
+}
+function doorGlass(x,y,w,h){return `<rect x="${x+5}" y="${y+5}" width="${w-10}" height="${h-10}" rx="7" fill="url(#gSmoke)" pointer-events="none"/>`}
+function panelSVG(x,y,w,h,lab,shade){
+  let s=`<g filter="url(#fSh)"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="url(#gAlu)" stroke="#7f8995" stroke-width="1.4"/></g>`;
+  s+=`<rect x="${x+4}" y="${y+4}" width="${w-8}" height="${h-8}" rx="1.5" fill="#14171c"/>`;
+  const ix=x+6,iy=y+6,iw=w-12,ih=h-12,cw=iw/6,ch=ih/10;
+  s+=`<rect x="${ix}" y="${iy}" width="${iw}" height="${ih}" fill="#e8edf3"/>`;
+  for(let i=0;i<6;i++)for(let j=0;j<10;j++){const cx=ix+i*cw+.7,cy=iy+j*ch+.7;s+=`<rect x="${cx}" y="${cy}" width="${cw-1.4}" height="${ch-1.4}" rx="1.6" fill="url(#gCell)"/>`}
+  for(let i=0;i<6;i++){const a=ix+i*cw;s+=`<path d="M${a+cw*.33} ${iy}V${iy+ih}M${a+cw*.66} ${iy}V${iy+ih}" stroke="#c4cfdd" stroke-width=".55" opacity=".7"/>`}
+  s+=`<rect x="${ix}" y="${iy}" width="${iw}" height="${ih}" fill="url(#gGlass)"/>`;
+  s+=`<path d="M${x+1} ${y+1}h${w-2}" stroke="#fff" stroke-width="1.2" opacity=".8"/>`;
+  if(lab)s+=`<rect x="${x+8}" y="${y+8}" width="${lab.length*8.4+12}" height="19" rx="4" fill="#fff" opacity=".92"/><text x="${x+14}" y="${y+22}" fill="#13284f" font-size="13" font-weight="700" font-family="${FONT}">${lab}</text>`;
+  if(shade)s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#1c2433" opacity=".62"/><g transform="translate(${x+w/2-30} ${y+h/2-18})"><path d="M14 36a14 14 0 0 1 2-28 18 18 0 0 1 33 4 12 12 0 0 1 1 24z" fill="#e6ebf2"/></g><text x="${x+w/2}" y="${y+h/2+38}" text-anchor="middle" fill="#fff" font-size="13" font-weight="700" font-family="${FONT}">à l'ombre</text>`;
+  return s;
+}
+function rotSwitch(cx,cy,on,id,scorch){
+  // interrupteur-sectionneur rotatif : plaque jaune, poignée rouge ; verticale = fermé (I), horizontale = ouvert (0)
+  let s=`<g class="swh" data-sw="${id}" tabindex="0" role="button" aria-label="Manœuvrer">`;
+  s+=`<g filter="url(#fSh2)"><rect x="${cx-31}" y="${cy-31}" width="62" height="62" rx="7" fill="url(#gYellow)" stroke="#9c7a00" stroke-width="1.4"/></g>`;
+  s+=`<circle cx="${cx}" cy="${cy}" r="22" fill="url(#gRing)" stroke="#7b8590" stroke-width="1.2"/>`;
+  s+=`<g transform="rotate(${on?0:90} ${cx} ${cy})" filter="url(#fSh2)"><path d="M${cx-8} ${cy-27}h16l3 25-3 25h-16l-3-25z" fill="url(#gRed)" stroke="#6a0f0f" stroke-width="1.2"/><path d="M${cx-4} ${cy-24}v46" stroke="#ff8a80" stroke-width="2" opacity=".55"/><circle cx="${cx}" cy="${cy}" r="6" fill="#8e1414"/></g>`;
+  s+=`<text x="${cx-22}" y="${cy-35}" text-anchor="middle" font-size="11" font-weight="700" fill="#3a2d00" font-family="${FONT}">0</text><text x="${cx+22}" y="${cy-35}" text-anchor="middle" font-size="11" font-weight="700" fill="#3a2d00" font-family="${FONT}">I</text>`;
+  if(scorch)s+=`<path d="M${cx-34} ${cy+20}q10-18 20-4q8-14 18 0q10-12 20 6" fill="#111" opacity=".6"/>`;
+  return s+"</g>";
+}
+function dinModule(x,y,w,body){return `<g filter="url(#fSh2)"><rect x="${x}" y="${y}" width="${w}" height="76" rx="3" fill="url(#gWhite)" stroke="#9aa3ad" stroke-width="1.2"/></g><rect x="${x}" y="${y+28}" width="${w}" height="20" fill="#eef0f3"/>${body}`}
+function dinBreaker(x,y,on,id,txt,clickable=true){
+  let s=`<g ${clickable?`class="swh" data-sw="${id}" tabindex="0" role="button" aria-label="Manœuvrer ${txt}"`:""}>`;
+  s+=dinModule(x,y,36,"");
+  s+=`<rect x="${x+9}" y="${y+22}" width="18" height="32" rx="3" fill="#3a3f47"/>`;
+  s+=`<rect x="${x+10}" y="${on?y+21:y+37}" width="16" height="16" rx="3" fill="url(#gLever)" stroke="#1f242b"/><path d="M${x+13} ${on?y+26:y+42}h10M${x+13} ${on?y+30:y+46}h10" stroke="#9aa3ad" stroke-width="1"/>`;
+  s+=`<rect x="${x+11}" y="${y+58}" width="14" height="10" rx="2" fill="${on?"#1e8f4e":"#c62828"}"/>`;
+  s+=labelSVG(x+18,y+13,txt,"middle",9,"#333")+`<text x="${x+18}" y="${y+66}" text-anchor="middle" font-size="8" font-weight="700" fill="#fff" font-family="${FONT}">${on?"I":"O"}</text>`;
+  return s+"</g>";
+}
+function diffModule(x,y,on){
+  let s=dinModule(x,y,56,"");
+  s+=`<rect x="${x+8}" y="${y+22}" width="18" height="32" rx="3" fill="#3a3f47"/><rect x="${x+9}" y="${on?y+21:y+37}" width="16" height="16" rx="3" fill="url(#gLever)" stroke="#1f242b"/>`;
+  s+=`<circle cx="${x+42}" cy="${y+34}" r="7" fill="url(#gYellow)" stroke="#8a6d00"/>`+labelSVG(x+42,y+38,"T","middle",9,"#333");
+  s+=labelSVG(x+28,y+13,"30 mA","middle",9,"#333")+labelSVG(x+42,y+66,"diff.","middle",8,"#555",400);
+  return s;
+}
+function spdModule(x,y){
+  let s=dinModule(x,y,40,"");
+  s+=`<rect x="${x+6}" y="${y+18}" width="28" height="42" rx="3" fill="#e2e5e9" stroke="#a7afb8"/><rect x="${x+11}" y="${y+24}" width="18" height="9" rx="2" fill="#2fbf55" stroke="#156b2c"/>`;
+  s+=`<path d="M${x+21} ${y+38}l-5 9h4l-2 8 8-11h-5l3-6z" fill="#f2a900"/>`;
+  s+=labelSVG(x+20,y+13,"SPD","middle",9,"#333")+labelSVG(x+20,y+71,"type 2","middle",8,"#555",400);
+  return s;
+}
+function invSVG(x,y,w,h,title,id,run,hyb){
+  let s=`<g filter="url(#fSh)"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="url(#gWhite)" stroke="#a3acb7" stroke-width="1.4"/></g>`;
+  s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="url(#gSide)" pointer-events="none"/>`;
+  s+=`<rect x="${x+14}" y="${y+12}" width="${w-28}" height="${h-44}" rx="9" fill="#f1f3f6" stroke="#d3d8de"/>`;
+  s+=`<rect x="${x+14}" y="${y+12}" width="${w-28}" height="18" rx="9" fill="#13284f"/><rect x="${x+14}" y="${y+21}" width="${w-28}" height="9" fill="#13284f"/>`;
+  s+=`<text x="${x+w/2}" y="${y+25}" text-anchor="middle" font-size="11" font-weight="700" fill="#ffc233" font-family="${FONT}" letter-spacing="1">${title.toUpperCase()}</text>`;
+  s+=`<rect x="${x+24}" y="${y+40}" width="${w-48}" height="38" rx="5" fill="url(#gScreen)" stroke="#0b1210"/>`;
+  s+=`<text id="scr-${id}" x="${x+w/2}" y="${y+65}" text-anchor="middle" font-size="16" fill="#7dffb0" font-family="JetBrains Mono,monospace" font-weight="700">— W</text>`;
+  s+=`<circle id="led-${id}" cx="${x+30}" cy="${y+92}" r="5" fill="${run?"#22c55e":"#9aa3ad"}" stroke="#555" stroke-width=".6"/>`+labelSVG(x+40,y+96,"production","start",10,"#4b5563",400);
+  s+=`<circle cx="${x+30}" cy="${y+108}" r="4" fill="#9aa3ad"/>`+labelSVG(x+40,y+112,"défaut","start",10,"#4b5563",400);
+  if(hyb){s+=`<g transform="translate(${x+w/2-6} ${y+118})"><rect width="34" height="18" rx="3" fill="none" stroke="#4b5563" stroke-width="2"/><rect x="34" y="5" width="5" height="8" fill="#4b5563"/><rect x="4" y="4" width="18" height="10" fill="#22c55e"/></g>`}
+  for(let i=0;i<5;i++)s+=`<rect x="${x+w-9}" y="${y+36+i*13}" width="6" height="8" rx="2" fill="#c5ccd5"/>`;
+  // presse-étoupes en bas
+  const n=Math.floor((w-20)/22);for(let i=0;i<n;i++)s+=`<rect x="${x+14+i*22}" y="${y+h-12}" width="14" height="10" rx="2" fill="#4a5160"/>`;
+  if(!hyb)s+=labelSVG(x+18,y+h-18,"DC","start",10,"#c62828")+labelSVG(x+w-16,y+h-18,"AC","end",10,"#1f5fbf");
+  return s;
+}
+function microSVG(x,y,w,h,id){
+  let s=`<g filter="url(#fSh)"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="url(#gDark)" stroke="#15181d" stroke-width="1.4"/></g>`;
+  for(let i=0;i<7;i++)s+=`<rect x="${x+8+i*14}" y="${y+6}" width="6" height="${h-12}" rx="2" fill="#5a6273" opacity=".8"/>`;
+  s+=`<rect x="${x+w/2-26}" y="${y+h/2-10}" width="52" height="20" rx="3" fill="#0f1217" opacity=".85"/>`;
+  s+=`<circle id="led-${id}" cx="${x+w-12}" cy="${y+12}" r="4.5" fill="#9aa3ad"/>`;
+  s+=`<text id="scr-${id}" x="${x+w/2}" y="${y+h/2+5}" text-anchor="middle" font-size="12" fill="#7dffb0" font-family="JetBrains Mono,monospace" font-weight="700">0 W</text>`;
+  return s;
+}
+function resSVG(x,y,w,h){
+  let s=`<g filter="url(#fSh)"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="url(#gWhite)" stroke="#9aa3ad" stroke-width="1.4"/></g>`;
+  // compteur Linky
+  s+=`<g filter="url(#fSh2)"><path d="M${x+14} ${y+24}q0-10 10-10h${w-48}q10 0 10 10v66q0 10-10 10h-${w-48}q-10 0-10-10z" fill="url(#gLinky)" stroke="#7d9a52" stroke-width="1.4"/></g>`;
+  s+=`<rect x="${x+19}" y="${y+28}" width="${w-38}" height="22" rx="3" fill="url(#gScreen)"/>`;
+  s+=`<text id="scr-res" x="${x+w/2}" y="${y+43}" text-anchor="middle" font-size="9" fill="#b8ffcf" font-family="JetBrains Mono,monospace">0 W</text>`;
+  s+=`<rect x="${x+w/2-14}" y="${y+60}" width="28" height="8" rx="3" fill="#6f8d45"/>`+labelSVG(x+w/2,y+86,"compteur","middle",10,"#2f4a1f");
+  s+=`<g transform="translate(${x+w/2-18} ${y+112})" stroke="#4b5563" stroke-width="2.5" fill="none"><path d="M18 0L4 56M18 0l14 56M8 38h20M11 24h14M2 10h32"/></g>`;
+  s+=tagSVG(x+w/2,y+h-12,"Tableau","middle",12);
+  return s;
+}
+function bat12SVG(x,y,w,h,i){
+  // batterie bloc 12 V : bacs gris foncé, bornes à visser rouge (+) / noire (−) sur le dessus
+  let s=`<g filter="url(#fSh)"><rect x="${x}" y="${y+10}" width="${w}" height="${h-10}" rx="5" fill="url(#gBat12)" stroke="#111" stroke-width="1.2"/></g>`;
+  s+=`<rect x="${x}" y="${y+10}" width="${w}" height="16" rx="5" fill="#4b525d"/>`;
+  s+=`<rect x="${x+12}" y="${y+2}" width="14" height="12" rx="2" fill="url(#gRed)"/><rect x="${x+w-26}" y="${y+2}" width="14" height="12" rx="2" fill="#1b1d21" stroke="#555"/>`;
+  s+=`<rect x="${x+8}" y="${y+34}" width="${w-16}" height="30" rx="3" fill="#f2a900"/>`;
+  s+=`<text x="${x+w/2}" y="${y+47}" text-anchor="middle" font-size="11" font-weight="700" fill="#1b1d21" font-family="${FONT}">12 V</text><text x="${x+w/2}" y="${y+59}" text-anchor="middle" font-size="9" font-weight="700" fill="#1b1d21" font-family="${FONT}">100 Ah</text>`;
+  s+=`<rect x="${x+8}" y="${y+h-16}" width="${w-16}" height="7" rx="3" fill="#2a2e35"/><rect class="socg" data-x="${x+8}" data-w="${w-16}" x="${x+8}" y="${y+h-16}" width="${(w-16)*.6}" height="7" rx="3" fill="#22c55e"/>`;
+  s+=`<text x="${x+w/2}" y="${y+h-22}" text-anchor="middle" font-size="10" font-weight="700" fill="#e5e7eb" font-family="${FONT}">B${i}</text>`;
+  return s;
+}
+function bat48SVG(x,y,w,h,i){
+  // module lithium 48 V – 5 kWh, façade blanche, écran, poignées
+  let s=`<g filter="url(#fSh)"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="url(#gWhite)" stroke="#9aa3ad" stroke-width="1.4"/></g>`;
+  s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="url(#gSide)" pointer-events="none"/>`;
+  s+=`<rect x="${x+8}" y="${y+16}" width="${w-16}" height="28" rx="4" fill="url(#gScreen)"/><text id="scr-B${i}" x="${x+w/2}" y="${y+35}" text-anchor="middle" font-size="12" fill="#7dffb0" font-family="JetBrains Mono,monospace" font-weight="700">60 %</text>`;
+  s+=`<rect x="${x+10}" y="${y+52}" width="${w-20}" height="10" rx="4" fill="#d1d5db"/><rect class="socg" data-x="${x+10}" data-w="${w-20}" x="${x+10}" y="${y+52}" width="${(w-20)*.6}" height="10" rx="4" fill="#22c55e"/>`;
+  s+=`<text x="${x+w/2}" y="${y+84}" text-anchor="middle" font-size="12" font-weight="700" fill="#13284f" font-family="${FONT}">LiFePO4</text><text x="${x+w/2}" y="${y+100}" text-anchor="middle" font-size="11" fill="#4b5563" font-family="${FONT}">48 V · 5 kWh</text>`;
+  s+=`<rect x="${x+12}" y="${y+h-40}" width="${w-24}" height="10" rx="5" fill="none" stroke="#9aa3ad" stroke-width="3"/><rect x="${x+12}" y="${y+h-22}" width="${w-24}" height="10" rx="5" fill="none" stroke="#9aa3ad" stroke-width="3"/>`;
+  s+=`<text x="${x+w/2}" y="${y+h/2+30}" text-anchor="middle" font-size="18" font-weight="800" fill="#c3cad3" font-family="${FONT}">B${i}</text>`;
+  return s;
+}
+function barSVG(x,y,w){
+  let s=`<g filter="url(#fSh2)"><rect x="${x}" y="${y-9}" width="${w}" height="18" rx="3" fill="url(#gCopper)" stroke="#7a4517" stroke-width="1.4"/></g>`;
+  for(let i=0;i<9;i++){const cx=x+16+i*(w-32)/8;s+=`<path d="M${cx-5} ${y-3}l5-3 5 3v6l-5 3-5-3z" fill="url(#gScrew)" stroke="#6b7480" stroke-width=".8"/>`}
+  s+=`<path d="M${x+w-24} ${y+9}v26" stroke="#1f9d3a" stroke-width="5"/><path d="M${x+w-24} ${y+9}v26" stroke="#f5d90a" stroke-width="5" stroke-dasharray="6 6"/>`;
+  s+=`<path d="M${x+w-40} ${y+36}h32M${x+w-34} ${y+43}h20M${x+w-28} ${y+50}h8" stroke="#374151" stroke-width="3"/>`;
+  s+=tagSVG(x+70,y+32,"Barrette de terre","middle",12)+labelSVG(x+w-50,y+52,"piquet","end",11,"#3b2a16",700);
+  return s;
+}
+// Définitions partagées (dégradés, ombres) : placées une seule fois dans la page
+const SVGDEFS=`<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+ <linearGradient id="gAlu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f8fa"/><stop offset=".5" stop-color="#bac2cb"/><stop offset="1" stop-color="#e4e8ec"/></linearGradient>
+ <linearGradient id="gCell" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#25467e"/><stop offset=".5" stop-color="#132c57"/><stop offset="1" stop-color="#0b1d3d"/></linearGradient>
+ <linearGradient id="gGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".28" stop-color="#fff" stop-opacity=".05"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#9fd0ff" stop-opacity=".12"/></linearGradient>
+ <linearGradient id="gWhite" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe3e8"/></linearGradient>
+ <linearGradient id="gSide" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".82" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient>
+ <linearGradient id="gGray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1f3f5"/><stop offset="1" stop-color="#c3c9d0"/></linearGradient>
+ <linearGradient id="gSmoke" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#7a8a9c" stop-opacity=".12"/></linearGradient>
+ <linearGradient id="gDark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4c5462"/><stop offset="1" stop-color="#22262e"/></linearGradient>
+ <linearGradient id="gBat12" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a2e35"/><stop offset=".45" stop-color="#454c57"/><stop offset="1" stop-color="#22262c"/></linearGradient>
+ <linearGradient id="gYellow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffdc55"/><stop offset="1" stop-color="#e2a400"/></linearGradient>
+ <linearGradient id="gRed" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ef4b43"/><stop offset=".6" stop-color="#c41c1c"/><stop offset="1" stop-color="#8d1010"/></linearGradient>
+ <radialGradient id="gRing" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#f5f6f8"/><stop offset="1" stop-color="#a9b1bb"/></radialGradient>
+ <radialGradient id="gScrew" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#9aa3ad"/></radialGradient>
+ <linearGradient id="gLever" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b7280"/><stop offset="1" stop-color="#2f343c"/></linearGradient>
+ <linearGradient id="gScreen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16302a"/><stop offset="1" stop-color="#0a1612"/></linearGradient>
+ <linearGradient id="gLinky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2f1bf"/><stop offset="1" stop-color="#b3cf86"/></linearGradient>
+ <linearGradient id="gCopper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0b37a"/><stop offset=".5" stop-color="#b86a2b"/><stop offset="1" stop-color="#dc955b"/></linearGradient>
+ <pattern id="peg" width="28" height="28" patternUnits="userSpaceOnUse"><rect width="28" height="28" fill="#c8a278"/><rect width="28" height="28" fill="url(#gGrain)"/><circle cx="14" cy="14" r="3.2" fill="#6e4f30"/><circle cx="14.6" cy="14.8" r="2.4" fill="#3f2b18"/></pattern>
+ <linearGradient id="gGrain" x1="0" y1="0" x2="1" y2=".2"><stop offset="0" stop-color="#fff" stop-opacity=".06"/><stop offset=".5" stop-color="#000" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity=".05"/></linearGradient>
+ <filter id="fSh" x="-15%" y="-15%" width="135%" height="140%"><feDropShadow dx="3" dy="5" stdDeviation="4" flood-color="#2b1a08" flood-opacity=".38"/></filter>
+ <filter id="fSh2" x="-20%" y="-20%" width="150%" height="150%"><feDropShadow dx="1.5" dy="2.5" stdDeviation="1.8" flood-color="#000" flood-opacity=".35"/></filter>
+</defs></svg>`;
+
+/* ============ Les 5 circuits (câblage réaliste : entrées par le bas, goulottes) ============ */
+// Bornes : t = type (+, -, L, N, PE, AC), o = sortie du fil (up/down/left/right)
+// req : [borne A, borne B, groupe de courant, {mode:"riser",k} | {mode:"u",ch} | {mode:"direct"} | rien = goulotte du bas]
+function panelTerms(id,x,y,w,h){return [{id:id+".p",x:x+w*.27,y:y+h+40,t:"+",o:"down",lab:"+",mc4:1},{id:id+".m",x:x+w*.73,y:y+h+40,t:"-",o:"down",lab:"−",mc4:1}]}
+// entrées par presse-étoupes sous un appareil
+function G(terms,cp,list){list.forEach(([suf,dx,t,lab])=>terms.push({id:cp.id+"."+suf,x:cp.x+dx,y:cp.y+cp.h+30,t,o:"down",lab,g:cp.id}))}
+const RIS=k=>({mode:"riser",k}), U=ch=>({mode:"u",ch}), DIRECT={mode:"direct"};
+const CIRCS=[
+ { key:"c1", name:"1 panneau + onduleur", short:"1 panneau", H:740, n:1, dc:["sdc"], Rx:30, Uy:290, Ly:572,
+   obj:"Raccorder un panneau de 500 Wc à un petit onduleur, puis l'onduleur au tableau. Tout est protégé : sectionneur côté continu, disjoncteur différentiel côté alternatif.",
+   mat:"1 panneau 500 Wc · câble solaire rouge/noir 4 mm² + connecteurs MC4 · sectionneur DC · onduleur · disjoncteur 16 A + différentiel 30 mA · câble 2,5 mm² (marron, bleu, vert/jaune) · goulotte · barrette de terre",
+   path:"panneau → chemin de câbles → goulotte → sectionneur DC → onduleur → coffret AC → tableau.",
+   tasks:[["start","Mise en service : ferme le sectionneur DC, puis le disjoncteur AC."],["stop","Arrêt : coupe d'abord le disjoncteur AC, puis ouvre le sectionneur DC."]],
+   keep:["Un seul panneau = environ 37,5 V en continu : c'est de la TBT, mais l'arc électrique reste dangereux.","Les câbles entrent toujours par le DESSOUS des appareils, par les presse-étoupes, et passent dans la goulotte.","On coupe toujours l'AC avant le DC (on ne manœuvre jamais un sectionneur DC en charge).","Le cadre du panneau et l'onduleur sont reliés à la terre (vert/jaune).","En vrai, pour un seul panneau, on utilise souvent un micro-onduleur (voir circuit 4)."],
+   build(){
+     const comps=[], terms=[], pre=[];
+     const P={kind:"panel",id:"P1",x:110,y:24,w:150,h:200,lab:"P1 · 500 Wc"};comps.push(P);
+     terms.push(...panelTerms("P1",P.x,P.y,P.w,P.h),{id:"P1.pe",x:P.x+P.w+18,y:P.y+P.h+40,t:"PE",o:"down",lab:"cadre",lug:1});
+     const S={kind:"sdc",id:"SDC",x:110,y:330,w:160,h:150};comps.push(S);G(terms,S,[["ip",28,"+","PV+"],["im",56,"-","PV−"],["op",104,"+","+"],["om",132,"-","−"]]);
+     const O={kind:"inv",id:"OND",x:320,y:300,w:180,h:220,title:"Onduleur"};comps.push(O);G(terms,O,[["dp",30,"+","DC+"],["dm",60,"-","DC−"],["L",112,"L","L"],["N",136,"N","N"],["pe",160,"PE","PE"]]);
+     const A={kind:"cac",id:"CAC",x:550,y:330,w:150,h:150,spd:false};comps.push(A);G(terms,A,[["iL",28,"L","L"],["iN",52,"N","N"],["oL",98,"L","L"],["oN",122,"N","N"]]);
+     const T={kind:"res",id:"RES",x:750,y:300,w:150,h:220};comps.push(T);G(terms,T,[["L",40,"L","L"],["N",70,"N","N"],["pe",110,"PE","PE"]]);
+     comps.push({kind:"bar",id:"BAR",x:300,y:690,w:560});
+     terms.push({id:"BAR",x:580,y:690,t:"PE",o:"up",lab:"",multi:true});
+     const req=[["P1.p","SDC.ip","dc",RIS(0)],["P1.m","SDC.im","dc",RIS(1)],["P1.pe","BAR","pe",RIS(2)],["SDC.op","OND.dp","dc"],["SDC.om","OND.dm","dc"],["OND.L","CAC.iL","ac"],["OND.N","CAC.iN","ac"],["CAC.oL","RES.L","ac"],["CAC.oN","RES.N","ac"],["OND.pe","BAR","pe"],["RES.pe","BAR","pe"]];
+     return {comps,terms,pre,req};
+   }},
+ { key:"c2", name:"6 panneaux – 3 000 W", short:"6 panneaux 3 kWc", H:740, n:6, dc:["sdc"], Rx:30, Uy:268, Ly:572,
+   obj:"Monter 6 panneaux de 500 Wc en série (6 × 500 = 3 000 Wc), descendre les câbles par le chemin de câbles et la goulotte jusqu'au coffret DC (sectionneur + parafoudre), puis l'onduleur 3 kW et le coffret AC.",
+   mat:"6 panneaux 500 Wc · câble solaire 4 ou 6 mm² + MC4 · chemin de câbles + goulotte · coffret DC (sectionneur + parafoudre DC) · onduleur 3 kW · coffret AC (disjoncteur 16 A + différentiel 30 mA) · vert/jaune 6 mm² pour les cadres · barrette de terre",
+   path:"P1 → P2 → … → P6 (en série, sous les panneaux) → chemin de câbles → goulotte → coffret DC → onduleur → coffret AC → tableau.",
+   tasks:[["calc","Calcul : trouve la tension de la chaîne de 6 panneaux."],["start","Mise en service : DC d'abord, puis AC."],["stop","Arrêt : AC d'abord, puis DC."]],
+   keep:["En série, on relie le − d'un panneau au + du suivant, directement sous les panneaux avec les MC4 : les tensions s'additionnent (6 × 37,5 = 225 V).","Seuls 2 câbles descendent du toit (le + de P1 et le − de P6), avec la terre des cadres.","225 V en continu, c'est de la BTA : danger de mort, habilitation obligatoire.","Le parafoudre DC protège l'onduleur des surtensions. Son fil de terre est le plus court possible."],
+   build(){
+     const comps=[],terms=[],pre=[];
+     for(let i=0;i<6;i++){const x=110+i*140,y=24,w=112,h=150;comps.push({kind:"panel",id:"P"+(i+1),x,y,w,h,lab:"P"+(i+1)});terms.push(...panelTerms("P"+(i+1),x,y,w,h))}
+     pre.push({d:"M116 18H946V206"});
+     terms.push({id:"CAD",x:946,y:214,t:"PE",o:"down",lab:"cadres",lug:1});
+     const S={kind:"sdc",id:"CDC",x:90,y:330,w:190,h:150,spd:true};comps.push(S);G(terms,S,[["ip",26,"+","PV+"],["im",54,"-","PV−"],["op",100,"+","+"],["om",128,"-","−"],["pe",166,"PE","PE"]]);
+     const O={kind:"inv",id:"OND",x:330,y:300,w:180,h:220,title:"Onduleur 3 kW"};comps.push(O);G(terms,O,[["dp",30,"+","DC+"],["dm",60,"-","DC−"],["L",112,"L","L"],["N",136,"N","N"],["pe",160,"PE","PE"]]);
+     const A={kind:"cac",id:"CAC",x:560,y:330,w:150,h:150,spd:false};comps.push(A);G(terms,A,[["iL",28,"L","L"],["iN",52,"N","N"],["oL",98,"L","L"],["oN",122,"N","N"]]);
+     const T={kind:"res",id:"RES",x:760,y:300,w:150,h:220};comps.push(T);G(terms,T,[["L",40,"L","L"],["N",70,"N","N"],["pe",110,"PE","PE"]]);
+     comps.push({kind:"bar",id:"BAR",x:300,y:690,w:600});
+     terms.push({id:"BAR",x:600,y:690,t:"PE",o:"up",lab:"",multi:true});
+     const req=[];
+     for(let i=1;i<6;i++)req.push(["P"+i+".m","P"+(i+1)+".p","dc",U(240)]);
+     req.push(["P1.p","CDC.ip","dc",RIS(0)],["P6.m","CDC.im","dc",RIS(1)],["CAD","BAR","pe",RIS(2)],["CDC.op","OND.dp","dc"],["CDC.om","OND.dm","dc"],["CDC.pe","BAR","pe"],["OND.L","CAC.iL","ac"],["OND.N","CAC.iN","ac"],["CAC.oL","RES.L","ac"],["CAC.oN","RES.N","ac"],["OND.pe","BAR","pe"],["RES.pe","BAR","pe"]);
+     return {comps,terms,pre,req};
+   }},
+ { key:"c3", name:"6 panneaux + 4 batteries en série", short:"Batteries en série", H:900, n:6, dc:["sdc","bat"], batN:4, Rx:30, Uy:268, Ly:598,
+   obj:"Le champ de 6 panneaux avec un onduleur hybride et 4 batteries de 12 V montées en SÉRIE : 4 × 12 V = 48 V. Les câbles des batteries remontent par la goulotte jusqu'à la protection batterie, fixée au mur.",
+   mat:"6 panneaux 500 Wc · coffret DC · protection batterie (sectionneur-fusible DC) · onduleur hybride 3 kW · 4 batteries 12 V – 100 Ah (identiques, même âge, même charge) · câbles batterie de forte section (16 à 35 mm² selon le fabricant) · coffret AC · goulotte · barrette de terre",
+   path:"panneaux en série → coffret DC → onduleur (PV) ; batteries en série (B1 → B4) → protection batterie → onduleur (BAT) ; onduleur → coffret AC → tableau. Tout passe par la goulotte et entre par le dessous.",
+   tasks:[["calc","Calcul : trouve la tension et la capacité des 4 batteries en série."],["start","Mise en service : ferme les 2 côtés DC (panneaux + batteries), puis l'AC."],["night","Mets le soleil à zéro (la nuit) : les batteries doivent alimenter la maison."],["stop","Arrêt : AC d'abord, puis les deux côtés DC."]],
+   keep:["Batteries en SÉRIE : le − d'une batterie va sur le + de la suivante. Les tensions s'additionnent (4 × 12 V = 48 V), la capacité reste la même (100 Ah).","On ne mélange jamais des batteries différentes : même modèle, même âge, même état de charge.","Une batterie est TOUJOURS sous tension : outils isolés, on enlève bague et montre, jamais de court-circuit entre + et −.","Le courant batterie est fort (3 000 W ÷ 48 V ≈ 60 A) : gros câbles et protection au plus près des batteries."],
+   build(){
+     const comps=[],terms=[],pre=[];
+     for(let i=0;i<6;i++){const x=110+i*140,y=24,w=112,h=150;comps.push({kind:"panel",id:"P"+(i+1),x,y,w,h,lab:"P"+(i+1)});terms.push(...panelTerms("P"+(i+1),x,y,w,h))}
+     pre.push({d:"M116 18H946V206"});
+     terms.push({id:"CAD",x:946,y:214,t:"PE",o:"down",lab:"cadres",lug:1});
+     const S={kind:"sdc",id:"CDC",x:70,y:330,w:180,h:150,spd:true};comps.push(S);G(terms,S,[["ip",24,"+","PV+"],["im",50,"-","PV−"],["op",92,"+","+"],["om",118,"-","−"],["pe",156,"PE","PE"]]);
+     const B={kind:"pbat",id:"PB",x:268,y:330,w:140,h:150};comps.push(B);G(terms,B,[["bp",24,"+","bat+"],["bm",50,"-","bat−"],["op",92,"+","+"],["om",118,"-","−"]]);
+     const O={kind:"hyb",id:"OND",x:428,y:300,w:236,h:230,title:"Onduleur hybride"};comps.push(O);G(terms,O,[["dp",24,"+","PV+"],["dm",54,"-","PV−"],["bp",94,"+","BAT+"],["bm",126,"-","BAT−"],["L",166,"L","L"],["N",190,"N","N"],["pe",214,"PE","PE"]]);
+     const A={kind:"cac",id:"CAC",x:684,y:330,w:140,h:150,spd:false};comps.push(A);G(terms,A,[["iL",26,"L","L"],["iN",50,"N","N"],["oL",90,"L","L"],["oN",114,"N","N"]]);
+     const T={kind:"res",id:"RES",x:844,y:300,w:140,h:220};comps.push(T);G(terms,T,[["L",36,"L","L"],["N",64,"N","N"],["pe",104,"PE","PE"]]);
+     for(let i=0;i<4;i++){const x=90+i*100,y=740,w=84,h=120;comps.push({kind:"bat12",id:"B"+(i+1),x,y,w,h,i:i+1});
+       terms.push({id:"B"+(i+1)+".p",x:x+19,y:y-8,t:"+",o:"up",lab:"+"},{id:"B"+(i+1)+".m",x:x+w-19,y:y-8,t:"-",o:"up",lab:"−"})}
+     comps.push({kind:"tag",x:430,y:888,t:"4 batteries 12 V – 100 Ah en série"});
+     comps.push({kind:"bar",id:"BAR",x:560,y:790,w:400});
+     terms.push({id:"BAR",x:760,y:790,t:"PE",o:"up",lab:"",multi:true});
+     const req=[];
+     for(let i=1;i<6;i++)req.push(["P"+i+".m","P"+(i+1)+".p","dc",U(240)]);
+     req.push(["P1.p","CDC.ip","dc",RIS(0)],["P6.m","CDC.im","dc",RIS(1)],["CAD","BAR","pe",RIS(2)],["CDC.op","OND.dp","dc"],["CDC.om","OND.dm","dc"],["CDC.pe","BAR","pe"]);
+     for(let i=1;i<4;i++)req.push(["B"+i+".m","B"+(i+1)+".p","bat",U(712)]);
+     req.push(["B1.p","PB.bp","bat"],["B4.m","PB.bm","bat"],["PB.op","OND.bp","bat"],["PB.om","OND.bm","bat"],
+       ["OND.L","CAC.iL","ac"],["OND.N","CAC.iN","ac"],["CAC.oL","RES.L","ac"],["CAC.oN","RES.N","ac"],["OND.pe","BAR","pe"],["RES.pe","BAR","pe"]);
+     return {comps,terms,pre,req};
+   }},
+ { key:"c4", name:"Micro-onduleurs + parafoudre", short:"Micro-onduleurs", H:900, n:3, dc:[], Ly:760,
+   obj:"Chaque panneau a son micro-onduleur, fixé sur le rail juste en dessous. Les micro-onduleurs se clipsent sur le câble bus AC, qui arrive dans une boîte de jonction. De là, le câble descend par la goulotte jusqu'au coffret AC, protégé par un parafoudre.",
+   mat:"3 panneaux 500 Wc · 3 micro-onduleurs · câble bus AC avec connecteurs · boîte de jonction · goulotte · coffret AC (parafoudre type 2 + disjoncteur + différentiel 30 mA) · vert/jaune · barrette de terre + piquet",
+   path:"chaque panneau → SON micro-onduleur → câble bus AC → boîte de jonction → goulotte → coffret AC (parafoudre) → tableau.",
+   tasks:[["start","Mise en service : ferme le disjoncteur AC (il n'y a pas de sectionneur DC)."],["shade","Clique sur un panneau pour lui faire de l'ombre."],["storm","Déclenche l'orage : le parafoudre doit envoyer la surtension à la terre."],["stop","Arrêt : coupe le disjoncteur AC, les micro-onduleurs s'arrêtent seuls."]],
+   keep:["Avec les micro-onduleurs, le courant continu reste sous chaque panneau (environ 40 V, TBT) : c'est plus sûr.","Un panneau à l'ombre ne freine pas les autres : chaque panneau travaille seul.","Le parafoudre (type 2) protège contre les surtensions de la foudre. Son fil de terre doit être le plus court possible (50 cm au total maximum).","Quand le réseau est coupé, les micro-onduleurs s'arrêtent tout seuls : c'est la sécurité anti-îlotage, qui protège les agents qui travaillent sur le réseau."],
+   build(){
+     const comps=[],terms=[],pre=[];
+     for(let i=0;i<3;i++){const x=150+i*190,y=24,w=130,h=165;comps.push({kind:"panel",id:"P"+(i+1),x,y,w,h,lab:"P"+(i+1)});
+       terms.push({id:"P"+(i+1)+".p",x:x+35,y:y+h+30,t:"+",o:"down",lab:"+",mc4:1},{id:"P"+(i+1)+".m",x:x+95,y:y+h+30,t:"-",o:"down",lab:"−",mc4:1});
+       comps.push({kind:"micro",id:"M"+(i+1),x:x+10,y:275,w:110,h:56});
+       terms.push({id:"M"+(i+1)+".dp",x:x+35,y:262,t:"+",o:"up",lab:"+"},{id:"M"+(i+1)+".dm",x:x+95,y:262,t:"-",o:"up",lab:"−"},{id:"M"+(i+1)+".ac",x:x+65,y:345,t:"AC",o:"down",lab:"AC"})}
+     pre.push({d:"M676 18H120V208"});
+     terms.push({id:"CAD",x:120,y:214,t:"PE",o:"down",lab:"cadres",lug:1});
+     comps.push({kind:"bus",id:"BUS",x:150,y:410,x2:700});
+     for(let i=0;i<3;i++)terms.push({id:"BUS.a"+(i+1),x:215+i*190,y:396,t:"AC",o:"up",lab:""});
+     const J={kind:"jb",id:"BUS",x:700,y:370,w:90,h:90};comps.push(J);G(terms,J,[["L",22,"L","L"],["N",45,"N","N"],["pe",68,"PE","PE"]]);
+     const A={kind:"cac",id:"CAC",x:330,y:520,w:180,h:170,spd:true};comps.push(A);G(terms,A,[["iL",30,"L","L"],["iN",56,"N","N"],["spd",92,"PE","PE"],["oL",128,"L","L"],["oN",154,"N","N"]]);
+     const T={kind:"res",id:"RES",x:810,y:490,w:150,h:220};comps.push(T);G(terms,T,[["L",40,"L","L"],["N",70,"N","N"],["pe",110,"PE","PE"]]);
+     comps.push({kind:"bar",id:"BAR",x:330,y:850,w:600});
+     terms.push({id:"BAR",x:630,y:850,t:"PE",o:"up",lab:"",multi:true});
+     const req=[];
+     for(let i=1;i<=3;i++)req.push(["P"+i+".p","M"+i+".dp","dc"+i,DIRECT],["P"+i+".m","M"+i+".dm","dc"+i,DIRECT]);
+     for(let i=1;i<=3;i++)req.push(["M"+i+".ac","BUS.a"+i,"ac"+i,DIRECT]);
+     req.push(["BUS.L","CAC.iL","ac"],["BUS.N","CAC.iN","ac"],["BUS.pe","BAR","pe"],["CAC.spd","BAR","pe"],["CAC.oL","RES.L","ac"],["CAC.oN","RES.N","ac"],["RES.pe","BAR","pe"],["CAD","BAR","pe"]);
+     return {comps,terms,pre,req};
+   }},
+ { key:"c5", name:"4 batteries en parallèle", short:"Batteries en parallèle", H:780, n:0, dc:["bat"], batN:4, Ly:392,
+   obj:"Agrandir le stockage : 4 modules lithium de 48 V – 5 kWh montés en PARALLÈLE. La tension reste 48 V, mais la capacité est multipliée par 4 : 20 kWh. On les raccorde en diagonale pour que les 4 travaillent pareil.",
+   mat:"4 modules lithium (LiFePO4) 48 V – 5 kWh identiques · câbles de liaison de même longueur · protection batterie (sectionneur-fusible DC) · onduleur hybride · coffret AC · goulotte · barrette de terre",
+   path:"tous les + ensemble, tous les − ensemble ; le + part de B1 et le − part de B4 (en diagonale) → goulotte → protection batterie → onduleur hybride → coffret AC → tableau.",
+   tasks:[["calc","Calcul : trouve la tension et l'énergie des 4 modules en parallèle."],["start","Mise en service : ferme la protection batterie, puis l'AC."],["load","Monte la consommation de la maison à 2 000 W ou plus : regarde chaque batterie donner un quart du courant."],["stop","Arrêt : AC d'abord, puis la protection batterie."]],
+   keep:["Batteries en PARALLÈLE : tous les + ensemble, tous les − ensemble. La tension reste la même (48 V), les capacités s'additionnent (4 × 5 kWh = 20 kWh).","On prend le + sur la PREMIÈRE batterie et le − sur la DERNIÈRE (en diagonale), avec des câbles de liaison de même longueur : chaque batterie travaille autant que les autres.","Batteries identiques, même âge et même état de charge avant de les relier.","Plus de capacité = plus d'autonomie la nuit, mais pas plus de tension."],
+   build(){
+     const comps=[],terms=[],pre=[];
+     comps.push({kind:"tag",x:500,y:44,t:"La nuit : pas de panneaux, la maison vit sur les batteries"});
+     const B={kind:"pbat",id:"PB",x:90,y:120,w:150,h:150};comps.push(B);G(terms,B,[["bp",26,"+","bat+"],["bm",54,"-","bat−"],["op",100,"+","+"],["om",128,"-","−"]]);
+     const O={kind:"hyb",id:"OND",x:290,y:100,w:220,h:230,title:"Onduleur hybride"};comps.push(O);G(terms,O,[["bp",40,"+","BAT+"],["bm",76,"-","BAT−"],["L",130,"L","L"],["N",158,"N","N"],["pe",190,"PE","PE"]]);
+     const A={kind:"cac",id:"CAC",x:560,y:120,w:150,h:150,spd:false};comps.push(A);G(terms,A,[["iL",28,"L","L"],["iN",52,"N","N"],["oL",98,"L","L"],["oN",122,"N","N"]]);
+     const T={kind:"res",id:"RES",x:760,y:100,w:150,h:220};comps.push(T);G(terms,T,[["L",40,"L","L"],["N",70,"N","N"],["pe",110,"PE","PE"]]);
+     for(let i=0;i<4;i++){const x=70+i*150,y=530,w=120,h=200;comps.push({kind:"bat48",id:"B"+(i+1),x,y,w,h,i:i+1});
+       terms.push({id:"B"+(i+1)+".p",x:x+30,y:y-6,t:"+",o:"up",lab:"+"},{id:"B"+(i+1)+".m",x:x+90,y:y-6,t:"-",o:"up",lab:"−"})}
+     comps.push({kind:"tag",x:450,y:762,t:"4 modules 48 V – 5 kWh en parallèle"});
+     comps.push({kind:"bar",id:"BAR",x:690,y:640,w:290});
+     terms.push({id:"BAR",x:835,y:640,t:"PE",o:"up",lab:"",multi:true});
+     const req=[];
+     for(let i=1;i<4;i++)req.push(["B"+i+".p","B"+(i+1)+".p","bat",U(478)],["B"+i+".m","B"+(i+1)+".m","bat",U(498)]);
+     req.push(["B1.p","PB.bp","bat"],["B4.m","PB.bm","bat"],["PB.op","OND.bp","bat"],["PB.om","OND.bm","bat"],
+       ["OND.L","CAC.iL","ac"],["OND.N","CAC.iN","ac"],["CAC.oL","RES.L","ac"],["CAC.oN","RES.N","ac"],["OND.pe","BAR","pe"],["RES.pe","BAR","pe"]);
+     return {comps,terms,pre,req};
+   }}
+];
+const NC=CIRCS.length;
+
+function drawComp(c,k,cp,sim){
+  switch(cp.kind){
+    case "panel":{const sh=!!sim.shade[cp.id];let s=`<g ${k===3?`class="panel-click" data-panel="${cp.id}"`:""}>`+panelSVG(cp.x,cp.y,cp.w,cp.h,cp.lab,sh);
+      const bx=cp.x+cp.w/2;s+=`<rect x="${bx-15}" y="${cp.y+cp.h}" width="30" height="12" rx="2" fill="#1d1d1d"/>`;
+      return s+"</g>"}
+    case "sdc":{let s=enclosure(cp.x,cp.y,cp.w,cp.h);
+      s+=rotSwitch(cp.x+55,cp.y+78,sim.sw.sdc,"sdc",sim.scorch.sdc);
+      if(cp.spd)s+=spdModule(cp.x+cp.w-54,cp.y+40);
+      s+=doorGlass(cp.x,cp.y,cp.w,cp.h)+tagSVG(cp.x+cp.w/2,cp.y-8,cp.spd?"Coffret DC (sectionneur + parafoudre)":"Coffret DC","middle",12);
+      return s}
+    case "inv": case "hyb": return invSVG(cp.x,cp.y,cp.w,cp.h,cp.title,"OND",false,cp.kind==="hyb");
+    case "cac":{let s=enclosure(cp.x,cp.y,cp.w,cp.h);
+      s+=`<rect x="${cp.x+8}" y="${cp.y+cp.h/2-4}" width="${cp.w-16}" height="8" fill="url(#gAlu)" stroke="#8b939d" stroke-width=".6"/>`;
+      let x=cp.x+12;const y=cp.y+cp.h/2-38;
+      if(cp.spd){s+=spdModule(x,y);x+=46}
+      s+=dinBreaker(x,y,sim.sw.ac,"ac","16 A");x+=42;s+=diffModule(x,y,sim.sw.ac);
+      s+=doorGlass(cp.x,cp.y,cp.w,cp.h);
+      s+=tagSVG(cp.x+cp.w/2,cp.y-8,cp.spd?"Coffret AC + parafoudre":"Coffret AC","middle",12);
+      return s}
+    case "res": return resSVG(cp.x,cp.y,cp.w,cp.h);
+    case "bar": return barSVG(cp.x,cp.y,cp.w);
+    case "bat12": return bat12SVG(cp.x,cp.y,cp.w,cp.h,cp.i);
+    case "bat48": return bat48SVG(cp.x,cp.y,cp.w,cp.h,cp.i);
+    case "tag": return tagSVG(cp.x,cp.y,cp.t,"middle",13);
+    case "pbat":{let s=enclosure(cp.x,cp.y,cp.w,cp.h);
+      s+=`<g filter="url(#fSh2)"><rect x="${cp.x+18}" y="${cp.y+16}" width="36" height="78" rx="4" fill="url(#gWhite)" stroke="#9aa3ad"/></g><rect x="${cp.x+26}" y="${cp.y+30}" width="20" height="50" rx="4" fill="#e7cf8c" stroke="#8a6d00"/><path d="M${cp.x+29} ${cp.y+36}v38M${cp.x+43} ${cp.y+36}v38" stroke="#b9b9b9" stroke-width="3"/>`;
+      s+=rotSwitch(cp.x+100,cp.y+56,sim.sw.bat,"bat",sim.scorch.bat);
+      s+=doorGlass(cp.x,cp.y,cp.w,cp.h)+tagSVG(cp.x+cp.w/2,cp.y-8,"Protection batterie","middle",12);return s}
+    case "micro": return microSVG(cp.x,cp.y,cp.w,cp.h,cp.id);
+    case "bus":{let s=`<path d="M${cp.x} ${cp.y}H${cp.x2}" stroke="#15181d" stroke-width="12" stroke-linecap="round"/><path d="M${cp.x} ${cp.y-2}H${cp.x2}" stroke="#4b5563" stroke-width="5" stroke-linecap="round"/>`;
+      for(let i=0;i<3;i++){const tx=215+i*190;s+=`<g filter="url(#fSh2)"><rect x="${tx-13}" y="${cp.y-15}" width="26" height="28" rx="5" fill="url(#gDark)"/></g>`}
+      s+=tagSVG((cp.x+cp.x2)/2,cp.y+40,"Câble bus AC (230 V) fixé sur le rail","middle",12);
+      return s}
+    case "jb":{let s=enclosure(cp.x,cp.y,cp.w,cp.h)+tagSVG(cp.x+cp.w/2,cp.y-8,"Boîte de jonction","middle",11);return s}
+  }
+  return "";
+}
+function drawTerm(c,t,state){
+  const col=t.t==="PE"?"#1f9d3a":(WCOL[t.t]||"#444");
+  const used=state.used[t.id]&&!t.multi;
+  let s=`<g class="term${state.sel===t.id?" sel":""}${state.hint&&state.hint.includes(t.id)?" hint":""}" data-term="${t.id}" tabindex="0" role="button" aria-label="Borne ${esc(t.lab||t.id)}">`;
+  if(t.multi){s+=`<rect x="${t.x-250}" y="${t.y-22}" width="500" height="34" fill="transparent"/><circle class="halo" cx="${t.x}" cy="${t.y}" r="22"/>`;return s+"</g>"}
+  if(t.g)s+=`<path d="M${t.x} ${t.y-20}V${t.y-6}" stroke="#4b5563" stroke-width="3"/>`;
+  s+=`<circle cx="${t.x}" cy="${t.y}" r="16" fill="transparent"/><circle class="halo" cx="${t.x}" cy="${t.y}" r="15"/>`;
+  s+=`<circle class="dot" cx="${t.x}" cy="${t.y}" r="9" fill="${used?"#fff":col}" stroke="${t.t==="PE"?"#f5d90a":"#fff"}" stroke-width="${t.t==="PE"?3:2.5}"/>`;
+  if(used)s+=`<circle cx="${t.x}" cy="${t.y}" r="4" fill="${col}"/>`;
+  if(t.lab){const [ox,oy]=DIR[t.o];let lx=t.x-ox*16,ly=t.y-oy*16+4,anc="middle";
+    if(t.o==="left"){lx=t.x+16;anc="start"} if(t.o==="right"){lx=t.x-16;anc="end"}
+    if(t.o==="up"){ly=t.y+22} if(t.o==="down"){ly=t.y-14}
+    if(c.key!=="c4"&&/^P\d\.(p|m)$/.test(t.id)){lx=t.x+(t.t==="+"?-14:14);ly=t.y+5;anc=t.t==="+"?"end":"start"}
+    if(t.g){lx=t.x;ly=t.y-12;anc="middle"}
+    if(t.lug){lx=t.x+13;ly=t.y+4;anc="start"}
+    s+=`<text x="${lx}" y="${ly}" text-anchor="${anc}" font-size="${t.g?10.5:12}" font-weight="700" fill="#1b2536" stroke="#fff8ec" stroke-width="3.5" paint-order="stroke" font-family="Atkinson Hyperlegible,sans-serif" pointer-events="none">${esc(t.lab)}</text>`}
+  return s+"</g>";
+}
+/* ============ Rendu de la plaque ============ */
+const DIR={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
+const LANE=7;
+function endPoint(c,tid,reqIdx){const t=c.T[tid];if(t.multi){const k=c.barIdx[reqIdx]??0;const off=(k-(c.barN-1)/2)*30;return {x:t.x+off,y:t.y-8,o:"up"}}return {x:t.x,y:t.y,o:t.o}}
+// Prépare le passage de chaque câble : couloirs (voies) dans la goulotte pour que les câbles ne se superposent pas
+function prepRoutes(c){
+  c.barIdx={};const barReq=c.B.req.map((r,i)=>[r,i]).filter(([r])=>r[1]==="BAR"||r[0]==="BAR");barReq.forEach(([r,i],k)=>c.barIdx[i]=k);c.barN=barReq.length;
+  c.lane={};const lanes=[];// lanes[l] = liste d'intervalles
+  const fits=(l,a,b)=>!(lanes[l]||[]).some(([x,y])=>!(b+10<x||a-10>y));
+  const put=(l,a,b)=>{(lanes[l]=lanes[l]||[]).push([a,b])};
+  const ris=c.B.req.map((r,i)=>[r,i]).filter(([r])=>r[3]&&r[3].mode==="riser");c.riserN=ris.length;
+  ris.forEach(([r,i])=>{const k=r[3].k,l=c.riserN-1-k,b=endPoint(c,r[1],i);const x0=c.Rx+k*LANE;c.lane[i]=l;put(l,Math.min(x0,b.x),Math.max(x0,b.x))});
+  const rest=c.B.req.map((r,i)=>[r,i]).filter(([r])=>!r[3]).map(([r,i])=>{const a=endPoint(c,r[0],i),b=endPoint(c,r[1],i);return [i,Math.min(a.x,b.x),Math.max(a.x,b.x)]}).sort((p,q)=>(p[2]-p[1])-(q[2]-q[1]));
+  rest.forEach(([i,a,b])=>{let l=0;while(!fits(l,a,b))l++;c.lane[i]=l;put(l,a,b)});
+  c.nLanes=Math.max(1,lanes.length);
+  // étendue de la goulotte du bas
+  let xs=[];c.B.req.forEach((r,i)=>{if(r[3]&&r[3].mode!=="riser")return;const a=endPoint(c,r[0],i),b=endPoint(c,r[1],i);xs.push(a.x,b.x);if(r[3])xs.push(c.Rx)});
+  c.trayX=[Math.min(...xs)-16,Math.max(...xs)+16];
+  if(c.riserN){let ux=[];ris.forEach(([r,i])=>ux.push(endPoint(c,r[0],i).x));c.upX=[c.Rx-14,Math.max(...ux)+16]}
+}
+function routePts(c,r,i){
+  const a=endPoint(c,r[0],i),b=endPoint(c,r[1],i),m=r[3];
+  if(m&&m.mode==="direct"){if(Math.abs(a.x-b.x)<1)return [a,b];const my=(a.y+b.y)/2;return [a,{x:a.x,y:my},{x:b.x,y:my},b]}
+  if(m&&m.mode==="u")return [a,{x:a.x,y:m.ch},{x:b.x,y:m.ch},b];
+  const Y=c.Ly+c.lane[i]*LANE;
+  if(m&&m.mode==="riser"){const k=m.k,uy=c.Uy+k*LANE,X=c.Rx+k*LANE;return [a,{x:a.x,y:uy},{x:X,y:uy},{x:X,y:Y},{x:b.x,y:Y},b]}
+  return [a,{x:a.x,y:Y},{x:b.x,y:Y},b];
+}
+function polyPath(pts,rad=7){
+  let d=`M${pts[0].x} ${pts[0].y}`;
+  for(let j=1;j<pts.length-1;j++){const p=pts[j-1],q=pts[j],n=pts[j+1];
+    const l1=Math.hypot(q.x-p.x,q.y-p.y),l2=Math.hypot(n.x-q.x,n.y-q.y);if(l1<0.5||l2<0.5){continue}
+    const r=Math.min(rad,l1/2,l2/2);const ax=q.x-(q.x-p.x)/l1*r,ay=q.y-(q.y-p.y)/l1*r,bx=q.x+(n.x-q.x)/l2*r,by=q.y+(n.y-q.y)/l2*r;
+    d+=`L${ax.toFixed(1)} ${ay.toFixed(1)}Q${q.x} ${q.y} ${bx.toFixed(1)} ${by.toFixed(1)}`}
+  const z=pts[pts.length-1];return d+`L${z.x} ${z.y}`;
+}
+function wireType(c,r){const ta=c.T[r[0]].t,tb=c.T[r[1]].t;return ta==="AC"||tb==="AC"?"AC":ta}
+function traySVG(c){
+  // goulotte PVC ouverte (couvercle retiré) + chemin de câbles et descente si câbles du toit
+  const h=c.nLanes*LANE+14,y=c.Ly-10;let s="";
+  const gou=(x,y,w,h)=>`<g filter="url(#fSh2)"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="#eceef0" stroke="#aab1b9" stroke-width="1.5"/></g><rect x="${x+3}" y="${y+3}" width="${w-6}" height="${h-6}" rx="2" fill="#d9dde1"/>`;
+  if(c.riserN){const rw=c.riserN*LANE+14,uh=c.riserN*LANE+14;
+    s+=`<g filter="url(#fSh2)"><rect x="${c.upX[0]}" y="${c.Uy-10}" width="${c.upX[1]-c.upX[0]}" height="${uh}" rx="2" fill="#a9b0b8" stroke="#6f7781" stroke-width="1.4"/></g>`;
+    for(let x=c.upX[0]+10;x<c.upX[1]-6;x+=18)s+=`<rect x="${x}" y="${c.Uy-6}" width="9" height="${uh-8}" rx="2" fill="#8d959e"/>`;
+    s+=gou(c.Rx-10,c.Uy-10,rw,c.Ly-c.Uy+h);
+    s+=(c.key==="c1"?tagSVG(c.upX[1]+62,c.Uy+8,"chemin de câbles","middle",11):tagSVG(c.upX[0]+150,c.Uy-14,"chemin de câbles","middle",11))+`<text x="${c.Rx-14}" y="${(c.Uy+c.Ly)/2}" transform="rotate(-90 ${c.Rx-14} ${(c.Uy+c.Ly)/2})" text-anchor="middle" font-size="11" font-weight="700" fill="#3b2a16" font-family="${FONT}">descente</text>`}
+  s+=gou(c.trayX[0],y,c.trayX[1]-c.trayX[0],h);
+  s+=tagSVG(c.trayX[0]+44,y+h+16,"goulotte","middle",11);
+  return s;
+}
+function drawWire(c,r,i){
+  const d=polyPath(routePts(c,r,i)),ty=wireType(c,r);let s="";
+  if(ty==="PE")s+=`<path class="wire" d="${d}" stroke="#0b0b0b" stroke-opacity=".25" stroke-width="7"/><path class="wire" data-fg="pe" d="${d}" stroke="#1f9d3a" stroke-width="5"/><path class="wire" d="${d}" stroke="#f5d90a" stroke-width="5" stroke-dasharray="8 8"/>`;
+  else if(ty==="AC")s+=`<path class="wire" d="${d}" stroke="#1f242d" stroke-width="8"/><path class="wire" d="${d}" stroke="#5b6472" stroke-width="4"/>`;
+  else s+=`<path class="wire" d="${d}" stroke="#0b0b0b" stroke-opacity=".28" stroke-width="7.5"/><path class="wire" d="${d}" stroke="${WCOL[ty]}" stroke-width="5"/><path class="wire" d="${d}" stroke="#fff" stroke-opacity=".22" stroke-width="1.4" transform="translate(-1 -1)"/>`;
+  if(ty!=="PE")s+=`<path class="flow" data-flow="${r[2]}" d="${d}"/>`;
+  return s;
+}
+// presse-étoupes + bornier intérieur (pré-câblé, visible par la porte transparente)
+function glandsSVG(c,cp){
+  if(!cp.h||cp.kind==="bus")return "";const gl=c.B.terms.filter(t=>t.g===cp.id);if(!gl.length)return "";
+  const by=cp.y+cp.h;let s="";const inner=cp.kind!=="inv"&&cp.kind!=="hyb"&&cp.kind!=="res";
+  gl.forEach(t=>{const col=t.t==="PE"?"#1f9d3a":WCOL[t.t];
+    if(inner){s+=`<path d="M${t.x} ${by-30}V${by-58}" stroke="${col}" stroke-width="3"/>`;if(t.t==="PE")s+=`<path d="M${t.x} ${by-30}V${by-58}" stroke="#f5d90a" stroke-width="3" stroke-dasharray="5 5"/>`;
+      s+=`<rect x="${t.x-8}" y="${by-34}" width="16" height="22" rx="2" fill="${t.t==="PE"?"#2fa04a":t.t==="N"?"#3b78d8":"#eef0f2"}" stroke="#8b939d"/><circle cx="${t.x}" cy="${by-27}" r="2.6" fill="url(#gScrew)" stroke="#6b7480" stroke-width=".6"/>`}
+    // presse-étoupe ou connecteur sous l'appareil
+    if(cp.kind==="inv"||cp.kind==="hyb"){s+=t.t==="+"||t.t==="-"?`<rect x="${t.x-6}" y="${by-2}" width="12" height="13" rx="2" fill="#23272e"/><rect x="${t.x-4}" y="${by+9}" width="8" height="3" fill="${t.t==="+"?"#d62828":"#555"}"/>`:`<rect x="${t.x-6}" y="${by-2}" width="12" height="12" rx="3" fill="#30353d"/><circle cx="${t.x}" cy="${by+4}" r="3" fill="#6b7280"/>`}
+    else s+=`<rect x="${t.x-7}" y="${by-1}" width="14" height="6" rx="1.5" fill="#5b6370"/><rect x="${t.x-5}" y="${by+4}" width="10" height="7" rx="2" fill="#3a3f47"/>`});
+  return s;
+}
+function renderBoard(k){
+  const c=CIRCS[k],sim=SIM[k],st=ST.c[k];
+  const used={};st.d.forEach(i=>{used[c.B.req[i][0]]=1;used[c.B.req[i][1]]=1});
+  let s=`<svg viewBox="0 0 1000 ${c.H}" role="img" aria-label="Plaque de câblage : ${esc(c.name)}"><rect width="1000" height="${c.H}" fill="url(#peg)"/><rect x="3" y="3" width="994" height="${c.H-6}" fill="none" stroke="#8a6440" stroke-width="6"/>`;
+  s+=traySVG(c);
+  c.B.comps.forEach(cp=>{s+=drawComp(c,k,cp,sim)+glandsSVG(c,cp)});
+  c.B.pre.forEach(p=>{s+=`<path d="${p.d}" fill="none" stroke="#1f9d3a" stroke-width="4" data-fg="pe"/><path d="${p.d}" fill="none" stroke="#f5d90a" stroke-width="4" stroke-dasharray="7 7"/>`});
+  // tresse de terre du cadre (1 panneau)
+  c.B.terms.filter(t=>t.lug).forEach(t=>{s+=`<rect x="${t.x-7}" y="${t.y-22}" width="14" height="10" rx="2" fill="url(#gCopper)" stroke="#7a4517"/>`;if(c.key==="c1")s+=`<path d="M${t.x-18} ${t.y-60}L${t.x} ${t.y-60}V${t.y-22}" fill="none" stroke="#1f9d3a" stroke-width="4"/><path d="M${t.x-18} ${t.y-60}L${t.x} ${t.y-60}V${t.y-22}" fill="none" stroke="#f5d90a" stroke-width="4" stroke-dasharray="6 6"/>`});
+  // câbles DC pré-montés des panneaux (boîte de jonction → MC4)
+  c.B.comps.filter(cp=>cp.kind==="panel").forEach(cp=>{const tp=c.T[cp.id+".p"],tm=c.T[cp.id+".m"],bx=cp.x+cp.w/2,by=cp.y+cp.h+12;
+    s+=`<path d="M${bx-6} ${by}C${bx-6} ${by+12} ${tp.x} ${tp.y-28} ${tp.x} ${tp.y-14}" stroke="#151515" stroke-width="3.5" fill="none"/><path d="M${bx+6} ${by}C${bx+6} ${by+12} ${tm.x} ${tm.y-28} ${tm.x} ${tm.y-14}" stroke="#151515" stroke-width="3.5" fill="none"/>`;
+    s+=`<rect x="${tp.x-5}" y="${tp.y-22}" width="10" height="12" rx="2" fill="#2a2a2a"/><rect x="${tm.x-5}" y="${tm.y-22}" width="10" height="12" rx="2" fill="#2a2a2a"/>`});
+  st.d.slice().sort((a,b)=>a-b).forEach(i=>{s+=drawWire(c,c.B.req[i],i)});
+  c.B.terms.forEach(t=>{s+=drawTerm(c,t,{used,sel:UI.sel,hint:UI.hint})});
+  if(k===3)s+=`<path class="bolt" d="M985 0L930 70h30l-50 80h34l-80 120 20-90h-30l40-80h-28l40-100z" fill="#ffe14d" stroke="#b58900" stroke-width="3"/>`;
+  s+=`<text x="12" y="${c.H-10}" font-size="11" font-weight="700" fill="#3b2a16" font-family="Atkinson Hyperlegible,sans-serif">© H. De Andrade &amp; C. Vandermeersch — Reproduction interdite</text>`;
+  return s+"</svg>";
+}
+
+CIRCS.forEach(c=>{c.B=c.build();c.T={};c.B.terms.forEach(t=>c.T[t.id]=t);prepRoutes(c)});
+
+/* ============ Logique de câblage ============ */
+const UI={sel:null,hint:null,msg:null,msgCls:"info",calcAns:null};
+function setMsg(t,cls="info"){UI.msg=t;UI.msgCls=cls;const m=$("#msg");if(m){m.className="msg "+cls;m.innerHTML=t}}
+function isDC(t){return t==="+"||t==="-"}
+function onTerm(id){
+  const k=ST.circ,c=CIRCS[k],st=ST.c[k];
+  if(wired(k)||!c.T[id])return;
+  if(!UI.sel){UI.sel=id;UI.hint=null;refreshBoard();return}
+  if(UI.sel===id){UI.sel=null;refreshBoard();return}
+  const a=UI.sel,b=id;UI.sel=null;UI.hint=null;
+  const idx=c.B.req.findIndex(r=>(r[0]===a&&r[1]===b)||(r[0]===b&&r[1]===a));
+  if(idx>=0){
+    if(st.d.includes(idx)){setMsg("Ces deux bornes sont déjà reliées.","info");refreshBoard();return}
+    st.d.push(idx);
+    const ty=wireType(c,c.B.req[idx]);
+    const nm={"+":"Fil + (rouge) posé.","-":"Fil − (noir) posé.",L:"Phase (marron) posée.",N:"Neutre (bleu) posé.",PE:"Terre (vert/jaune) posée.",AC:"Câble du micro-onduleur branché sur le bus."}[ty];
+    if(st.d.length===c.B.req.length){setMsg("<b>Câblage terminé, bravo !</b> Le pupitre de mise en service est ouvert à droite : suis les consignes.","ok")}
+    else setMsg(`<b>Bien !</b> ${nm} Encore ${c.B.req.length-st.d.length} liaison(s).`,"ok");
+    save();refreshAll();return;
+  }
+  // erreur : on explique
+  st.e++;
+  const A=c.T[a],B=c.T[b];let why;
+  const types=[A.t,B.t].sort().join("");
+  const bA=/^B\d\./.test(a),bB=/^B\d\./.test(b),toPB=(bA&&/^PB\.b/.test(b))||(bB&&/^PB\.b/.test(a));
+  if(bA&&bB)why=k===4?(A.t!==B.t?"<b>Ça, c'est un branchement en série !</b> En parallèle : le + avec le +, le − avec le −, d'une batterie à sa voisine.":"<b>En parallèle, on relie chaque batterie à sa voisine</b> (B1 → B2 → B3 → B4), le + avec le +, le − avec le −."):(A.t===B.t?"<b>Ça, c'est du parallèle !</b> En SÉRIE, le − d'une batterie va sur le + de la suivante.":"<b>En série, on avance dans l'ordre :</b> le − de B1 va sur le + de B2, le − de B2 sur le + de B3, etc.");
+  else if(toPB&&A.t===B.t)why=k===4?"<b>Branchement en diagonale !</b> Le + part de la PREMIÈRE batterie (B1), le − part de la DERNIÈRE (B4). Ainsi les 4 batteries travaillent pareil.":"<b>Les deux bouts de la chaîne :</b> en série, le + de sortie est celui de B1 et le − celui de B4.";
+  else if(types==="+-"||types==="-+")why="<b>Inversion de polarité !</b> Le <b>+</b> (rouge) va toujours sur un <b>+</b>, le <b>−</b> (noir) sur un <b>−</b>.";
+  else if((isDC(A.t)&&!isDC(B.t)&&B.t!=="PE")||(isDC(B.t)&&!isDC(A.t)&&A.t!=="PE"))why="<b>On ne mélange pas le continu et l'alternatif.</b> Le courant continu (DC) des panneaux va à l'entrée DC. L'alternatif (AC) part de la sortie de l'onduleur.";
+  else if((A.t==="PE")!==(B.t==="PE"))why="<b>Le vert/jaune, c'est la terre.</b> Il ne se relie qu'à une borne de terre (PE) ou à la barrette de terre.";
+  else if(types==="LN")why="<b>Phase sur neutre : court-circuit !</b> Marron avec marron (L), bleu avec bleu (N).";
+  else if(/^P\d\./.test(a)&&/^P\d\./.test(b))why="<b>Ici, on monte les panneaux en série :</b> le <b>−</b> d'un panneau va sur le <b>+</b> du panneau <b>suivant</b> (P1 → P2 → P3…).";
+  else if(k===3&&(/^P\d/.test(a)&&/^M\d/.test(b)||/^M\d/.test(a)&&/^P\d/.test(b)))why="<b>Chaque panneau a SON micro-onduleur</b>, celui qui est juste en dessous.";
+  else if((/^P\d/.test(a)&&/OND/.test(b))||(/OND/.test(a)&&/^P\d/.test(b)))why="<b>Il manque la protection :</b> les panneaux passent d'abord par le sectionneur DC, pour pouvoir couper le courant continu avant l'onduleur.";
+  else if((bA&&/OND/.test(b))||(/OND/.test(a)&&bB))why="<b>Jamais la batterie en direct !</b> Elle passe par la protection batterie (sectionneur-fusible).";
+  else if((/OND/.test(a)&&/RES/.test(b))||(/RES/.test(a)&&/OND/.test(b)))why="<b>Il manque la protection :</b> l'onduleur passe d'abord par le coffret AC (disjoncteur + différentiel 30 mA).";
+  else why="<b>Bon type de fil, mais pas au bon endroit.</b> Suis le chemin : "+c.path;
+  setMsg(why,"bad");save();refreshAll();
+  const box=$("#board");if(box){box.classList.remove("arc");void box.offsetWidth}
+}
+function wired(k){return ST.c[k].d.length===CIRCS[k].B.req.length}
+function hint(){const k=ST.circ,c=CIRCS[k],st=ST.c[k];const i=c.B.req.findIndex((r,j)=>!st.d.includes(j));if(i<0)return;UI.hint=[c.B.req[i][0],c.B.req[i][1]];UI.sel=null;setMsg("Les deux bornes à relier clignotent en orange.","info");refreshBoard()}
+function resetCirc(){const k=ST.circ;ST.c[k]={d:[],e:ST.c[k].e,a:ST.c[k].a,t:{}};SIM[k]=Object.assign(SIM[k],{sw:{sdc:false,ac:false,bat:false},shade:{},scorch:{}});UI.sel=null;UI.hint=null;setMsg("Plaque remise à zéro. Les erreurs déjà faites restent comptées.","info");save();refreshAll()}
+
+/* ============ Simulation ============ */
+function compute(k){
+  const c=CIRCS[k],sim=SIM[k],s=sim.sun,sw=sim.sw;const o={flows:{},P:0,Vdc:0,Idc:0,Vpv:0};
+  const vocS=n=>s>0.004?n*PANEL.voc*(0.88+0.12*Math.min(1,s*3)):0;
+  if(k===0||k===1){const n=c.n;o.Vpv=vocS(n);o.run=sw.sdc&&sw.ac&&s>0.03;
+    o.Vdc=o.run?n*PANEL.vmp:(sw.sdc?o.Vpv:0);o.Idc=o.run?PANEL.imp*s:0;o.P=o.run?o.Vdc*o.Idc*0.96:0;o.flows.dc=o.run;o.flows.ac=o.run}
+  if(k===2){o.Vpv=vocS(6);const pvOk=sw.sdc&&s>0.03;o.run=sw.ac;o.Ppv=(o.run&&pvOk)?6*PANEL.wc*s*0.96:0;o.house=800;
+    o.Vdc=o.Ppv>0?6*PANEL.vmp:(sw.sdc?o.Vpv:0);o.Idc=o.Ppv>0?o.Ppv/(6*PANEL.vmp):0;
+    if(!o.run){o.Pbat=0;o.grid=-800}else{const sur=o.Ppv-800;if(sur>=0){const ch=(sw.bat&&sim.soc<100)?Math.min(sur,2500):0;o.Pbat=ch;o.grid=sur-ch}else{const dis=(sw.bat&&sim.soc>5)?Math.min(-sur,2500):0;o.Pbat=-dis;o.grid=-(-sur-dis)}}
+    o.Ibat=o.Pbat/51.2;o.P=o.Ppv;o.flows.dc=o.Ppv>0;o.flows.bat=Math.abs(o.Pbat)>1;o.batRev=o.Pbat>0;o.flows.ac=o.run&&(o.Ppv>0||o.Pbat<0)}
+  if(k===3){o.run=sw.ac&&s>0.03;o.per=[1,2,3].map(i=>o.run?PANEL.wc*s*0.96*(sim.shade["P"+i]?0.12:1):0);o.P=o.per.reduce((a,b)=>a+b,0);o.Vdc=o.run?PANEL.vmp:vocS(1);o.Idc=o.run?PANEL.imp*s:0;
+    [1,2,3].forEach(i=>{o.flows["dc"+i]=o.per[i-1]>20;o.flows["ac"+i]=o.per[i-1]>20});o.flows.ac=o.P>20}
+  if(k===4){o.run=sw.bat&&sw.ac;o.house=sim.load;const ok=o.run&&sim.soc>5;o.Pbat=ok?-o.house:0;o.grid=ok?0:-o.house;o.Ibat=o.Pbat/51.2;o.per=Math.abs(o.Ibat)/4;
+    o.P=Math.abs(o.Pbat);o.flows.bat=ok&&o.house>0;o.flows.ac=ok&&o.house>0;o.batRev=false;o.auton=o.house>0?(20*sim.soc/100*1000/o.house):99}
+  o.spd=Math.max(0.35,1.6-o.P/2600);
+  return o;
+}
+function updateSim(){
+  const k=ST.circ;if(!wired(k))return;const o=compute(k),sim=SIM[k],c=CIRCS[k];
+  const box=$("#board");if(!box)return;box.style.setProperty("--spd",o.spd+"s");
+  box.querySelectorAll(".flow").forEach(f=>{const g=f.dataset.flow;f.classList.toggle("on",!!o.flows[g]);f.classList.toggle("rev",g==="bat"&&!!o.batRev)});
+  const scr=box.querySelector("#scr-OND");if(scr)scr.textContent=(k===2&&sim.sw.ac&&o.Pbat<0&&o.Ppv<=0)?"batterie":fmt(Math.round(k===2?o.Ppv:o.P))+" W";
+  const led=box.querySelector("#led-OND");if(led)led.setAttribute("fill",(k===2?o.run:o.run)?"#22c55e":"#9aa3ad");
+  if(k===3)[1,2,3].forEach(i=>{const t=box.querySelector("#scr-M"+i),l=box.querySelector("#led-M"+i);if(t)t.textContent=fmt(Math.round(o.per[i-1]))+" W";if(l)l.setAttribute("fill",o.per[i-1]>20?"#22c55e":(o.run?"#f59e0b":"#9aa3ad"))});
+  const r=box.querySelector("#scr-res");if(r){const g=k===2?o.grid:o.P;r.textContent=k===4?"0 W":k===2?(g>=0?"vend "+fmt(Math.round(g))+" W":"achète "+fmt(Math.round(-g))+" W"):(o.P>0?"vend "+fmt(Math.round(o.P))+" W":"0 W")}
+  if(k===2||k===4){box.querySelectorAll(".socg").forEach(el=>{el.setAttribute("width",Math.max(1,+el.dataset.w*sim.soc/100));el.setAttribute("fill",sim.soc>25?"#22c55e":"#f59e0b")})}
+  if(k===4){[1,2,3,4].forEach(i=>{const t=box.querySelector("#scr-B"+i);if(t)t.textContent=o.flows.bat?fmt(o.per,1)+" A":fmt(Math.round(sim.soc))+" %"});
+    if(scr)scr.textContent=o.flows.bat?fmt(Math.round(o.house))+" W":"— W"}
+  // pupitre
+  const T=(id,v)=>{const e=$("#"+id);if(e)e.innerHTML=v};
+  T("rSun",Math.round(sim.sun*1000)+" W/m²");
+  if(k===4){T("rLoad",fmt(Math.round(sim.load))+" W");T("rV",o.run?"51,2 V":"0 V");T("rI",fmt(Math.abs(o.Ibat),1)+" A");T("rPer",fmt(o.per,1)+" A");T("rAut",o.flows.bat?fmt(o.auton,1)+" h":"—");T("rSoc",fmt(Math.round(sim.soc))+" %")}
+  else if(k===2){T("rPv",fmt(Math.round(o.Ppv))+" W");T("rHouse","800 W");T("rBat",(o.Pbat>1?"charge ":o.Pbat<-1?"donne ":"")+fmt(Math.round(Math.abs(o.Pbat)))+" W · "+fmt(Math.round(sim.soc))+" %");T("rGrid",o.grid>=0?"vend "+fmt(Math.round(o.grid))+" W":"achète "+fmt(Math.round(-o.grid))+" W")}
+  else{T("rV",fmt(o.Vdc,1)+" V");T("rI",fmt(o.Idc,1)+" A");T("rP",fmt(Math.round(o.P))+" W")}
+  const dangerV=k===3?vocMax(1):o.Vpv;
+  if(k===4)T("rWarn","<b>Attention :</b> les bornes des batteries sont toujours sous tension (51 V continu), même protection ouverte. Outils isolés, pas de bague ni de montre.");
+  else T("rWarn",sim.sun>0.004?`<b>Attention :</b> au soleil, les câbles des panneaux sont sous tension (${fmt(k===3?o.Vdc||PANEL.voc:o.Vpv,0)} V continu) même quand tout est coupé.`:"La nuit, les panneaux ne produisent plus de tension.");
+  if(k===4&&o.flows.bat&&sim.load>=2000&&!ST.c[4].t.load){ST.c[4].t.load=1;setMsg(`<b>Regarde les écrans :</b> chaque batterie donne ${fmt(o.per,1)} A, soit un quart du courant total (${fmt(Math.abs(o.Ibat),1)} A). Grâce au branchement en diagonale, elles travaillent toutes pareil.`,"ok");save();renderSide()}
+  // tâche nuit
+  if(k===2&&o.run&&sim.sun<0.02&&o.Pbat<-1&&!ST.c[2].t.night){ST.c[2].t.night=1;setMsg("<b>Bravo !</b> La nuit, c'est la batterie qui alimente la maison. Le réseau ne sert qu'en secours.","ok");save();renderSide()}
+}
+function vocMax(n){return n*PANEL.voc}
+function doArc(k,key){const st=ST.c[k];st.a++;SIM[k].scorch[key]=1;
+  setMsg(`<b>Arc électrique !</b> Tu as ouvert ${key==="bat"?"la protection batterie":"le sectionneur DC"} pendant que le courant passait. En courant continu, l'arc ne s'éteint pas tout seul : il brûle le matériel et peut te brûler gravement. <b>Toujours couper le disjoncteur AC d'abord.</b>`,"bad");
+  const box=$("#board");if(box){box.classList.remove("arc");void box.offsetWidth;box.classList.add("arc")}}
+function toggle(key){
+  const k=ST.circ,c=CIRCS[k],sim=SIM[k],st=ST.c[k];if(!wired(k))return;
+  if(key==="sdc"&&!c.dc.includes("sdc"))return;if(key==="bat"&&!c.dc.includes("bat"))return;
+  const before=compute(k);const turningOff=sim.sw[key];let arc=false;
+  if(turningOff&&key==="sdc"&&before.Idc>0.5){arc=true}
+  if(turningOff&&key==="bat"&&Math.abs(before.Ibat||0)>0.5){arc=true}
+  sim.sw[key]=!sim.sw[key];
+  if(arc){doArc(k,key)}
+  else if(key==="ac"&&sim.sw.ac){
+    if(c.dc.every(d=>sim.sw[d])){if(k!==4&&sim.sun<0.1){setMsg("Le disjoncteur est fermé, mais il n'y a pas assez de soleil. Monte le curseur du soleil.","info")}
+      else{st.t.start=1;setMsg(k===4?"<b>Mise en service réussie !</b> La protection batterie était fermée, puis l'AC : l'onduleur hybride alimente la maison avec les batteries.":k===3?"<b>Mise en service réussie !</b> Les micro-onduleurs se synchronisent sur le réseau et produisent.":"<b>Mise en service réussie !</b> Le DC était fermé, puis l'AC : l'onduleur démarre et envoie le courant au réseau.","ok")}}
+    else setMsg("<b>Pas dans le bon ordre.</b> Pour la mise en service : on ferme d'abord le côté DC, puis l'AC. Coupe l'AC et recommence.","bad")}
+  else if(key==="ac"&&!sim.sw.ac){
+    if(k===3&&st.t.start){st.t.stop=1;setMsg("<b>Arrêt réussi.</b> Le réseau est coupé : les micro-onduleurs s'arrêtent tout seuls en moins d'une seconde (sécurité anti-îlotage).","ok")}
+    else setMsg("Disjoncteur AC coupé : l'onduleur ne voit plus le réseau, il s'arrête tout seul (anti-îlotage). Tu peux maintenant ouvrir le côté DC sans danger d'arc.","info")}
+  else if(c.dc.includes(key)&&sim.sw[key]){
+    if(sim.sw.ac)setMsg("<b>Attention à l'ordre :</b> on ferme le DC <b>avant</b> l'AC. Ici l'AC était déjà fermé.","bad");
+    else setMsg(key==="bat"?"Protection batterie fermée.":"Sectionneur DC fermé : le courant continu arrive jusqu'à l'onduleur.","info")}
+  else if(c.dc.includes(key)&&!sim.sw[key]){
+    if(!sim.sw.ac&&st.t.start&&c.dc.every(d=>!sim.sw[d])){st.t.stop=1;setMsg("<b>Arrêt dans le bon ordre !</b> AC coupé d'abord, puis DC. Attention : les câbles côté panneaux restent sous tension tant qu'il y a du soleil.","ok")}
+    else setMsg(key==="bat"?"Protection batterie ouverte.":"Sectionneur DC ouvert (coupé).","info")}
+  save();refreshAll();
+}
+function shadePanel(id){const k=ST.circ;if(k!==3||!wired(k))return;const sim=SIM[k];sim.shade[id]=!sim.shade[id];
+  const o=compute(k);if(sim.shade[id]&&o.run){ST.c[3].t.shade=1;setMsg("<b>Regarde :</b> seul ce panneau baisse. Les autres continuent à produire normalement. C'est l'avantage des micro-onduleurs.","ok")}
+  else if(sim.shade[id])setMsg("Panneau à l'ombre. Mets l'installation en service pour voir l'effet sur la production.","info");
+  save();refreshAll()}
+function storm(){const k=ST.circ;if(k!==3||!wired(k))return;const box=$("#board");if(box){box.classList.remove("storm");void box.offsetWidth;box.classList.add("storm");setTimeout(()=>box.classList.remove("storm"),1700)}
+  ST.c[3].t.storm=1;setMsg("<b>La foudre est tombée près de la maison.</b> La surtension est arrivée par les câbles, mais le parafoudre l'a envoyée à la terre (le vert/jaune s'allume en jaune). Le matériel est protégé.","ok");save();renderSide()}
+setInterval(()=>{const k=ST.circ;if(ST.step!==2||(k!==2&&k!==4)||!wired(k))return;const o=compute(k),sim=SIM[k];
+  if(Math.abs(o.Pbat)>1){sim.soc=Math.max(0,Math.min(100,sim.soc+o.Pbat*(k===4?0.00012:0.00045)));updateSim()}},500);
+
+/* ============ Scores ============ */
+function circScore(k){const c=CIRCS[k],st=ST.c[k];const w=wired(k)?Math.max(3,8-st.e*0.5):0;const nt=c.tasks.length,dt=c.tasks.filter(t=>st.t[t[0]]).length;
+  const tp=Math.max(0,4*dt/nt-2*st.a);return {w,tp,total:Math.round((w+tp)*10)/10,done:wired(k)&&dt===nt}}
+const CLS=[{q:"1 panneau : 45 V continu",a:"tbt",ex:"En continu, la TBT va jusqu'à 120 V."},{q:"6 panneaux en série : 270 V continu",a:"bta",ex:"De 120 à 750 V en continu : BTA."},{q:"Prise de courant : 230 V alternatif",a:"bta",ex:"En alternatif, la BTA va de 50 à 500 V."},{q:"Batterie : 51 V continu",a:"tbt",ex:"Moins de 120 V continu : TBT. Mais le courant de court-circuit est énorme !"},{q:"Grande centrale solaire : 1 000 V continu",a:"btb",ex:"De 750 à 1 500 V en continu : BTB."},{q:"Lampe de jardin : 12 V alternatif",a:"tbt",ex:"Moins de 50 V alternatif : TBT."}];
+const ORD=["Couper le disjoncteur AC (l'onduleur s'arrête)","Ouvrir le sectionneur DC","Cadenasser et poser la pancarte « Ne pas manœuvrer »","Attendre le temps indiqué par le fabricant (souvent 5 min) : les condensateurs de l'onduleur se vident","Vérifier l'absence de tension (VAT) côté AC et côté DC","Bâcher les panneaux avant de débrancher un connecteur MC4"];
+function secScore(){let s=0;CLS.forEach((c,i)=>{if(ST.sec.cls[i]===c.a)s+=5/6});if(ST.sec.ord.length===ORD.length)s+=Math.max(2,5-ST.sec.ordErr*0.5);return {total:Math.round(s*10)/10,done:Object.keys(ST.sec.cls).length===CLS.length&&ST.sec.ord.length===ORD.length}}
+const QUIZ=[
+ {q:"Le soleil brille, le sectionneur DC est ouvert. Les câbles qui partent des panneaux sont…",o:["Hors tension, puisque c'est coupé","Toujours sous tension","Sous tension seulement à midi"],a:1,ex:"Un panneau éclairé produit toujours une tension. On ne peut pas l'éteindre : on le bâche."},
+ {q:"6 panneaux de 500 Wc, ça fait une installation de…",o:["500 Wc","3 000 Wc","6 000 Wc"],a:1,ex:"6 × 500 = 3 000 Wc (watts-crête), soit 3 kWc."},
+ {q:"En série (le − d'un panneau sur le + du suivant), les tensions…",o:["s'additionnent","restent les mêmes","se divisent"],a:0,ex:"6 × 37,5 V = 225 V. C'est le courant qui reste le même."},
+ {q:"À quoi sert l'onduleur ?",o:["À stocker l'électricité","À transformer le courant continu des panneaux en courant alternatif 230 V","À protéger contre la foudre"],a:1,ex:"Les panneaux donnent du continu (DC), la maison et le réseau utilisent de l'alternatif (AC)."},
+ {q:"Pour arrêter une installation, on commence par…",o:["Ouvrir le sectionneur DC","Débrancher un connecteur MC4","Couper le disjoncteur AC"],a:2,ex:"L'onduleur s'arrête, le courant DC tombe à zéro, et on peut ensuite ouvrir le DC sans arc."},
+ {q:"Pourquoi le courant continu est-il dangereux à couper en charge ?",o:["Parce que l'arc électrique ne s'éteint pas tout seul","Parce qu'il est plus froid","Il n'est pas dangereux"],a:0,ex:"En alternatif, le courant passe par zéro 100 fois par seconde et l'arc s'éteint. En continu, il ne passe jamais par zéro."},
+ {q:"270 V en courant continu, c'est quel domaine de tension ?",o:["TBT","BTA","BTB"],a:1,ex:"En continu : TBT jusqu'à 120 V, BTA de 120 à 750 V, BTB de 750 à 1 500 V."},
+ {q:"Le gros avantage des micro-onduleurs, c'est…",o:["Il n'y a plus besoin de terre","Chaque panneau travaille seul et le continu reste en TBT (environ 40 V)","Ils produisent la nuit"],a:1,ex:"Un panneau à l'ombre ne freine pas les autres, et il n'y a pas de câble continu à haute tension dans la maison."},
+ {q:"Le fil de terre du parafoudre doit être…",o:["Le plus court possible (50 cm au total maximum)","Le plus long possible","De couleur rouge"],a:0,ex:"Plus le fil est long, moins le parafoudre protège."},
+ {q:"Quelle habilitation pour travailler sur une installation photovoltaïque ?",o:["B0","BP","H2"],a:1,ex:"BP : habilitation spécifique aux installations photovoltaïques (norme NF C18-510)."},
+ {q:"4 batteries de 12 V – 100 Ah branchées en série donnent…",o:["12 V – 400 Ah","48 V – 100 Ah","48 V – 400 Ah"],a:1,ex:"En série, les tensions s'additionnent (4 × 12 = 48 V), la capacité reste 100 Ah."},
+ {q:"4 batteries de 48 V – 5 kWh branchées en parallèle donnent…",o:["192 V – 5 kWh","48 V – 5 kWh","48 V – 20 kWh"],a:2,ex:"En parallèle, la tension reste 48 V et les capacités s'additionnent : 4 × 5 = 20 kWh."},
+ {q:"En parallèle, où branche-t-on les câbles qui partent vers l'onduleur ?",o:["Le + et le − sur la première batterie","Le + sur la première batterie, le − sur la dernière (en diagonale)","Peu importe"],a:1,ex:"En diagonale, le courant fait le même trajet pour chaque batterie : elles se chargent et se déchargent pareil."}];
+function quizScore(){let s=0,n=0;QUIZ.forEach((q,i)=>{if(ST.quiz[i]!=null){n++;if(ST.quiz[i]===q.a)s++}});return {total:Math.round(s*30/QUIZ.length*10)/10,done:n===QUIZ.length}}
+function scores(){const cs=CIRCS.map((c,i)=>circScore(i)),se=secScore(),qz=quizScore();const total=Math.round(cs.reduce((a,b)=>a+b.total,0)+se.total+qz.total);
+  return {cs,se,qz,total:Math.min(100,total),complete:cs.every(c=>c.done)&&se.done&&qz.done}}
+
+/* ============ Vues ============ */
+const STEPS=["Théorie","Sécurité","Atelier","Pratique","Bilan"];
+function renderIdent(){
+  const b=$("#identBox");
+  if(ST.id){b.innerHTML=`<div class="who">Élève : ${esc(ST.id.p)} ${esc(ST.id.n.toUpperCase())} <span class="tag">${esc(ST.id.s)}</span><button class="btn ghost small" id="idEdit">Modifier</button></div>`;
+    $("#idEdit").onclick=()=>{const o=ST.id;ST.id=null;renderIdent();$("#idP").value=o.p;$("#idN").value=o.n;$("#idS").value=o.s;renderAll()};
+    $("#footWho").textContent=`${ST.id.p} ${ST.id.n.toUpperCase()} · ${ST.id.s}`;return}
+  b.innerHTML=`<label for="idP">Prénom<input id="idP" autocomplete="given-name"></label><label for="idN">Nom<input id="idN" autocomplete="family-name"></label>
+   <label for="idS">Section<select id="idS"><option value="">Choisir…</option><option>CAP MIS</option><option>CAP MIT</option><option>BP MIGCS</option><option>Autre section</option></select></label>
+   <button class="btn sun" id="idGo">Commencer</button>`;
+  $("#footWho").textContent="";
+  $("#idGo").onclick=()=>{const p=$("#idP").value.trim(),n=$("#idN").value.trim(),s=$("#idS").value;
+    if(!p||!n||!s){[["#idP",p],["#idN",n],["#idS",s]].forEach(([q,v])=>{$(q).style.borderColor=v?"":"var(--bad)"});return}
+    ST.id={p,n,s};save();renderIdent();renderAll()};
+}
+function renderSteps(){
+  const sc=scores();const done=[true,sc.se.done,sc.cs.every(c=>c.done),sc.qz.done,sc.complete];
+  $("#stepsNav").innerHTML=STEPS.map((s,i)=>`<button data-step="${i}" class="${ST.step===i?"on":""} ${i<4&&done[i]&&i>0?"done":""}" ${ST.id?"":"disabled"}><span class="n">${i+1}</span>${s}</button>`).join("");
+  $("#stepsNav").querySelectorAll("button").forEach(b=>b.onclick=()=>{ST.step=+b.dataset.step;save();renderAll();window.scrollTo({top:0})});
+}
+function renderAll(){renderSteps();const v=$("#view");
+  if(!ST.id){v.innerHTML=`<div class="lock"><span class="eyebrow">Avant de commencer</span><h2>Écris ton prénom, ton nom et ta section</h2><p class="lead">Tout en haut de la page. Ils apparaîtront sur ton bilan à la fin du module.</p></div>`;return}
+  [viewTheory,viewSafety,viewAtelier,viewQuiz,viewBilan][ST.step](v);
+}
+function nextBtn(label,step){return `<div><button class="btn sun" onclick="ST.step=${step};save();renderAll();window.scrollTo({top:0})">${label}</button></div>`}
+
+/* ---- 1. Théorie ---- */
+function vocPic(kind){
+  const W=(vb,inner)=>`<svg viewBox="${vb}" aria-hidden="true">${inner}</svg>`;
+  switch(kind){
+    case "panel":return W("0 0 200 150",`<rect width="200" height="150" fill="#cfe3f7"/><path d="M0 120h200v30H0z" fill="#8fb66a"/>`+panelSVG(55,14,90,124,"",false));
+    case "cell":return W("0 0 200 150",`<rect width="200" height="150" fill="#e9eef4"/><rect x="55" y="25" width="90" height="90" rx="6" fill="url(#cg2)"/><defs><linearGradient id="cg2" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#27508c"/><stop offset="1" stop-color="#0f2547"/></linearGradient></defs>`+[0,1,2,3,4].map(i=>`<line x1="${55+18*i+9}" y1="25" x2="${55+18*i+9}" y2="115" stroke="#c9d6ea" stroke-width="1"/>`).join("")+`<line x1="55" y1="55" x2="145" y2="55" stroke="#e8eef8" stroke-width="3"/><line x1="55" y1="85" x2="145" y2="85" stroke="#e8eef8" stroke-width="3"/>`+labelSVG(100,138,"1 cellule ≈ 0,6 V","middle",13,"#1b2536"));
+    case "mc4":return W("0 0 200 150",`<rect width="200" height="150" fill="#e9eef4"/><g transform="translate(18 50)"><path d="M0 20h40" stroke="#c62828" stroke-width="8"/><rect x="38" y="6" width="54" height="28" rx="6" fill="#262a30"/><rect x="88" y="11" width="22" height="18" rx="3" fill="#3a3f47"/><rect x="40" y="2" width="10" height="36" rx="3" fill="#1b1e22"/></g><g transform="translate(182 100) rotate(180)"><path d="M0 20h40" stroke="#151515" stroke-width="8"/><rect x="38" y="4" width="62" height="32" rx="7" fill="#262a30"/><rect x="58" y="0" width="8" height="40" rx="3" fill="#1b1e22"/></g>`+labelSVG(60,40,"mâle","middle",12,"#1b2536")+labelSVG(140,140,"femelle","middle",12,"#1b2536"));
+    case "cable":return W("0 0 200 150",`<rect width="200" height="150" fill="#e9eef4"/><path d="M10 60C70 40 120 90 190 62" stroke="#c62828" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M10 95C70 75 120 125 190 97" stroke="#151515" stroke-width="12" fill="none" stroke-linecap="round"/>`+labelSVG(100,138,"4 ou 6 mm² · double isolation","middle",12,"#1b2536"));
+    case "inv":return W("0 0 200 150",`<rect width="200" height="150" fill="#e4e8ee"/>`+invSVG(45,15,110,120,"Onduleur","v1",true,false).replace(/id="[^"]+"/g,""));
+    case "micro":return W("0 0 200 150",`<rect width="200" height="150" fill="#e9eef4"/>`+microSVG(40,50,120,56,"vm").replace(/id="[^"]+"/g,"")+`<path d="M40 70h-25M160 70h25" stroke="#151515" stroke-width="5"/>`+labelSVG(100,135,"sous chaque panneau","middle",12,"#1b2536"));
+    case "sdc":return W("0 0 200 150",`<rect width="200" height="150" fill="#e9eef4"/>`+boxSVG(45,15,110,120,"#e6e9ed","#8c96a3",10)+rotSwitch(100,72,true,"x",false).replace(/class="swh"[^>]*>/,">"));
+    case "spd":return W("0 0 200 150",`<rect width="200" height="150" fill="#e9eef4"/><rect x="40" y="62" width="120" height="10" fill="#b3bcc7"/>`+spdModule(60,30)+spdModule(102,30)+`<path d="M80 104v30M122 104v30" stroke="#1f9d3a" stroke-width="5"/>`);
+    case "cac":return W("0 0 200 150",`<rect width="200" height="150" fill="#e9eef4"/>`+boxSVG(25,20,150,110,"#eef0f3","#8c96a3",10)+`<rect x="33" y="71" width="134" height="8" fill="#b3bcc7"/>`+dinBreaker(45,38,true,"x","16 A",false)+diffModule(90,38,true));
+    case "bat":return W("0 0 200 150",`<rect width="200" height="150" fill="#e9eef4"/>`+bat12SVG(20,20,76,110,1).replace(/class="socg"[^>]*>/,'x="0" y="0" width="0" height="0"/>')+bat48SVG(108,8,76,136,2).replace(/id="[^"]+"/g,""));
+    case "earth":return W("0 0 200 150",`<rect width="200" height="150" fill="#e9eef4"/><path d="M0 110h200v40H0z" fill="#8a6a46"/>`+`<rect x="30" y="40" width="120" height="14" rx="3" fill="#c47a3a" stroke="#7a4517" stroke-width="2"/><path d="M140 54v80" stroke="#9aa3ad" stroke-width="7"/><path d="M60 54v40M90 54v30" stroke="#1f9d3a" stroke-width="5"/>`+labelSVG(150,30,"piquet","middle",12,"#1b2536"));
+    case "linky":return W("0 0 200 150",`<rect width="200" height="150" fill="#e9eef4"/><rect x="55" y="15" width="90" height="120" rx="10" fill="#cfe9b6" stroke="#7aa35a" stroke-width="2"/><rect x="68" y="30" width="64" height="26" rx="3" fill="#1d2b22"/>`+labelSVG(100,48,"vend 2,1 kW","middle",10,"#b8ffcf",400)+`<circle cx="100" cy="95" r="10" fill="#7aa35a"/>`);
+  }
+}
+const VOCAB=[["panel","Panneau photovoltaïque","Transforme la lumière en courant continu. Ici : 500 Wc, 37,5 V, 13,3 A."],["cell","Cellule","Le panneau est fait de dizaines de cellules en silicium, reliées entre elles."],["mc4","Connecteurs MC4","Mâle et femelle. Se clipsent et se déclipsent avec un outil, jamais en charge."],["cable","Câble solaire","Rouge (+) et noir (−), résistant aux UV, double isolation."],["inv","Onduleur","Transforme le continu (DC) en alternatif 230 V (AC)."],["micro","Micro-onduleur","Un petit onduleur par panneau, fixé sous le panneau."],["sdc","Sectionneur DC","Coupe le courant continu. Jamais en charge : on coupe l'AC avant."],["spd","Parafoudre","Envoie à la terre les surtensions dues à la foudre."],["cac","Coffret AC","Disjoncteur + différentiel 30 mA entre l'onduleur et le tableau."],["bat","Batterie","Stocke l'énergie pour la nuit. Toujours sous tension."],["earth","Barrette et piquet de terre","Tous les vert/jaune y arrivent : cadres, onduleur, parafoudres."],["linky","Compteur","Compte ce que la maison achète et ce qu'elle vend au réseau."]];
+const LAB={n:6,mode:"s",sun:0.8};
+function viewTheory(v){
+  v.innerHTML=`<section><span class="eyebrow">Étape 1 · Théorie</span><h2>Comment le soleil devient du courant</h2>
+   <p class="lead">Un panneau photovoltaïque fabrique du <b>courant continu</b> (DC) dès qu'il voit la lumière. La maison et le réseau utilisent du <b>courant alternatif</b> 230 V (AC). Entre les deux, il y a l'<b>onduleur</b>.</p></section>
+   <section class="card"><h3 style="margin-bottom:10px">Du soleil à la prise</h3><div style="overflow-x:auto">${chainSVG()}</div></section>
+   <section><h3 style="margin-bottom:10px">Le matériel, à reconnaître</h3><div class="vocab">${VOCAB.map(([k,t,d])=>`<div class="voc"><div class="pic">${vocPic(k)}</div><div class="txt"><b>${t}</b><span>${d}</span></div></div>`).join("")}</div></section>
+   <section class="grid g2"><div class="card"><h3>Courant continu (DC)</h3><p class="mat">Toujours dans le même sens, la tension ne change pas.</p><div class="scope" style="margin-top:8px"><canvas id="scDC" width="500" height="120"></canvas>DC · panneaux, batterie</div></div>
+   <div class="card"><h3>Courant alternatif (AC)</h3><p class="mat">Change de sens 50 fois par seconde et passe par zéro 100 fois par seconde.</p><div class="scope" style="margin-top:8px"><canvas id="scAC" width="500" height="120"></canvas>AC · 230 V 50 Hz, maison, réseau</div></div></section>
+   <section class="card"><span class="eyebrow">Labo</span><h3 style="margin:4px 0 10px">Série ou parallèle ?</h3>
+    <div class="lab"><div style="display:flex;flex-direction:column;gap:12px">
+      <div class="ctl"><label>Nombre de panneaux</label><div class="seg" id="labN">${[1,2,3,4,5,6].map(n=>`<button data-n="${n}">${n}</button>`).join("")}</div></div>
+      <div class="ctl"><label>Montage</label><div class="seg" id="labM"><button data-m="s">Série</button><button data-m="p">Parallèle</button></div></div>
+      <div class="ctl"><label for="labSun">Soleil</label><input type="range" id="labSun" min="0" max="100" value="80"><span id="labSunV" class="formula"></span></div>
+      <div id="labPic" style="overflow-x:auto"></div></div>
+     <div style="display:flex;flex-direction:column;gap:10px"><div class="tiles"><div class="tile"><small>Tension</small><b id="lU"></b></div><div class="tile"><small>Courant</small><b id="lI"></b></div><div class="tile"><small>Puissance</small><b id="lP"></b></div></div>
+      <div id="lDom"></div><p class="formula" id="lF"></p><p class="mat" id="lTxt"></p></div></div></section>
+   <section class="card"><span class="eyebrow">Stockage</span><h3 style="margin:4px 0 10px">Brancher plusieurs batteries</h3>
+    <div class="grid g2">
+     <div><div style="overflow-x:auto;border-radius:12px">${batBank("s")}</div><p style="margin-top:8px"><b>En série</b> : le − d'une batterie va sur le + de la suivante. <span class="formula">4 × 12 V = 48 V · 100 Ah</span></p><p class="mat">Les tensions s'additionnent, la capacité reste la même.</p></div>
+     <div><div style="overflow-x:auto;border-radius:12px">${batBank("p")}</div><p style="margin-top:8px"><b>En parallèle</b> : les + ensemble, les − ensemble. <span class="formula">48 V · 4 × 5 kWh = 20 kWh</span></p><p class="mat">La tension reste la même, les capacités s'additionnent. On sort en diagonale : + sur la première, − sur la dernière.</p></div></div>
+    <div class="danger" style="margin-top:12px"><b>Toujours des batteries identiques</b> (même modèle, même âge, même charge). Une batterie ne s'éteint jamais : outils isolés, pas de bague ni de montre, jamais d'outil posé sur les bornes.</div></section>
+   <section class="keep"><h3>À retenir</h3><ul>
+    <li><b>Wc</b> (watt-crête) = la puissance du panneau en plein soleil. 6 panneaux de 500 Wc = 3 000 Wc.</li>
+    <li><b>P = U × I</b> : puissance (W) = tension (V) × courant (A).</li>
+    <li><b>En série</b> les tensions s'additionnent. <b>En parallèle</b> les courants s'additionnent.</li>
+    <li>Moins de soleil = moins de courant, mais la tension reste presque la même : <b>un panneau au soleil est toujours sous tension.</b></li>
+    <li>Batteries : <b>série</b> = plus de volts, <b>parallèle</b> = plus d'énergie (kWh).</li></ul></section>
+   ${nextBtn("Passer à la sécurité",1)}`;
+  scopes();labUpdate();
+  $("#labN").onclick=e=>{const b=e.target.closest("button");if(b){LAB.n=+b.dataset.n;labUpdate()}};
+  $("#labM").onclick=e=>{const b=e.target.closest("button");if(b){LAB.mode=b.dataset.m;labUpdate()}};
+  $("#labSun").oninput=e=>{LAB.sun=e.target.value/100;labUpdate()};
+}
+function batBank(m){
+  let s=`<svg viewBox="0 0 460 190" style="width:100%;min-width:360px;display:block" aria-hidden="true"><rect width="460" height="190" fill="url(#peg)"/>`;
+  for(let i=0;i<4;i++){const x=24+i*108;s+=bat12SVG(x,62,80,110,i+1).replace(/12 V<\/text>/,m==="p"?"48 V</text>":"12 V</text>").replace(/100 Ah<\/text>/,m==="p"?"5 kWh</text>":"100 Ah</text>")}
+  const P=i=>24+i*108+19,M=i=>24+i*108+61;
+  if(m==="s"){for(let i=0;i<3;i++)s+=`<path d="M${M(i)} 62C${M(i)} 36 ${P(i+1)} 36 ${P(i+1)} 62" stroke="#151515" stroke-width="5" fill="none"/>`;
+    s+=`<path d="M${P(0)} 62V22H120" stroke="#d62828" stroke-width="5" fill="none"/><path d="M${M(3)} 62V22H340" stroke="#151515" stroke-width="5" fill="none"/>`+tagSVG(230,26,"vers l'onduleur : 48 V","middle",12)}
+  else{for(let i=0;i<3;i++)s+=`<path d="M${P(i)} 62C${P(i)} 44 ${P(i+1)} 44 ${P(i+1)} 62" stroke="#d62828" stroke-width="5" fill="none"/><path d="M${M(i)} 62C${M(i)} 50 ${M(i+1)} 50 ${M(i+1)} 62" stroke="#151515" stroke-width="5" fill="none"/>`;
+    s+=`<path d="M${P(0)} 62V18H120" stroke="#d62828" stroke-width="5" fill="none"/><path d="M${M(3)} 62V18H340" stroke="#151515" stroke-width="5" fill="none"/>`+tagSVG(230,22,"en diagonale → onduleur","middle",12)}
+  return s+"</svg>";
+}
+function chainSVG(){
+  const y=70;return `<svg viewBox="0 0 900 150" style="min-width:640px;width:100%" role="img" aria-label="Chaîne : soleil, panneau, courant continu, onduleur, courant alternatif, maison et réseau">
+  <g fill="#f2a900"><circle cx="50" cy="${y}" r="24"/></g><g stroke="#f2a900" stroke-width="5" stroke-linecap="round"><path d="M50 30v-12M50 110v12M10 ${y}h-8M90 ${y}h8M22 42l-8-8M78 98l8 8M78 42l8-8M22 98l-8 8"/></g>
+  ${panelSVG(130,22,80,100,"",false)}
+  <path d="M220 ${y}H380" stroke="#d62828" stroke-width="6"/><path class="flow on" d="M220 ${y}H380" style="--spd:1s"/>
+  <text x="300" y="${y-16}" text-anchor="middle" font-size="15" font-weight="700" fill="#d62828" font-family="Atkinson Hyperlegible,sans-serif">courant continu</text>
+  <path d="M260 ${y+24}h80" stroke="#d62828" stroke-width="3"/>
+  <rect x="390" y="28" width="120" height="90" rx="12" fill="#f8f9fb" stroke="#99a3b1" stroke-width="2"/><text x="450" y="78" text-anchor="middle" font-size="16" font-weight="700" fill="#1b2536" font-family="Atkinson Hyperlegible,sans-serif">Onduleur</text><text x="450" y="100" text-anchor="middle" font-size="13" fill="#4b5563" font-family="JetBrains Mono,monospace">DC → AC</text>
+  <path d="M520 ${y}H690" stroke="#8a4b1f" stroke-width="6"/><path class="flow on" d="M520 ${y}H690" style="--spd:1s"/>
+  <text x="605" y="${y-16}" text-anchor="middle" font-size="15" font-weight="700" fill="#1f5fbf" font-family="Atkinson Hyperlegible,sans-serif">alternatif 230 V</text>
+  <path d="M565 ${y+24}q10-18 20 0t20 0t20 0" stroke="#1f5fbf" stroke-width="3" fill="none"/>
+  <path d="M710 ${y+40}V${y-10}l45-35l45 35V${y+40}z" fill="#f6efe2" stroke="#7d6a4f" stroke-width="3"/><rect x="745" y="${y+10}" width="20" height="30" fill="#7d6a4f"/>
+  <text x="755" y="${y+68}" text-anchor="middle" font-size="14" font-weight="700" fill="#1b2536" font-family="Atkinson Hyperlegible,sans-serif">maison</text>
+  <g transform="translate(830 ${y-40})" stroke="#4b5563" stroke-width="3" fill="none"><path d="M20 0L6 80M20 0l14 80M10 55h20M13 35h14M2 14h36"/></g>
+  <text x="850" y="${y+68}" text-anchor="middle" font-size="14" font-weight="700" fill="#1b2536" font-family="Atkinson Hyperlegible,sans-serif">réseau</text></svg>`;
+}
+let scopeT=0,scopeRaf=null;
+function scopes(){cancelAnimationFrame(scopeRaf);const dc=$("#scDC"),ac=$("#scAC");if(!dc)return;const red=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const draw=()=>{[dc,ac].forEach((cv,j)=>{const g=cv.getContext("2d"),W=cv.width,H=cv.height;g.fillStyle="#0d1a12";g.fillRect(0,0,W,H);g.strokeStyle="rgba(120,220,150,.18)";g.lineWidth=1;
+    for(let x=0;x<W;x+=50){g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.stroke()}for(let y=0;y<H;y+=30){g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke()}
+    g.strokeStyle="rgba(200,255,210,.5)";g.beginPath();g.moveTo(0,H/2);g.lineTo(W,H/2);g.stroke();
+    g.strokeStyle=j?"#7dc4ff":"#ff6b6b";g.lineWidth=3;g.beginPath();
+    for(let x=0;x<=W;x+=3){const y=j?H/2-42*Math.sin((x/W)*4*Math.PI*2/2+scopeT):H/2-38;x?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();
+    g.fillStyle="#9ff0b8";g.font="12px JetBrains Mono, monospace";g.fillText("0 V",4,H/2-4)});
+    scopeT+=0.05;if(!red&&document.body.contains(dc))scopeRaf=requestAnimationFrame(draw)};draw()}
+function labUpdate(){
+  const n=LAB.n,s=LAB.sun,ser=LAB.mode==="s";
+  $("#labN").querySelectorAll("button").forEach(b=>b.classList.toggle("on",+b.dataset.n===n));
+  $("#labM").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.m===LAB.mode));
+  const U=s>0.004?(ser?n:1)*PANEL.vmp:0,I=(ser?1:n)*PANEL.imp*s,P=U*I,Voc=s>0.004?(ser?n:1)*PANEL.voc:0;
+  $("#labSunV").textContent=Math.round(s*1000)+" W/m²";
+  $("#lU").textContent=fmt(U,1)+" V";$("#lI").textContent=fmt(I,1)+" A";$("#lP").textContent=fmt(Math.round(P))+" W";
+  const d=domain(Voc,true);$("#lDom").innerHTML=`Tension à vide : <b>${fmt(Voc,0)} V continu</b> → <span class="chip ${d}">${DOMLAB[d]}</span>`;
+  $("#lF").textContent=`P = U × I = ${fmt(U,1)} × ${fmt(I,1)} ≈ ${fmt(Math.round(P))} W`;
+  $("#lTxt").innerHTML=ser?`En <b>série</b>, on relie le − d'un panneau au + du suivant : ${n} × 37,5 V = ${fmt(n*37.5,1)} V. Le courant reste celui d'un panneau.`:`En <b>parallèle</b>, tous les + ensemble, tous les − ensemble : la tension reste 37,5 V, les courants s'additionnent (${n} × 13,3 A).`;
+  // dessin
+  let w=Math.max(360,n*86+60),s2=`<svg viewBox="0 0 ${w} 150" style="width:100%;max-width:${w}px" aria-hidden="true"><rect width="${w}" height="150" rx="10" fill="#e9eef4"/>`;
+  for(let i=0;i<n;i++){const x=30+i*86;s2+=panelSVG(x,14,60,78,"",false);s2+=`<circle cx="${x+14}" cy="104" r="5" fill="#d62828"/><circle cx="${x+46}" cy="104" r="5" fill="#151515"/>`;
+    if(ser&&i<n-1)s2+=`<path d="M${x+46} 104C${x+46} 130 ${x+100} 130 ${x+100} 104" stroke="#151515" stroke-width="3" fill="none"/>`}
+  if(!ser&&n>1){s2+=`<path d="M44 104V122H${30+(n-1)*86+14}V104" stroke="#d62828" stroke-width="3" fill="none"/>`;for(let i=1;i<n;i++)s2+=`<path d="M${30+i*86+14} 104v18" stroke="#d62828" stroke-width="3"/>`;
+    s2+=`<path d="M76 104V136H${30+(n-1)*86+46}V104" stroke="#151515" stroke-width="3" fill="none"/>`;for(let i=1;i<n;i++)s2+=`<path d="M${30+i*86+46} 104v32" stroke="#151515" stroke-width="3"/>`}
+  $("#labPic").innerHTML=s2+"</svg>";
+}
+
+/* ---- 2. Sécurité ---- */
+function viewSafety(v){
+  v.innerHTML=`<section><span class="eyebrow">Étape 2 · Sécurité</span><h2>Le courant continu ne pardonne pas</h2>
+   <p class="lead">Sur une installation photovoltaïque, il y a <b>deux sources de tension</b> : le réseau et les panneaux. On peut couper le réseau, mais <b>on ne peut pas éteindre le soleil</b>.</p></section>
+   <section class="grid g2">
+    <div class="danger"><b>Danger n°1 : toujours sous tension.</b><br>Dès qu'il fait jour, un panneau produit une tension. Six panneaux en série, c'est plus de 270 V continu, même avec le sectionneur ouvert. Pour travailler dessus, on <b>bâche</b> les panneaux avec une toile opaque.</div>
+    <div class="danger"><b>Danger n°2 : l'arc électrique.</b><br>En alternatif, le courant passe par zéro 100 fois par seconde : l'arc s'éteint. En continu, il ne passe jamais par zéro : <b>l'arc reste allumé</b>, brûle et met le feu. On ne débranche jamais un MC4 et on n'ouvre jamais un sectionneur DC <b>en charge</b>.</div>
+   </section>
+   <section class="card"><h3 style="margin-bottom:10px">Les domaines de tension</h3>
+    <div class="tblw"><table class="dom"><tr><th>Domaine</th><th>Courant alternatif (AC)</th><th>Courant continu (DC)</th></tr>
+    <tr><td><span class="chip tbt">TBT</span></td><td>jusqu'à 50 V</td><td>jusqu'à 120 V</td></tr>
+    <tr><td><span class="chip bta">BTA</span></td><td>50 à 500 V</td><td>120 à 750 V</td></tr>
+    <tr><td><span class="chip btb">BTB</span></td><td>500 à 1 000 V</td><td>750 à 1 500 V</td></tr></table></div>
+    <h3 style="margin:16px 0 8px">À toi : range chaque tension dans son domaine</h3><div class="classify" id="cls"></div></section>
+   <section class="card"><h3>Équipement et habilitation</h3>
+    <div class="grid g3" style="margin-top:10px">
+     <div class="tile"><small>Habilitation</small><b style="font-size:1.1rem">BP</b><p class="mat">Spécifique au photovoltaïque (NF C18-510), en plus des habilitations électriques classiques.</p></div>
+     <div class="tile"><small>Mains</small><b style="font-size:1.1rem">Gants isolants</b><p class="mat">Adaptés à la tension, vérifiés avant chaque utilisation.</p></div>
+     <div class="tile"><small>Visage</small><b style="font-size:1.1rem">Écran facial</b><p class="mat">Contre l'arc électrique (anti-UV).</p></div>
+     <div class="tile"><small>Outils</small><b style="font-size:1.1rem">Outils isolés 1 000 V</b><p class="mat">Et un VAT capable de mesurer le continu.</p></div>
+     <div class="tile"><small>Toiture</small><b style="font-size:1.1rem">Harnais + ligne de vie</b><p class="mat">Le premier danger sur un toit, c'est la chute.</p></div>
+     <div class="tile"><small>Corps</small><b style="font-size:1.1rem">Vêtements coton</b><p class="mat">Pas de synthétique, qui fond sur la peau en cas d'arc. Chaussures de sécurité.</p></div></div></section>
+   <section class="card"><h3>Remets la consignation dans l'ordre</h3><p class="mat" style="margin:4px 0 12px">Clique les étapes dans le bon ordre, de la première à la dernière.</p>
+    <div class="order"><div class="pool" id="ordPool"></div><div class="placed" id="ordPlaced"></div></div><p id="ordMsg" class="mat" style="margin-top:10px"></p></section>
+   <section class="card"><h3>Les étiquettes obligatoires</h3><p class="mat" style="margin:4px 0 12px">On les colle sur le coffret DC, l'onduleur, le coffret AC et le tableau.</p>
+    <div class="labels"><div class="lbl">ATTENTION : présence de deux sources de tension, réseau et panneaux photovoltaïques</div><div class="lbl">Ne pas manœuvrer en charge (sur le sectionneur DC)</div><div class="lbl">Attention : câbles courant continu sous tension, même sectionneur ouvert</div></div></section>
+   <section class="card"><h3>Mon plan de sécurité avant d'intervenir</h3><p class="mat" style="margin:4px 0 10px">Coche chaque point avant de commencer.</p><div class="check" id="chk"></div></section>
+   <section class="keep"><h3>À retenir</h3><ul><li>Deux sources de tension : le réseau <b>et</b> les panneaux.</li><li>Arrêt : <b>AC d'abord, DC ensuite</b>. Mise en service : <b>DC d'abord, AC ensuite</b>.</li><li>Jamais de MC4 débranché en charge. On bâche avant de toucher aux panneaux.</li><li>Habilitation <b>BP</b> pour le photovoltaïque.</li></ul></section>
+   ${nextBtn("Passer à l'atelier",2)}`;
+  renderCls();renderOrd();
+  const CH=["Je suis habilité (BP) et autorisé à intervenir","La météo est bonne : pas d'orage, pas de pluie, pas de vent fort","Les protections contre les chutes sont en place (toit)","J'ai mes EPI : gants isolants, écran facial, coton, chaussures de sécurité","J'ai un VAT pour le continu et des outils isolés","Je connais l'ordre de coupure : AC puis DC","Les panneaux seront bâchés avant de toucher aux connecteurs"];
+  $("#chk").innerHTML=CH.map((t,i)=>`<label for="ck${i}"><input type="checkbox" id="ck${i}" ${ST.sec.chk[i]?"checked":""}>${t}</label>`).join("");
+  $("#chk").onchange=e=>{const i=+e.target.id.slice(2);ST.sec.chk[i]=e.target.checked?1:0;save()};
+}
+function renderCls(){
+  $("#cls").innerHTML=CLS.map((c,i)=>{const r=ST.sec.cls[i];const st=r==null?"":(r===c.a?"good":"bad");
+    return `<div class="cl-row ${st}"><span class="q">${c.q}</span><span class="opts">${["tbt","bta","btb"].map(d=>`<button data-i="${i}" data-d="${d}" ${r!=null?"disabled":""} class="${r===d?"chip "+d:""}">${d.toUpperCase()}</button>`).join("")}</span>${r!=null?`<span class="fb">${r===c.a?"Juste.":"Non : c'est "+c.a.toUpperCase()+"."} ${c.ex}</span>`:""}</div>`}).join("");
+  $("#cls").onclick=e=>{const b=e.target.closest("button[data-d]");if(!b)return;ST.sec.cls[+b.dataset.i]=b.dataset.d;save();renderCls();renderSteps()};
+}
+let ORDSH=null;
+function renderOrd(){
+  if(!ORDSH){ORDSH=ORD.map((t,i)=>i);for(let i=ORDSH.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ORDSH[i],ORDSH[j]]=[ORDSH[j],ORDSH[i]]}}
+  const placed=ST.sec.ord;
+  $("#ordPlaced").innerHTML=placed.map((i,k)=>`<div><i>${k+1}</i>${ORD[i]}</div>`).join("")||`<p class="mat">Les étapes bien placées viennent ici.</p>`;
+  $("#ordPool").innerHTML=ORDSH.filter(i=>!placed.includes(i)).map(i=>`<button data-i="${i}">${ORD[i]}</button>`).join("");
+  $("#ordMsg").textContent=placed.length===ORD.length?`Bravo, consignation complète (${ST.sec.ordErr} erreur(s)). Même consigné, le côté panneaux reste sous tension au soleil : on bâche !`:"";
+  $("#ordPool").onclick=e=>{const b=e.target.closest("button");if(!b)return;const i=+b.dataset.i;
+    if(i===placed.length){ST.sec.ord.push(i);save();renderOrd();renderSteps()}else{ST.sec.ordErr++;save();b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");$("#ordMsg").textContent="Pas encore : cherche l'étape n°"+(placed.length+1)+"."}};
+}
+
+/* ---- 3. Atelier ---- */
+function viewAtelier(v){
+  const k=ST.circ,c=CIRCS[k];
+  v.innerHTML=`<section><span class="eyebrow">Étape 3 · Atelier</span><h2>Câbler 5 installations</h2>
+   <p class="lead">Clique sur une borne, puis sur la borne où le fil doit arriver. Si c'est juste, le fil reste. Sinon, il part et on t'explique pourquoi. Quand tout est câblé, tu mets l'installation en service.</p></section>
+   <div class="ctabs" id="ctabs">${CIRCS.map((cc,i)=>`<button data-c="${i}" class="${i===k?"on":""} ${circScore(i).done?"done":""}"><span class="dot"></span>${i+1} · ${cc.short}</button>`).join("")}</div>
+   <section class="card"><h3>${k+1}. ${c.name}</h3><p style="margin-top:6px">${c.obj}</p><p class="mat" style="margin-top:8px"><b>Matériel :</b> ${c.mat}</p></section>
+   <div class="bench"><div class="boardbox" id="board"></div><p class="swipe">Fais glisser la plaque vers la droite pour voir la suite. Tu peux aussi tourner ton téléphone.</p><div class="side" id="side"></div></div>
+   <section class="keep" id="keepBox"></section>`;
+  $("#ctabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;ST.circ=+b.dataset.c;UI.sel=null;UI.hint=null;UI.msg=null;save();renderAll()};
+  const box=$("#board");
+  box.addEventListener("click",e=>{const t=e.target.closest("[data-term]");if(t){onTerm(t.dataset.term);return}
+    const sw=e.target.closest("[data-sw]");if(sw){toggle(sw.dataset.sw);return}const p=e.target.closest("[data-panel]");if(p)shadePanel(p.dataset.panel)});
+  box.addEventListener("keydown",e=>{if(e.key!=="Enter"&&e.key!==" ")return;const t=e.target.closest("[data-term],[data-sw]");if(!t)return;e.preventDefault();t.dataset.term?onTerm(t.dataset.term):toggle(t.dataset.sw)});
+  if(!UI.msg)UI.msg=wired(k)?"Câblage terminé. Utilise le pupitre de mise en service.":"Commence par le panneau : clique sur sa borne <b>+</b> (rouge).";
+  refreshAll();
+}
+function refreshBoard(){const box=$("#board");if(!box)return;box.innerHTML=renderBoard(ST.circ);updateSim()}
+function refreshAll(){if(ST.step!==2)return;refreshBoard();renderSide();
+  const kb=$("#keepBox"),c=CIRCS[ST.circ];if(kb)kb.innerHTML=`<h3>À retenir · circuit ${ST.circ+1}</h3><ul>${c.keep.map(x=>`<li>${x}</li>`).join("")}</ul>`;
+  const tabs=$("#ctabs");if(tabs)tabs.querySelectorAll("button").forEach((b,i)=>b.classList.toggle("done",circScore(i).done));renderSteps()}
+function renderSide(){
+  const k=ST.circ,c=CIRCS[k],st=ST.c[k],sim=SIM[k],side=$("#side");if(!side)return;const w=wired(k);
+  let s=`<div class="col"><div class="msg ${UI.msgCls}" id="msg" aria-live="polite">${UI.msg||""}</div>
+   <div class="counter"><div class="tile"><small>Liaisons</small><b>${st.d.length}/${c.B.req.length}</b></div><div class="tile"><small>Erreurs</small><b>${st.e}</b></div><div class="tile"><small>Arcs</small><b>${st.a}</b></div></div>`;
+  if(!w)s+=`<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn small" id="bHint">Indice</button><button class="btn ghost small" id="bReset">Recommencer la plaque</button></div>
+    <p class="mat"><span class="legend"><b style="color:#d62828">rouge +</b> <b style="color:#151515">noir −</b> <b style="color:#8a4b1f">marron L</b> <b style="color:#1f5fbf">bleu N</b> <b style="color:#14702a">vert/jaune terre</b></span> La barrette de terre accepte plusieurs fils.</p></div>`;
+  else{
+    s+=`</div><div class="sim card" style="padding:14px"><h3>Pupitre de mise en service</h3>
+     ${k===4?`<div class="ctl"><label for="simLoad">Consommation de la maison</label><input type="range" id="simLoad" min="0" max="3000" step="100" value="${sim.load}"></div>`:`<div class="ctl"><label for="simSun">Soleil</label><input type="range" id="simSun" min="0" max="100" value="${Math.round(sim.sun*100)}"></div>`}
+     <div class="sw">${c.dc.includes("sdc")?swBtn("sdc",k===0?"Sectionneur DC":"Coffret DC",sim.sw.sdc):""}${c.dc.includes("bat")?swBtn("bat","Protection batterie",sim.sw.bat):""}${swBtn("ac","Disjoncteur AC",sim.sw.ac)}</div>
+     ${k===3?`<button class="btn sun" id="bStorm">Déclencher l'orage</button><p class="mat">Clique sur un panneau pour lui faire de l'ombre.</p>`:""}
+     <div class="tiles">${k===4?`<div class="tile"><small>Maison</small><b id="rLoad"></b></div><div class="tile"><small>Tension</small><b id="rV"></b></div><div class="tile"><small>Courant total</small><b id="rI"></b></div><div class="tile"><small>Par batterie</small><b id="rPer"></b></div><div class="tile"><small>Charge</small><b id="rSoc"></b></div><div class="tile"><small>Autonomie</small><b id="rAut"></b></div>`:k===2?`<div class="tile"><small>Panneaux</small><b id="rPv"></b></div><div class="tile"><small>Maison</small><b id="rHouse"></b></div><div class="tile"><small>Batteries 48 V</small><b id="rBat" style="font-size:1rem"></b></div><div class="tile"><small>Réseau</small><b id="rGrid" style="font-size:1rem"></b></div>`
+       :`<div class="tile"><small>Soleil</small><b id="rSun" style="font-size:1rem"></b></div><div class="tile"><small>Tension DC</small><b id="rV"></b></div><div class="tile"><small>Courant DC</small><b id="rI"></b></div><div class="tile"><small>Puissance</small><b id="rP"></b></div>`}</div>
+     <p class="mat" id="rWarn"></p></div>`;
+  }
+  s+=`<div class="col"><div><h3 style="font-size:1.05rem;margin-bottom:6px">Consignes</h3><ul class="tasks"><li class="${w?"ok":""}">Câbler toute la plaque sans court-circuit.</li>${c.tasks.map(([id,t])=>`<li class="${st.t[id]?"ok":""}">${t}</li>`).join("")}</ul></div>`;
+  const CQ=CALC[k];if(CQ&&w&&!st.t.calc)s+=`<div class="card" style="padding:14px"><h3 style="font-size:1.05rem">Calcul</h3><p>${CQ.q}</p><div class="ctl" style="margin-top:8px">${CQ.o.map((x,i)=>`<button class="btn ghost small" data-calc="${i}">${x}</button>`).join("")}</div></div>`;
+  side.innerHTML=s+"</div>";
+  const h=$("#bHint");if(h)h.onclick=hint;const r=$("#bReset");if(r)r.onclick=resetCirc;
+  const sun=$("#simSun");if(sun)sun.oninput=e=>{sim.sun=e.target.value/100;updateSim()};
+  side.querySelectorAll("[data-swb]").forEach(b=>b.onclick=()=>toggle(b.dataset.swb));
+  const so=$("#bStorm");if(so)so.onclick=storm;
+  side.querySelectorAll("[data-calc]").forEach(b=>b.onclick=()=>{if(+b.dataset.calc===CQ.a){st.t.calc=1;setMsg(CQ.ok,"ok")}else{st.e++;setMsg(CQ.ko,"bad")}save();refreshAll()});
+  const ld=$("#simLoad");if(ld)ld.oninput=e=>{sim.load=+e.target.value;updateSim()};
+  updateSim();
+}
+const CALC={
+ 1:{q:"Chaque panneau donne 37,5 V. Les 6 sont en série. Quelle est la tension de la chaîne ?",o:["37,5 V","225 V","3 000 V"],a:1,ok:"<b>Juste !</b> 6 × 37,5 V = 225 V. En série, les tensions s'additionnent : c'est de la BTA en continu.",ko:"Non. En série, on additionne les tensions : 37,5 + 37,5 + … six fois."},
+ 2:{q:"4 batteries de 12 V – 100 Ah en série. Quelle tension et quelle capacité ?",o:["12 V – 400 Ah","48 V – 100 Ah","48 V – 400 Ah"],a:1,ok:"<b>Juste !</b> En série : 4 × 12 V = 48 V. La capacité reste 100 Ah (soit 4,8 kWh).",ko:"Non. En série, ce sont les <b>tensions</b> qui s'additionnent ; la capacité (Ah) reste celle d'une batterie."},
+ 4:{q:"4 modules de 48 V – 5 kWh en parallèle. Quelle tension et quelle énergie ?",o:["192 V – 5 kWh","48 V – 5 kWh","48 V – 20 kWh"],a:2,ok:"<b>Juste !</b> En parallèle, la tension reste 48 V et les énergies s'additionnent : 4 × 5 = 20 kWh.",ko:"Non. En parallèle, la tension ne change pas ; ce sont les <b>capacités</b> qui s'additionnent."}};
+function swBtn(key,label,on){return `<button data-swb="${key}" class="${on?"on":"off"}">${label}<small>${on?"FERMÉ · en marche":"OUVERT · coupé"}</small></button>`}
+
+/* ---- 4. Pratique (quiz) ---- */
+function viewQuiz(v){
+  const qs=quizScore();
+  v.innerHTML=`<section><span class="eyebrow">Étape 4 · Pratique</span><h2>Quiz : ${QUIZ.length} questions</h2><p class="lead">Une seule réponse par question. L'explication s'affiche dès que tu as répondu.</p></section>
+  <div class="quiz">${QUIZ.map((q,i)=>{const r=ST.quiz[i];return `<div class="qq"><h3><span class="n">${String(i+1).padStart(2,"0")}</span>${q.q}</h3><div class="opts">${q.o.map((o,j)=>`<button data-q="${i}" data-j="${j}" ${r!=null?"disabled":""} class="${r!=null&&j===q.a?"good":""} ${r===j&&j!==q.a?"badc":""}">${o}</button>`).join("")}</div>${r!=null?`<p class="ex">${r===q.a?"<b style='color:var(--ok)'>Juste.</b> ":"<b style='color:var(--bad)'>Non.</b> "}${q.ex}</p>`:""}</div>`}).join("")}</div>
+  <p class="formula">Quiz : ${qs.total} / 30</p>${nextBtn("Voir mon bilan",4)}`;
+  v.querySelector(".quiz").onclick=e=>{const b=e.target.closest("button[data-q]");if(!b)return;ST.quiz[+b.dataset.q]=+b.dataset.j;save();viewQuiz(v);renderSteps()};
+}
+
+/* ---- 5. Bilan ---- */
+function viewBilan(v){
+  const sc=scores();const d=new Date().toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"});
+  v.innerHTML=`<section><span class="eyebrow">Étape 5 · Bilan</span><h2>Mon bilan photovoltaïque</h2></section>
+  <div class="cert"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;align-items:end">
+   <div><p style="font-weight:700;font-size:1.2rem">${esc(ST.id.p)} ${esc(ST.id.n.toUpperCase())}</p><p class="mat">${esc(ST.id.s)} · ${d}</p></div>
+   <div style="text-align:right"><div class="big">${sc.total}<span style="font-size:.4em">/100</span></div><p class="mat">${sc.complete?"Module terminé":"Module pas encore terminé"}</p></div></div>
+   <table class="res"><tr><th>Partie</th><th>Points</th></tr>
+   ${CIRCS.map((c,i)=>`<tr><td>Atelier ${i+1} · ${c.name} ${sc.cs[i].done?"✔":""}<br><span class="mat">${ST.c[i].e} erreur(s) de câblage, ${ST.c[i].a} arc(s)</span></td><td>${fmt(sc.cs[i].total,1)} / 12</td></tr>`).join("")}
+   <tr><td>Sécurité (domaines + consignation)</td><td>${fmt(sc.se.total,1)} / 10</td></tr><tr><td>Quiz</td><td>${sc.qz.total} / 30</td></tr></table>
+   <p class="mat">Montre cet écran à ton formateur. © H. De Andrade &amp; C. Vandermeersch — Reproduction interdite</p></div>
+  <section class="keep"><h3>Les 7 règles d'or du photovoltaïque</h3><ul>
+   <li>Un panneau au soleil est <b>toujours</b> sous tension. On bâche pour travailler.</li>
+   <li>Arrêt : <b>AC d'abord, DC ensuite</b>. Mise en service : <b>DC d'abord, AC ensuite</b>.</li>
+   <li>Jamais de connecteur MC4 débranché ni de sectionneur DC ouvert <b>en charge</b> : l'arc continu ne s'éteint pas.</li>
+   <li>Série : les tensions s'additionnent. 6 × 37,5 V = 225 V = <b>BTA</b>.</li>
+   <li>Tout le vert/jaune va à la barrette de terre : cadres, onduleur, parafoudres (fil le plus court possible).</li>
+   <li>Batteries : en <b>série</b> les tensions s'additionnent, en <b>parallèle</b> les capacités s'additionnent (branchement en diagonale).</li>
+   <li>Habilitation <b>BP</b> obligatoire pour intervenir.</li></ul></section>`;
+}
+
+/* ============ Démarrage ============ */
+document.body.insertAdjacentHTML("afterbegin",SVGDEFS);
+SC.init();load();renderIdent();renderAll();
+window.addEventListener("beforeunload",()=>{save();SC.finish()});
+window.addEventListener("pagehide",()=>{save()});
+</script>
+
+<a href="../../" id="agc-home" aria-label="Retour à l'accueil" style="position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:2147483647;display:flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;background:rgba(27,33,39,.88);color:#fff;font:600 14px/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.3)">&#8592; Accueil</a><script src="../../timer.js"></script></body></html>

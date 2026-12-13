@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Évacuation des eaux usées</title>
+<meta name="claude:search" content="Module de formation numérique en onglets sur l'évacuation des eaux usées pour apprentis de CAP Monteur en installations sanitaires. On y fait un positionnement, on apprend les définitions, les règles générales, le schéma de raccordement à compléter et le dimensionnement des raccordements d'appareils avec un simulateur, puis une évaluation sommative et un onglet Qualiopi. Style tuyaux PVC gris, eaux ménagères en bleu, eaux vannes en rose.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: atelier, clair et didactique, ton de formateur.
+   IDEA: le dossier technique de plomberie : coupe d'immeuble, tuyaux PVC, tableau DTU surligné jaune.
+   PICTURE: la coupe de raccordement (eaux ménagères bleues, eaux vannes roses, PVC gris) à compléter.
+   COLOUR and TYPE: PVC gris, bleu eaux ménagères, rose eaux vannes, pastilles orange ; Barlow Condensed + Barlow.
+   LAYOUT: bandeau titre + onglets, un onglet à la fois, bouton Suivant en bas. */
+:root{color-scheme:light dark;--bg:light-dark(#f6f5f2,#16191c);--card:light-dark(#fff,#21262b);--ink:light-dark(#1d2226,#e9ecee);--mut:light-dark(#5b646b,#a3adb5);--line:light-dark(#d9dcdf,#39414a);--pvc:light-dark(#7d858c,#9aa3ab);--em:light-dark(#cfe9fb,#1d3a50);--emk:light-dark(#1f6fa8,#7cc0ee);--ev:light-dark(#fbd3cc,#4a2724);--evk:light-dark(#c2412d,#f39a8a);--or:#f39200;--ye:light-dark(#ffe600,#c9b400);--ok:light-dark(#1e7a3c,#5fd08a);--ko:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.08;text-wrap:balance;margin:0 0 .5em}
+h2{font-size:clamp(28px,4vw,40px)}h3{font-size:22px}
+.band{padding:clamp(20px,3.5vw,48px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+.scroll{overflow-x:auto}button,select,input,textarea{font:inherit;font-size:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#wm{position:fixed;inset:0;pointer-events:none;z-index:50;display:grid;place-items:center;overflow:hidden}
+#wm span{transform:rotate(-32deg);font:700 clamp(28px,6vw,72px)/1 "Barlow Condensed",sans-serif;color:var(--ink);opacity:.06;white-space:nowrap}
+header{background:var(--em);border-bottom:6px solid var(--pvc)}
+.hd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end;padding-top:clamp(20px,3vw,36px)}
+.hd h1{font-size:clamp(32px,5vw,52px);margin:0}
+.hd p{margin:.4em 0 0;color:var(--mut);max-width:62ch}
+.tag{display:inline-block;background:var(--or);color:#fff;font:600 14px Barlow;padding:3px 10px;border-radius:99px;margin-bottom:10px}
+.prog{font:600 15px Barlow;color:var(--mut);text-align:right;white-space:nowrap}
+.prog b{display:block;font:700 34px "Barlow Condensed";color:var(--ink)}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+nav button{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px 6px 8px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px 10px 0 0;cursor:pointer;font-weight:600}
+nav button i{font-style:normal;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--or);color:#fff;font-size:14px}
+nav button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+nav button.done i{background:var(--ok)}
+nav button:disabled{opacity:.45;cursor:not-allowed}
+nav button:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+</style>
+<div id="wm" aria-hidden="true"><span>Auteur : Vandermeersch Christophe</span></div>
+<header>
+ <div class="wrap band" style="padding-bottom:0">
+  <div class="hd">
+   <div>
+    <span class="tag">CAP Monteur en installations sanitaires</span>
+    <h1>Raccorder les évacuations d'eaux usées</h1>
+    <p>Définitions, règles générales, schéma de raccordement et dimensionnement des raccordements d'appareils, d'après le DTU 60.11.</p>
+   </div>
+   <div class="prog" aria-live="polite"><b id="pct">0 %</b>du module validé</div>
+  </div>
+  <nav id="nav" role="tablist" aria-label="Onglets du module"></nav>
+ </div>
+</header>
+
+<style>
+main{border-top:1px solid var(--line)}
+.tab{display:none}.tab.on{display:block;animation:fi .25s ease}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.4vw,26px)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.lead{font-size:17px;max-width:70ch}
+.obj{border-left:6px solid var(--or);padding:10px 16px;background:var(--card);border-radius:0 10px 10px 0;margin:0 0 22px}
+.obj ul{margin:.3em 0 0;padding-left:1.2em}
+.def{border-radius:12px;padding:14px 16px;border:1px solid var(--line);background:var(--card)}
+.def h3{font-size:20px;margin-bottom:.25em}.def p{margin:0;color:var(--mut)}
+.def.em{background:var(--em);border-color:transparent}.def.ev{background:var(--ev);border-color:transparent}
+.def.em p,.def.ev p{color:var(--ink)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.steps li{counter-increment:s;position:relative;padding:12px 14px 12px 58px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.steps li::before{content:counter(s);position:absolute;left:12px;top:12px;width:34px;height:34px;border-radius:50%;background:var(--or);color:#fff;display:grid;place-items:center;font:700 18px "Barlow Condensed"}
+.steps b{display:block;font-size:17px}
+.note{background:light-dark(#fff8d6,#3a3418);border:1px solid light-dark(#efd77a,#6d6022);border-radius:10px;padding:10px 14px;margin:14px 0}
+table{border-collapse:collapse;width:100%;background:var(--card)}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:light-dark(#e5e7e9,#2c333a);font-family:"Barlow Condensed";font-size:17px}
+th.y,td.y{background:light-dark(#fff6a8,#3b3510);font-weight:600;text-align:right;white-space:nowrap}
+td.n{text-align:right;white-space:nowrap}
+.foot{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:16px}
+.btn{min-height:44px;padding:8px 20px;border-radius:10px;border:0;background:var(--ink);color:var(--bg);font-weight:600;cursor:pointer}
+.btn.or{background:var(--or);color:#fff}.btn.gh{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.copy{font-size:13px;color:var(--mut);margin-top:22px;text-align:center}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}.hd{grid-template-columns:1fr}.prog{text-align:left}}
+/* QCM */
+.qcm{display:grid;gap:14px;margin-top:10px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.q.good{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok)}.q.bad{border-color:var(--ko);box-shadow:inset 4px 0 0 var(--ko)}
+.q p.t{font-weight:600;margin:0 0 8px}
+.q label{display:flex;gap:10px;align-items:flex-start;padding:7px 8px;border-radius:8px;cursor:pointer;min-height:40px}
+.q label:hover{background:light-dark(#f0f2f4,#2a3036)}
+.q input{width:20px;height:20px;margin-top:2px;accent-color:var(--or);flex:none}
+.q .fb{margin:8px 0 0;font-size:15px}.q.good .fb{color:var(--ok)}.q.bad .fb{color:var(--ko)}
+.q .ct{font-size:13px;color:var(--mut);margin:0 0 4px}
+.res{font-weight:600;margin-top:10px}
+</style>
+<main class="wrap band">
+
+<!-- ONGLET 1 -->
+<section class="tab" id="t0">
+ <h2>Positionnement : vérifier les prérequis</h2>
+ <div class="obj"><b>Avant de commencer</b>
+  <ul><li>Ce test ne compte pas dans la note : il sert à repérer ce que tu sais déjà.</li>
+  <li>Prérequis : calculer avec des centimètres et des mètres, lire un tableau, reconnaître les appareils sanitaires, savoir ce qu'est un diamètre extérieur.</li>
+  <li>Réponds à toutes les questions puis clique sur « Vérifier ». Le formateur adapte la suite selon ton résultat.</li></ul></div>
+ <div class="qcm" data-q="pos"></div>
+ <div class="res" id="r-pos"></div>
+ <div class="foot"><button class="btn or" onclick="chk('pos')">Vérifier</button><button class="btn" data-next>Suivant ›</button></div>
+</section>
+
+<!-- ONGLET 2 -->
+<style>
+.sort{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:10px}
+.bin{border-radius:12px;padding:12px;min-height:150px;border:2px dashed var(--line)}
+.bin.em{background:var(--em)}.bin.ev{background:var(--ev)}
+.bin h3{font-size:19px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:grab;font-weight:600}
+.chip.sel{outline:3px solid var(--or)}.chip.ok{border-color:var(--ok);color:var(--ok)}.chip.no{border-color:var(--ko);color:var(--ko);animation:sh .3s}
+@keyframes sh{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+</style>
+<section class="tab" id="t1">
+ <h2>Les définitions : de quelles eaux parle-t-on ?</h2>
+ <p class="lead">Les eaux usées sont les eaux qui, après avoir servi, sont évacuées hors de l'habitation. On les collecte dans les pièces d'eau (salle de bain, WC, cuisine), elles descendent les étages par des conduites verticales, les <b>chutes</b> (ou descentes), puis sont reprises en cave ou en sous-sol par des tuyaux de plus gros diamètre, les <b>collecteurs</b>. Les réseaux doivent respecter les DTU 60.1, 60.11, 65.10 et le règlement sanitaire départemental.</p>
+ <h3>Les eaux</h3>
+ <div class="grid4">
+  <div class="def"><h3>Eaux usées</h3><p>L'ensemble des eaux provenant des habitations.</p></div>
+  <div class="def em"><h3>Eaux ménagères</h3><p>Eaux des salles de bains, de la cuisine, des lavabos (sauf WC).</p></div>
+  <div class="def ev"><h3>Eaux vannes</h3><p>Eaux des WC et des urinoirs. On distingue parfois les eaux noires (avec matières fécales) et les eaux grises (sans matières fécales).</p></div>
+ </div>
+ <h3 style="margin-top:22px">Les canalisations</h3>
+ <div class="grid4">
+  <div class="def"><h3>Chute</h3><p>Canalisation verticale qui évacue les eaux usées.</p></div>
+  <div class="def em"><h3>Chute d'eaux ménagères</h3><p>Canalisation verticale pour les lavabos, bidets, éviers…</p></div>
+  <div class="def ev"><h3>Chute unique</h3><p>Canalisation verticale pour les WC et les urinoirs.</p></div>
+  <div class="def"><h3>Collecteur d'appareils</h3><p>Canalisation d'allure horizontale qui raccorde les appareils sanitaires ou les tuyaux de chute.</p></div>
+  <div class="def"><h3>Collecteur principal</h3><p>Canalisation d'allure horizontale qui recueille les différentes chutes et tuyaux.</p></div>
+ </div>
+ <h3 style="margin-top:26px">Exercice : trier les appareils</h3>
+ <p>Clique sur un appareil puis sur la bonne case (ou fais-le glisser). Tous les appareils doivent être bien rangés.</p>
+ <div class="chips" id="pool"></div>
+ <div class="sort">
+  <div class="bin em" data-bin="em"><h3>Eaux ménagères</h3><div class="chips"></div></div>
+  <div class="bin ev" data-bin="ev"><h3>Eaux vannes</h3><div class="chips"></div></div>
+ </div>
+ <div class="res" id="r-sort"></div>
+ <h3 style="margin-top:26px">QCM formatif</h3>
+ <div class="qcm" data-q="def"></div>
+ <div class="res" id="r-def"></div>
+ <div class="foot"><button class="btn or" onclick="chk('def')">Vérifier</button><button class="btn" data-next>Suivant ›</button></div>
+</section>
+
+<!-- ONGLET 3 -->
+<style>
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;align-items:end}
+.calc label{display:grid;gap:4px;font-weight:600;font-size:15px}
+.calc input,.calc select{min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.big{font:700 clamp(36px,6vw,56px)/1 "Barlow Condensed";color:var(--ink)}
+.big small{font-size:.45em;color:var(--mut)}
+.slope{width:100%;height:120px;display:block}
+</style>
+<section class="tab" id="t2">
+ <h2>Les dispositions générales</h2>
+ <div class="grid2">
+  <ol class="steps">
+   <li><b>Évacuer vite, sans stagnation</b>On dimensionne les canalisations pour que la vitesse d'écoulement entraîne les matières en suspension. Une vitesse <b style="display:inline">entre 1 et 2 m/s</b> est convenable.</li>
+   <li><b>Ni trop, ni trop peu</b>Un débit trop important désamorce les siphons ; un débit trop faible colmate les tuyauteries.</li>
+   <li><b>Respecter les pentes</b>Égout public : 1 cm/m minimum (0,01 m par mètre). Collecteurs d'immeubles : 3 cm/m minimum.</li>
+   <li><b>Ne pas mélanger les réseaux</b>En réseau séparatif, il est strictement interdit de raccorder les eaux pluviales sur le réseau d'eaux usées. S'il n'existe qu'une seule canalisation, on se renseigne à la mairie : réseau unitaire, ou stockage et drainage particuliers des eaux pluviales.</li>
+   <li><b>Séparer eaux vannes et eaux usées</b>La descente d'eaux vannes reste séparée de la descente d'eaux usées jusqu'au collecteur principal. Sinon, on réalise une chute unique avec un tube et des culottes agréés (par exemple « Chutunic » chez Nicoll).</li>
+   <li><b>Le raccordement à l'égout</b>Il est fait par l'entreprise qui entretient le réseau public. Les mairies ou communautés d'agglomération entretiennent ce réseau et contrôlent son étanchéité avec des fumigènes ; elles contrôlent aussi les fosses septiques.</li>
+  </ol>
+  <div class="card">
+   <h3>Calculer une pente</h3>
+   <p style="margin-top:0;color:var(--mut)">Dénivelé = longueur (m) × pente (cm/m). Exemple : 4 m à 3 cm/m → 12 cm de dénivelé.</p>
+   <div class="calc">
+    <label>Longueur du collecteur (m)<input id="pl" type="number" min="0.5" max="30" step="0.5" value="4" inputmode="decimal"></label>
+    <label>Pente (cm/m)<input id="pp" type="number" min="0.5" max="10" step="0.5" value="3" inputmode="decimal"></label>
+    <label>Type de canalisation<select id="pt"><option value="3">Collecteur d'immeuble (mini 3 cm/m)</option><option value="1">Égout public (mini 1 cm/m)</option><option value="r">Raccordement d'appareil (1 à 3 cm/m)</option></select></label>
+   </div>
+   <svg class="slope" id="slope" viewBox="0 0 400 120" preserveAspectRatio="none" aria-label="Schéma de la pente"></svg>
+   <div class="big" id="pout">12 <small>cm de dénivelé</small></div>
+   <p id="pmsg" style="font-weight:600"></p>
+  </div>
+ </div>
+ <h3 style="margin-top:26px">QCM formatif</h3>
+ <div class="qcm" data-q="dis"></div>
+ <div class="res" id="r-dis"></div>
+ <div class="foot"><button class="btn or" onclick="chk('dis')">Vérifier</button><button class="btn" data-next>Suivant ›</button></div>
+</section>
+
+<!-- ONGLET 4 -->
+<style>
+.sch{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:18px;align-items:start}
+@media(max-width:860px){.sch{grid-template-columns:1fr}}
+.fig{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.fig svg{display:block;width:100%;height:auto}
+.lbls{display:flex;flex-wrap:wrap;gap:8px}
+.mk{cursor:pointer}.mk circle{fill:var(--or);stroke:#fff;stroke-width:3}.mk text{fill:#fff;font:700 18px "Barlow Condensed";text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.mk.ok circle{fill:var(--ok)}.mk.no circle{fill:var(--ko)}
+.mk:focus-visible circle{stroke:var(--ink);stroke-width:4}
+.lt{font:600 15px Barlow;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:4px}
+</style>
+<section class="tab" id="t3">
+ <h2>Le schéma de raccordement</h2>
+ <p class="lead">Coupe d'un petit immeuble : à gauche les pièces à eaux ménagères (bleu), à droite les WC (rose), à l'extérieur la descente d'eaux de pluie. Place chaque nom sur la bonne pastille : clique sur un nom, puis sur la pastille.</p>
+ <div class="sch">
+  <div class="fig">
+   <svg id="svgsch" viewBox="0 0 800 560" role="img" aria-label="Coupe d'un immeuble avec chutes, collecteurs, ventilations et égout">
+    <defs>
+     <linearGradient id="pv" x1="0" x2="1"><stop offset="0" stop-color="#6d747a"/><stop offset=".45" stop-color="#b7bcc0"/><stop offset="1" stop-color="#6d747a"/></linearGradient>
+     <linearGradient id="ph" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d747a"/><stop offset=".45" stop-color="#b7bcc0"/><stop offset="1" stop-color="#6d747a"/></linearGradient>
+    </defs>
+    <!-- pièces -->
+    <rect x="112" y="118" width="324" height="174" style="fill:var(--em)"/><rect x="112" y="306" width="324" height="140" style="fill:var(--em)"/>
+    <rect x="536" y="104" width="152" height="188" style="fill:var(--ev)"/><rect x="536" y="306" width="152" height="140" style="fill:var(--ev)"/>
+    <rect x="436" y="110" width="100" height="336" style="fill:light-dark(#eef0f1,#2a3036)"/>
+    <!-- murs, planchers, toit -->
+    <polygon points="92,92 712,124 712,132 92,100" style="fill:var(--pvc)"/>
+    <rect x="100" y="98" width="12" height="380" style="fill:var(--pvc)"/><rect x="688" y="126" width="12" height="352" style="fill:var(--pvc)"/>
+    <rect x="112" y="292" width="576" height="14" style="fill:var(--pvc)"/><rect x="112" y="446" width="576" height="14" style="fill:var(--pvc)"/>
+    <text x="270" y="88" class="lt" text-anchor="middle" style="fill:var(--emk)">EAUX MÉNAGÈRES</text>
+    <text x="612" y="96" class="lt" text-anchor="middle" style="fill:var(--evk)">EAUX VANNES</text>
+    <text x="792" y="104" class="lt" text-anchor="end">EAUX DE PLUIE</text>
+    <!-- chutes + ventilations -->
+    <rect x="452" y="70" width="16" height="410" fill="url(#pv)"/><rect x="510" y="70" width="16" height="410" fill="url(#pv)"/>
+    <path d="M444 70h32l-16-14z" style="fill:var(--ink)"/><path d="M502 70h32l-16-14z" style="fill:var(--ink)"/>
+    <!-- collecteur principal -->
+    <rect x="70" y="500" width="700" height="18" fill="url(#ph)"/>
+    <path d="M452 478 l8 22 h-0 M526 478 l-0 22" stroke="#6d747a" stroke-width="16"/>
+    <!-- descente EP -->
+    <path d="M700 128 h40 v14" stroke="#6d747a" stroke-width="6" fill="none"/>
+    <rect x="732" y="140" width="16" height="362" fill="url(#pv)"/>
+    <!-- égout -->
+    <rect x="16" y="482" width="56" height="44" style="fill:light-dark(#c9cdd0,#3a4249);stroke:var(--ink)"/><rect x="12" y="476" width="64" height="8" style="fill:var(--ink)"/>
+    <!-- étage : lavabo, bidet, baignoire -->
+    <rect x="150" y="200" width="70" height="14" rx="7" fill="#fff" style="stroke:var(--ink)"/><rect x="183" y="186" width="4" height="14" style="fill:var(--ink)"/>
+    <rect x="181" y="214" width="8" height="58" fill="url(#pv)"/>
+    <rect x="160" y="272" width="294" height="10" fill="url(#ph)"/>
+    <path d="M232 262 h40 l-8 22 h-24z" fill="#fff" style="stroke:var(--ink)"/>
+    <path d="M290 226 h120 q-6 38 -60 38 q-54 0 -60 -38z" fill="#fff" style="stroke:var(--ink)"/><rect x="306" y="206" width="4" height="20" style="fill:var(--ink)"/>
+    <!-- RDC : lave-linge, évier -->
+    <rect x="140" y="370" width="54" height="66" rx="4" fill="#fff" style="stroke:var(--ink)"/><circle cx="167" cy="406" r="16" fill="none" style="stroke:var(--ink)" stroke-width="3"/>
+    <path d="M204 380 v40" style="stroke:var(--ink)" stroke-width="5"/>
+    <rect x="240" y="364" width="130" height="14" rx="6" fill="#fff" style="stroke:var(--ink)"/><rect x="300" y="350" width="4" height="14" style="fill:var(--ink)"/>
+    <rect x="336" y="378" width="8" height="46" fill="url(#pv)"/>
+    <rect x="198" y="424" width="256" height="10" fill="url(#ph)"/>
+    <!-- WC -->
+    <g fill="#fff" style="stroke:var(--ink)"><rect x="616" y="214" width="34" height="40"/><path d="M580 254 h80 v10 h-14 l-6 26 h-44 l-6 -26 h-10z"/><rect x="616" y="368" width="34" height="40"/><path d="M580 408 h80 v10 h-14 l-6 26 h-44 l-6 -26 h-10z"/></g>
+    <path d="M590 280 l-64 0" stroke="#6d747a" stroke-width="14"/><path d="M590 434 l-64 0" stroke="#6d747a" stroke-width="14"/>
+    <g id="mks"></g>
+   </svg>
+  </div>
+  <div class="card">
+   <h3>Noms à placer</h3>
+   <div class="lbls" id="lbls"></div>
+   <p class="res" id="r-sch"></p>
+   <button class="btn gh" onclick="schReset()" style="margin-top:8px">Recommencer</button>
+  </div>
+ </div>
+ <h3 style="margin-top:26px">QCM formatif</h3>
+ <div class="qcm" data-q="sch"></div>
+ <div class="res" id="r-schq"></div>
+ <div class="foot"><button class="btn or" onclick="chk('sch')">Vérifier</button><button class="btn" data-next>Suivant ›</button></div>
+</section>
+
+<!-- ONGLET 5 -->
+<style>
+.sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+@media(max-width:760px){.sim{grid-template-columns:1fr}}
+.out{background:var(--ye);color:#1d2226;border-radius:12px;padding:14px 16px;margin-top:12px}
+.out .big{color:#1d2226}.out p{margin:.3em 0 0}
+.cnt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center}
+.cnt input{width:84px;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.asso{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.asso svg{width:100%;height:96px;display:block}
+.asso .card p{margin:.3em 0 0}
+</style>
+<section class="tab" id="t4">
+ <h2>Dimensionner les raccordements d'appareils</h2>
+ <p class="lead">D'après le DTU 60.11 (règles de calcul des installations de plomberie sanitaire et d'évacuation des eaux pluviales). Le DTU donne un <b>diamètre intérieur minimal</b> ; sur le chantier on commande le <b>diamètre extérieur utilisé dans la pratique</b> (colonne jaune).</p>
+ <h3>Méthode pas à pas</h3>
+ <ol class="steps" style="margin-bottom:22px">
+  <li><b>Repérer l'appareil</b>Lis le plan ou le dossier : quel appareil, quelle longueur de raccordement, y a-t-il une partie verticale ?</li>
+  <li><b>Lire le diamètre intérieur minimal</b>Dans le tableau 1, pour une pente comprise entre 1 et 3 cm/m. Attention aux cas particuliers : baignoire (longueur plus ou moins de 1 m), groupe de sécurité (partie verticale), WC (premier mètre horizontal).</li>
+  <li><b>Retenir le diamètre extérieur pratique</b>C'est le tube PVC que tu commandes (colonne jaune).</li>
+  <li><b>Pour un collecteur, compter les appareils</b>Tableau 2 : un WC impose le Ø 100 ; pour les autres appareils, le diamètre dépend du nombre total d'appareils raccordés et du nombre de baignoires.</li>
+  <li><b>Vérifier les associations</b>Tableau 3 : certains appareils peuvent partager un collecteur, d'autres demandent des vidanges séparées.</li>
+ </ol>
+ <div class="sim">
+  <div class="card">
+   <h3>Simulateur 1 : raccordement d'un appareil</h3>
+   <div class="calc">
+    <label>Appareil<select id="sa"></select></label>
+    <label id="sow">Condition<select id="so"></select></label>
+   </div>
+   <div class="out" aria-live="polite"><div class="big" id="sout">—</div><p id="sint"></p></div>
+  </div>
+  <div class="card">
+   <h3>Simulateur 2 : collecteur d'appareils</h3>
+   <div class="cnt">
+    <label for="cw">Nombre de WC</label><input id="cw" type="number" min="0" max="20" value="0" inputmode="numeric">
+    <label for="cb">Nombre de baignoires</label><input id="cb" type="number" min="0" max="20" value="1" inputmode="numeric">
+    <label for="co">Autres appareils (douche, évier, lavabo, bidet, lave-mains, urinoir, machine à laver)</label><input id="co" type="number" min="0" max="40" value="2" inputmode="numeric">
+   </div>
+   <div class="out" aria-live="polite"><div class="big" id="cout">—</div><p id="cint"></p></div>
+  </div>
+ </div>
+ <h3 style="margin-top:26px">Tableau 1 : raccordement de chaque appareil</h3>
+ <table class="stack"><thead><tr><th>Appareils</th><th>Ø intérieur minimal (pente 1 à 3 cm/m)</th><th class="y">Ø extérieur pratique (mm)</th></tr></thead><tbody id="tb1"></tbody></table>
+ <h3 style="margin-top:22px">Tableau 2 : collecteurs</h3>
+ <table class="stack"><thead><tr><th>Appareils</th><th>Nombre total d'appareils</th><th>Ø intérieur minimal</th><th class="y">Ø extérieur pratique (mm)</th></tr></thead><tbody id="tb2"></tbody></table>
+ <h3 style="margin-top:22px">Tableau 3 : associations d'appareils</h3>
+ <div class="asso" id="asso"></div>
+ <h3 style="margin-top:26px">QCM formatif</h3>
+ <div class="qcm" data-q="dim"></div>
+ <div class="res" id="r-dim"></div>
+ <div class="foot"><button class="btn or" onclick="chk('dim')">Vérifier</button><button class="btn" data-next>Suivant ›</button></div>
+</section>
+
+<!-- ONGLET 6 -->
+<style>
+.bil{display:grid;gap:8px;margin-top:12px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 60px;gap:10px;align-items:center}
+.bar .tr{height:12px;border-radius:6px;background:var(--line);overflow:hidden;grid-column:1/-1}
+.bar .tr i{display:block;height:100%;background:var(--ok)}
+.score{font:700 clamp(44px,7vw,68px)/1 "Barlow Condensed"}
+</style>
+<section class="tab" id="t5">
+ <h2>Évaluation sommative</h2>
+ <div class="obj"><b>Consignes</b><ul><li>10 questions, une seule bonne réponse par question.</li><li>Seuil de réussite : 8/10. Une seule validation : relis-toi avant de cliquer.</li><li>Le bilan par compétence s'affiche à la fin.</li></ul></div>
+ <div class="qcm" data-q="som"></div>
+ <div class="foot"><button class="btn or" id="bsom" onclick="som()">Valider mon évaluation</button><button class="btn" data-next>Suivant ›</button></div>
+ <div class="card" id="bilan" style="display:none;margin-top:18px"></div>
+</section>
+
+<!-- ONGLET 7 -->
+<style>
+.ind{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.ind .card b{display:block;font:700 20px "Barlow Condensed";color:var(--or)}
+.lik{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.lik label{display:flex;align-items:center;gap:6px;min-height:40px;padding:4px 10px;border:1px solid var(--line);border-radius:99px;cursor:pointer}
+.lik input{accent-color:var(--or)}
+textarea{width:100%;min-height:90px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.fld{display:grid;gap:4px;font-weight:600;margin-bottom:10px}
+.fld input,.fld select{min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-weight:400}
+</style>
+<section class="tab" id="t6">
+ <h2>Qualiopi : traçabilité et amélioration continue</h2>
+ <h3>Lien avec le référentiel du CAP MIS</h3>
+ <table class="stack"><thead><tr><th>Bloc de compétences</th><th>Compétence mobilisée</th><th>Où dans le module</th></tr></thead><tbody>
+  <tr><td>Bloc 1 – Étude et préparation d'une intervention</td><td>Décoder un dossier technique d'installation sanitaire</td><td>Définitions, schéma de raccordement</td></tr>
+  <tr><td>Bloc 1 – Étude et préparation d'une intervention</td><td>Choisir les matériels et les outillages</td><td>Dimensionnement, simulateurs</td></tr>
+  <tr><td>Bloc 2 – Réalisation d'un ouvrage courant</td><td>Réaliser et raccorder des réseaux</td><td>Dispositions générales, pentes, séparation des réseaux</td></tr>
+  <tr><td>Bloc 2 – Réalisation d'un ouvrage courant</td><td>Contrôler le travail réalisé</td><td>Calcul de pente, contrôle des diamètres</td></tr>
+ </tbody></table>
+ <p style="color:var(--mut);font-size:15px">Installations caractéristiques citées par le référentiel : réseaux d'évacuation (eaux grises, eaux noires, eaux pluviales ; fonte, PVC à joint, PVC à coller).</p>
+ <h3 style="margin-top:22px">Indicateurs du Référentiel national qualité couverts</h3>
+ <div class="ind">
+  <div class="card"><b>Indicateur 5</b>Objectifs opérationnels et évaluables annoncés en tête de chaque onglet.</div>
+  <div class="card"><b>Indicateur 8</b>Positionnement à l'entrée (onglet 1) pour repérer les prérequis.</div>
+  <div class="card"><b>Indicateur 10</b>Adaptation du parcours : QCM formatifs avec correction et nouvelle tentative.</div>
+  <div class="card"><b>Indicateur 11</b>Évaluation de l'atteinte des objectifs : évaluation sommative et bilan par compétence.</div>
+  <div class="card"><b>Indicateur 30</b>Recueil des appréciations de l'apprenti (questionnaire ci-dessous).</div>
+  <div class="card"><b>Indicateur 32</b>Amélioration continue : fiche formateur et alertes terrain.</div>
+ </div>
+ <div class="grid2" style="margin-top:22px">
+  <div class="card">
+   <h3>Questionnaire de satisfaction (apprenti)</h3>
+   <div id="sat"></div>
+   <label class="fld">Ce que je retiens / ce qui m'a manqué<textarea id="satc"></textarea></label>
+  </div>
+  <div class="card">
+   <h3>Fiche formateur</h3>
+   <label class="fld">Apprenti (prénom, nom)<input id="fa"></label>
+   <label class="fld">Date<input id="fd" type="date"></label>
+   <label class="fld">Résultat sommative<input id="fs" readonly placeholder="Rempli après l'évaluation"></label>
+   <label class="fld">Alerte terrain<select id="fal"><option>Aucune</option><option>Difficulté de lecture de tableau</option><option>Confusion eaux ménagères / eaux vannes</option><option>Pentes non maîtrisées</option><option>Diamètres non maîtrisés</option><option>À revoir en atelier</option></select></label>
+   <label class="fld">Observations du formateur<textarea id="fo"></textarea></label>
+  </div>
+ </div>
+ <div class="foot"><span id="cpm" style="color:var(--mut)"></span><button class="btn or" onclick="cp()">Copier la fiche complète</button></div>
+</section>
+
+<p class="copy">© 2026 Auteur : Vandermeersch Christophe — Reproduction interdite (article L122-4 du Code de la propriété intellectuelle)</p>
+</main>
+
+<script>
+{
+const TABS=['Positionnement','Définitions','Dispositions générales','Schéma','Dimensionnement','Évaluation','Qualiopi'];
+const LOCK=true; // false = onglets libres pour le contrôle formateur
+const val=[false,false,false,false,false,false,true];
+let cur=0;
+
+const Q={
+pos:[
+{q:"Un collecteur de 4 m posé avec une pente de 3 cm/m : quel est le dénivelé entre ses deux extrémités ?",o:["7 cm","12 cm","1,33 cm","34 cm"],a:1,e:"4 m × 3 cm/m = 12 cm."},
+{q:"Une pente de 0,01 m par mètre correspond à :",o:["1 mm/m","1 cm/m","10 cm/m","1 m/m"],a:1,e:"0,01 m = 1 cm : la pente est de 1 cm par mètre."},
+{q:"Sur le chantier, un tube PVC « Ø 40 » désigne :",o:["son diamètre intérieur","son diamètre extérieur","sa longueur en cm","son épaisseur"],a:1,e:"Les tubes PVC sont désignés par leur diamètre extérieur."},
+{q:"Lequel n'est PAS un appareil sanitaire ?",o:["Lavabo","Bidet","Radiateur","Évier"],a:2,e:"Le radiateur est un émetteur de chauffage."},
+{q:"Dans un tableau, pour trouver le diamètre d'un appareil, on lit :",o:["la ligne de l'appareil puis la colonne du diamètre","seulement la première colonne","la dernière ligne","le titre du tableau"],a:0,e:"On croise la ligne de l'appareil avec la colonne recherchée."},
+{q:"Une canalisation verticale qui traverse les étages s'appelle :",o:["un collecteur","une chute","un siphon","un regard"],a:1,e:"Les canalisations verticales sont les chutes (ou descentes)."}],
+def:[
+{q:"Les eaux ménagères proviennent :",o:["des WC et urinoirs","des salles de bains, de la cuisine, des lavabos (sauf WC)","uniquement des toitures","de l'égout public"],a:1,e:"Eaux ménagères : salle de bains, cuisine, lavabos, sauf WC."},
+{q:"Les eaux vannes proviennent :",o:["des éviers","des douches","des WC et urinoirs","des machines à laver"],a:2,e:"Eaux vannes : WC et urinoirs."},
+{q:"Le collecteur principal est :",o:["une canalisation verticale des WC","une canalisation d'allure horizontale qui recueille les différentes chutes","le tuyau d'un lavabo","la ventilation en toiture"],a:1,e:"Le collecteur principal, d'allure horizontale, recueille les chutes et tuyaux."},
+{q:"La chute unique sert à évacuer :",o:["les lavabos et bidets","les WC et urinoirs","les eaux de pluie","les lave-linge"],a:1,e:"D'après le dossier, la chute unique évacue les WC et urinoirs."}],
+dis:[
+{q:"Quelle vitesse d'écoulement est convenable ?",o:["0,1 à 0,5 m/s","1 à 2 m/s","5 à 10 m/s","Peu importe"],a:1,e:"Entre 1 et 2 m/s."},
+{q:"Un débit trop important entraîne :",o:["le colmatage des tuyauteries","le désamorçage des siphons","une meilleure évacuation","le gel des canalisations"],a:1,e:"Trop de débit désamorce les siphons ; trop peu colmate les tuyauteries."},
+{q:"La pente minimale d'un collecteur d'immeuble est de :",o:["1 cm/m","2 cm/m","3 cm/m","10 cm/m"],a:2,e:"3 cm/m minimum (1 cm/m pour l'égout public)."},
+{q:"En réseau séparatif, raccorder les eaux pluviales sur le réseau d'eaux usées est :",o:["conseillé","autorisé si la pente est bonne","strictement interdit","obligatoire"],a:2,e:"C'est strictement interdit."},
+{q:"Qui réalise le raccordement des canalisations sur l'égout public ?",o:["Le plombier de l'immeuble","L'entreprise qui a en charge l'entretien du réseau","Le propriétaire","L'architecte"],a:1,e:"C'est l'entreprise chargée de l'entretien du réseau."}],
+sch:[
+{q:"Où se trouvent les ventilations primaires ?",o:["Sous le collecteur principal","Au sommet des chutes, au-dessus de la toiture","Sous chaque lavabo","Dans l'égout public"],a:1,e:"Les chutes se prolongent jusqu'en toiture : ce sont les ventilations primaires."},
+{q:"Sur le schéma, les eaux de pluie rejoignent le collecteur par :",o:["la chute unique","la descente extérieure","la chute d'eaux ménagères","le collecteur d'appareil"],a:1,e:"Les eaux de pluie arrivent par la descente, à l'extérieur du bâtiment."},
+{q:"Le tuyau horizontal qui relie le lave-linge et l'évier à la chute est :",o:["un collecteur d'appareil","le collecteur principal","une descente","une ventilation primaire"],a:0,e:"C'est un collecteur d'appareils."}],
+dim:[
+{q:"Diamètre extérieur pratique pour une douche :",o:["32","40","63","100"],a:1,e:"Douche : Ø int. mini 33, Ø ext. pratique 40."},
+{q:"Baignoire raccordée sur plus de 1 m : diamètre intérieur minimal ?",o:["30","33","38","50"],a:2,e:"38 si la longueur est supérieure à 1 m (33 si inférieure)."},
+{q:"Groupe de sécurité : diamètre extérieur pratique ?",o:["20","25","32","40"],a:2,e:"Ø 32 dans la pratique."},
+{q:"Un collecteur reçoit un WC : diamètre extérieur pratique ?",o:["63","80","90","100"],a:3,e:"WC, 1 et plus : Ø int. 90, Ø ext. 100."},
+{q:"Collecteur de 5 appareils dont 1 baignoire (sans WC) :",o:["63","80","100","40"],a:1,e:"4 à 10 appareils dont 2 baignoires maxi : Ø int. 65, Ø ext. 80."},
+{q:"Un lavabo et un bidet sur le même collecteur :",o:["Ø 32","Ø 40","Ø 63","vidanges séparées obligatoires"],a:1,e:"Association lavabo + bidet : Ø int. 30, Ø ext. 40."}],
+som:[
+{q:"Les eaux provenant d'un urinoir sont des :",o:["eaux ménagères","eaux vannes","eaux pluviales","eaux grises"],a:1,c:"Décoder un dossier technique",e:"WC et urinoirs : eaux vannes."},
+{q:"Une chute d'eaux ménagères évacue :",o:["les WC","les lavabos, bidets, éviers","les gouttières","l'égout public"],a:1,c:"Décoder un dossier technique",e:"Lavabos, bidets, éviers…"},
+{q:"Le collecteur principal recueille :",o:["un seul lavabo","les différentes chutes et tuyaux","les ventilations","l'eau froide"],a:1,c:"Décoder un dossier technique",e:"Il recueille les différentes chutes."},
+{q:"Un collecteur d'immeuble de 6 m à la pente minimale : dénivelé ?",o:["6 cm","12 cm","18 cm","3 cm"],a:2,c:"Réaliser et raccorder des réseaux",e:"6 m × 3 cm/m = 18 cm."},
+{q:"Un débit trop faible dans une canalisation entraîne :",o:["le désamorçage des siphons","le colmatage des tuyauteries","un bruit d'eau","une pression trop forte"],a:1,c:"Réaliser et raccorder des réseaux",e:"Trop faible : colmatage."},
+{q:"Si la descente d'eaux vannes ne peut pas rester séparée de celle d'eaux usées :",o:["on les raccorde avec des raccords standards","on réalise une chute unique avec tube et culottes agréés","on supprime la ventilation","on raccorde sur les eaux pluviales"],a:1,c:"Réaliser et raccorder des réseaux",e:"Chute unique avec tube et culottes agréés."},
+{q:"Diamètre extérieur pratique d'un lave-linge :",o:["32","40","50","63"],a:1,c:"Choisir les matériels et les outillages",e:"Lave-linge : Ø int. 33, Ø ext. 40."},
+{q:"WC à chasse directe : diamètre extérieur pratique ?",o:["80","90","100","63"],a:2,c:"Choisir les matériels et les outillages",e:"Ø int. 80 pour les tuyauteries horizontales, Ø ext. 100."},
+{q:"Collecteur de 12 appareils (sans WC) : diamètre extérieur pratique ?",o:["63","80","100","125"],a:2,c:"Choisir les matériels et les outillages",e:"11 appareils et plus : Ø int. 90, Ø ext. 100."},
+{q:"Lors du contrôle, tu constates une gouttière raccordée sur la chute d'eaux usées d'un réseau séparatif :",o:["c'est conforme","c'est interdit, il faut la reprendre","il suffit d'augmenter la pente","il faut ajouter un siphon"],a:1,c:"Contrôler le travail réalisé",e:"En séparatif, eaux pluviales et eaux usées ne se mélangent jamais."}]
+};
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// rendu QCM
+$$('.qcm').forEach(box=>{const k=box.dataset.q;box.innerHTML=Q[k].map((x,i)=>`<div class="q" id="${k}${i}">${x.c?`<p class="ct">${esc(x.c)}</p>`:''}<p class="t">${i+1}. ${esc(x.q)}</p>${x.o.map((o,j)=>`<label><input type="radio" name="${k}${i}" value="${j}"><span>${esc(o)}</span></label>`).join('')}<p class="fb"></p></div>`).join('')});
+
+const tabOf={pos:0,def:1,dis:2,sch:3,dim:4};
+let sortOK=false,schOK=false;
+window.chk=k=>{let n=0,ans=0;Q[k].forEach((x,i)=>{const el=$('#'+k+i),r=el.querySelector('input:checked'),fb=el.querySelector('.fb');el.classList.remove('good','bad');if(!r){fb.textContent='Réponds à cette question.';return}ans++;const g=+r.value===x.a;if(g)n++;el.classList.add(g?'good':'bad');fb.textContent=(g?'Juste. ':'Pas encore. ')+(g?x.e:'Relis la partie du cours et réessaie.')});
+ const out=$('#r-'+(k==='sch'?'schq':k)),t=Q[k].length;
+ if(k==='pos'){out.textContent=ans<t?`Réponds aux ${t} questions.`:`Résultat du positionnement : ${n}/${t}. ${n>=5?'Prérequis acquis.':n>=3?'Prérequis à consolider : signale-le au formateur.':'Prérequis non acquis : le formateur va reprendre les bases avec toi.'}`;if(ans===t){val[0]=true;try{localStorage.setItem('evac-pos',n)}catch(e){}}}
+ else{out.textContent=`${n}/${t} bonne(s) réponse(s)`+(n===t?' : onglet validé.':'. Corrige les réponses en rouge.');val[tabOf[k]]=n===t&&(k!=='def'||sortOK)&&(k!=='sch'||schOK);if(n===t&&k==='def'&&!sortOK)out.textContent+=' Termine aussi le tri des appareils.';if(n===t&&k==='sch'&&!schOK)out.textContent+=' Place aussi tous les noms sur le schéma.'}
+ upd()};
+
+function upd(){$$('#nav button').forEach((b,i)=>{b.classList.toggle('done',val[i]&&i<6);b.disabled=LOCK&&i>0&&!val.slice(0,i).every(Boolean)&&i!==cur;b.setAttribute('aria-selected',i===cur)});
+ $$('.tab').forEach((s,i)=>s.classList.toggle('on',i===cur));
+ $$('[data-next]').forEach(b=>{const i=+b.closest('.tab').id.slice(1);b.disabled=LOCK&&!val[i];b.style.display=i===6?'none':''});
+ $('#pct').textContent=Math.round(val.slice(0,6).filter(Boolean).length/6*100)+' %'}
+$('#nav').innerHTML=TABS.map((t,i)=>`<button role="tab" data-i="${i}"><i>${i+1}</i>${t}</button>`).join('');
+$('#nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;cur=+b.dataset.i;upd();scrollTo({top:0,behavior:'smooth'})});
+$$('[data-next]').forEach(b=>b.addEventListener('click',()=>{cur=Math.min(6,+b.closest('.tab').id.slice(1)+1);upd();scrollTo({top:0,behavior:'smooth'})}));
+
+// tri
+const APP=[['Lavabo','em'],['WC','ev'],['Évier','em'],['Urinoir','ev'],['Douche','em'],['Baignoire','em'],['Bidet','em'],['Lave-linge','em']];
+let selC=null;
+$('#pool').innerHTML=APP.sort(()=>Math.random()-.5).map(([n,b])=>`<button class="chip" draggable="true" data-b="${b}">${n}</button>`).join('');
+function place(ch,bin){if(ch.dataset.b===bin.dataset.bin){bin.querySelector('.chips').appendChild(ch);ch.classList.remove('sel');ch.classList.add('ok');ch.disabled=true}else{ch.classList.remove('no');void ch.offsetWidth;ch.classList.add('no')}selC=null;
+ if(!$$('#pool .chip').length){sortOK=true;$('#r-sort').textContent='Tri réussi : tous les appareils sont bien rangés.'}}
+$('#pool').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;$$('.chip.sel').forEach(x=>x.classList.remove('sel'));selC=c;c.classList.add('sel')});
+$('#pool').addEventListener('dragstart',e=>{selC=e.target.closest('.chip')});
+$$('.bin').forEach(b=>{b.addEventListener('click',()=>selC&&place(selC,b));b.addEventListener('dragover',e=>e.preventDefault());b.addEventListener('drop',e=>{e.preventDefault();selC&&place(selC,b)})});
+
+// pente
+function pente(){const L=+$('#pl').value||0,p=+$('#pp').value||0,t=$('#pt').value,d=L*p;
+ $('#pout').innerHTML=`${(Math.round(d*10)/10).toString().replace('.',',')} <small>cm de dénivelé</small>`;
+ let ok,m;if(t==='r'){ok=p>=1&&p<=3;m=ok?'Pente comprise entre 1 et 3 cm/m : conforme au tableau du DTU 60.11.':'Le tableau du DTU 60.11 est donné pour une pente de 1 à 3 cm/m.'}else{ok=p>=+t;m=ok?`Pente conforme (minimum ${t} cm/m).`:`Pente insuffisante : minimum ${t} cm/m.`}
+ const pm=$('#pmsg');pm.textContent=m;pm.style.color=ok?'var(--ok)':'var(--ko)';
+ const h=Math.min(70,p*10);$('#slope').innerHTML=`<line x1="20" y1="${30}" x2="380" y2="${30}" style="stroke:var(--line)" stroke-dasharray="6 6"/><line x1="20" y1="30" x2="380" y2="${30+h}" stroke="url(#ph)" stroke-width="14" stroke-linecap="round"/><line x1="388" y1="30" x2="388" y2="${30+h}" style="stroke:var(--or)" stroke-width="3"/>`}
+['pl','pp','pt'].forEach(id=>$('#'+id).addEventListener('input',pente));pente();
+
+// schéma
+const MK=[['Ventilation primaire',490,40],['Chute d\'eaux ménagères',420,160],['Chute unique',560,160],['Descente d\'appareil',150,250],['Collecteur d\'appareil',260,400],['Collecteur principal',250,540],['Descente (eaux de pluie)',770,320],['Égout public',44,456]];
+let selL=null,placed=new Set();
+function schDraw(){$('#mks').innerHTML=MK.map(([n,x,y],i)=>`<g class="mk${placed.has(i)?' ok':''}" data-i="${i}" tabindex="0" role="button" aria-label="Pastille ${i+1}"><circle cx="${x}" cy="${y}" r="16"/><text x="${x}" y="${y}">${i+1}</text>${placed.has(i)?`<text class="lt" x="${x}" y="${y+(i===5||i===0?-26:28)}" style="font-weight:600;text-anchor:middle;dominant-baseline:auto;fill:var(--ink)">${esc(n)}</text>`:''}</g>`).join('');
+ const rest=MK.map((m,i)=>i).filter(i=>!placed.has(i)).sort((a,b)=>MK[a][0].localeCompare(MK[b][0]));
+ $('#lbls').innerHTML=rest.map(i=>`<button class="chip${selL===i?' sel':''}" data-i="${i}">${esc(MK[i][0])}</button>`).join('')||'<span>Tous les noms sont placés.</span>';
+ schOK=placed.size===MK.length;$('#r-sch').textContent=schOK?'Schéma complet.':`${placed.size}/${MK.length} noms placés.`}
+$('#lbls').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;selL=+c.dataset.i;schDraw()});
+function hit(g){if(selL===null){$('#r-sch').textContent='Choisis d\'abord un nom dans la liste.';return}const i=+g.dataset.i;if(i===selL){placed.add(i);selL=null;schDraw()}else{g.classList.add('no');$('#r-sch').textContent='Ce n\'est pas cette pastille : regarde bien le schéma.';setTimeout(()=>g.classList.remove('no'),500)}}
+$('#mks').addEventListener('click',e=>{const g=e.target.closest('.mk');g&&hit(g)});
+$('#mks').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const g=e.target.closest('.mk');if(g){e.preventDefault();hit(g)}}});
+window.schReset=()=>{placed.clear();selL=null;schDraw()};schDraw();
+
+// dimensionnement
+const T1=[['Lavabo, lave-mains, bidet','30','32 – 40'],['Évier, poste d\'eau, douche, urinoir','33','40'],['Baignoire','33 si la longueur est inférieure à 1 m ; 38 si elle est supérieure à 1 m','40 (50 parfois)'],['Groupe de sécurité','20 s\'il y a une partie verticale de plus de 1 m ; 25 s\'il n\'y en a pas','32'],['Lave-linge, lave-vaisselle','33','40'],['WC à action siphonique','60 pour le premier mètre horizontal ; 77 au-delà de 1 m','80 – 90 – 100'],['WC à chasse directe','80 pour les tuyauteries horizontales','100']];
+$('#tb1').innerHTML=T1.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="y">${r[2]}</td></tr>`).join('');
+const T2=[['WC','1 et plus','90','100'],['Baignoire, douche, évier, lavabo, bidet, lave-mains, urinoir, machine à laver','1 baignoire ou douche, ou 1 à 3 appareils','50','63'],['Mêmes appareils','4 à 10 appareils dont 2 baignoires au maxi','65','80'],['Mêmes appareils','11 appareils et plus','90','100']];
+$('#tb2').innerHTML=T2.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="n">${r[2]}</td><td class="y">${r[3]}</td></tr>`).join('');
+const SA=[{n:'Lavabo',i:'30',e:'32 ou 40'},{n:'Lave-mains',i:'30',e:'32 ou 40'},{n:'Bidet',i:'30',e:'32 ou 40'},{n:'Évier',i:'33',e:'40'},{n:'Poste d\'eau',i:'33',e:'40'},{n:'Douche',i:'33',e:'40'},{n:'Urinoir',i:'33',e:'40'},{n:'Baignoire',c:[['Longueur inférieure à 1 m','33','40 (50 parfois)'],['Longueur supérieure à 1 m','38','40 (50 parfois)']]},{n:'Groupe de sécurité',c:[['Partie verticale de plus de 1 m','20','32'],['Pas de partie verticale de plus de 1 m','25','32']]},{n:'Lave-linge',i:'33',e:'40'},{n:'Lave-vaisselle',i:'33',e:'40'},{n:'WC à action siphonique',c:[['Premier mètre horizontal','60','80, 90 ou 100'],['Partie horizontale au-delà de 1 m','77','80, 90 ou 100']]},{n:'WC à chasse directe',i:'80 (tuyauteries horizontales)',e:'100'}];
+$('#sa').innerHTML=SA.map((s,i)=>`<option value="${i}">${esc(s.n)}</option>`).join('');
+function simA(keep){const s=SA[+$('#sa').value];if(!keep){$('#sow').style.display=s.c?'':'none';if(s.c)$('#so').innerHTML=s.c.map((c,i)=>`<option value="${i}">${esc(c[0])}</option>`).join('')}
+ const r=s.c?s.c[+$('#so').value]:['',s.i,s.e];$('#sout').textContent='Ø '+r[2]+' mm';$('#sint').textContent=`Diamètre intérieur minimal : ${r[1]} mm (pente 1 à 3 cm/m). Diamètre extérieur à commander : ${r[2]} mm.`}
+$('#sa').addEventListener('change',()=>simA(false));$('#so').addEventListener('change',()=>simA(true));simA(false);
+function simC(){const w=Math.max(0,+$('#cw').value|0),b=Math.max(0,+$('#cb').value|0),o=Math.max(0,+$('#co').value|0),n=b+o;let e,t;
+ if(w>0){e='Ø 100 mm';t=`Le collecteur reçoit ${w} WC : Ø intérieur minimal 90 mm, Ø extérieur 100 mm (tableau 2, ligne WC).`}
+ else if(n===0){e='—';t='Ajoute au moins un appareil.'}
+ else if(n<=3){e='Ø 63 mm';t=`${n} appareil(s) : Ø intérieur minimal 50 mm, Ø extérieur 63 mm.`}
+ else if(n<=10&&b<=2){e='Ø 80 mm';t=`${n} appareils dont ${b} baignoire(s) : Ø intérieur minimal 65 mm, Ø extérieur 80 mm.`}
+ else if(n>=11){e='Ø 100 mm';t=`${n} appareils : Ø intérieur minimal 90 mm, Ø extérieur 100 mm.`}
+ else{e='À voir';t=`${n} appareils dont ${b} baignoires : plus de 2 baignoires entre 4 et 10 appareils, ce cas n'est pas dans le tableau. Demande au formateur.`}
+ $('#cout').textContent=e;$('#cint').textContent=t}
+['cw','cb','co'].forEach(id=>$('#'+id).addEventListener('input',simC));simC();
+const lav=x=>`<g transform="translate(${x},0)"><rect x="0" y="18" width="56" height="10" rx="5" fill="#fff" stroke="currentColor"/><rect x="26" y="8" width="3" height="10" fill="currentColor"/></g>`;
+const bain=x=>`<g transform="translate(${x},0)"><path d="M0 26h90q-4 26-45 26t-45-26z" fill="#fff" stroke="currentColor"/></g>`;
+const AS=[{s:`<rect x="14" y="10" width="14" height="80" fill="#8a9096"/><path d="M28 64 L70 54" stroke="#8a9096" stroke-width="12"/><rect x="92" y="18" width="22" height="26" fill="#fff" stroke="currentColor"/><path d="M70 44h56v8h-10l-4 20h-30l-4-20h-8z" fill="#fff" stroke="currentColor"/>`,t:'WC raccordé sur la chute',d:'Ø int. mini 80 – Ø ext. pratique 100'},
+{s:lav(30)+`<path d="M90 30h28v8l-6 16h-16l-6-16z" fill="#fff" stroke="currentColor"/><path d="M57 28v50M40 78h120" stroke="#8a9096" stroke-width="6" fill="none"/>`,t:'Lavabo + bidet',d:'Ø int. mini 30 – Ø ext. pratique 40'},
+{s:`<rect x="10" y="30" width="40" height="50" rx="3" fill="#fff" stroke="currentColor"/><circle cx="30" cy="56" r="11" fill="none" stroke="currentColor" stroke-width="2"/><path d="M58 40v38" stroke="currentColor" stroke-width="4"/><rect x="90" y="20" width="90" height="10" rx="5" fill="#fff" stroke="currentColor"/><path d="M150 30v48M56 78h150" stroke="#8a9096" stroke-width="6" fill="none"/>`,t:'Lave-linge + évier',d:'Ø int. mini 33 – Ø ext. pratique 40'},
+{s:lav(10)+bain(110)+`<path d="M37 28v58h170M150 52v18h57" stroke="#8a9096" stroke-width="6" fill="none"/>`,t:'Lavabo en amont, baignoire en aval',d:'Vidanges séparées de chaque appareil'},
+{s:bain(10)+lav(150)+`<path d="M60 52v30h150M177 28v54" stroke="#8a9096" stroke-width="6" fill="none"/>`,t:'Baignoire en amont, lavabo en aval',d:'Choisir le diamètre au-dessus du diamètre de l\'appareil le plus important'}];
+$('#asso').innerHTML=AS.map(a=>`<div class="card"><svg viewBox="0 0 220 96" style="color:var(--ink)">${a.s}</svg><b>${a.t}</b><p>${a.d}</p></div>`).join('');
+
+// sommative
+window.som=()=>{const k='som';let n=0;const per={};let ans=0;
+ Q[k].forEach((x,i)=>{if($('#'+k+i).querySelector('input:checked'))ans++});
+ if(ans<10){$('#bilan').style.display='block';$('#bilan').textContent='Réponds aux 10 questions avant de valider.';return}
+ Q[k].forEach((x,i)=>{const el=$('#'+k+i),r=el.querySelector('input:checked'),g=+r.value===x.a;per[x.c]=per[x.c]||[0,0];per[x.c][1]++;if(g){n++;per[x.c][0]++}el.classList.add(g?'good':'bad');el.querySelector('.fb').textContent=(g?'Juste. ':'Faux. ')+x.e;el.querySelectorAll('input').forEach(z=>z.disabled=true)});
+ $('#bsom').disabled=true;const ok=n>=8;val[5]=true;
+ $('#bilan').style.display='block';
+ $('#bilan').innerHTML=`<div class="score" style="color:${ok?'var(--ok)':'var(--ko)'}">${n}/10</div><p style="font-weight:600">${ok?'Objectif atteint : module validé.':'Objectif non atteint (seuil 8/10) : le formateur organise une remédiation.'}</p><h3>Bilan par compétence</h3><div class="bil">${Object.entries(per).map(([c,[a,t]])=>`<div class="bar"><span>${esc(c)}</span><b style="text-align:right">${a}/${t}</b><div class="tr"><i style="width:${a/t*100}%"></i></div></div>`).join('')}</div>`;
+ $('#fs').value=`${n}/10 – ${ok?'acquis':'non acquis'}`;try{localStorage.setItem('evac-som',n)}catch(e){}upd()};
+
+// qualiopi
+const SAT=['Les objectifs étaient clairs','Les explications pas à pas m\'ont aidé','Le schéma et les simulateurs m\'ont aidé','Je saurai choisir un diamètre sur le chantier','Je suis satisfait du module'];
+const LK=['Pas du tout','Peu','Plutôt','Tout à fait'];
+$('#sat').innerHTML=SAT.map((s,i)=>`<p style="margin:.2em 0;font-weight:600">${s}</p><div class="lik">${LK.map((l,j)=>`<label><input type="radio" name="sat${i}" value="${l}">${l}</label>`).join('')}</div>`).join('');
+const d=new Date();$('#fd').value=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+window.cp=async()=>{let pos='non fait';try{const p=localStorage.getItem('evac-pos');if(p!==null)pos=p+'/6'}catch(e){}
+ const txt=['Module : Raccorder les évacuations d\'eaux usées – CAP MIS','Apprenti : '+$('#fa').value,'Date : '+$('#fd').value,'Positionnement : '+pos,'Sommative : '+($('#fs').value||'non faite'),'Satisfaction :',...SAT.map((s,i)=>' - '+s+' : '+(document.querySelector(`input[name=sat${i}]:checked`)?.value||'—')),'Commentaire apprenti : '+$('#satc').value,'Alerte terrain : '+$('#fal').value,'Observations formateur : '+$('#fo').value,'Auteur : Vandermeersch Christophe'].join('\n');
+ try{await navigator.clipboard.writeText(txt);$('#cpm').textContent='Fiche copiée : colle-la dans ton suivi.'}catch(e){$('#cpm').textContent='Copie refusée par le navigateur.'}};
+
+upd();
+}
+</script>
+<!-- Onglet Synthèse : 5 points clés à retenir -->
+<script id="syn-js">
+(function(){var C={"nav": "#nav", "hide": "main", "active": "", "before": "valuation", "label": "📌 Synthèse", "color": "#f39200", "html": "<div class=\"syn-card\"><h2>📌 Synthèse : les 5 points clés à retenir<\/h2><p class=\"syn-sub\">Raccorder les évacuations d&#x27;eaux usées<\/p><ol><li><span class=\"syn-n\">1<\/span><div><span class=\"syn-t\">Les eaux et les canalisations<\/span><b>Eaux ménagères<\/b> : salles de bains, cuisine, lavabos (sauf WC). <b>Eaux vannes<\/b> : WC et urinoirs. Les <b>chutes<\/b> sont verticales, les <b>collecteurs<\/b> d’allure horizontale.<\/div><\/li><li><span class=\"syn-n\">2<\/span><div><span class=\"syn-t\">Évacuer vite, sans stagnation<\/span>Vitesse convenable <b>entre 1 et 2 m/s<\/b>. Un débit trop fort désamorce les siphons ; un débit trop faible colmate les tuyauteries.<\/div><\/li><li><span class=\"syn-n\">3<\/span><div><span class=\"syn-t\">Respecter les pentes<\/span>Égout public : <b>1 cm/m minimum<\/b>. Collecteurs d’immeubles : <b>3 cm/m minimum<\/b>. Raccordement d’appareil : 1 à 3 cm/m. Dénivelé = longueur × pente (4 m à 3 cm/m → 12 cm).<\/div><\/li><li><span class=\"syn-n\">4<\/span><div><span class=\"syn-t\">Ne pas mélanger les réseaux<\/span>En séparatif, <b>jamais d’eaux pluviales sur le réseau d’eaux usées<\/b>. Les eaux vannes restent séparées des eaux usées jusqu’au collecteur principal, sinon chute unique avec tube et culottes agréés.<\/div><\/li><li><span class=\"syn-n\">5<\/span><div><span class=\"syn-t\">Dimensionner avec le DTU 60.11<\/span>Le tableau donne le <b>Ø intérieur minimal<\/b> ; on commande le <b>Ø extérieur pratique<\/b>. Collecteur : <b>un WC impose le Ø 100<\/b> ; sinon le Ø dépend du nombre d’appareils et de baignoires. Vérifier les associations d’appareils.<\/div><\/li><\/ol><div class=\"syn-bar\"><button type=\"button\" class=\"syn-pr\">🖨️ Imprimer la fiche synthèse<\/button><button type=\"button\" class=\"syn-go\">Suivant →<\/button><\/div><\/div><p class=\"syn-legal\">© 2026 Auteur : Vandermeersch Christophe. Reproduction interdite (article L122-4 du Code de la propriété intellectuelle).<\/p>", "css": "#syn-panel{display:none;max-width:900px;margin:0 auto 24px;padding:16px;box-sizing:border-box;color:inherit;font-family:inherit;line-height:1.5}\nbody.syn-on #syn-panel{display:block}\n#syn-panel .syn-card{border:1px solid rgba(127,127,127,.35);border-radius:14px;padding:16px;background:rgba(127,127,127,.05)}\n#syn-panel h2{margin:0 0 4px;font-size:1.25rem}\n#syn-panel .syn-sub{margin:0 0 14px;opacity:.75;font-size:.92rem}\n#syn-panel ol{list-style:none;padding:0;margin:0;display:grid;gap:10px}\n#syn-panel li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid rgba(127,127,127,.3);border-left:5px solid var(--syn-c);border-radius:10px;background:rgba(127,127,127,.04)}\n#syn-panel .syn-n{flex:none;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;background:var(--syn-c);font-size:1.05rem}\n#syn-panel .syn-t{display:block;font-weight:700;margin-bottom:2px}\n#syn-panel .syn-bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}\n#syn-panel .syn-bar button{font:inherit;padding:10px 14px;border-radius:10px;border:1px solid rgba(127,127,127,.5);background:transparent;color:inherit;cursor:pointer;min-height:44px}\n#syn-panel .syn-bar button.syn-go{background:var(--syn-c);color:#fff;border-color:var(--syn-c);font-weight:600}\n#syn-panel .syn-legal{text-align:center;opacity:.7;font-size:.78rem;margin:12px 0 0}\n@media print{body.syn-on *{visibility:hidden!important}body.syn-on #syn-panel,body.syn-on #syn-panel *{visibility:visible!important}body.syn-on #syn-panel{position:absolute;left:0;top:0;width:100%;max-width:none}#syn-panel .syn-bar{display:none!important}#syn-panel li{break-inside:avoid}}"};
+var A=C.active,R=C.before?new RegExp(C.before,'i'):null,seen=false,btn,panel,prev=[];
+function q(s){return document.querySelector(s)}
+function nav(){return q(C.nav)}
+function isAct(b){return !!b&&((A&&b.classList.contains(A))||['aria-current','aria-selected','aria-pressed'].some(function(k){var v=b.getAttribute(k);return v==='true'||v==='page'}))}
+function others(){var n=nav();return n?[].filter.call(n.children,function(b){return b!==btn}):[]}
+function somm(){if(!R)return null;var o=others();for(var i=0;i<o.length;i++)if(R.test(o[i].textContent))return o[i];return null}
+function setAct(b,on){if(A)b.classList.toggle(A,on);['aria-current','aria-selected','aria-pressed'].forEach(function(k){if(b.hasAttribute(k))b.setAttribute(k,on?'true':'false')})}
+function place(){var n=nav();if(!n)return;if(btn.parentNode!==n)n.appendChild(btn);var o=others(),s=somm(),k=s?o.indexOf(s):o.length;
+ var d=getComputedStyle(n).display;if(d.indexOf('flex')<0&&d.indexOf('grid')<0){n.style.display='flex';n.style.flexWrap='wrap';if(!n.style.gap)n.style.gap='6px'}
+ o.forEach(function(b,i){b.style.order=i<k?0:2});btn.style.order=1;
+ if(document.body.classList.contains('syn-on')){o.forEach(function(b){if(isAct(b))setAct(b,false)});setAct(btn,true)}}
+function show(){prev=others().filter(isAct);prev.forEach(function(b){setAct(b,false)});setAct(btn,true);document.body.classList.add('syn-on');
+ [].forEach.call(document.querySelectorAll('video,audio'),function(v){try{v.pause()}catch(e){}});window.scrollTo(0,0)}
+function hide(restore){if(!document.body.classList.contains('syn-on'))return;document.body.classList.remove('syn-on');setAct(btn,false);if(restore)prev.forEach(function(b){if(b.isConnected)setAct(b,true)})}
+function init(){var n=nav(),h=q(C.hide.split(',')[0]);if(!n||!h)return;
+ var st=document.createElement('style');st.textContent=C.css+C.hide.split(',').map(function(s){return 'body.syn-on '+s.trim()}).join(',')+'{display:none!important}';document.head.appendChild(st);
+ btn=document.createElement('button');btn.type='button';btn.id='syn-tab';btn.textContent=C.label;var o=others();if(o[0]){btn.className=o[0].className;if(A)btn.classList.remove(A);btn.classList.remove('done','v')}
+ if(o[0]&&o[0].getAttribute('role'))btn.setAttribute('role',o[0].getAttribute('role'));
+ btn.addEventListener('click',function(e){e.stopPropagation();e.preventDefault();show()});
+ panel=document.createElement('div');panel.id='syn-panel';panel.style.setProperty('--syn-c',C.color);panel.innerHTML=C.html;h.parentNode.insertBefore(panel,h);
+ var g=panel.querySelector('.syn-go');if(g){var s=somm();if(!s)g.style.display='none';else g.textContent='Suivant : '+s.textContent.replace(/^[\d\s.·]+|\s+$/g,'')+' →';
+  g.onclick=function(){var s=somm();seen=true;hide(true);if(s)s.click();window.scrollTo(0,0)}}
+ panel.querySelector('.syn-pr').onclick=function(){window.print()};
+ n.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button,a,[role=tab]');if(b&&b!==btn){seen=seen||b===somm();hide(false)}},true);
+ var was=false;document.addEventListener('click',function(){was=isAct(somm())},true);
+ document.addEventListener('click',function(e){var t=e.target;if(!R||seen||(nav()&&nav().contains(t))||panel.contains(t))return;setTimeout(function(){if(!was&&isAct(somm()))show()},0)});
+ new MutationObserver(place).observe(document.body,{childList:true,subtree:true});
+ place()}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(init,0)});else setTimeout(init,0)})();
+</script>
+<a href="../../" id="agc-home" aria-label="Retour à l'accueil" style="position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:2147483647;display:flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;background:rgba(27,33,39,.88);color:#fff;font:600 14px/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.3)">&#8592; Accueil</a><script src="../../timer.js"></script></body>
+</html>
