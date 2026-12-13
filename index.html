@@ -51,7 +51,7 @@ a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
  <div class="wrap top">
   <div>
    <h1>La maison du génie climatique</h1>
-   <p>Tous les modules, simulateurs et jeux de chauffage et de sanitaire au même endroit. Choisissez votre diplôme sur le collecteur ou cherchez un module.</p>
+   <p>Tous les modules, simulateurs et jeux de chauffage, de sanitaire et d’électricité au même endroit. Choisissez votre diplôme sur le collecteur ou cherchez un module.</p>
    <div class="seg" role="group" aria-label="Espace">
     <button id="bA" aria-pressed="true">Espace apprenti</button>
     <button id="bF" aria-pressed="false">Espace formateur</button>
@@ -128,7 +128,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;text-ali
 <script>
 {
 const U='https://claude.ai/artifact/';
-const DIP={MIT:'CAP MIT',MIS:'CAP MIS',BP:'BP MIGCS'};
+const DIP={MIT:'CAP MIT',MIS:'CAP MIS',BP:'BP MIGCS',ELEC:'Électricité'};
 // [titre, lien, diplômes, type, catégorie, partagé]
 // modules dont les fichiers ne sont pas encore dans l'application
 const SOON=[];
@@ -140,8 +140,13 @@ const D=[
 ['Dimensionner les radiateurs à eau chaude','radiateurs',['MIT'],'Simulateur de puissance, QCM','mod'],
 ['Identifier et positionner les sécurités hydrauliques','securites-hydrauliques',['MIT'],'Module, QCM','mod'],
 ['Chauffe-eau solaire : régulation et schéma','chauffe-eau-solaire',['MIT'],'Simulateur, glisser-déposer','mod'],
-['Utiliser un multimètre','multimetre',['MIT','MIS'],'Module, QCM','mod'],
-['Atelier câblage et dépannage','atelier-cablage',['MIT','MIS'],'Câblage, contrôle chauffe-eau','mod'],
+['Utiliser un multimètre','multimetre',['MIT','MIS','ELEC'],'Module, QCM','mod'],
+['Atelier câblage et dépannage','atelier-cablage',['MIT','MIS','ELEC'],'Câblage, contrôle chauffe-eau','mod'],
+['Atelier photovoltaïque','atelier-photovoltaique',['ELEC'],'Atelier interactif','mod'],
+['Dimensionner une installation sanitaire','dimensionner-sanitaire',['MIS'],'Module','mod'],
+['Évacuation des eaux usées','evacuation',['MIS'],'Module','mod'],
+['Traiter l’eau : l’adoucisseur','adoucisseur',['MIS'],'Module','mod'],
+['Le chalumeau en cabine (poste oxyacétylénique)','chalumeau-oa',['MIT','MIS'],'Module','mod'],
 ['Installer une VMC simple flux dans un pavillon','vmc',['MIT','MIS'],'Module, QCM','mod'],
 ['Ambassadeurs de la rénovation','ambassadeurs-renovation',['MIT','MIS'],'Petit module','mod'],
 ['Développé d\'un piquage par pénétration','piquage-penetration',['BP'],'Simulateur de traçage, QCM','mod'],
@@ -180,8 +185,8 @@ function drawColl(){
   s+=`<g class="br${on}" data-k="${k}" tabindex="0" role="button" aria-label="${DIP[k]}"><rect x="${cx-step/2}" y="${y}" width="${step}" height="${H-y}" fill="transparent"/>
   <line class="pipe" x1="${cx}" y1="${y+16}" x2="${cx}" y2="${H-56}" stroke="${on?'var(--red)':'var(--mut)'}" stroke-width="10" stroke-linecap="round"/>
   <circle cx="${cx}" cy="${y+38}" r="11" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/><line x1="${cx-7}" y1="${y+38}" x2="${cx+7}" y2="${y+38}" stroke="var(--ink)" stroke-width="3" transform="rotate(${on?90:0} ${cx} ${y+38})"/>
-  <text x="${cx}" y="${H-22}" text-anchor="middle" font-size="${W<420?15:19}">${DIP[k]}</text>
-  <text x="${cx}" y="${H-4}" text-anchor="middle" font-size="13" style="font-family:Barlow;font-weight:500;fill:var(--mut)">${D.filter(d=>d.d.includes(k)&&(mode==='F'||d.c!=='doc')).length} supports</text></g>`});
+  <text x="${cx}" y="${H-22}" text-anchor="middle" font-size="${W<420?14:19}">${DIP[k]}</text>
+  <text x="${cx}" y="${H-4}" text-anchor="middle" font-size="${W<420?11.5:13}" style="font-family:Barlow;font-weight:500;fill:var(--mut)">${D.filter(d=>d.d.includes(k)&&(mode==='F'||d.c!=='doc')).length} supports</text></g>`});
  svg.innerHTML=s;
 }
 const ro=new ResizeObserver(drawColl);ro.observe(svg);
