@@ -1,8 +1,9 @@
 // Atelier numérique du CFA – mise en cache pour l'usage hors connexion
-const VERSION = 'cfa-8d6ee3b62f';
+const VERSION = 'cfa-19de35225f';
 const PRECACHE = [
 "./",
 "./manifest.webmanifest",
+"./modules.js",
 "./timer.js",
 "./icons/apple-touch-icon.png",
 "./icons/icon-192.png",

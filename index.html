@@ -56,6 +56,7 @@ a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
     <button id="bA" aria-pressed="true">Espace apprenti</button>
     <button id="bF" aria-pressed="false">Espace formateur</button>
    </div>
+   <p id="who" class="who" hidden></p>
    <div id="inst" hidden><button id="bI" class="ib">Installer l’application sur ce téléphone</button><p id="iosTip" class="tip" hidden>Sur iPhone : touchez <b>Partager</b> (le carré avec une flèche) puis <b>Sur l’écran d’accueil</b>.</p></div>
   </div>
   <div class="fig" aria-label="Collecteur : un départ par diplôme"><svg id="coll"></svg></div>
@@ -120,6 +121,26 @@ a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
  </form>
 </div>
 
+<div class="lock" id="prof" hidden role="dialog" aria-modal="true" aria-labelledby="profT">
+ <form class="lockbox" id="profF" autocomplete="off">
+  <h2 id="profT">Bienvenue</h2>
+  <p>Avant de commencer, indique ton prénom, ton nom et ta section. Tu verras ensuite les modules de ta section.</p>
+  <label class="pl" for="pP">Prénom</label><input class="pi" id="pP" required maxlength="40">
+  <label class="pl" for="pN">Nom</label><input class="pi" id="pN" required maxlength="40">
+  <label class="pl" for="pS">Section</label>
+  <select class="pi" id="pS" required><option value="">Choisis ta section…</option><option value="MIT">CAP MIT</option><option value="MIS">CAP MIS</option><option value="TPPC">TP plombier chauffagiste</option><option value="BP">BP MIGCS</option><option value="PAC">TP pompe à chaleur et climatisation</option></select>
+  <p class="err" id="profE" role="alert"></p>
+  <div class="act" style="grid-template-columns:1fr"><button type="submit" class="ok">Valider</button></div>
+  <button type="button" id="profF2" class="lnk">Espace formateur</button>
+ </form>
+</div>
+<style>
+.pl{display:block;font-weight:600;margin:10px 0 4px;text-align:left}
+.lockbox .pi{width:100%;min-height:48px;font-size:17px;letter-spacing:0;text-align:left;padding:0 12px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+.lockbox .lnk{display:block;margin:12px auto 0;border:0;background:none;color:var(--mut);text-decoration:underline;font-weight:500;min-height:44px}
+.who{margin:12px 0 0;font-weight:600;color:var(--ink)}.who span{color:var(--mut);font-weight:500}
+</style>
+
 <style>
 footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;text-align:center}
 </style>
@@ -133,6 +154,9 @@ const LAB={MIT:['CAP','MIT'],MIS:['CAP','MIS'],BP:['BP','MIGCS'],ELEC:['Électri
 // [titre, lien, diplômes, type, catégorie, partagé]
 // modules dont les fichiers ne sont pas encore dans l'application
 const SOON=[];
+const ACCES={MIT:['MIT'],MIS:['MIS'],TPPC:['MIT','MIS'],BP:['MIT','MIS','BP','ELEC'],PAC:['PAC']};
+const SPE={MIT:'CAP MIT',MIS:'CAP MIS',TPPC:'TP plombier chauffagiste',BP:'BP MIGCS',PAC:'TP pompe à chaleur et climatisation'};
+window.AGC_SPE=SPE;
 const D=[
 ['Réaliser le chapeau de gendarme en cuivre ou en multicouche','chapeau-gendarme',['MIT','MIS'],'Vidéo, simulateur de cintrette, QCM','mod'],
 ['Réaliser une baïonnette en cuivre ou en multicouche','baionnette',['MIT','MIS'],'Vidéo, simulateur de cintrette, QCM','mod'],
@@ -141,8 +165,8 @@ const D=[
 ['Dimensionner les radiateurs à eau chaude','radiateurs',['MIT'],'Simulateur de puissance, QCM','mod'],
 ['Identifier et positionner les sécurités hydrauliques','securites-hydrauliques',['MIT'],'Module, QCM','mod'],
 ['Chauffe-eau solaire : régulation et schéma','chauffe-eau-solaire',['MIT'],'Simulateur, glisser-déposer','mod'],
-['Utiliser un multimètre','multimetre',['MIT','MIS','ELEC'],'Module, QCM','mod'],
-['Atelier câblage et dépannage','atelier-cablage',['MIT','MIS','ELEC'],'Câblage, contrôle chauffe-eau','mod'],
+['Utiliser un multimètre','multimetre',['ELEC'],'Module, QCM','mod'],
+['Atelier câblage et dépannage','atelier-cablage',['ELEC'],'Câblage, contrôle chauffe-eau','mod'],
 ['Atelier photovoltaïque','atelier-photovoltaique',['ELEC'],'Atelier interactif','mod'],
 ['Dimensionner une installation sanitaire','dimensionner-sanitaire',['MIS'],'Module','mod'],
 ['Évacuation des eaux usées','evacuation',['MIS'],'Module','mod'],
@@ -181,11 +205,12 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let mode='A',dip=ls.get('agc-dip',''),notes=ls.get('agc-notes',{});
 const app=document.getElementById('app'),q=document.getElementById('q'),chips=document.getElementById('chips'),svg=document.getElementById('coll');
+function vis(){if(typeof unlocked!=='undefined'&&unlocked)return Object.keys(DIP);const p=ls.get('agc-profil',null);return (p&&ACCES[p.spe])||[]}
 function drawColl(){
- const W=svg.clientWidth,H=svg.clientHeight,keys=Object.keys(DIP),n=keys.length,x0=W*.06,x1=W*.94,y=Math.min(H*.3,40),step=(x1-x0)/n;
+ const V=vis(),W=svg.clientWidth,H=svg.clientHeight,keys=Object.keys(DIP).filter(k=>V.includes(k)),n=Math.max(1,keys.length),x0=W*.06,x1=W*.94,y=Math.min(H*.3,40),step=(x1-x0)/n;
  let s=`<rect x="${x0-8}" y="${y-16}" width="${x1-x0+16}" height="32" rx="16" fill="var(--cu)"/><rect x="${x0}" y="${y-10}" width="${x1-x0}" height="6" rx="3" fill="#fff" opacity=".35"/>`;
  s+=`<path d="M${x0-8} ${y} H${Math.max(0,x0-40)}" stroke="var(--red)" stroke-width="14"/>`;
- const ML=Math.max(...keys.map(k=>(LAB[k]||[1]).length)),lh=W<420?13:17;
+const ML=Math.max(1,...keys.map(k=>(LAB[k]||[1]).length)),lh=W<420?13:17;
  keys.forEach((k,j)=>{const cx=x0+step*(j+.5),on=dip===k?' on':'',ls=LAB[k]||[DIP[k]];
   s+=`<g class="br${on}" data-k="${k}" tabindex="0" role="button" aria-label="${DIP[k]}"><rect x="${cx-step/2}" y="${y}" width="${step}" height="${H-y}" fill="transparent"/>
   <line class="pipe" x1="${cx}" y1="${y+16}" x2="${cx}" y2="${H-56-lh*(ML-1)}" stroke="${on?'var(--red)':'var(--mut)'}" stroke-width="10" stroke-linecap="round"/>
@@ -207,21 +232,24 @@ function card(d){
 }
 function render(){
  document.getElementById('bA').setAttribute('aria-pressed',mode==='A');document.getElementById('bF').setAttribute('aria-pressed',mode==='F');
- chips.innerHTML=[['','Tous'],...Object.entries(DIP)].map(([k,l])=>`<button class="chip" data-k="${k}" aria-pressed="${dip===k}">${l}</button>`).join('');
+ const V=vis();if(dip&&!V.includes(dip))dip='';
+ chips.innerHTML=[['','Tous'],...Object.entries(DIP).filter(([k])=>V.includes(k))].map(([k,l])=>`<button class="chip" data-k="${k}" aria-pressed="${dip===k}">${l}</button>`).join('');
  const s=q.value.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
- const list=D.filter(d=>(mode==='F'||d.c!=='doc')&&(!dip||d.d.includes(dip))&&(!s||(d.t+' '+d.k).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').includes(s)));
+ const list=D.filter(d=>(mode==='F'||d.c!=='doc')&&d.d.some(k=>V.includes(k))&&(!dip||d.d.includes(dip))&&(!s||(d.t+' '+d.k).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').includes(s)));
  let h='';
  if(mode==='F')h+=`<div class="stats"><div><b>${D.filter(d=>d.c!=='doc'&&!d.soon).length}</b>modules dans l’application</div><div><b>${D.filter(d=>d.c==='doc').length}</b>documents formateur</div></div>
+  <div class="note">${(()=>{const p=ls.get('agc-profil',null);return p?`Profil de cet appareil : <b>${esc(p.prenom)} ${esc(p.nom)}</b> · ${esc(SPE[p.spe]||'')}. <button id="resetP" class="chip" style="margin-left:6px">Réinitialiser le profil</button>`:'Aucun profil apprenti sur cet appareil.'})()}</div>
   <div class="note">Les modules sont rangés dans l’application et marchent sans compte. Les documents formateur s’ouvrent sur claude.ai, avec votre compte. Vos notes restent sur cet appareil.</div>`;
  for(const c of Object.keys(SEC)){const it=list.filter(d=>d.c===c);if(!it.length)continue;
   h+=`<div class="sec"><h2>${SEC[c]}</h2><span>${it.length}</span></div><div class="grid">${it.map(card).join('')}</div>`}
  if(!list.length)h+=`<p class="empty">Aucun support ne correspond. Essayez un autre mot ou « Tous ».</p>`;
  if(mode==='F')h+=`<div class="sec"><h2>Fichiers et paquets hors ligne</h2><span>${FILES.length}</span></div><p style="color:var(--mut);margin:0">Livrés en fichiers (sur votre ordinateur ou dans le LMS), pas en page en ligne.</p><ul class="files">${FILES.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`;
- app.innerHTML=h;drawColl();
+ app.innerHTML=h;drawColl();showWho();
 }
 chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){dip=b.dataset.k;ls.set('agc-dip',dip);render()}});
 q.addEventListener('input',render);
 app.addEventListener('input',e=>{const t=e.target.closest('textarea[data-n]');if(t){notes[t.dataset.n]=t.value;ls.set('agc-notes',notes)}});
+app.addEventListener('click',e=>{if(e.target.id==='resetP'){try{localStorage.removeItem('agc-profil')}catch(x){}render()}});
 app.addEventListener('click',async e=>{const b=e.target.closest('button[data-c]');if(!b)return;try{await navigator.clipboard.writeText(new URL(D[b.dataset.c].u,location.href).href);b.textContent='Lien copié'}catch(err){b.textContent='Copie refusée'}setTimeout(()=>b.textContent='Copier le lien',1600)});
 const HASH='5640a81a10754bf17130f79d013d6b83f6e615da2c3336c0f01acdd7188f4f85',SALT='maison-gc-2026:';
 const ss={get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}};
@@ -249,8 +277,16 @@ if(!standalone&&ios){inst.hidden=false;bI.hidden=true;tip.hidden=false}
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(!standalone)inst.hidden=false});
 bI.addEventListener('click',async()=>{if(!deferred)return;deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;inst.hidden=true});
 addEventListener('appinstalled',()=>{inst.hidden=true});
+const prof=document.getElementById('prof'),profF=document.getElementById('profF'),who=document.getElementById('who');
+function showWho(){const p=ls.get('agc-profil',null);if(p&&!unlocked){who.hidden=false;who.innerHTML=`${esc(p.prenom)} ${esc(p.nom)} <span>· ${esc(SPE[p.spe]||'')}</span>`}else who.hidden=true}
+function askProfil(){if(unlocked||ls.get('agc-profil',null))return;prof.hidden=false;setTimeout(()=>document.getElementById('pP').focus(),50)}
+profF.addEventListener('submit',e=>{e.preventDefault();const P=document.getElementById('pP').value.trim(),N=document.getElementById('pN').value.trim(),S=document.getElementById('pS').value;
+ if(!P||!N||!ACCES[S]){document.getElementById('profE').textContent='Remplis ton prénom, ton nom et ta section.';return}
+ ls.set('agc-profil',{prenom:P,nom:N,spe:S});prof.hidden=true;dip='';render()});
+document.getElementById('profF2').onclick=()=>{prof.hidden=true;go('F')};
+document.getElementById('lockC').addEventListener('click',()=>setTimeout(askProfil,0));
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
-render();
+render();askProfil();
 }
 </script>
 <script src="timer.js"></script>

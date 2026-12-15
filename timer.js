@@ -8,6 +8,7 @@
   function lit() { try { return JSON.parse(localStorage.getItem(K)) || null; } catch (e) { return null; } }
   function ecrit(o) { try { localStorage.setItem(K, JSON.stringify(o)); } catch (e) {} }
   function formateur() { try { return sessionStorage.getItem('agc-ok') === '1'; } catch (e) { return false; } }
+  function profil() { try { return JSON.parse(localStorage.getItem('agc-profil')) || null; } catch (e) { return null; } }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
   var st = lit();
@@ -50,7 +51,8 @@
   }
 
   function montreFin() {
-    var d = lit() || {};
+    var d = lit() || {}, pr = profil() || {};
+    if (!d.prenom) d.prenom = pr.prenom; if (!d.nom) d.nom = pr.nom;
     ecran = document.createElement('div'); ecran.id = 'agc-fin';
     ecran.setAttribute('role', 'dialog'); ecran.setAttribute('aria-modal', 'true');
     ecran.innerHTML =
@@ -74,7 +76,8 @@
       if (!SCRIPT_URL) { info('Demande impossible pour l’instant : préviens ton formateur.', 'err'); return; }
       btn.disabled = true; btn.textContent = 'Demander du temps'; info('Envoi…');
       var id = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2)).replace(/-/g, '');
-      fetch(SCRIPT_URL + '?action=demande&id=' + id + '&prenom=' + encodeURIComponent(prenom) + '&nom=' + encodeURIComponent(nom))
+      var pr2 = profil(), speL = pr2 && window.AGC_SPE ? window.AGC_SPE[pr2.spe] : (pr2 ? pr2.spe : '');
+      fetch(SCRIPT_URL + '?action=demande&id=' + id + '&prenom=' + encodeURIComponent(prenom) + '&nom=' + encodeURIComponent(nom + (speL ? ' – ' + speL : '')))
         .then(function (r) { return r.json(); })
         .then(function (r) {
           if (!r.ok) throw new Error(r.erreur || 'erreur');
@@ -117,7 +120,30 @@
     verifie(); attente = setInterval(verifie, 8000);
   }
 
-  function demarre() { tic(); setInterval(tic, 5000); }
+  var base = location.pathname.indexOf('/m/') >= 0 ? '../../' : './', acces = null;
+  function verifAcces() {
+    var m = location.pathname.match(/\/m\/([^\/]+)\//);
+    if (!m) return;
+    var msg = '';
+    if (!formateur()) {
+      var pr = profil(), tags = (window.AGC_TAGS || {})[m[1]], ok = window.AGC_ACCES && pr ? window.AGC_ACCES[pr.spe] || [] : [];
+      if (!pr) msg = 'Renseigne d’abord ton prénom, ton nom et ta section sur la page d’accueil.';
+      else if (tags && !tags.some(function (k) { return ok.indexOf(k) >= 0; })) msg = 'Ce module ne fait pas partie de ta section.';
+    }
+    if (!msg) { if (acces) { acces.remove(); acces = null; } return; }
+    if (acces) return;
+    acces = document.createElement('div'); acces.id = 'agc-fin'; acces.style.zIndex = '2147483640';
+    acces.innerHTML = '<div class="b"><h2>Accès réservé</h2><p>' + esc(msg) + '</p><button type="button" class="h">← Retour à l’accueil</button><button type="button" class="f">Espace formateur</button></div>';
+    document.body.appendChild(acces);
+    acces.querySelector('.h').onclick = function () { location.href = base; };
+    acces.querySelector('.f').onclick = function () { location.href = base + '#formateur'; };
+  }
+  function chargeAcces() {
+    if (location.pathname.indexOf('/m/') < 0) return;
+    if (window.AGC_TAGS) { verifAcces(); return; }
+    var sc = document.createElement('script'); sc.src = base + 'modules.js'; sc.onload = verifAcces; document.head.appendChild(sc);
+  }
+  function demarre() { tic(); chargeAcces(); setInterval(tic, 5000); }
   addEventListener('storage', function (e) { if (e.key === K) { st = lit() || st; tic(); } });
   document.addEventListener('visibilitychange', function () { if (!document.hidden) { st = lit() || st; tic(); } });
   window.agcTemps = { tic: tic };
