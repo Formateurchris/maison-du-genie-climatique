@@ -47,66 +47,83 @@
 
   function arrete() { lecture = false; ouvert = false; clearInterval(chien); jeton++; S.cancel(); efface(); document.body.classList.remove('agc-lire-on'); dessine(); }
 
-  /* ----- texte visible, découpé en phrases ----- */
-  var EXCLUS = 'script,style,noscript,nav,[role=tablist],select,option,textarea,input,#agc-lire,#agc-badge,#agc-home,#agc-evtab,[aria-hidden="true"],.syn-bar';
-  function visibleEl(el) {
-    for (var e = el; e && e !== document.body; e = e.parentElement) {
-      var cs = getComputedStyle(e);
-      if (cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) < 0.35) return false;
-    }
+  /* ----- tout le texte visible, découpé en phrases ----- */
+  // seuls la barre de lecture et le filigrane d'auteur (répété partout) sont ignorés
+  var EXCLUS = { SCRIPT: 1, STYLE: 1, NOSCRIPT: 1, TEMPLATE: 1, HEAD: 1, TITLE: 1, defs: 1, style: 1, script: 1, title: 1, desc: 1, metadata: 1, clipPath: 1, mask: 1, pattern: 1, symbol: 1 };
+  function exclu(el) { return EXCLUS[el.tagName] || el.id === 'agc-lire' || el.id === 'wm' || (el.classList && el.classList.contains('wm')); }
+  function affiche(el) {
+    if (el.checkVisibility) return el.checkVisibility({ visibilityProperty: true });
+    for (var e = el; e && e !== document.body; e = e.parentElement) { var cs = getComputedStyle(e); if (cs.display === 'none' || cs.visibility === 'hidden') return false; }
     return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
   }
   function racine() {
     var cand = ['#agc-eval', '#agc-fin', '#prof:not([hidden])', '#lock:not([hidden])'];
-    for (var k = 0; k < cand.length; k++) { var r = document.querySelector(cand[k]); if (r && visibleEl(r)) return r; }
+    for (var k = 0; k < cand.length; k++) { var r = document.querySelector(cand[k]); if (r && affiche(r)) return r; }
     return document.body;
   }
-  function decoupe(t) { return (t.match(/[^.!?…;:]+(?:[.!?…;:]+(?=\s|$)|$)/g) || [t]).map(function (x) { return x; }); }
+  var LETTRE = /[A-Za-zÀ-ÿ0-9]/;
   function collecte(garde) {
     var sel = phrases[i];
     phrases = [];
-    var root = racine(), w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
-      acceptNode: function (n) {
-        if (!n.nodeValue || !/[A-Za-zÀ-ÿ0-9]/.test(n.nodeValue)) return NodeFilter.FILTER_REJECT;
-        var p = n.parentElement; if (!p || p.closest(EXCLUS)) return NodeFilter.FILTER_REJECT;
-        if (p.closest('svg') && !/[A-Za-zÀ-ÿ]{3}/.test(n.nodeValue)) return NodeFilter.FILTER_REJECT; // graduations, cotes seules
-        return visibleEl(p) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
-      }
-    });
-    // regroupe les morceaux de texte par bloc (paragraphe, titre, élément de liste…)
-    var blocs = [], cur = null, n;
+    var root = racine();
     // un bloc = le premier parent qui n'est pas « en ligne » (paragraphe, bouton, case, étiquette de schéma…)
     function blocDe(el) {
       for (var e = el; e && e !== root; e = e.parentElement) {
-        if (e.namespaceURI === 'http://www.w3.org/2000/svg') { if (e.tagName === 'text') return e; continue; }
+        if (e.namespaceURI === 'http://www.w3.org/2000/svg') { if (e.tagName === 'text' || e.tagName === 'foreignObject') return e; continue; }
         var d = getComputedStyle(e).display;
         if (d !== 'inline' && d !== 'contents') return e;
       }
       return el;
     }
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        if (n.nodeType === 1) {
+          if (exclu(n)) return NodeFilter.FILTER_REJECT;
+          if (n.namespaceURI !== 'http://www.w3.org/2000/svg' && getComputedStyle(n).display === 'none') return NodeFilter.FILTER_REJECT;
+          return /^(SELECT|INPUT|TEXTAREA|IMG)$/.test(n.tagName) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP;
+        }
+        if (!n.nodeValue || !LETTRE.test(n.nodeValue)) return NodeFilter.FILTER_REJECT;
+        var p = n.parentElement;
+        return p && affiche(p) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+      }
+    });
+    var blocs = [], cur = null, n;
     while ((n = w.nextNode())) {
+      if (n.nodeType === 1) {                      // champ, liste déroulante, image : on lit ce qu'ils affichent
+        if (!affiche(n)) continue;
+        var t = '';
+        if (n.tagName === 'SELECT') t = n.selectedIndex >= 0 ? n.options[n.selectedIndex].text : '';
+        else if (n.tagName === 'IMG') t = n.alt || '';
+        else if (n.tagName === 'TEXTAREA' || /^(text|number|search|email|tel|url|)$/i.test(n.type || '')) t = n.value || n.placeholder || '';
+        else if (/^(button|submit|reset)$/i.test(n.type)) t = n.value || '';
+        if (t && LETTRE.test(t)) { cur = null; blocs.push({ b: n, n: [], txt: t }); }
+        continue;
+      }
       var b = blocDe(n.parentElement);
-      if (!cur || cur.b !== b) { cur = { b: b, n: [] }; blocs.push(cur); }
+      if (!cur || cur.b !== b || cur.txt) { cur = { b: b, n: [] }; blocs.push(cur); }
       cur.n.push(n);
     }
     blocs.forEach(function (bl) {
-      var txt = '', map = [];
+      var txt = bl.txt || '', map = [];
       bl.n.forEach(function (tn, k) {
         // un retour à la ligne (<br>) ou un autre élément sépare les mots : on ajoute une espace
-        if (k && txt && !/\s$/.test(txt) && (tn.previousSibling && tn.previousSibling.nodeName === 'BR' || tn.parentElement !== bl.n[k - 1].parentElement)) txt += ' ';
+        if (k && txt && !/\s$/.test(txt) && !/^\s/.test(tn.nodeValue) && (tn.parentElement !== bl.n[k - 1].parentElement || (tn.previousSibling && tn.previousSibling.nodeType === 1))) txt += ' ';
         map.push({ n: tn, d: txt.length }); txt += tn.nodeValue;
       });
       var re = /(?:[^.!?…]|[.!?…](?![\s»)"]|$))+(?:[.!?…]+[»)"]?|$)/g, m;
       while ((m = re.exec(txt))) {
+        if (!m[0].length) { re.lastIndex++; continue; }
         var s = m[0], deb = m.index + (s.length - s.replace(/^\s+/, '').length), fin = m.index + s.replace(/\s+$/, '').length;
-        if (!/[A-Za-zÀ-ÿ0-9]/.test(s)) continue;
-        phrases.push({ t: txt.slice(deb, fin).replace(/\s+/g, ' '), bloc: bl.b, map: map, deb: deb, fin: fin });
-        if (!m[0].length) re.lastIndex++;
+        if (!LETTRE.test(s)) {                     // ponctuation seule : rattachée à la phrase d'avant
+          continue;
+        }
+        phrases.push({ t: txt.slice(deb, fin).replace(/\s+/g, ' '), bloc: bl.b, map: map.length ? map : null, deb: deb, fin: fin });
       }
     });
     if (garde && sel) { var k = phrases.findIndex(function (p) { return p.t === sel.t; }); i = k >= 0 ? k : Math.min(i, phrases.length - 1); }
   }
   function range(p) {
+    if (!p.map) return null;
     function pos(off) { for (var k = p.map.length - 1; k >= 0; k--) if (off >= p.map[k].d) return { n: p.map[k].n, o: Math.min(off - p.map[k].d, p.map[k].n.nodeValue.length) }; return { n: p.map[0].n, o: 0 }; }
     var a = pos(p.deb), z = pos(p.fin), r = document.createRange();
     try { r.setStart(a.n, a.o); r.setEnd(z.n, z.o); } catch (e) { return null; }
@@ -119,7 +136,7 @@
     var r = range(p);
     if (hl && r) CSS.highlights.set('agc-lu', new Highlight(r));
     else if (p.bloc) { dernierBloc = p.bloc; p.bloc.classList.add('agc-lu-bloc'); }
-    var el = (r && r.getBoundingClientRect) ? r.getBoundingClientRect() : p.bloc.getBoundingClientRect();
+    var el = r ? r.getBoundingClientRect() : p.bloc.getBoundingClientRect();
     if (el.top < 70 || el.bottom > innerHeight - 80) (p.bloc || document.body).scrollIntoView({ block: 'center', behavior: 'smooth' });
   }
   function prononce(t) {
@@ -142,31 +159,42 @@
     if (reste.trim()) out.push(reste);
     return out;
   }
-  function lis() {
+  // manuel = l'utilisateur a demandé (Parler, ⏮, ⏭, toucher) : on coupe ce qui se dit.
+  // Sinon on enchaîne simplement, sans jamais couper la phrase en cours.
+  function lis(manuel) {
     var p = phrases[i]; if (!p) { arrete(); return; }
     lecture = true; dessine(); surligne(p);
-    S.cancel(); clearInterval(chien);
+    clearInterval(chien);
     var mon = ++jeton, parts = morceaux(prononce(p.t)), j = 0;
+    if (manuel !== false) S.cancel();
     function suite() {
       if (mon !== jeton || !lecture) return;
       if (seule) { seule = false; lecture = false; dessine(); return; }
-      if (i < phrases.length - 1) { i++; lis(); } else { lecture = false; efface(); dessine(); }
+      if (i < phrases.length - 1) { i++; lis(false); } else { lecture = false; efface(); dessine(); }
     }
     function dit() {
       if (mon !== jeton || !lecture) return;
-      var u = new SpeechSynthesisUtterance(parts[j]), fini = false;
+      var txt = parts[j], u = new SpeechSynthesisUtterance(txt), fini = false;
       u.lang = 'fr-FR'; if (voix) u.voice = voix; u.rate = 0.95;
-      garde = [u];                                   // garde une référence (sinon la fin n'est pas toujours signalée)
+      garde.push(u); if (garde.length > 6) garde.shift();   // garde une référence (sinon la fin n'est pas toujours signalée)
       function fin() { if (fini || mon !== jeton) return; fini = true; clearInterval(chien); j++; if (j < parts.length) dit(); else suite(); }
       u.onend = fin;
       u.onerror = function (e) { if (e && (e.error === 'interrupted' || e.error === 'canceled')) return; fin(); };
       S.speak(u);
-      // chien de garde : si le téléphone oublie de signaler la fin, on passe quand même à la suite
-      var vu = false; clearInterval(chien);
-      chien = setInterval(function () { if (S.speaking || S.pending) vu = true; else if (vu) fin(); }, 200);
-      setTimeout(function () { if (!vu && !fini && mon === jeton && !S.speaking && !S.pending) { vu = true; } }, 1200);
+      // chien de garde, seulement si le téléphone oublie de signaler la fin :
+      // - il a parlé puis s'est tu pendant plus d'une seconde → phrase suivante ;
+      // - il n'a jamais indiqué qu'il parlait → on attend la durée normale de la phrase.
+      var t0 = Date.now(), duree = 2500 + txt.length * 95, vu = false, calme = 0;
+      clearInterval(chien);
+      chien = setInterval(function () {
+        if (fini || mon !== jeton) { clearInterval(chien); return; }
+        var ecoule = Date.now() - t0;
+        if (S.speaking || S.pending) { vu = true; calme = 0; if (ecoule > duree * 3 + 5000) fin(); return; }
+        calme++;
+        if ((vu && calme >= 5) || (!vu && ecoule > duree)) fin();
+      }, 250);
     }
-    setTimeout(dit, 80);
+    setTimeout(dit, manuel === false ? 0 : 150);
   }
 
   /* ----- toucher une phrase : elle est lue seule (quand la lecture est ouverte) ----- */
@@ -176,7 +204,7 @@
     if (!pt || pt.startContainer.nodeType !== 3) return;
     collecte();
     var tn = pt.startContainer, off = pt.startOffset;
-    var k = phrases.findIndex(function (p) { return p.map.some(function (m) { if (m.n !== tn) return false; var g = m.d + off; return g >= p.deb && g <= p.fin; }); });
+    var k = phrases.findIndex(function (p) { return p.map && p.map.some(function (m) { if (m.n !== tn) return false; var g = m.d + off; return g >= p.deb && g <= p.fin; }); });
     if (k < 0) return;
     i = k; seule = true; lis();
   }, true);

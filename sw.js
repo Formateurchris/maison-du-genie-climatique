@@ -1,5 +1,5 @@
 // Atelier numérique du CFA – mise en cache pour l'usage hors connexion
-const VERSION = 'cfa-1a3f234b94';
+const VERSION = 'cfa-d2dc9671fd';
 const PRECACHE = [
 "./",
 "./lecture.js",
