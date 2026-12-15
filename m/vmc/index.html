@@ -1,9 +1,7 @@
 <!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Installer une VMC simple flux dans un pavillon</title>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Installer une VMC simple flux ou double flux dans un pavillon</title>
+<meta name="claude:search" content="Module de formation interactif en sept onglets sur la pose d'une VMC simple flux et double flux en maison individuelle. On lit le cours, répond à des questions de vérification, passe une évaluation sommative notée et un questionnaire de satisfaction. Fond beige, schémas en coupe, filigrane d'auteur. Cours de plomberie pour apprentis de CAP.">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 --bg:#f2f6f7;--card:#fff;--ink:#17262e;--mute:#53656e;--line:#cfdadf;--acc:#0b6e8a;--accbg:#e0f0f5;--warn:#a8481a;--warnbg:#fbeee6}
@@ -48,17 +46,33 @@ svg .ao{fill:none;stroke:var(--warn);stroke-width:3}
 svg .bl{fill:var(--acc)}
 .foot{color:var(--mute);font-size:.88rem;margin-top:2.5em}
 @media print{body{background:#fff;color:#000}details{break-inside:avoid}}
-</style>
-</head>
-<body>
+
+:root{--band:#ecdfc7;--bandink:#4a3720}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--band:#3b3022;--bandink:#f0e2cc}}
+:root[data-theme="dark"]{--band:#3b3022;--bandink:#f0e2cc}
+.top{background:var(--band);color:var(--bandink);padding:18px 18px 0}
+.top .in{max-width:860px;margin:0 auto}
+.top h1{margin-top:0}.top .lead{color:var(--bandink);opacity:.85}
+.tabs{display:flex;gap:4px;overflow-x:auto;margin-top:12px}
+.tabs button{font:600 .9rem "Segoe UI",system-ui,sans-serif;white-space:nowrap;padding:9px 12px;border:0;border-radius:8px 8px 0 0;background:transparent;color:var(--bandink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+.tabs button:focus-visible,.btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn{font:600 1rem inherit;background:var(--acc);color:var(--card);border:0;border-radius:6px;padding:10px 18px;margin:18px 0 0;cursor:pointer}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.qcm{margin-top:1.8em}.qq{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:10px 0}
+.qq label{display:block;padding:4px 0;cursor:pointer}.qq.ok{border-left:5px solid #2e8b57}.qq.ko{border-left:5px solid var(--warn)}
+.fb{color:var(--mute);margin:.4em 0 0}.src{color:var(--mute);font-size:.88rem}
+.sat label{display:block;margin:10px 0}.sat select,.sat textarea{display:block;width:100%;max-width:420px;margin-top:4px;font:inherit;padding:6px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:4px}
+.wm{position:fixed;inset:0;pointer-events:none;z-index:9;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='460' height='280'%3E%3Ctext x='30' y='160' transform='rotate(-30 230 140)' font-family='sans-serif' font-size='22' fill='%23808080' fill-opacity='.16'%3EAuteur : Vandermeersch Christophe%3C/text%3E%3C/svg%3E")}
+.foot{border-top:1px solid var(--line);padding-top:10px}
+@media print{.tab[hidden]{display:block}.tabs,.btn{display:none}}
+</style></head><body>
+<div class="wm" aria-hidden="true"></div>
+<header class="top"><div class="in"><h1>Installer une VMC simple flux ou double flux dans un pavillon</h1>
+<p class="lead">Module de formation pour le CAP Monteur en installations sanitaires (MIS).</p>
+<div class="tabs" role="tablist"><button>1 Positionnement</button><button>2 Principe et règles</button><button>3 Types et matériel</button><button>4 Simple flux : pose</button><button>5 Double flux</button><button>6 Évaluation</button><button>7 Qualiopi</button></div></div></header>
 <main>
-<h1>Installer une VMC simple flux dans un pavillon</h1>
-<p class="lead">Fiche d'apprentissage pour l'installateur sanitaire : de l'étude du logement à la remise de l'installation au client.</p>
-<div class="meta"><span>Maison individuelle</span><span>VMC simple flux</span><span>Comble perdu</span></div>
-
-<div class="box"><b>À rapprocher du référentiel</b>Cette fiche couvre les grandes familles de compétences du référentiel (analyser le dossier, préparer le chantier, réaliser l'installation, mettre en service et contrôler, communiquer avec le client). Associez chaque étape aux codes de compétences précis de votre diplôme (CAP installateur sanitaire, Bac Pro TISEC ou équivalent) avec votre formateur.</div>
-
-<h2>1. Objectifs</h2>
+<section class="tab"><h2>Objectifs</h2>
 <ul>
 <li>Expliquer le rôle de la ventilation : évacuer humidité, polluants et odeurs, renouveler l'air.</li>
 <li>Identifier les pièces <b>sèches</b> (entrée d'air) et <b>humides</b> (extraction), et le chemin de l'air.</li>
@@ -66,7 +80,16 @@ svg .bl{fill:var(--acc)}
 <li>Régler, contrôler les débits et remettre l'installation avec les documents d'entretien.</li>
 </ul>
 
-<h2>2. Principe et vocabulaire</h2>
+<h2>Référentiel CAP MIS</h2>
+<p>Le référentiel du CAP Monteur en installations sanitaires (RNCP38305) cite, parmi les installations aérauliques, la <b>ventilation naturelle, la VMC simple flux et la double flux en habitat individuel</b>. Ce module travaille les compétences suivantes.</p>
+<div class="tw"><table>
+<tr><th>Bloc de compétences</th><th>Compétences travaillées dans ce module</th></tr>
+<tr><td>Bloc 1 : Étude et préparation d'une intervention</td><td>Compléter et transmettre des documents ; décoder un dossier technique ; choisir les matériels et les outillages</td></tr>
+<tr><td>Bloc 2 : Réalisation d'un ouvrage courant</td><td>Déterminer les fournitures ; organiser et sécuriser son intervention ; réceptionner les approvisionnements ; implanter l'installation ; fixer les supports des réseaux ; réaliser et raccorder des réseaux ; contrôler le travail réalisé</td></tr>
+<tr><td>Bloc 3 : Réalisation de travaux spécifiques</td><td>Réaliser une mise en service ; appliquer une procédure de maintenance préventive ; échanger et rendre compte oralement</td></tr>
+</table></div>
+<p class="src">Source : France compétences, fiche RNCP38305 « CAP Monteur en installations sanitaires ».</p><div class="qcm" id="q-t1"><h3>Questions de vérification</h3></div></section>
+<section class="tab" hidden><h2>Principe et vocabulaire</h2>
 <p>Le caisson d'extraction aspire l'air vicié dans les pièces humides par des <b>bouches d'extraction</b>. L'air neuf entre dans les pièces sèches par des <b>entrées d'air</b> placées dans les menuiseries ou les murs. L'air circule ensuite des pièces sèches vers les pièces humides en passant sous les portes (<b>détalonnage</b>, environ 1,5 cm). L'air vicié est rejeté à l'extérieur par la <b>sortie de toiture</b> ou une sortie en façade.</p>
 <figure><svg viewBox="0 0 700 385" role="img" aria-label="Coupe d'un pavillon : entrées d'air dans les pièces sèches, bouches d'extraction dans les pièces humides, caisson en comble et rejet en toiture">
 <defs><marker id="mb" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0L8,4L0,8z" fill="var(--acc)"/></marker><marker id="mo" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0L8,4L0,8z" fill="var(--warn)"/></marker></defs>
@@ -94,7 +117,7 @@ svg .bl{fill:var(--acc)}
 <tr><td>Condensat</td><td>Eau issue de la condensation de l'air chaud et humide dans une gaine froide.</td></tr>
 </table></div>
 
-<h2>3. Cadre réglementaire et normatif</h2>
+<h2>Cadre réglementaire et normatif</h2>
 <ul>
 <li><b>Arrêté du 24 mars 1982 modifié</b> : aération des logements, débits minimaux, principe de balayage.</li>
 <li><b>NF DTU 68.3</b> : règles de mise en œuvre des installations de ventilation mécanique (version en vigueur à consulter).</li>
@@ -104,7 +127,8 @@ svg .bl{fill:var(--acc)}
 <div class="box"><b>Débits : repères à vérifier</b>
 Le débit total minimal d'extraction dépend du nombre de pièces principales : environ 35 m³/h pour 1 pièce, 60 pour 2, 75 pour 3, 90 pour 4, puis +15 m³/h par pièce supplémentaire. Les débits par pièce de service (cuisine surtout, salle de bains, WC) se lisent dans le tableau de l'arrêté. Vérifiez toujours ces valeurs dans le texte en vigueur avant tout calcul.</div>
 
-<h2>4. Choisir le type de VMC</h2>
+<div class="qcm" id="q-t2"><h3>Questions de vérification</h3></div></section>
+<section class="tab" hidden><h2>Choisir le type de VMC</h2>
 <div class="tw"><table>
 <tr><th>Système</th><th>Principe</th><th>Points d'attention</th></tr>
 <tr><td>Simple flux autoréglable</td><td>Débits fixes, entrées d'air fixes</td><td>Économique, consommation d'énergie de chauffage plus élevée</td></tr>
@@ -112,9 +136,9 @@ Le débit total minimal d'extraction dépend du nombre de pièces principales : 
 <tr><td>Simple flux hygroréglable B</td><td>Entrées d'air et bouches hygro</td><td>Meilleure régulation, choix usuel en rénovation soignée</td></tr>
 <tr><td>Double flux</td><td>Insufflation et extraction, échangeur de chaleur</td><td>Exige une maison très étanche, deux réseaux, entretien des filtres</td></tr>
 </table></div>
-<p>Cette fiche détaille la <b>simple flux</b>, la plus courante en pavillon. La double flux suit la même logique avec un second réseau.</p>
+<p>L'onglet 4 détaille la <b>simple flux</b>, la plus courante en pavillon. La <b>double flux</b> fait l'objet de l'onglet 5.</p>
 
-<h2>5. Matériel et outillage</h2>
+<h2>Matériel et outillage</h2>
 <h3>Composants</h3>
 <ul>
 <li>Caisson d'extraction, support de fixation et plots antivibratiles.</li>
@@ -137,7 +161,8 @@ Le débit total minimal d'extraction dépend du nombre de pièces principales : 
 <li>EPI : lunettes, gants, masque FFP2, combinaison, casque léger, lampe frontale.</li>
 </ul>
 
-<h2>6. Étapes de l'installation</h2>
+<div class="qcm" id="q-t3"><h3>Questions de vérification</h3></div></section>
+<section class="tab" hidden><h2>Étapes de l'installation</h2>
 <ol class="steps">
 <li><b>Analyser le logement et préparer le chantier</b>
 <ul><li>Relever les pièces principales et de service, l'état des menuiseries, la nature du comble.</li><li>Repérer l'emplacement du caisson, le passage des gaines et la sortie de toiture.</li><li>Calculer les débits, choisir les sections de gaines et établir la liste de matériel.</li></ul></li>
@@ -161,7 +186,7 @@ Le débit total minimal d'extraction dépend du nombre de pièces principales : 
 <ul><li>Expliquer l'entretien : nettoyage des bouches, remplacement des filtres si présents, contrôle du caisson.</li><li>Remettre notice, schéma du réseau et relevé de débits, faire signer le procès-verbal de réception.</li></ul></li>
 </ol>
 
-<h2>7. Sécurité sur chantier</h2>
+<h2>Sécurité sur chantier</h2>
 <div class="box warn"><b>Combles perdus : risques à maîtriser</b>
 <ul>
 <li><b>Chute</b> : marcher uniquement sur les solives ou sur un platelage, jamais sur la plaque de plâtre.</li>
@@ -171,7 +196,7 @@ Le débit total minimal d'extraction dépend du nombre de pièces principales : 
 <li><b>Travail en hauteur</b> : échelle ou escabeau stable, trappe d'accès dégagée.</li>
 </ul></div>
 
-<h2>8. Erreurs fréquentes</h2>
+<h2>Erreurs fréquentes</h2>
 <figure><svg viewBox="0 0 700 170" role="img" aria-label="Gaine tendue et soutenue (bon) contre gaine affaissée avec poche d'eau (mauvais)">
 <path class="ln" d="M80 20V56M180 20V56M280 20V56M440 20V56M640 20V56"/>
 <path class="ga" d="M30 60H330"/>
@@ -190,16 +215,7 @@ Le débit total minimal d'extraction dépend du nombre de pièces principales : 
 <li>Entrées d'air obstruées par le client après peinture ou pose de rideaux.</li>
 </ul>
 
-<h2>9. Auto-évaluation</h2>
-<p>Répondez d'abord de mémoire, puis ouvrez la réponse.</p>
-<details><summary>Dans quelles pièces place-t-on les entrées d'air et les bouches d'extraction ?</summary><p>Entrées d'air : pièces principales (séjour, chambres). Bouches d'extraction : pièces de service (cuisine, salle de bains, salle d'eau, WC).</p></details>
-<details><summary>Pourquoi détalonner les portes intérieures ?</summary><p>Pour laisser passer l'air neuf des pièces sèches vers les pièces humides où il est extrait.</p></details>
-<details><summary>Pourquoi isoler les gaines en comble perdu ?</summary><p>Pour éviter que l'air chaud et humide ne condense dans une gaine froide, ce qui produit de l'eau et des désordres.</p></details>
-<details><summary>Quel outil utilise-t-on pour vérifier le réglage final ?</summary><p>Un anémomètre ou un débitmètre aux bouches, avec comparaison aux débits calculés.</p></details>
-<details><summary>Quels sont les trois principaux risques d'une intervention en comble ?</summary><p>Chute (marcher sur plaque de plâtre), chaleur et malaise, fibres et poussières. Ajoutez le risque électrique lors du raccordement.</p></details>
-<details><summary>Où implanter le caisson ?</summary><p>En comble accessible, près des pièces humides, sur support rigide avec plots antivibratiles, de niveau.</p></details>
-
-<h2>10. Grille d'évaluation en atelier</h2>
+<h2>Grille d'évaluation en atelier</h2>
 <div class="tw"><table>
 <tr><th>Critère</th><th>Attendu</th></tr>
 <tr><td>Analyse</td><td>Débits calculés, matériel listé, schéma du réseau</td></tr>
@@ -211,7 +227,110 @@ Le débit total minimal d'extraction dépend du nombre de pièces principales : 
 <tr><td>Communication</td><td>Notice remise, explications d'entretien, PV de réception</td></tr>
 </table></div>
 
-<p class="foot">Document pédagogique. Les valeurs réglementaires et les prescriptions de pose évoluent : vérifiez toujours l'arrêté, le NF DTU 68.3 en vigueur et la notice du fabricant avant intervention.</p>
+
+<div class="qcm" id="q-t4"><h3>Questions de vérification</h3></div></section>
+<section class="tab" hidden><h2>VMC double flux en habitat individuel</h2>
+<div class="box"><b>Référentiel CAP MIS</b>Installations aérauliques citées : VMC double flux en habitat individuel. Compétences mobilisées : décoder un dossier technique, choisir les matériels, implanter l'installation, réaliser et raccorder des réseaux, réaliser une mise en service, appliquer une procédure de maintenance préventive.</div>
+<h3>Principe</h3>
+<p>La VMC double flux <b>insuffle</b> de l'air neuf filtré dans les pièces sèches et <b>extrait</b> l'air vicié des pièces humides. Les deux airs ne se mélangent pas : ils traversent un <b>échangeur</b> qui transfère la chaleur de l'air extrait vers l'air neuf.</p>
+<figure><svg viewBox="0 0 700 235" role="img" aria-label="Caisson double flux : air neuf et air rejeté côté extérieur, air insufflé et air extrait côté logement, échangeur au centre">
+<defs><marker id="db" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0L8,4L0,8z" fill="var(--acc)"/></marker><marker id="do" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0L8,4L0,8z" fill="var(--warn)"/></marker></defs>
+<rect class="fl" x="240" y="62" width="220" height="120" rx="6"/><polygon class="fl" points="350,80 415,122 350,164 285,122" style="fill:var(--accbg)"/>
+<path class="ab" d="M130 100H300L400 115H570" marker-end="url(#db)"/><path class="ao" d="M570 150H400L300 135H130" marker-end="url(#do)"/>
+<text class="t" x="350" y="52" text-anchor="middle">Caisson double flux</text><text class="t" x="350" y="205" text-anchor="middle">Échangeur de chaleur</text>
+<text class="t" x="10" y="88">Air neuf (extérieur)</text><text class="t" x="10" y="172">Air rejeté (extérieur)</text>
+<text class="t" x="690" y="88" text-anchor="end">Insufflation (pièces sèches)</text><text class="t" x="690" y="172" text-anchor="end">Extraction (pièces humides)</text>
+</svg><figcaption>Quatre raccordements au caisson : deux côté extérieur (air neuf, rejet), deux côté logement (insufflation, extraction).</figcaption></figure>
+<h3>Différences avec la simple flux</h3>
+<div class="tw"><table>
+<tr><th>Point</th><th>Simple flux</th><th>Double flux</th></tr>
+<tr><td>Entrée d'air neuf</td><td>Entrées d'air dans les menuiseries</td><td>Air neuf pris à l'extérieur, filtré, insufflé par des bouches</td></tr>
+<tr><td>Réseaux de gaines</td><td>Un seul (extraction)</td><td>Deux (insufflation et extraction), plus l'air neuf et le rejet</td></tr>
+<tr><td>Chaleur de l'air extrait</td><td>Perdue</td><td>Récupérée par l'échangeur</td></tr>
+<tr><td>Entretien</td><td>Bouches, caisson</td><td>Filtres, échangeur, évacuation des condensats</td></tr>
+</table></div>
+<h3>Points de pose spécifiques</h3>
+<ul>
+<li><b>Caisson</b> : accessible pour changer les filtres, de niveau, de préférence dans le volume chauffé. Suivre la notice du fabricant pour tout autre emplacement.</li>
+<li><b>Gaines d'air neuf et de rejet</b> : isolées, car elles transportent un air très différent de la température intérieure (risque de condensation).</li>
+<li><b>Condensats</b> : l'échangeur produit de l'eau. Raccorder l'évacuation du caisson sur une évacuation d'eaux usées avec un siphon, en respectant la pente.</li>
+<li><b>Prise d'air neuf et rejet</b> : éloignés l'un de l'autre pour ne pas réaspirer l'air rejeté.</li>
+<li><b>Bouches d'insufflation</b> dans les pièces sèches, bouches d'extraction dans les pièces humides, comme en simple flux pour le balayage.</li>
+<li><b>Étanchéité</b> : le principe de la double flux suppose un logement peu perméable à l'air, sinon l'air passe par les fuites et non par l'échangeur.</li>
+<li><b>Électricité</b> : alimentation et commandes par une personne habilitée.</li>
+</ul>
+<h3>Mise en service et maintenance</h3>
+<ul>
+<li>Mesurer les débits aux bouches d'insufflation et d'extraction, puis <b>équilibrer</b> les deux réseaux selon la notice.</li>
+<li>Vérifier l'écoulement des condensats et l'absence de fuite d'air aux raccords.</li>
+<li>Expliquer au client le changement des filtres et remettre le carnet d'entretien et le relevé de débits.</li>
+</ul><div class="qcm" id="q-t5"><h3>Questions de vérification</h3></div></section>
+<section class="tab" hidden><h2>Évaluation sommative</h2>
+<p>10 questions, une seule bonne réponse. Seuil de réussite : <b>8 sur 10</b>. Le bilan est donné par bloc de compétences.</p>
+<div class="qcm" id="q-som"></div>
+<button class="btn" id="som-go">Valider l'évaluation</button>
+<div id="som-res" class="box" hidden></div></section>
+<section class="tab" hidden><h2>Qualiopi</h2>
+<p>Ce module apporte des preuves pour plusieurs indicateurs du référentiel national Qualiopi. À harmoniser avec l'onglet Qualiopi de vos autres modules.</p>
+<div class="tw"><table>
+<tr><th>Indicateur</th><th>Preuve dans ce module</th></tr>
+<tr><td>8 : positionnement à l'entrée</td><td>Questions de vérification de l'onglet 1</td></tr>
+<tr><td>9 : adéquation des contenus au public</td><td>Contenus reliés aux compétences du référentiel CAP MIS</td></tr>
+<tr><td>11 : atteinte des objectifs</td><td>Évaluations formatives (onglets 1 à 5) et évaluation sommative (onglet 6)</td></tr>
+<tr><td>19 : ressources pédagogiques</td><td>Schémas, mode opératoire, grille d'évaluation en atelier</td></tr>
+<tr><td>30 : appréciations des parties prenantes</td><td>Questionnaire de satisfaction ci-dessous</td></tr>
+</table></div>
+<h3>Questionnaire de satisfaction</h3>
+<p>Réponses non enregistrées dans cette version de la page.</p>
+<form class="sat" onsubmit="return false">
+<label>Les objectifs étaient clairs <select><option>Tout à fait</option><option>Plutôt oui</option><option>Plutôt non</option><option>Pas du tout</option></select></label>
+<label>Les schémas m'ont aidé <select><option>Tout à fait</option><option>Plutôt oui</option><option>Plutôt non</option><option>Pas du tout</option></select></label>
+<label>Les questions étaient adaptées <select><option>Tout à fait</option><option>Plutôt oui</option><option>Plutôt non</option><option>Pas du tout</option></select></label>
+<label>Commentaires libres<textarea rows="3"></textarea></label></form></section>
 </main>
-<a href="../../" id="agc-home" aria-label="Retour à l'accueil" style="position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:2147483647;display:flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;background:rgba(27,33,39,.88);color:#fff;font:600 14px/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.3)">&#8592; Accueil</a><script src="../../timer.js"></script></body>
-</html>
+<script>const LOCK=false;
+const B=["Bloc 1 : étude et préparation","Bloc 2 : ouvrage courant","Bloc 3 : travaux spécifiques"];
+const Q={
+t1:[["Quelle pièce est une pièce humide ?",["Le séjour","La cuisine","La chambre"],1,"La cuisine, la salle de bains, la salle d'eau et les WC sont des pièces de service (humides)."],
+["Par où l'air neuf entre-t-il en VMC simple flux ?",["Par les bouches d'extraction","Par les entrées d'air des pièces principales","Par le caisson"],1,"Les entrées d'air sont placées dans les pièces sèches."],
+["Quel est le rôle de la ventilation ?",["Chauffer le logement","Renouveler l'air et évacuer l'humidité","Rafraîchir l'été"],1,"Elle évacue humidité, polluants et odeurs, et renouvelle l'air."]],
+t2:[["Quel texte fixe le principe de l'aération des logements ?",["L'arrêté du 24 mars 1982 modifié","Le code de la route","Le règlement sanitaire du chantier"],0,"L'arrêté du 24 mars 1982 modifié traite de l'aération des logements."],
+["Quel document donne les règles de mise en œuvre des VMC ?",["Le NF DTU 68.3","La notice d'une perceuse","Le carnet de santé du logement"],0,"Le NF DTU 68.3 couvre la mise en œuvre des installations de ventilation mécanique."],
+["De quoi dépend le débit total minimal d'extraction ?",["Du nombre de pièces principales","De la couleur des gaines","De la hauteur du toit"],0,"Il dépend du nombre de pièces principales du logement."]],
+t3:[["Quelle VMC simple flux a des entrées d'air ET des bouches hygroréglables ?",["Autoréglable","Hygro A","Hygro B"],2,"L'hygro B est réglable à l'entrée comme à l'extraction."],
+["À quoi servent les plots antivibratiles sous le caisson ?",["Limiter bruit et vibrations","Chauffer le caisson","Aspirer l'air"],0,"Ils évitent de transmettre les vibrations à la charpente."],
+["Quel outil sert à contrôler les débits ?",["Un niveau","Un anémomètre ou un débitmètre","Un mètre"],1,"Il mesure la vitesse ou le débit de l'air aux bouches."]],
+t4:[["Quelle est la première étape de l'installation ?",["Percer le plafond","Analyser le logement et préparer le chantier","Régler les débits"],1,"On relève les pièces, repère les emplacements et calcule les débits avant de poser."],
+["Pourquoi éviter qu'une gaine s'affaisse ?",["Pour l'esthétique","Pour éviter une poche d'eau de condensation","Pour économiser du matériel"],1,"Une flèche piège l'eau, fait du bruit et réduit le débit."],
+["Où marche-t-on dans un comble perdu ?",["Sur la plaque de plâtre","Sur les solives ou un platelage","Sur l'isolant"],1,"La plaque de plâtre ne supporte pas une personne."],
+["Que fait-on juste après la pose du réseau ?",["Remettre les clés","Mettre en service et mesurer les débits","Rien"],1,"On mesure les débits et on règle selon la notice."]],
+t5:[["Quel est le rôle de l'échangeur ?",["Mélanger les deux airs","Transférer la chaleur de l'air extrait vers l'air neuf","Filtrer l'eau"],1,"Les deux airs ne se mélangent pas : seule la chaleur passe."],
+["Combien de réseaux de gaines intérieurs en double flux ?",["Un","Deux : insufflation et extraction","Aucun"],1,"Un réseau d'insufflation et un réseau d'extraction."],
+["Pourquoi raccorder l'évacuation du caisson avec un siphon ?",["Pour évacuer les condensats de l'échangeur","Pour refroidir le moteur","Pour décorer"],0,"L'échangeur produit de l'eau de condensation qu'il faut évacuer."],
+["Que doit-on expliquer au client à la remise ?",["Le changement des filtres","Le prix du cuivre","La couleur du toit"],0,"Les filtres se changent régulièrement, selon la notice."]]
+};
+const SOM=[["Où place-t-on les entrées d'air en simple flux ?",["Dans les pièces principales","Dans la cuisine","Dans les WC"],0,"Les pièces sèches reçoivent l'air neuf.",0],
+["Que permet le détalonnage des portes ?",["Faire passer l'air des pièces sèches vers les pièces humides","Isoler du bruit","Améliorer la sécurité"],0,"L'air circule vers les pièces d'extraction.",0],
+["Quel appareil mesure les débits aux bouches ?",["Un niveau à bulle","Un anémomètre ou un débitmètre","Une équerre"],1,"Il sert au réglage et au contrôle.",0],
+["Pourquoi isoler les gaines en comble froid ?",["Pour éviter la condensation","Pour les rendre plus légères","Pour le bruit du vent"],0,"Air chaud et humide dans une gaine froide : condensation.",1],
+["Où positionner le rejet de l'air vicié ?",["Près d'une entrée d'air","Loin des entrées d'air et des ouvrants","Dans le comble"],1,"Pour que l'air rejeté ne revienne pas dans le logement.",1],
+["Quel EPI est indispensable face aux laines minérales du comble ?",["Masque FFP2 et gants","Des sandales","Un casque audio"],0,"Fibres et poussières : protéger voies respiratoires et peau.",1],
+["Combien de réseaux de gaines intérieurs en double flux ?",["Un","Deux","Trois"],1,"Insufflation et extraction.",1],
+["Pourquoi isoler les gaines d'air neuf et de rejet en double flux ?",["Pour éviter la condensation","Pour augmenter le débit","Pour supprimer le caisson"],0,"Ces gaines transportent un air très différent de la température du logement.",1],
+["Après la pose, quelle opération vient avant la remise au client ?",["Mesurer et régler les débits","Repeindre le plafond","Démonter le caisson"],0,"C'est la mise en service.",2],
+["Que remet-on au client ?",["Notice, relevé de débits et consignes d'entretien","Seulement la facture","Rien"],0,"Documents d'intervention et explications d'entretien.",2]];
+const tabs=[...document.querySelectorAll('.tabs button')],panels=[...document.querySelectorAll('.tab')];
+function show(i){tabs.forEach((b,k)=>b.setAttribute('aria-selected',k==i));panels.forEach((p,k)=>p.hidden=k!=i);window.scrollTo(0,0);}
+tabs.forEach((b,i)=>b.onclick=()=>show(i));
+const done={};
+function build(el,list,key,fb){list.forEach((it,i)=>{const d=document.createElement('div');d.className='qq';
+d.innerHTML='<p><b>'+(i+1)+'.</b> '+it[0]+'</p>'+it[1].map((o,j)=>'<label><input type="radio" name="'+key+i+'" value="'+j+'"> '+o+'</label>').join('')+'<p class="fb"></p>';
+d.querySelectorAll('input').forEach(r=>r.onchange=()=>fb(d,it,+r.value,i));el.appendChild(d);});}
+Object.keys(Q).forEach((k,n)=>{done[k]={};build(document.getElementById('q-'+k),Q[k],k,(d,it,v,i)=>{const ok=v==it[2];d.querySelector('.fb').textContent=(ok?'Bonne réponse. ':'Pas tout à fait. ')+(ok?it[3]:'Relisez l\'onglet et réessayez.');d.className='qq '+(ok?'ok':'ko');done[k][i]=ok;upd(k,n);});});
+function upd(k,n){const nb=document.getElementById('next'+n);if(nb)nb.disabled=LOCK&&Object.values(done[k]).filter(Boolean).length<Q[k].length;}
+const SOMA={};build(document.getElementById('q-som'),SOM,'s',(d,it,v,i)=>{SOMA[i]=v;});
+document.getElementById('som-go').onclick=()=>{let sc=0;const bl=[[0,0],[0,0],[0,0]];SOM.forEach((it,i)=>{const ok=SOMA[i]==it[2];bl[it[4]][1]++;if(ok){sc++;bl[it[4]][0]++;}const d=document.querySelectorAll('#q-som .qq')[i];d.className='qq '+(ok?'ok':'ko');d.querySelector('.fb').textContent=ok?'Bonne réponse. '+it[3]:'Réponse attendue : '+it[1][it[2]]+'. '+it[3];});
+const r=document.getElementById('som-res');r.hidden=false;r.innerHTML='<b>Score : '+sc+' / 10 — '+(sc>=8?'seuil atteint, évaluation validée.':'seuil de 8/10 non atteint, reprenez les onglets concernés.')+'</b><ul>'+bl.map((x,i)=>'<li>'+B[i]+' : '+x[0]+' / '+x[1]+'</li>').join('')+'</ul>';};
+panels.forEach((p,i)=>{const f=document.createElement('div');if(i<panels.length-1){f.innerHTML='<button class="btn" id="next'+i+'">Suivant</button>';f.firstChild.onclick=()=>show(i+1);}
+p.appendChild(f);const ft=document.createElement('p');ft.className='foot';ft.textContent='© 2026 Auteur : Vandermeersch Christophe. Reproduction interdite (article L122-4 du Code de la propriété intellectuelle).';p.appendChild(ft);});
+show(0);</script><a href="../../" id="agc-home" aria-label="Retour à l'accueil" style="position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:2147483647;display:flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;background:rgba(27,33,39,.88);color:#fff;font:600 14px/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.3)">&#8592; Accueil</a><script src="../../timer.js"></script></body></html>

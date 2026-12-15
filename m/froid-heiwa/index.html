@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cycle frigorifique réversible – Heiwa HMES2-20P-V1</title>
+<meta name="claude:search" content="Schéma de principe animé d'un climatiseur split réversible R32 : on bascule entre mode froid et mode chaud et on voit le fluide circuler dans les tuyauteries, coloré selon son état (HP gaz, HP liquide, BP). On fait apparaître les composants un par un dans l'ordre du cycle et on touche chacun pour lire son rôle. Support de cours de frigorie pour apprentis, sous forme de synoptique technique.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: atelier technique, clair, pédagogique
+   IDEA: le synoptique d'une machine frigorifique, comme sur une planche de formation
+   PICTURE: le circuit lui-même, grand, avec le fluide qui circule
+   COLOUR and TYPE: blanc + ardoise, cuivre en accent, rouge/orange/bleu = états du fluide; Barlow Condensed + Barlow
+   LAYOUT: titre et commandes en haut, schéma large, fiche composant à côté (dessous sur téléphone) */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f171d);--ink:light-dark(#16222b,#e6edf2);--mut:light-dark(#5a6670,#9aa8b2);--card:light-dark(#f3f5f7,#18242e);--line:light-dark(#d3d9de,#2c3b47);--cu:light-dark(#b5602a,#e08a4f);--hpg:#d63b2a;--hpl:#e8922a;--bpm:#5aaae6;--bpv:#1f5fb0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+.band{padding:clamp(20px,3vw,40px) max(4vw,14px)}
+.wrap{max-width:1240px;margin:0 auto}
+button{font:600 16px/1 Barlow,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+button:focus-visible{outline:3px solid var(--cu);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header.band{padding-bottom:12px}
+header h1{font-size:clamp(30px,4.4vw,46px)}
+header p{margin:6px 0 0;color:var(--mut);max-width:70ch}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.seg{display:inline-flex}.seg button:first-child{border-radius:8px 0 0 8px}.seg button:last-child{border-radius:0 8px 8px 0;margin-left:-1.5px}
+#bF[aria-pressed=true]{background:var(--bpv);border-color:var(--bpv);color:#fff}
+#bC[aria-pressed=true]{background:var(--hpg);border-color:var(--hpg);color:#fff}
+.step{display:none;gap:8px;align-items:center}.step.on{display:inline-flex}
+#cnt{font:600 15px Barlow;color:var(--mut);min-width:5em}
+</style>
+<header class="band"><div class="wrap">
+<h1>Cycle frigorifique réversible : froid et chaud</h1>
+<p>Climatiseur Heiwa Essentiel Zen+ : groupe HMES2-20P-V1 et unité murale HMIS2-20P, R32, 0,45 kg. Schéma de principe relevé sur la machine de l'atelier.</p>
+<div class="ctrl">
+<div class="seg" role="group" aria-label="Mode"><button id="bF" aria-pressed="true">Mode froid</button><button id="bC" aria-pressed="false">Mode chaud</button></div>
+<button id="bS" aria-pressed="false">Pas à pas</button>
+<span class="step" id="stp"><button id="bP" aria-label="Élément précédent">‹</button><span id="cnt"></span><button id="bN">Suivant ›</button></span>
+<button id="bA" aria-pressed="false">Pause</button>
+</div>
+</div></header>
+
+<style>
+.main{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:860px){.main{grid-template-columns:minmax(0,1fr)}}
+.fig{border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
+#sv{display:block;width:100%;height:auto}
+.bx{cursor:pointer;transition:opacity .4s}
+.bx .hit{fill:transparent;stroke:none}
+.bx:hover .hit,.bx.sel .hit{stroke:var(--cu);stroke-width:2;stroke-dasharray:5 4}
+.sy{fill:var(--bg);stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+.nf,.nf *{fill:none}
+.ln{fill:none;stroke:var(--ink);stroke-width:1.6}
+.dsh{stroke-dasharray:4 3}
+.lb{fill:var(--ink);font:700 15px "Barlow Condensed",sans-serif;dominant-baseline:central}
+.rl{fill:var(--mut);font:600 14px Barlow,sans-serif;dominant-baseline:central}
+.hot .xch{fill:light-dark(#fde2dc,#43201a)}.cold .xch{fill:light-dark(#dcebfb,#15304a)}
+.xch{transition:fill .6s}
+#v4s{transition:transform .9s cubic-bezier(.5,0,.3,1)}
+.bdy{fill:light-dark(#fde2dc,#43201a)}.cup{fill:light-dark(#cfe3f8,#15304a);stroke:var(--ink);stroke-width:2}
+.coil{transition:fill .4s}.on .coil{fill:var(--cu)}
+.fan,.rot{transform-box:view-box;animation:spin 1.2s linear infinite}
+.fan{transform-origin:0 0}
+[data-id=ext] .fan{transform-origin:622px 85px}[data-id=ui] .fan{transform-origin:205px 505px}
+.rot{transform-origin:335px 290px;animation-duration:.7s}
+.liq{fill:var(--bpm);opacity:.7;animation:bob 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes bob{50%{transform:scaleY(.7)}}
+.paused .fan,.paused .rot,.paused .liq{animation-play-state:paused}
+.sg{transition:opacity .4s}
+.pipe{fill:none;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;transition:stroke .6s}
+.flow{fill:none;stroke:#fff;stroke-opacity:.9;stroke-width:2;stroke-dasharray:5 15;stroke-linecap:round;stroke-linejoin:round;animation:fl .9s linear infinite}
+.rv .flow{animation-direction:reverse}
+.paused .flow{animation-play-state:paused}
+@keyframes fl{to{stroke-dashoffset:-20}}
+.arw{fill:var(--ink)}
+.off{opacity:.07;pointer-events:none}
+.lab{fill:var(--mut);font:600 14px Barlow,sans-serif}
+.wm{fill:var(--ink);opacity:.05;font:700 54px "Barlow Condensed",sans-serif}
+.leg{display:flex;flex-wrap:wrap;gap:8px 18px;padding:12px 16px;border-top:1px solid var(--line);font-size:14px}
+.leg i{display:inline-block;width:26px;height:8px;border-radius:4px;vertical-align:middle;margin-right:6px}
+</style>
+<main class="band" style="padding-top:8px"><div class="wrap main">
+<div>
+<div class="fig">
+<svg id="sv" viewBox="0 0 680 580" role="img" aria-label="Schéma de principe frigorifique avec symboles normalisés">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs>
+<text class="wm" x="340" y="260" text-anchor="middle" transform="rotate(-18 340 260)">C. Vandermeersch</text>
+<rect x="20" y="20" width="640" height="392" rx="16" fill="none" stroke="var(--mut)" stroke-width="1" stroke-dasharray="7 5"/>
+<text class="lab" x="645" y="400" text-anchor="end">Unité extérieure HMES2-20P-V1</text>
+<rect x="40" y="452" width="600" height="112" rx="16" fill="none" stroke="var(--mut)" stroke-width="1" stroke-dasharray="7 5"/>
+<text class="lab" x="175" y="434">Liaisons : liquide 1/4" · gaz 3/8"</text>
+<g id="segs">
+<g class="sg" data-s="dis1" data-a="comp" data-b="sil"><path class="pipe" d="M350 264 L350 210"/><path class="flow" d="M350 264 L350 210"/></g>
+<g class="sg" data-s="dis2" data-a="sil" data-b="v4v"><path class="pipe" d="M350 160 L350 105"/><path class="flow" d="M350 160 L350 105"/></g>
+<g class="sg" data-s="v4ext" data-a="v4v" data-b="ext"><path class="pipe" d="M390 65 L390 38 L480 38 L480 55"/><path class="flow" d="M390 65 L390 38 L480 38 L480 55"/></g>
+<g class="sg" data-s="extf1" data-a="ext" data-b="f1"><path class="pipe" d="M570 115 L570 140"/><path class="flow" d="M570 115 L570 140"/></g>
+<g class="sg" data-s="f1cap" data-a="f1" data-b="cap"><path class="pipe" d="M570 170 L570 182"/><path class="flow" d="M570 170 L570 182"/></g>
+<g class="sg" data-s="capf2" data-a="cap" data-b="f2"><path class="pipe" d="M570 248 L570 260"/><path class="flow" d="M570 248 L570 260"/></g>
+<g class="sg" data-s="f2lv" data-a="f2" data-b="vl"><path class="pipe" d="M570 290 L570 360 L150 360 L150 370"/><path class="flow" d="M570 290 L570 360 L150 360 L150 370"/></g>
+<g class="sg" data-s="lvui" data-a="vl" data-b="ui"><path class="pipe" d="M150 400 L150 470"/><path class="flow" d="M150 400 L150 470"/></g>
+<g class="sg" data-s="uigv" data-a="ui" data-b="vg"><path class="pipe" d="M80 470 L80 195"/><path class="flow" d="M80 470 L80 195"/></g>
+<g class="sg" data-s="gvsg" data-a="vg" data-b="sg"><path class="pipe" d="M80 165 L80 120"/><path class="flow" d="M80 165 L80 120"/></g>
+<g class="sg" data-s="sgv4" data-a="sg" data-b="v4v"><path class="pipe" d="M80 70 L80 38 L310 38 L310 65"/><path class="flow" d="M80 70 L80 38 L310 38 L310 65"/></g>
+<g class="sg" data-s="v4acc" data-a="v4v" data-b="acc"><path class="pipe" d="M350 65 L350 50 L316 50 A6 6 0 0 0 304 50 L260 50 L260 165"/><path class="flow" d="M350 65 L350 50 L316 50 A6 6 0 0 0 304 50 L260 50 L260 165"/></g>
+<g class="sg" data-s="acccomp" data-a="acc" data-b="comp"><path class="pipe" d="M260 235 L260 290 L305 290"/><path class="flow" d="M260 235 L260 290 L305 290"/></g>
+</g>
+<g id="bxs">
+<g class="bx" data-id="v4v" tabindex="0" aria-label="Vanne 4 voies"><rect class="hit" x="252" y="42" width="204" height="70" rx="6"/>
+<rect class="sy bdy" x="276" y="65" width="148" height="40" rx="6"/>
+<g id="v4s"><rect class="sy" x="284" y="68" width="6" height="34"/><rect class="sy" x="370" y="68" width="6" height="34"/><path class="sy nf" d="M290 98H370"/>
+<path class="cup" d="M300 66V82Q300 91 309 91H351Q360 91 360 82V66Z"/></g>
+<path class="sy nf" d="M424 85H432"/><rect class="sy coil" x="432" y="72" width="18" height="26"/><path class="sy nf" d="M432 98L450 72"/>
+<text class="lb" x="372" y="150">Vanne 4 voies</text></g>
+<g class="bx" data-id="sil" tabindex="0"><rect class="hit" x="332" y="158" width="128" height="54" rx="6"/>
+<rect class="sy" x="338" y="160" width="24" height="50" rx="11"/><path class="sy" d="M338 176H354M346 194H362"/>
+<text class="lb" x="372" y="185">Silencieux refoul.</text></g>
+<g class="bx" data-id="comp" tabindex="0"><rect class="hit" x="300" y="255" width="170" height="70" rx="6"/>
+<circle class="sy" cx="335" cy="290" r="30"/><path class="sy nf" d="M313 310L331 262M357 310L339 262"/>
+<g class="rot"><circle cx="335" cy="298" r="3.5" fill="var(--cu)"/></g>
+<text class="lb" x="372" y="295">Compresseur</text></g>
+<g class="bx" data-id="acc" tabindex="0"><rect class="hit" x="160" y="160" width="122" height="80" rx="6"/>
+<rect class="sy" x="245" y="165" width="30" height="70" rx="13"/><rect class="liq" x="248" y="212" width="24" height="18" rx="4"/><path class="sy nf" d="M254 168V218Q260 224 266 218V200"/>
+<text class="lb" x="238" y="194" text-anchor="end">Bouteille</text><text class="lb" x="238" y="212" text-anchor="end">anti-coup</text></g>
+<g class="bx" data-id="sg" tabindex="0"><rect class="hit" x="62" y="66" width="140" height="58" rx="6"/>
+<rect class="sy" x="68" y="70" width="24" height="50" rx="11"/><path class="sy" d="M68 86H84M76 104H92"/>
+<text class="lb" x="100" y="99">Silencieux gaz</text></g>
+<g class="bx" data-id="vg" tabindex="0"><rect class="hit" x="48" y="160" width="160" height="82" rx="6"/>
+<path class="sy" d="M70 165H90L80 180ZM70 195H90L80 180Z"/><path class="sy nf" d="M80 180H64M64 174V186"/><path class="sy nf" d="M80 208H99"/><circle class="sy" cx="106" cy="208" r="7"/><circle cx="106" cy="208" r="2.2" fill="var(--ink)"/><path class="sy nf" d="M113 203V213"/><text class="rl" id="sch" x="92" y="230">Schrader (BP)</text>
+<text class="lb" x="100" y="185">Vanne gaz 3/8"</text></g>
+<g class="bx" data-id="vl" tabindex="0"><rect class="hit" x="128" y="366" width="180" height="38" rx="6"/>
+<path class="sy" d="M140 370H160L150 385ZM140 400H160L150 385Z"/><path class="sy nf" d="M150 385H164M164 379V391"/>
+<text class="lb" x="172" y="390">Vanne liquide 1/4"</text></g>
+<g class="bx" data-id="ext" tabindex="0"><rect class="hit" x="440" y="48" width="210" height="116" rx="6"/>
+<rect class="sy xch" x="465" y="55" width="120" height="60"/><path class="ln" d="M480 55V65H570V80H480V95H570V115"/>
+<circle class="sy" cx="622" cy="85" r="20"/><g class="fan"><ellipse cx="622" cy="77" rx="4" ry="8" fill="var(--ink)"/><ellipse cx="622" cy="93" rx="4" ry="8" fill="var(--ink)"/></g>
+<text class="lb" x="548" y="129" text-anchor="end">Échangeur ext.</text><text class="rl" id="rExt" x="548" y="147" text-anchor="end">Condenseur</text></g>
+<g class="bx" data-id="f1" tabindex="0"><rect class="hit" x="550" y="138" width="102" height="34" rx="6"/>
+<path class="sy" d="M570 140L585 155L570 170L555 155Z"/><path class="sy dsh" d="M558 155H582"/><text class="lb" x="595" y="160">Filtre 1</text></g>
+<g class="bx" data-id="cap" tabindex="0"><rect class="hit" x="550" y="180" width="102" height="70" rx="6"/>
+<path class="sy nf" d="M570 182V186"/><g class="sy nf"><ellipse cx="570" cy="192" rx="12" ry="6"/><ellipse cx="570" cy="203" rx="12" ry="6"/><ellipse cx="570" cy="214" rx="12" ry="6"/><ellipse cx="570" cy="225" rx="12" ry="6"/><ellipse cx="570" cy="236" rx="12" ry="6"/></g><path class="sy nf" d="M570 242V248"/>
+<text class="lb" x="595" y="220">Capillaire</text></g>
+<g class="bx" data-id="f2" tabindex="0"><rect class="hit" x="550" y="258" width="102" height="34" rx="6"/>
+<path class="sy" d="M570 260L585 275L570 290L555 275Z"/><path class="sy dsh" d="M558 275H582"/><text class="lb" x="595" y="280">Filtre 2</text></g>
+<g class="bx" data-id="ui" tabindex="0"><rect class="hit" x="56" y="462" width="440" height="94" rx="6"/>
+<rect class="sy xch" x="65" y="470" width="100" height="70"/><path class="ln" d="M80 470V525H105V485H130V525H150V470"/>
+<circle class="sy" cx="205" cy="505" r="20"/><g class="fan"><ellipse cx="205" cy="497" rx="4" ry="8" fill="var(--ink)"/><ellipse cx="205" cy="513" rx="4" ry="8" fill="var(--ink)"/></g>
+<text class="lb" x="245" y="500">Unité intérieure HMIS2-20P</text><text class="rl" id="rUi" x="245" y="520">Évaporateur</text></g>
+</g>
+<text class="lab" x="660" y="574" text-anchor="end">C. Vandermeersch</text>
+</svg>
+<div class="leg">
+<span><i style="background:var(--hpg)"></i>HP gaz chaud</span>
+<span><i style="background:var(--hpl)"></i>HP liquide</span>
+<span><i style="background:var(--bpm)"></i>BP mélange liquide/vapeur</span>
+<span><i style="background:var(--bpv)"></i>BP vapeur</span>
+</div>
+</div>
+</div>
+
+<style>
+.card{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:var(--bg)}
+.card h2{font-size:28px;margin-bottom:4px}
+.tag{display:inline-block;font:600 13px Barlow;padding:3px 10px;border-radius:20px;color:#fff;margin:6px 0 10px}
+.card h3{font:700 17px "Barlow Condensed",sans-serif;margin:14px 0 2px;color:var(--cu)}
+.card p{margin:0}
+.ord{margin:18px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.ord button{min-height:36px;font-size:14px;padding:0 10px;border-width:1px;border-color:var(--line)}
+.ord button.sel{border-color:var(--cu);border-width:2px}
+.note{font-size:14px;color:var(--mut);margin-top:14px}
+</style>
+<aside>
+<div class="card" id="info" aria-live="polite"></div>
+<h3 style="font:700 17px 'Barlow Condensed',sans-serif;margin:18px 0 0">Ordre de passage du fluide</h3>
+<ol class="ord" id="ord"></ol>
+<p class="note">Symboles dessinés selon les conventions des schémas frigorifiques (NF EN 1861). La vanne 4 voies est figurée en distributeur 4/2 à bobine et ressort. À comparer avec les planches de symboles que tu utilises en cours. Relevé à partir des photos : capillaire confirmé (pas de détendeur électronique). Les deux cylindres en cuivre autour du capillaire sont pris comme filtres, à vérifier. Les sondes ne sont pas dessinées.</p>
+</aside>
+</div></main>
+<footer class="band" style="padding-top:0;color:var(--mut);font-size:14px"><div class="wrap">Support de formation CAP – C. Vandermeersch. Schéma de principe, ne remplace pas la documentation constructeur.</div></footer>
+
+<script>
+{
+const COL={hpg:'var(--hpg)',hpl:'var(--hpl)',bpm:'var(--bpm)',bpv:'var(--bpv)'};
+const NAME={hpg:'HP gaz chaud',hpl:'HP liquide',bpm:'BP mélange',bpv:'BP vapeur'};
+const ST={dis1:['hpg','hpg',0],dis2:['hpg','hpg',0],v4ext:['hpg','bpv',1],extf1:['hpl','bpm',1],f1cap:['hpl','bpm',1],capf2:['bpm','hpl',1],f2lv:['bpm','hpl',1],lvui:['bpm','hpl',1],uigv:['bpv','hpg',1],gvsg:['bpv','hpg',1],sgv4:['bpv','hpg',1],v4acc:['bpv','bpv',0],acccomp:['bpv','bpv',0]};
+const ORD={F:['comp','sil','v4v','ext','f1','cap','f2','vl','ui','vg','sg','acc'],C:['comp','sil','v4v','sg','vg','ui','vl','f2','cap','f1','ext','acc']};
+const D={
+comp:{n:'Compresseur rotatif inverter',s:['bpv','hpg'],r:"Aspire la vapeur basse pression et la refoule en gaz haute pression très chaud. L'inverter fait varier sa vitesse pour adapter la puissance.",F:"Même sens dans les deux modes : il aspire toujours par la bouteille anti-coup de liquide et refoule toujours vers le silencieux.",C:"Même sens qu'en froid. C'est la vanne 4 voies qui inverse le circuit, jamais le compresseur.",p:"Gros corps noir au centre du groupe, sous son isolant phonique."},
+sil:{n:'Silencieux de refoulement',s:['hpg'],r:"Petit volume tampon sur le refoulement. Il amortit les pulsations de pression du compresseur rotatif et réduit le bruit et les vibrations transmis aux tuyauteries, ce qui limite la fatigue des cuivres et des brasures.",F:"Toujours traversé par le gaz HP chaud.",C:"Identique : toujours sur le refoulement.",p:"La petite bouteille argentée à gauche du compresseur. Ce n'est pas un séparateur d'huile : il n'y a pas de tube de retour d'huile."},
+v4v:{n:'Vanne 4 voies (vanne d\'inversion)',s:['hpg','bpv'],r:"Oriente le refoulement soit vers l'échangeur extérieur, soit vers l'unité intérieure. Le raccord D reçoit toujours le refoulement, le raccord S renvoie toujours vers l'aspiration. Le tiroir n'est pas poussé par la bobine elle-même : la bobine commande une petite vanne pilote qui, par des tubes capillaires, met une extrémité du corps à la BP. La différence de pression HP/BP fait alors glisser le tiroir. Elle sert aussi au dégivrage : la machine repasse brièvement en cycle froid.",F:"Le refoulement part vers l'échangeur extérieur. Le retour de l'unité intérieure (vanne gaz, silencieux gaz) part vers la bouteille anti-coup de liquide.",C:"La vanne bascule : le refoulement part vers le silencieux gaz, la vanne gaz et l'unité intérieure. Le retour de l'échangeur extérieur part vers la bouteille anti-coup de liquide. Sur la plupart des splits, la bobine est alimentée en chaud : à vérifier au multimètre.",p:"Corps en laiton DunAn, en haut, avec sa bobine électrique."},
+ext:{n:'Échangeur extérieur et ventilateur',s:['hpg','hpl','bpm','bpv'],r:"Batterie à ailettes traversée par l'air extérieur, brassé par le ventilateur hélicoïde.",F:"Condenseur : le gaz HP cède sa chaleur à l'air extérieur et se liquéfie. Il en sort du liquide HP.",C:"Évaporateur : le fluide BP capte la chaleur de l'air extérieur et s'évapore. Par temps froid, l'échangeur givre et la machine fait des cycles de dégivrage.",p:"La grande batterie derrière l'hélice."},
+f1:{n:'Filtre 1 (côté échangeur extérieur)',s:['hpl','bpm'],r:"Tamis qui retient les impuretés (limaille, calamine de brasure) pour qu'elles ne bouchent pas le capillaire.",F:"Placé avant le capillaire : il le protège.",C:"Placé après le capillaire. C'est le filtre 2 qui protège alors le capillaire.",p:"Cylindre en cuivre sur la ligne liquide, entre l'échangeur et le capillaire (à confirmer)."},
+cap:{n:'Tube capillaire (organe de détente)',s:['hpl','bpm'],r:"Long tube de très petit diamètre. La perte de charge fait chuter la pression de la HP à la BP : le liquide se détend et une partie s'évapore. Il n'a aucun réglage, donc la charge en fluide doit être juste : 0,45 kg plus le complément par mètre au-delà de la longueur préchargée (voir la notice).",F:"Entrée HP liquide côté échangeur extérieur, sortie BP vers l'unité intérieure.",C:"Traversé dans l'autre sens : HP liquide venant de l'unité intérieure, sortie BP vers l'échangeur extérieur.",p:"Le tube enroulé en spirale (photo 3)."},
+f2:{n:'Filtre 2 (côté vanne liquide)',s:['bpm','hpl'],r:"Même rôle que le filtre 1, pour le sens inverse.",F:"Placé après le capillaire.",C:"Placé avant le capillaire : c'est lui qui le protège en mode chaud.",p:"Cylindre en cuivre près de la vanne liquide (à confirmer)."},
+vl:{n:'Vanne de service liquide 1/4"',s:['bpm','hpl'],r:"Raccord dudgeonné de la liaison liquide. Elle est fermée en usine pour garder la charge dans le groupe et s'ouvre à la clé Allen à la mise en service.",F:"Traversée par du BP mélange, froid : la liaison liquide peut perler.",C:"Traversée par du liquide HP qui revient de l'unité intérieure.",p:"La petite vanne du haut, sur le côté du groupe."},
+ui:{n:'Unité intérieure murale HMIS2-20P',s:['bpm','bpv','hpg','hpl'],r:"Échangeur à ailettes et ventilateur tangentiel. Il a deux sondes : ambiance et échangeur.",F:"Évaporateur : le fluide BP absorbe la chaleur de la pièce et s'évapore. L'humidité condense sur la batterie et s'évacue par le tube à condensats.",C:"Condenseur : le gaz HP chaud cède sa chaleur à la pièce et se liquéfie.",p:"Unité murale reliée par les liaisons 1/4\" et 3/8\"."},
+sg:{n:'Silencieux de ligne gaz',s:['bpv','hpg'],r:"Cylindre en cuivre placé sur la ligne gaz, entre la vanne de service gaz et la vanne 4 voies. Comme le silencieux de refoulement, c'est un volume tampon qui atténue les bruits d'écoulement et les pulsations, pour qu'ils ne remontent pas par la liaison jusqu'à l'unité intérieure, dans la pièce.",F:"Traversé par la vapeur BP qui revient de l'unité intérieure.",C:"Traversé par le gaz HP chaud qui part vers l'unité intérieure : c'est dans ce mode qu'il est le plus utile, car les pulsations du refoulement partent alors vers la pièce.",p:"Le cylindre en cuivre au-dessus de la vanne gaz (photo 2). Si un fin tube capillaire en sortait, ce serait un autre organe : à vérifier."},
+vg:{n:'Vanne de service gaz 3/8"',s:['bpv','hpg'],r:"Raccord de la liaison gaz (le plus gros tube). Elle porte la prise de pression (Schrader) où l'on branche le manifold.",F:"Traversée par la vapeur BP : en froid, le manomètre branché ici lit la BP.",C:"Traversée par le gaz HP chaud : en chaud, la même prise lit la HP. Attention au choix du manomètre et au tube chaud.",p:"La grosse vanne du bas, où est branché le flexible rouge."},
+acc:{n:'Bouteille anti-coup de liquide',s:['bpv'],r:"Réservoir sur l'aspiration. Il retient le liquide éventuel pour que le compresseur n'aspire que de la vapeur : un liquide est incompressible et casserait la mécanique du compresseur rotatif.",F:"Toujours sur l'aspiration, en vapeur BP.",C:"Identique. En chaud et au dégivrage, il protège encore plus, car les retours de liquide y sont plus fréquents.",p:"La grosse bouteille noire collée au compresseur."}
+};
+const SY={comp:"Cercle avec deux traits qui convergent vers le refoulement. Le point cuivre qui tourne indique la marche.",sil:"Réservoir allongé avec chicanes internes.",v4v:"Corps cylindrique avec 4 orifices : D (refoulement) seul d'un côté, et en face C (vers l'unité intérieure), S (aspiration, toujours au milieu) et E (vers l'échangeur extérieur). Dans le corps glisse un tiroir en coquille (en bleu) porté par deux pistons. Le tiroir relie toujours S à l'un de ses voisins ; le reste du corps (en rouge) est à la pression de refoulement et alimente l'autre orifice. La bobine à droite commande la petite vanne pilote.",ext:"Rectangle avec serpentin (échangeur à air) et ventilateur.",f1:"Losange avec trait pointillé (filtre).",f2:"Losange avec trait pointillé (filtre).",cap:"Spires (tube capillaire).",vl:"Deux triangles opposés par la pointe (vanne d'arrêt), avec sa tige de manœuvre.",vg:"Vanne d'arrêt (deux triangles opposés) avec sa tige de manœuvre. Sur le côté, la prise de pression Schrader : un piquage avec un clapet à obus, fermé par un bouchon. C'est là qu'on branche le manifold.",ui:"Rectangle avec serpentin (échangeur à air) et ventilateur tangentiel.",sg:"Réservoir allongé avec chicanes internes.",acc:"Réservoir vertical avec tube plongeur en U. Le liquide retenu est au fond."};
+let mode='F',step=-1,sel='comp',play=true;
+const $=q=>document.querySelector(q),sv=$('#sv');
+const segs=[...document.querySelectorAll('.sg')],bxs=[...document.querySelectorAll('.bx')];
+segs.forEach(g=>{const p=g.querySelector('.pipe'),L=p.getTotalLength(),a=p.getPointAtLength(L/2),b=p.getPointAtLength(L/2+1);g.dataset.ax=a.x;g.dataset.ay=a.y;g.dataset.ang=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI;const t=document.createElementNS('http://www.w3.org/2000/svg','polygon');t.setAttribute('points','9,0 -6,-7 -6,7');t.setAttribute('class','arw');g.appendChild(t);if(L<30)t.style.display='none'});
+function shown(){return step<0?null:new Set(ORD[mode].slice(0,step+1))}
+function draw(){
+const k=mode==='F'?0:1,sh=shown();
+segs.forEach(g=>{const s=ST[g.dataset.s],c=s[k];g.querySelector('.pipe').style.stroke=COL[c];const rv=k===1&&s[2];g.classList.toggle('rv',!!rv);g.querySelector('.arw').setAttribute('transform',`translate(${g.dataset.ax} ${g.dataset.ay}) rotate(${+g.dataset.ang+(rv?180:0)})`);g.classList.toggle('off',!!sh&&!(sh.has(g.dataset.a)&&sh.has(g.dataset.b)))});
+bxs.forEach(b=>{const id=b.dataset.id;b.classList.toggle('off',!!sh&&!sh.has(id));b.classList.toggle('sel',id===sel)});
+$('#v4s').style.transform=k?'translateX(40px)':'';$('[data-id=v4v]').classList.toggle('on',k===1);
+const e=$('[data-id=ext]'),u=$('[data-id=ui]');e.classList.toggle('hot',k===0);e.classList.toggle('cold',k===1);u.classList.toggle('cold',k===0);u.classList.toggle('hot',k===1);
+$('#sch').textContent=k?'Schrader (HP)':'Schrader (BP)';$('#rExt').textContent=k?'Évaporateur':'Condenseur';$('#rUi').textContent=k?'Condenseur':'Évaporateur';
+$('#bF').setAttribute('aria-pressed',k===0);$('#bC').setAttribute('aria-pressed',k===1);
+$('#stp').classList.toggle('on',step>=0);$('#bS').setAttribute('aria-pressed',step>=0);
+$('#cnt').textContent=step>=0?`${step+1} / ${ORD[mode].length}`:'';
+$('#ord').innerHTML=ORD[mode].map((id,i)=>`<li><button data-o="${id}" class="${id===sel?'sel':''}">${i+1}. ${D[id].n.split(' (')[0]}</button></li>`).join('');
+info();
+}
+function info(){
+const d=D[sel],m=mode==='F'?'froid':'chaud';
+$('#info').innerHTML=`<h2>${d.n}</h2>`+d.s.map(s=>`<span class="tag" style="background:${COL[s]}">${NAME[s]}</span> `).join('')+`<h3>Rôle</h3><p>${d.r}</p><h3>En mode ${m}</h3><p>${d[mode]}</p><h3>Symbole</h3><p>${SY[sel]}</p><h3>Sur la machine</h3><p>${d.p}</p>`;
+}
+function pick(id){sel=id;if(step>=0){const i=ORD[mode].indexOf(id);if(i>step)step=i}draw()}
+$('#bF').onclick=()=>{mode='F';if(step>=0)step=0,sel='comp';draw()};
+$('#bC').onclick=()=>{mode='C';if(step>=0)step=0,sel='comp';draw()};
+$('#bS').onclick=()=>{step=step<0?0:-1;sel='comp';draw()};
+$('#bN').onclick=()=>{const n=ORD[mode].length;step=(step+1)%n;sel=ORD[mode][step];draw()};
+$('#bP').onclick=()=>{if(step>0)step--;sel=ORD[mode][step];draw()};
+$('#bA').onclick=()=>{play=!play;sv.classList.toggle('paused',!play);$('#bA').textContent=play?'Pause':'Lecture';$('#bA').setAttribute('aria-pressed',!play)};
+bxs.forEach(b=>{b.addEventListener('click',()=>pick(b.dataset.id));b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(b.dataset.id)}})});
+$('#ord').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(b)pick(b.dataset.o)});
+document.addEventListener('keydown',e=>{if(step<0)return;if(e.key==='ArrowRight')$('#bN').click();if(e.key==='ArrowLeft')$('#bP').click()});
+draw();
+}
+</script>
+<a href="../../" id="agc-home" aria-label="Retour à l'accueil" style="position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:2147483647;display:flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;background:rgba(27,33,39,.88);color:#fff;font:600 14px/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.3)">&#8592; Accueil</a><script src="../../timer.js"></script></body>
+</html>
