@@ -253,7 +253,7 @@ function render(){
   h+=`<div class="sec"><h2>${SEC[c]}</h2><span>${it.length}</span></div><div class="grid">${it.map(card).join('')}</div>`}
  if(!list.length)h+=`<p class="empty">Aucun support ne correspond. Essayez un autre mot ou « Tous ».</p>`;
  if(mode==='F')h+=`<div class="sec"><h2>Fichiers et paquets hors ligne</h2><span>${FILES.length}</span></div><p style="color:var(--mut);margin:0">Livrés en fichiers (sur votre ordinateur ou dans le LMS), pas en page en ligne.</p><ul class="files">${FILES.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`;
- app.innerHTML=h;drawColl();showWho();if(mode==='F')drawSuivi();
+ document.documentElement.classList.toggle('agc-formateur',mode==='F');app.innerHTML=h;drawColl();showWho();if(mode==='F')drawSuivi();
 }
 chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){dip=b.dataset.k;ls.set('agc-dip',dip);render()}});
 q.addEventListener('input',render);
@@ -265,7 +265,7 @@ const ss={get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set
 let unlocked=ss.get('agc-ok')==='1';
 const lock=document.getElementById('lock'),lockF=document.getElementById('lockF'),lockI=document.getElementById('lockI'),lockE=document.getElementById('lockE');
 async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
-function setMode(m){mode=m;history.replaceState(null,'',m==='F'?'#formateur':'#apprenti');render()}
+function setMode(m){window.agcLecture&&agcLecture.visible(m==='A');mode=m;history.replaceState(null,'',m==='F'?'#formateur':'#apprenti');render()}
 function askCode(){lockE.textContent='';lockI.value='';lock.hidden=false;setTimeout(()=>lockI.focus(),50)}
 const go=m=>{if(m==='F'&&!unlocked){askCode();return}setMode(m)};
 window.agcGoF=()=>go('F');
@@ -349,5 +349,6 @@ render();askProfil();
 </script>
 <script src="timer.js"></script>
 <script src="suivi.js"></script>
+<script src="lecture.js"></script>
 </body>
 </html>
