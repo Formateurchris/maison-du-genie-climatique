@@ -94,6 +94,15 @@ a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
 .row button,.row a{flex:1 1 120px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
 .card textarea{width:100%;min-height:64px;border:1.5px solid var(--line);border-radius:10px;padding:8px;font-size:16px;background:var(--bg);resize:vertical}
 .note{background:var(--card);border-left:4px solid var(--cu);border-radius:10px;padding:14px 16px;margin:8px 0 4px;max-width:900px}
+.sv{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:18px 0}
+.sv h2{font-size:28px;margin:0 0 6px}.sv .fl{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.sv select,.sv input{min-height:44px;font-size:16px;border:1.5px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg);color:var(--ink)}
+.sv table{width:100%;border-collapse:collapse;font-size:15px}.sv th,.sv td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.sv td.n,.sv th.n{text-align:right;white-space:nowrap}.sv tr.cl{cursor:pointer}.sv tr.cl:hover{background:var(--bg)}
+.sv .ok{color:#1a8a4a;font-weight:600}.sv .ko{color:var(--red);font-weight:600}.sv .bt{min-height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--ink);color:var(--bg);font-weight:600;cursor:pointer}
+.sv .det{margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}.sv .det h3{font-size:22px;margin:0 0 8px}
+.sv .ml{display:none}.sv .pct{display:inline-block;height:8px;border-radius:4px;background:var(--red);vertical-align:middle;margin-right:6px}
+@media(max-width:600px){.sv table,.sv tbody,.sv tr,.sv td{display:block}.sv thead{display:none}.sv td{border:0;padding:2px 0}.sv tr{border-bottom:1px solid var(--line);padding:10px 0}.sv td.n{text-align:left}.sv .ml{display:inline}.sv .fl>*{flex:1 1 100%}}
 .files{columns:2 320px;padding-left:18px;margin:6px 0}.files li{break-inside:avoid;margin-bottom:6px}
 .stats{display:flex;gap:24px;flex-wrap:wrap;margin:4px 0 8px}
 .stats b{display:block;font:700 40px/1 "Barlow Condensed",sans-serif}
@@ -239,12 +248,12 @@ function render(){
  let h='';
  if(mode==='F')h+=`<div class="stats"><div><b>${D.filter(d=>d.c!=='doc'&&!d.soon).length}</b>modules dans l’application</div><div><b>${D.filter(d=>d.c==='doc').length}</b>documents formateur</div></div>
   <div class="note">${(()=>{const p=ls.get('agc-profil',null);return p?`Profil de cet appareil : <b>${esc(p.prenom)} ${esc(p.nom)}</b> · ${esc(SPE[p.spe]||'')}. <button id="resetP" class="chip" style="margin-left:6px">Réinitialiser le profil</button>`:'Aucun profil apprenti sur cet appareil.'})()}</div>
-  <div class="note">Les modules sont rangés dans l’application et marchent sans compte. Les documents formateur s’ouvrent sur claude.ai, avec votre compte. Vos notes restent sur cet appareil.</div>`;
+  <div class="note">Les modules sont rangés dans l’application et marchent sans compte. Les documents formateur s’ouvrent sur claude.ai, avec votre compte. Vos notes restent sur cet appareil.</div><div id="suivi"></div>`;
  for(const c of Object.keys(SEC)){const it=list.filter(d=>d.c===c);if(!it.length)continue;
   h+=`<div class="sec"><h2>${SEC[c]}</h2><span>${it.length}</span></div><div class="grid">${it.map(card).join('')}</div>`}
  if(!list.length)h+=`<p class="empty">Aucun support ne correspond. Essayez un autre mot ou « Tous ».</p>`;
  if(mode==='F')h+=`<div class="sec"><h2>Fichiers et paquets hors ligne</h2><span>${FILES.length}</span></div><p style="color:var(--mut);margin:0">Livrés en fichiers (sur votre ordinateur ou dans le LMS), pas en page en ligne.</p><ul class="files">${FILES.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`;
- app.innerHTML=h;drawColl();showWho();
+ app.innerHTML=h;drawColl();showWho();if(mode==='F')drawSuivi();
 }
 chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){dip=b.dataset.k;ls.set('agc-dip',dip);render()}});
 q.addEventListener('input',render);
@@ -262,7 +271,7 @@ const go=m=>{if(m==='F'&&!unlocked){askCode();return}setMode(m)};
 window.agcGoF=()=>go('F');
 lockF.addEventListener('submit',async e=>{e.preventDefault();const v=lockI.value.trim();
  let ok=false;try{ok=(await sha(SALT+v))===HASH}catch(err){lockE.textContent='Vérification impossible sur cet appareil.';return}
- if(ok){unlocked=true;ss.set('agc-ok','1');lock.hidden=true;setMode('F');window.agcTemps&&agcTemps.tic()}
+ if(ok){unlocked=true;ss.set('agc-ok','1');ss.set('agc-code',v);lock.hidden=true;setMode('F');window.agcTemps&&agcTemps.tic()}
  else{lockE.textContent='Code incorrect.';lockI.value='';lockF.classList.remove('shake');void lockF.offsetWidth;lockF.classList.add('shake');lockI.focus()}});
 document.getElementById('lockC').onclick=()=>{lock.hidden=true;setMode('A')};
 lock.addEventListener('keydown',e=>{if(e.key==='Escape'){lock.hidden=true;setMode('A')}});
@@ -285,10 +294,60 @@ profF.addEventListener('submit',e=>{e.preventDefault();const P=document.getEleme
  ls.set('agc-profil',{prenom:P,nom:N,spe:S});prof.hidden=true;dip='';render()});
 document.getElementById('profF2').onclick=()=>{prof.hidden=true;go('F')};
 document.getElementById('lockC').addEventListener('click',()=>setTimeout(askProfil,0));
+
+/* ---------- Suivi des apprenants (espace formateur) ---------- */
+const SCRIPT_URL='https://script.google.com/macros/s/AKfycbxfGrGKn3pDpGcE4f5NwjZq5X2fh1To8napj-B5i-joy-nC5hzX4-ayJjvJl7lVMQ1Lxw/exec';
+const SV={rows:null,url:'',err:'',load:false,mod:'',sec:'',txt:'',sel:null,vue:'app'};
+const C={d:0,p:1,n:2,s:3,m:4,ti:5,ty:6,no:7,q:8,r:9,b:10,j:11,note:12,sur:13,te:14};
+function drawSuivi(){
+ const el=document.getElementById('suivi');if(!el)return;
+ let h='<div class="sv"><h2>Suivi des apprenants</h2><p style="margin:0;color:var(--mut)">Notes des évaluations finales et premières réponses aux QCM formatifs, envoyées par les appareils des apprentis.</p>';
+ if(!SV.rows){h+=`<div class="fl"><button class="bt" id="svLoad">${SV.load?'Chargement…':'Charger les résultats'}</button></div>${SV.err?`<p class="ko">${esc(SV.err)}</p>`:''}</div>`;el.innerHTML=h;return}
+ const R=SV.rows;
+ const mods=[...new Set(R.map(r=>r[C.m]))].sort(),secs=[...new Set(R.map(r=>r[C.s]))].sort();
+ const T={};R.forEach(r=>{T[r[C.m]]=r[C.ti]});
+ h+=`<div class="fl"><select id="svM" aria-label="Module"><option value="">Tous les modules</option>${mods.map(m=>`<option value="${esc(m)}"${SV.mod===m?' selected':''}>${esc(T[m]||m)}</option>`).join('')}</select>
+ <select id="svS" aria-label="Section"><option value="">Toutes les sections</option>${secs.map(x=>`<option${SV.sec===x?' selected':''}>${esc(x)}</option>`).join('')}</select>
+ <input id="svT" placeholder="Chercher un apprenti" value="${esc(SV.txt)}" aria-label="Chercher un apprenti">
+ <select id="svV" aria-label="Affichage"><option value="app"${SV.vue==='app'?' selected':''}>Par apprenti</option><option value="q"${SV.vue==='q'?' selected':''}>Questions les plus ratées</option></select>
+ <button class="bt" id="svLoad">Actualiser</button>${SV.url?`<a class="bt" style="display:inline-flex;align-items:center;text-decoration:none" href="${esc(SV.url)}" target="_blank" rel="noopener">Tableau Google Sheets</a>`:''}</div>`;
+ const t=SV.txt.trim().toLowerCase();
+ const F=R.filter(r=>(!SV.mod||r[C.m]===SV.mod)&&(!SV.sec||r[C.s]===SV.sec)&&(!t||(r[C.p]+' '+r[C.n]).toLowerCase().includes(t)));
+ if(!F.length){h+='<p>Aucun résultat pour ces filtres.</p></div>';el.innerHTML=h;return}
+ if(SV.vue==='q'){
+  const A={};F.filter(r=>r[C.ty]!=='note').forEach(r=>{const k=r[C.m]+'|'+r[C.q];A[k]=A[k]||{m:r[C.m],q:r[C.q],b:r[C.b],n:0,f:0,ev:0};A[k].n++;if(r[C.j]==='non')A[k].f++;if(r[C.ty]==='evaluation')A[k].ev=1});
+  const L=Object.values(A).filter(x=>x.n>0).sort((a,b)=>b.f/b.n-a.f/a.n||b.n-a.n).slice(0,40);
+  h+=`<div class="scroll"><table><thead><tr><th>Question</th><th>Module</th><th class="n">Erreurs</th></tr></thead><tbody>${L.map(x=>`<tr><td>${esc(x.q)}<br><span style="color:var(--mut);font-size:14px">Bonne réponse : ${esc(x.b)}${x.ev?' · évaluation':' · QCM formatif'}</span></td><td>${esc(T[x.m]||x.m)}</td><td class="n"><span class="pct" style="width:${Math.round(40*x.f/x.n)}px"></span>${Math.round(100*x.f/x.n)} % <span style="color:var(--mut)">(${x.f}/${x.n})</span></td></tr>`).join('')}</tbody></table></div></div>`;
+  el.innerHTML=h;return}
+ const G={};F.forEach(r=>{const k=r[C.p]+'|'+r[C.n]+'|'+r[C.m];const g=G[k]=G[k]||{p:r[C.p],n:r[C.n],s:r[C.s],m:r[C.m],d:r[C.d],note:null,sur:20,te:0,ff:0,fn:0,rows:[]};g.rows.push(r);if(r[C.d]>g.d)g.d=r[C.d];
+  if(r[C.ty]==='note'&&(+r[C.te]||1)>=g.te){g.note=r[C.note];g.sur=r[C.sur]||20;g.te=+r[C.te]||1}
+  if(r[C.ty]==='formatif'){g.fn++;if(r[C.j]==='non')g.ff++}});
+ const L=Object.values(G).sort((a,b)=>(a.n+a.p).localeCompare(b.n+b.p)||a.m.localeCompare(b.m));
+ h+=`<div class="scroll"><table class="stack"><thead><tr><th>Apprenti</th><th>Section</th><th>Module</th><th class="n">Évaluation</th><th class="n">QCM formatifs</th><th>Dernière activité</th></tr></thead><tbody>${L.map((g,i)=>`<tr class="cl" data-g="${i}"><td><b>${esc(g.p)} ${esc(g.n)}</b></td><td>${esc(g.s)}</td><td>${esc(T[g.m]||g.m)}</td><td class="n"><span class="ml">Évaluation : </span>${g.note==null?'—':`<span class="${g.note>=g.sur/2?'ok':'ko'}">${g.note} / ${g.sur}</span>${g.te>1?' (essai '+g.te+')':''}`}</td><td class="n"><span class="ml">QCM formatifs : </span>${g.fn?`${g.ff} erreur${g.ff>1?'s':''} / ${g.fn}`:'—'}</td><td>${new Date(g.d).toLocaleDateString('fr-FR')}</td></tr>`).join('')}</tbody></table></div>`;
+ if(SV.sel!=null&&L[SV.sel]){const g=L[SV.sel];
+  const ev=g.rows.filter(r=>r[C.ty]==='evaluation'&&(+r[C.te]||1)===(g.te||1)).sort((a,b)=>a[C.no]-b[C.no]),fo=g.rows.filter(r=>r[C.ty]==='formatif');
+  h+=`<div class="det"><h3>${esc(g.p)} ${esc(g.n)} · ${esc(T[g.m]||g.m)}</h3>`;
+  if(ev.length)h+=`<p><b>Évaluation finale : ${g.note==null?'—':g.note+' / '+g.sur}</b></p><ol style="padding-left:20px">${ev.map(r=>`<li>${esc(r[C.q])}<br>${r[C.j]==='oui'?'<span class="ok">✓ '+esc(r[C.r])+'</span>':'<span class="ko">✗ '+esc(r[C.r])+'</span> — bonne réponse : '+esc(r[C.b])}</li>`).join('')}</ol>`;
+  const fe=fo.filter(r=>r[C.j]==='non');
+  h+=`<p><b>QCM formatifs : ${fe.length} erreur${fe.length>1?'s':''} sur ${fo.length} question${fo.length>1?'s':''} (première réponse)</b></p>${fe.length?`<ul>${fe.map(r=>`<li>${esc(r[C.q])}<br><span class="ko">✗ ${esc(r[C.r])}</span> — bonne réponse : ${esc(r[C.b])}</li>`).join('')}</ul>`:''}</div>`}
+ h+='</div>';el.innerHTML=h;
+}
+app.addEventListener('click',e=>{
+ if(e.target.id==='svLoad'){chargeSuivi();return}
+ const tr=e.target.closest&&e.target.closest('#suivi tr.cl');if(tr){SV.sel=SV.sel===+tr.dataset.g?null:+tr.dataset.g;drawSuivi()}});
+app.addEventListener('change',e=>{const id=e.target.id;if(id==='svM'){SV.mod=e.target.value;SV.sel=null}else if(id==='svS'){SV.sec=e.target.value;SV.sel=null}else if(id==='svV'){SV.vue=e.target.value}else return;drawSuivi()});
+app.addEventListener('input',e=>{if(e.target.id==='svT'){SV.txt=e.target.value;SV.sel=null;clearTimeout(SV.ti);SV.ti=setTimeout(()=>{drawSuivi();const i=document.getElementById('svT');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}},350)}});
+function chargeSuivi(){const code=ss.get('agc-code');if(!code){SV.err='Retapez votre code formateur pour charger les résultats.';drawSuivi();return}
+ SV.load=true;SV.err='';drawSuivi();
+ fetch(SCRIPT_URL+'?action=suivi&code='+encodeURIComponent(code)+'&t='+Date.now()).then(r=>r.json()).then(r=>{SV.load=false;
+  if(!r.ok){SV.err=r.erreur==='code'?'Code refusé par le script.':'Le script ne connaît pas encore le suivi : installez la version 3 du script Google.';drawSuivi();return}
+  SV.rows=r.lignes||[];SV.url=r.tableau||'';drawSuivi()}).catch(()=>{SV.load=false;SV.err='Pas de connexion, ou le script Google ne répond pas.';drawSuivi()})}
+
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 render();askProfil();
 }
 </script>
 <script src="timer.js"></script>
+<script src="suivi.js"></script>
 </body>
 </html>
