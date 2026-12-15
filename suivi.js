@@ -106,7 +106,9 @@
     var nouv = null, ancien = null;
     function estEval(el) { var t = el.textContent.replace(/\s+/g, ' ').trim(); return t.length < 70 && /[ÉéE]valuation/.test(t) && !/positionnement|formative|satisfaction|qualiopi/i.test(t); }
     function masque() {
-      var els = [].slice.call(document.querySelectorAll('button,a,[role=tab]')).filter(function (b) { return !b.closest('#agc-eval') && b.id !== 'agc-evtab' && !b.closest('#syn-panel') && estEval(b); });
+      if (nouv && !nouv.isConnected) { nouv = null; ancien = null; }
+      if (ancien && !ancien.isConnected) ancien = null;
+      var els = [].slice.call(document.querySelectorAll('button,a,[role=tab]')).filter(function (b) { return !b.closest('#agc-eval,.agc-lanceur') && b.id !== 'agc-evtab' && !b.closest('#syn-panel') && estEval(b); });
       els.forEach(function (b) { if (!ancien && !/suivant|valider|repasser|imprimer/i.test(b.textContent)) ancien = b; b.style.display = 'none'; b.setAttribute('data-agc-masque', '1'); });
       if (!nouv && ancien && ancien.parentNode) {
         nouv = document.createElement(ancien.tagName === 'A' ? 'button' : ancien.tagName);
@@ -119,6 +121,26 @@
         var bloque = ancien.disabled || ancien.getAttribute('aria-disabled') === 'true' || /🔒/.test(ancien.textContent) || /\b(lock|locked|off|dis)\b/.test(ancien.className);
         nouv.disabled = !formateur() && !!bloque; nouv.title = nouv.disabled ? 'Termine d’abord les onglets précédents' : '';
       }
+      // le panneau de l'ancienne évaluation affiche maintenant un lanceur vers la nouvelle
+      [].slice.call(document.querySelectorAll('h1,h2,h3')).forEach(function (hd) {
+        if (hd.closest('#agc-eval,#syn-panel,nav,#agc-lanceur')) return;
+        if (!/valuation\s*(sommative|finale)|^\s*\d*\s*[.·]?\s*[ÉE]valuation\s*$/i.test(hd.textContent.trim())) return;
+        var pn = hd.parentElement;
+        while (pn && pn !== document.body && !(pn.tagName === 'SECTION' || /^(t|p|tab|panel|s)\d+$/i.test(pn.id) || pn.getAttribute('role') === 'tabpanel' ||
+          (pn.parentElement && [].filter.call(pn.parentElement.children, function (c) { return c.tagName === pn.tagName; }).length >= 3))) pn = pn.parentElement;
+        if (!pn || pn === document.body) return;
+        if (pn.tagName !== 'SECTION' && !pn.id && hd.closest('section')) pn = hd.closest('section');
+        if (pn.querySelector(':scope > .agc-lanceur')) return;
+        [].forEach.call(pn.children, function (c) { if (!c.classList.contains('agc-lanceur') && !/agc-home/.test(c.id)) c.style.display = 'none'; });
+        var l = document.createElement('div'); l.className = 'agc-lanceur';
+        l.style.cssText = 'max-width:760px;margin:16px auto;padding:20px;border:2px solid #006e76;border-radius:16px;background:#fff;color:#1b2127;font:16px/1.5 system-ui,sans-serif';
+        var f = lsGet(KE, null);
+        l.innerHTML = '<h2 style="margin:0 0 6px;color:#006e76;font:700 24px/1.2 system-ui,sans-serif">🎓 Évaluation finale</h2><p style="margin:0 0 14px">' +
+          (f && f.fini ? 'Évaluation déjà faite : <b>' + f.note + ' / ' + Q.length + '</b>.' : '20 questions, 1 point par question. <b>Une seule tentative</b> : tes réponses sont envoyées à ton formateur.') + '</p>' +
+          '<button type="button" style="min-height:48px;padding:0 20px;border:0;border-radius:12px;background:#006e76;color:#fff;font:600 16px system-ui,sans-serif;cursor:pointer">' + (f && f.fini ? 'Voir mon résultat' : 'Commencer l’évaluation') + '</button>';
+        l.querySelector('button').onclick = ouvre;
+        pn.insertBefore(l, pn.firstChild);
+      });
       if (!ancien && !nouv) { // aucun onglet trouvé : bouton flottant
         nouv = document.createElement('button'); nouv.id = 'agc-evtab'; nouv.type = 'button'; nouv.textContent = '🎓 Évaluation finale';
         nouv.style.cssText = 'position:fixed;right:12px;top:12px;z-index:2147483400;min-height:44px;padding:0 14px;border-radius:999px;border:0;background:#006e76;color:#fff;font:600 14px system-ui,sans-serif';
@@ -162,7 +184,7 @@
           var j = etat.rep[i] === q.a ? 1 : 0; note += j;
           ajoute({ type: 'evaluation', n: i + 1, q: q.q, rep: q.o[etat.rep[i]], bonne: q.o[q.a], juste: j, tentative: etat.tentative });
         });
-        etat.fini = 1; etat.note = note; etat.date = new Date().toISOString(); lsSet(KE, etat);
+        etat.fini = 1; etat.note = note; [].forEach.call(document.querySelectorAll('.agc-lanceur'), function (x) { x.remove(); }); etat.date = new Date().toISOString(); lsSet(KE, etat);
         ajoute({ type: 'note', q: 'Note de l’évaluation finale', note: note, sur: Q.length, tentative: etat.tentative });
         resultat(etat);
       };
@@ -182,7 +204,7 @@
       box.innerHTML = h;
       box.querySelector('#agc-ret').onclick = ferme;
       var deb = box.querySelector('#agc-deb');
-      if (deb) deb.onclick = function () { lsSet('agc-tent:' + MOD, (etat.tentative || 1) + 1); try { localStorage.removeItem(KE); } catch (e) {} ferme(); };
+      if (deb) deb.onclick = function () { [].forEach.call(document.querySelectorAll('.agc-lanceur'), function (x) { x.remove(); }); lsSet('agc-tent:' + MOD, (etat.tentative || 1) + 1); try { localStorage.removeItem(KE); } catch (e) {} ferme(); };
     }
   }
 })();
