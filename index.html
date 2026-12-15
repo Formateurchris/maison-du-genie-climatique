@@ -45,7 +45,7 @@ a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
 .fig{position:relative;min-height:280px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
 .fig .br{cursor:pointer}.fig .br:hover .pipe,.fig .br.on .pipe{stroke:var(--red)}
 .fig text{font-family:"Barlow Condensed",sans-serif;font-weight:700;fill:var(--ink)}
-@media(max-width:760px){.top{grid-template-columns:1fr}.fig{min-height:190px}}
+@media(max-width:760px){.top{grid-template-columns:1fr}.fig{min-height:225px}}
 </style>
 <header class="band hero">
  <div class="wrap top">
@@ -128,7 +128,8 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;text-ali
 <script>
 {
 const U='https://claude.ai/artifact/';
-const DIP={MIT:'CAP MIT',MIS:'CAP MIS',BP:'BP MIGCS',ELEC:'Électricité'};
+const DIP={MIT:'CAP MIT',MIS:'CAP MIS',BP:'BP MIGCS',ELEC:'Électricité',PAC:'TP pompe à chaleur et climatisation'};
+const LAB={MIT:['CAP','MIT'],MIS:['CAP','MIS'],BP:['BP','MIGCS'],ELEC:['Électricité'],PAC:['TP pompe à','chaleur et','climatisation']};
 // [titre, lien, diplômes, type, catégorie, partagé]
 // modules dont les fichiers ne sont pas encore dans l'application
 const SOON=[];
@@ -147,7 +148,8 @@ const D=[
 ['Évacuation des eaux usées','evacuation',['MIS'],'Module','mod'],
 ['Traiter l’eau : l’adoucisseur','adoucisseur',['MIS'],'Module','mod'],
 ['Le chalumeau en cabine (poste oxyacétylénique)','chalumeau-oa',['MIT','MIS'],'Module','mod'],
-['Installer une VMC simple flux dans un pavillon','vmc',['MIT','MIS'],'Module, QCM','mod'],
+['Le gaz naturel et le dimensionnement des tuyauteries','gaz-naturel',['MIT','MIS'],'Module','mod'],
+['Installer une VMC simple flux ou double flux dans un pavillon','vmc',['MIT','MIS'],'Module, QCM','mod'],
 ['Ambassadeurs de la rénovation','ambassadeurs-renovation',['MIT','MIS'],'Petit module','mod'],
 ['Développé d\'un piquage par pénétration','piquage-penetration',['BP'],'Simulateur de traçage, QCM','mod'],
 ['Développé d\'un piquage oblique','piquage-oblique',['BP'],'Simulateur de traçage, QCM','mod'],
@@ -159,6 +161,8 @@ const D=[
 ['Préparation de chantier · Module 4 · C2.3','chantier-c23',['BP'],'Module par compétence','mod'],
 ['Préparation de chantier · Module 5 · C2.4','chantier-c24',['BP'],'Module par compétence','mod'],
 ['Préparation de chantier · Module 6 · C2.5','chantier-c25',['BP'],'Module par compétence','mod'],
+['Cycle frigorifique réversible – Heiwa HMES2-20P-V1','froid-heiwa',['PAC'],'Schéma animé','mod'],
+['Cycle frigorifique réversible – RAK/RAC-25NH4 et 35NH4','froid-rak',['PAC'],'Schéma animé','mod'],
 ['Circuit de chauffage animé','anim-chauffage',['MIT'],'Animation','anim'],
 ['Le circulateur en action','anim-circulateur',['MIT'],'Animation, courbes pompe/réseau','anim'],
 ['Circuit solaire animé','anim-solaire',['MIT'],'Animation','anim'],
@@ -181,11 +185,12 @@ function drawColl(){
  const W=svg.clientWidth,H=svg.clientHeight,keys=Object.keys(DIP),n=keys.length,x0=W*.06,x1=W*.94,y=Math.min(H*.3,40),step=(x1-x0)/n;
  let s=`<rect x="${x0-8}" y="${y-16}" width="${x1-x0+16}" height="32" rx="16" fill="var(--cu)"/><rect x="${x0}" y="${y-10}" width="${x1-x0}" height="6" rx="3" fill="#fff" opacity=".35"/>`;
  s+=`<path d="M${x0-8} ${y} H${Math.max(0,x0-40)}" stroke="var(--red)" stroke-width="14"/>`;
- keys.forEach((k,j)=>{const cx=x0+step*(j+.5),on=dip===k?' on':'';
+ const ML=Math.max(...keys.map(k=>(LAB[k]||[1]).length)),lh=W<420?13:17;
+ keys.forEach((k,j)=>{const cx=x0+step*(j+.5),on=dip===k?' on':'',ls=LAB[k]||[DIP[k]];
   s+=`<g class="br${on}" data-k="${k}" tabindex="0" role="button" aria-label="${DIP[k]}"><rect x="${cx-step/2}" y="${y}" width="${step}" height="${H-y}" fill="transparent"/>
-  <line class="pipe" x1="${cx}" y1="${y+16}" x2="${cx}" y2="${H-56}" stroke="${on?'var(--red)':'var(--mut)'}" stroke-width="10" stroke-linecap="round"/>
+  <line class="pipe" x1="${cx}" y1="${y+16}" x2="${cx}" y2="${H-56-lh*(ML-1)}" stroke="${on?'var(--red)':'var(--mut)'}" stroke-width="10" stroke-linecap="round"/>
   <circle cx="${cx}" cy="${y+38}" r="11" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/><line x1="${cx-7}" y1="${y+38}" x2="${cx+7}" y2="${y+38}" stroke="var(--ink)" stroke-width="3" transform="rotate(${on?90:0} ${cx} ${y+38})"/>
-  <text x="${cx}" y="${H-22}" text-anchor="middle" font-size="${W<420?14:19}">${DIP[k]}</text>
+  <text x="${cx}" y="${H-22-lh*(ls.length-1)}" text-anchor="middle" font-size="${Math.max(9.5,Math.min(W<420?14:19,step/(Math.max(...ls.map(l=>l.length))*.58))).toFixed(1)}">${ls.map((l,i)=>`<tspan x="${cx}" dy="${i?lh:0}">${l}</tspan>`).join('')}</text>
   <text x="${cx}" y="${H-4}" text-anchor="middle" font-size="${W<420?11.5:13}" style="font-family:Barlow;font-weight:500;fill:var(--mut)">${D.filter(d=>d.d.includes(k)&&(mode==='F'||d.c!=='doc')).length} supports</text></g>`});
  svg.innerHTML=s;
 }
