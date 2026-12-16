@@ -15,11 +15,13 @@
 
   var css = document.createElement('style');
   css.textContent =
-    '#agc-lire{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:2147483600;display:flex;gap:6px;align-items:center;' +
-    'background:#1b2127;border-radius:10px;padding:4px;box-shadow:0 4px 14px rgba(0,0,0,.3);font:600 14px/1 system-ui,sans-serif}' +
-    '#agc-lire.ouvert{bottom:calc(64px + env(safe-area-inset-bottom));max-width:calc(100vw - 16px)}' +
-    '#agc-lire button{min-height:40px;min-width:40px;padding:0 12px;white-space:nowrap;border:0;border-radius:7px;background:transparent;color:#fff;font:inherit;cursor:pointer}' +
-    '#agc-lire button.p{background:#1b2127;color:#fff;text-transform:uppercase;letter-spacing:1px}#agc-lire.ouvert button.p{background:#ffc629;color:#1b2127}#agc-lire .ic{color:#ffc629;vertical-align:-3px;margin-right:8px}#agc-lire button:focus-visible{outline:3px solid #8fd3d7}#agc-lire .c{color:#cfd6dc;font-weight:500;padding:0 6px;white-space:nowrap}' +
+    '#agc-lire{position:fixed;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:2147483646;display:flex;gap:4px;align-items:center;font:600 14px/1 system-ui,sans-serif}' +
+    '#agc-lire button.p.rond{width:52px;height:52px;min-width:52px;padding:0;border-radius:50%;background:#1b2127;color:#ffc629;border:2px solid #ffc629;box-shadow:0 3px 10px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center}' +
+    '#agc-lire button.p.rond svg{margin:0}' +
+    '#agc-lire.ouvert{background:#1b2127;border-radius:999px;padding:5px;box-shadow:0 4px 14px rgba(0,0,0,.3);max-width:calc(100vw - 24px)}' +
+    '#agc-lire.ouvert button{min-height:42px;min-width:42px;padding:0 10px;white-space:nowrap;border:0;border-radius:999px;background:transparent;color:#fff;font:inherit;cursor:pointer}' +
+    '#agc-lire.ouvert button.p{background:#ffc629;color:#1b2127}#agc-lire button:focus-visible{outline:3px solid #8fd3d7}#agc-lire .c{color:#cfd6dc;font-weight:500;padding:0 4px;white-space:nowrap}' +
+    '#agc-lire.ouvert button.x{background:#3a434c}' +
     '#agc-lire[hidden]{display:none}::highlight(agc-lu){background:#ffe48a;color:#1b2127}.agc-lu-bloc{outline:3px solid #ffd23f!important;outline-offset:2px;border-radius:4px}' +
     '';
   document.head.appendChild(css);
@@ -27,13 +29,13 @@
   var bar = document.createElement('div'); bar.id = 'agc-lire'; bar.setAttribute('role', 'toolbar'); bar.setAttribute('aria-label', 'Lecture à voix haute');
   function dessine() {
     bar.classList.toggle('ouvert', ouvert);
-    if (!ouvert) { bar.innerHTML = '<button type="button" class="p" data-a="parler" aria-label="Lire la page à voix haute"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>Parler</button>'; return; }
+    if (!ouvert) { bar.innerHTML = '<button type="button" class="p rond" data-a="parler" aria-label="Parler : lire la page à voix haute" title="Parler"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a9 9 0 0 1 0 12"/></svg></button>'; return; }
     bar.innerHTML =
       '<button type="button" data-a="prec" aria-label="Phrase précédente">⏮</button>' +
       '<button type="button" class="p" data-a="pause" aria-label="' + (lecture ? 'Pause' : 'Lire') + '">' + (lecture ? '⏸' : '▶') + '</button>' +
       '<button type="button" data-a="suiv" aria-label="Phrase suivante">⏭</button>' +
       '<span class="c">' + (phrases.length ? (i + 1) + ' / ' + phrases.length : '') + '</span>' +
-      '<button type="button" data-a="stop" aria-label="Arrêter la lecture">⏹ Arrêter</button>';
+      '<button type="button" class="x" data-a="stop" aria-label="Arrêter la lecture">✕</button>';
   }
   bar.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return; e.stopPropagation();

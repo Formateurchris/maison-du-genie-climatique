@@ -10,7 +10,7 @@
   var css = document.createElement('style');
   css.textContent =
     '#hab-top{position:sticky;top:0;z-index:2147483600;background:#006e76;color:#fff;padding:10px 14px 12px;font-family:Barlow,system-ui,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.15)}' +
-    '#hab-top .l1{display:flex;align-items:center;gap:10px}' +
+    '#hab-top .l1{display:flex;align-items:center;gap:10px;padding-right:58px;min-height:52px}' +
     '#hab-top .ic{width:44px;height:44px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:8px;border:0;cursor:pointer;text-decoration:none}' +
     '#hab-top .mai{background:#ffc629;color:#1b2127}#hab-top .eco{background:transparent;border:2px solid #fff;color:#fff}' +
     '#hab-top .tt{flex:1;min-width:0;font:800 19px/1.05 "Barlow Condensed",system-ui,sans-serif;text-transform:uppercase;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}' +
@@ -31,7 +31,7 @@
     '#hab-bas button{min-height:54px;border-radius:10px;font:700 18px "Barlow Condensed",system-ui,sans-serif;text-transform:uppercase;letter-spacing:.5px;cursor:pointer}' +
     '#hab-bas .fin{background:#006e76!important}#hab-bas .p{border:2px solid #1b2127;background:#fff;color:#1b2127}#hab-bas .s{border:0;background:#1b2127;color:#fff}#hab-bas button:disabled{opacity:.35}' +
     'body{padding-bottom:92px!important}#agc-home{display:none!important}[data-hab-cache]{display:none!important}[data-hab-titre]{display:none!important}' +
-    '#agc-lire{bottom:90px!important}#agc-lire.ouvert{bottom:90px!important}#agc-badge{bottom:90px!important}';
+    '#agc-badge{bottom:90px!important}';
   document.head.appendChild(css);
 
   var SVG = function (p, s) { return '<svg width="' + (s || 22) + '" height="' + (s || 22) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>'; };
@@ -83,7 +83,7 @@
     var home = '<a class="ic mai" href="../../" aria-label="Retour à l’accueil">' + (mode === 'A' ? SVG('<path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/>') : SVG('<path d="M15 6l-6 6 6 6"/>')) + '</a>';
     if (mode === 'A') {
       var seg = E.map(function (b, i) { return '<span data-i="' + i + '" class="' + (i === c ? 'c' : (v.indexOf(i) >= 0 ? 'f' : '')) + '" title="' + nomDe(b).replace(/"/g, '') + '"></span>'; }).join('');
-      pose(top, '<div class="l1">' + home + '<div class="tt">' + titre + '</div><button class="ic eco" aria-label="Écouter la page">' + SVG('<path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/>', 20) + '</button></div>' +
+      pose(top, '<div class="l1">' + home + '<div class="tt">' + titre + '</div></div>' +
         '<div class="l2"><span>Étape ' + (c + 1) + ' sur ' + n + '</span><b>' + Math.round(100 * (c + 1) / n) + ' %</b></div><div class="seg">' + seg + '</div><div class="nom">' + nomDe(E[c]) + '</div>');
       pose(bas, '<button class="p"' + (c === 0 ? ' disabled' : '') + '>← Préc.</button>' + (c === n - 1 ? '<button class="s fin">Terminer le module ✓</button>' : '<button class="s">Étape suivante →</button>'));
     } else {
