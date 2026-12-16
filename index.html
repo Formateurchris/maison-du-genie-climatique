@@ -36,8 +36,8 @@ a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
 .hero{background:var(--teal);color:#fff;padding:18px max(5vw,16px) 18px}
 .hb{display:flex;flex-direction:column;gap:12px}
 .tt{display:flex;align-items:center;gap:12px;padding-right:60px;min-height:52px}
-.tt h1{font:800 clamp(24px,6vw,40px)/1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.5px;max-width:14ch}
-.burger{width:46px;height:46px;flex:none;display:grid;place-items:center;border:0;border-radius:8px;background:var(--jaune);color:#1b2127;cursor:pointer}
+.tt h1 .nw{white-space:nowrap}.tt .marque{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:10px}.tt .marque svg.maison{flex:none;width:auto}.tt h1{flex:0 1 auto;min-width:0;text-align:center;font:800 clamp(18px,5vw,40px)/1.02 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.5px}
+.burger{width:54px;height:66px;flex:none;display:grid;place-items:center;border:0;border-radius:10px;background:none;padding:0;cursor:pointer;transition:transform .12s}.burger:active{transform:scale(.92)}.burger .gouttx{width:51px;height:65px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
 .maison{flex:none}
 .intro{margin:0;font-size:15px;opacity:.92;max-width:60ch}
 .hrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
@@ -60,9 +60,9 @@ html.tps-ici #agc-badge{display:none!important}
 <header class="hero">
  <div class="wrap hb">
   <div class="tt">
-   <button id="bM" class="burger" aria-label="Menu : tous les modules" aria-expanded="false" aria-controls="menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-   <svg class="maison" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M5 19 L20 6 L35 19" fill="none" stroke="#ffc629" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M9 17 V34 H31 V17" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M14 25 H26 M17 25 V31 M20 25 V31 M23 25 V31" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>
-   <h1>La maison du génie climatique</h1>
+   <button id="bM" class="burger" aria-label="Menu : tous les modules" aria-expanded="false" aria-controls="menu"><svg class="gouttx" viewBox="0 0 245 313" aria-hidden="true"><circle cx="122.5" cy="190" r="119" fill="#2189e6" stroke="#1565c0" stroke-width="4"/><path d="M72 133 V53 A50 50 0 0 1 172 53 V133 Z" fill="#ffc107" stroke="#d9a400" stroke-width="3"/><rect x="31" y="98" width="183" height="22" rx="8" fill="#ffc107" stroke="#d9a400" stroke-width="3"/><ellipse cx="94" cy="158" rx="17" ry="20" fill="#fff"/><ellipse cx="151" cy="158" rx="17" ry="20" fill="#fff"/><circle cx="96" cy="161" r="9" fill="#1f2a33"/><circle cx="149" cy="161" r="9" fill="#1f2a33"/><path d="M78 208 H167 M78 236 H167 M78 264 H167" stroke="#fff" stroke-width="15" stroke-linecap="round"/></svg></button>
+   <div class="marque"><svg class="maison" width="40" height="40" viewBox="3.5 3.5 33 33" aria-hidden="true"><path d="M5 19 L20 6 L35 19" fill="none" stroke="#ffc629" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M9 17 V34 H31 V17" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M14 25 H26" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><path d="M17 25 V31" stroke="#ff5a45" stroke-width="2.5" stroke-linecap="round"/><path d="M20 25 V31" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><path d="M23 25 V31" stroke="#6cb8ff" stroke-width="2.5" stroke-linecap="round"/></svg>
+   <h1>La maison<br>du<br><span class="nw">génie climatique</span></h1></div>
   </div>
   <p class="intro">Tous les modules, simulateurs et jeux de chauffage, de sanitaire et d’électricité au même endroit.</p>
   <div class="hrow">
@@ -195,7 +195,7 @@ a.card:hover{box-shadow:0 0 0 2px var(--teal)}
 .rang>*{scroll-snap-align:start}
 @media(min-width:900px){.rang{grid-auto-flow:row;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));overflow:visible}}
 .card.mc{flex-direction:row;align-items:flex-start;gap:12px;min-height:112px}
-.mcb{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1}.mcb h3{font:600 17px/1.2 Barlow,sans-serif}.mck{font-size:13px;color:var(--mut)}
+.mcb{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1}.mcb h3{font:600 17px/1.2 Barlow,sans-serif}.mck{font-size:13px;color:var(--mut)}.mcs{font:700 15px/1.25 Barlow,sans-serif;color:var(--teal)}
 .mcb .st{align-self:flex-start}
 .prog{background:var(--card);border-radius:12px;padding:16px;box-shadow:0 2px 0 var(--line);display:flex;flex-direction:column;gap:12px;margin-bottom:12px}
 .ph{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}.ph h2{font:800 24px/1.05 "Barlow Condensed",sans-serif;text-transform:uppercase;margin-top:4px}
@@ -274,8 +274,10 @@ a.card:hover{box-shadow:0 0 0 2px var(--teal)}
 
 <div class="cx" id="prof" hidden role="dialog" aria-modal="true" aria-labelledby="profT">
  <div class="cxh">
-  <svg width="56" height="56" viewBox="0 0 40 40" aria-hidden="true"><path d="M5 19 L20 6 L35 19" fill="none" stroke="#ffc629" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M9 17 V34 H31 V17" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M14 25 H26 M17 25 V31 M20 25 V31 M23 25 V31" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>
-  <p class="cxt">La maison du<br>génie climatique</p>
+ <div class="cxm">
+  <svg class="logoT" width="92" height="92" viewBox="3.5 3.5 33 33" aria-hidden="true"><path d="M5 19 L20 6 L35 19" fill="none" stroke="#ffc629" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M9 17 V34 H31 V17" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M14 25 H26" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><path d="M17 25 V31" stroke="#ff5a45" stroke-width="2.5" stroke-linecap="round"/><path d="M20 25 V31" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><path d="M23 25 V31" stroke="#6cb8ff" stroke-width="2.5" stroke-linecap="round"/></svg>
+  <p class="cxt">La maison<br>du<br><span class="nw">génie climatique</span></p>
+ </div>
  </div>
  <form class="cxb" id="profF" novalidate>
   <h2 id="profT">Connexion</h2>
@@ -304,7 +306,7 @@ a.card:hover{box-shadow:0 0 0 2px var(--teal)}
 .cx [hidden]{display:none!important}
 body:has(#prof:not([hidden])) #agc-badge,body:has(#prof:not([hidden])) #agc-lire{display:none!important}
 .cxh{background:var(--teal);color:#fff;display:flex;flex-direction:column;align-items:center;gap:10px;padding:34px 16px 30px}
-.cxt{margin:0;text-align:center;font:800 30px/1.02 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.5px}
+.cxm{display:flex;align-items:center;justify-content:center;gap:14px}.cxm .logoT{flex:none;width:auto;height:92px}.cxt .nw{white-space:nowrap}.cxt{margin:0;text-align:center;font:800 30px/1.02 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.5px}
 .cxb{width:min(100% - 32px,400px);margin:-14px auto 24px;background:var(--card);border-radius:14px;padding:20px;box-shadow:0 2px 0 var(--line),0 10px 30px rgba(0,0,0,.08)}
 .cxb h2{font:800 26px "Barlow Condensed",sans-serif;text-transform:uppercase;margin:0 0 6px}
 .cxi{margin:0 0 6px;color:var(--mut);font-size:15px}
@@ -330,12 +332,12 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;text-ali
 {
 let jetonReset=(location.hash.match(/^#nouveau-mdp=([a-f0-9]{16,64})$/)||[])[1]||'';
 const U='https://claude.ai/artifact/';
-const DIP={MIT:'CAP MIT',MIS:'CAP MIS',BP:'BP MIGCS',ELEC:'Électricité',PAC:'TP pompe à chaleur et climatisation'};
+const DIP={MIT:'CAP MIT',MIS:'CAP MIS',BP:'BP MIGCS',PAC:'TP pompe à chaleur et climatisation',ELEC:'Électricité'};
 const LAB={MIT:['CAP','MIT'],MIS:['CAP','MIS'],BP:['BP','MIGCS'],ELEC:['Électricité'],PAC:['TP pompe à','chaleur et','climatisation']};
 // [titre, lien, diplômes, type, catégorie, partagé]
 // modules dont les fichiers ne sont pas encore dans l'application
 const SOON=[];
-const ACCES={MIT:['MIT'],MIS:['MIS'],TPPC:['MIT','MIS'],BP:['MIT','MIS','BP','ELEC'],PAC:['PAC']};
+const ACCES={MIT:['MIT','ELEC'],MIS:['MIS','ELEC'],TPPC:['MIT','MIS','ELEC'],BP:['MIT','MIS','BP','ELEC'],PAC:['PAC','ELEC']};
 const SPE={MIT:'CAP MIT',MIS:'CAP MIS',TPPC:'TP plombier chauffagiste',BP:'BP MIGCS',PAC:'TP pompe à chaleur et climatisation'};
 window.AGC_SPE=SPE;
 const D=[
@@ -501,12 +503,14 @@ svg.addEventListener('click',e=>{const g=e.target.closest('.br');if(g)setDip(g.d
 svg.addEventListener('keydown',e=>{const g=e.target.closest('.br');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();setDip(g.dataset.k)}});
 
 function setDip(k){dip=dip===k?'':k;ls.set('agc-dip',dip);render()}
+const SOUS={'chantier-c12':'Lire et décoder le dossier d\'un chantier','chantier-c21':'Organiser son intervention sur le chantier','chantier-c22':'Établir le quantitatif des matériels et matériaux','chantier-c23':'Choisir l\'outillage et les équipements de sécurité','chantier-c24':'Vérifier les approvisionnements du chantier','chantier-c25':'Représenter graphiquement une installation'};
+const sous=d=>{const t=SOUS[(String(d.u||'').match(/m\/([^/]+)/)||[])[1]];return t?`<span class="mcs">${esc(t)}</span>`:''};
 function card(d){
  const tags=d.d.map(k=>`<span class="tag">${DIP[k]}</span>`).join('');
  if(mode==='A'){if(d.soon)return `<article class="card"><span class="kind">${esc(d.k)}</span><h3>${esc(d.t)}</h3><span class="go soon">Bientôt dans l’application</span></article>`;
   const e=etat(d),res=e.s==='ok'?`<span class="st ok">✓ ${e.note!=null?e.note+' / 20':'Terminé'}</span>`:e.s==='cours'?'<span class="st cours">Commencé</span>':'<span class="st af">À faire</span>';
-  return `<a class="card mc ${e.s}" href="${d.u}">${tuile(d)}<span class="mcb"><h3>${esc(d.t)}</h3><span class="mck">${esc(d.k)}</span>${res}</span></a>`}
- return `<article class="card"><span class="kind">${esc(d.k)}</span><h3>${esc(d.t)}</h3><div class="tags">${tags}</div>
+  return `<a class="card mc ${e.s}" href="${d.u}">${tuile(d)}<span class="mcb"><h3>${esc(d.t)}</h3>${sous(d)}<span class="mck">${esc(d.k)}</span>${res}</span></a>`}
+ return `<article class="card"><span class="kind">${esc(d.k)}</span><h3>${esc(d.t)}</h3>${sous(d)}<div class="tags">${tags}</div>
  <textarea data-n="${d.i}" placeholder="Mes notes (groupe, date, remarques…)" aria-label="Notes">${esc(notes[d.i]||'')}</textarea>
  <div class="row">${d.soon?'<span class="soonf">Bientôt dans l’application</span>':`<a href="${d.u}"${d.c==='doc'?' target="_blank" rel="noopener"':''}>Ouvrir</a><button data-c="${d.i}">Copier le lien</button>`}</div></article>`;
 }
@@ -766,6 +770,17 @@ function chargeSuivi(){const code=ss.get('agc-code');if(!code){SV.err='Retapez v
   SV.rows=r.lignes||[];SV.url=r.tableau||'';drawSuivi()}).catch(()=>{SV.load=false;SV.err='Pas de connexion, ou le script Google ne répond pas.';drawSuivi()})}
 
 
+/* le titre « génie climatique » tient toujours sur une ligne, sans passer sous le bouton Parler */
+function ajusteTitre(){const h=document.querySelector('.tt h1');if(!h)return;h.style.fontSize='';const n=h.querySelector('.nw'),b=document.getElementById('agc-lire');
+ let f=parseFloat(getComputedStyle(h).fontSize),k=0;const lim=()=>{const r=n.getBoundingClientRect(),hr=h.getBoundingClientRect(),br=b?b.getBoundingClientRect():null;return Math.min(hr.right,br&&br.width?br.left-6:1e9)};
+ const lg=document.querySelector('.tt svg.maison'),haut=()=>{if(lg)lg.style.height=Math.round(h.getBoundingClientRect().height)+'px'};haut();
+ while(n.getBoundingClientRect().right>lim()&&f>12&&k++<40){f-=.5;h.style.fontSize=f+'px';haut()}}
+function ajusteConnexion(){const h=document.querySelector('.cxt'),m=document.querySelector('.cxm');if(!h||!m||!m.offsetParent)return;h.style.fontSize='';
+ const n=h.querySelector('.nw'),lg=m.querySelector('.logoT'),box=m.parentNode.getBoundingClientRect(),haut=()=>{lg.style.height=Math.round(h.getBoundingClientRect().height)+'px'};
+ let f=parseFloat(getComputedStyle(h).fontSize),k=0;haut();
+ while((n.getBoundingClientRect().right>box.right-16||m.getBoundingClientRect().left<box.left+16)&&f>14&&k++<40){f-=.5;h.style.fontSize=f+'px';haut()}}
+addEventListener('resize',ajusteConnexion);(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(ajusteConnexion);setTimeout(ajusteConnexion,600);ajusteConnexion();
+addEventListener('resize',ajusteTitre);(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(ajusteTitre);setTimeout(ajusteTitre,600);
 /* ---------- Menu burger : tous les modules ---------- */
 const menu=document.getElementById('menu'),bM=document.getElementById('bM'),mQ=document.getElementById('mQ'),mListe=document.getElementById('mListe');
 const CHEV='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
