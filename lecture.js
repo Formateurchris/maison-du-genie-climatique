@@ -16,10 +16,10 @@
   var css = document.createElement('style');
   css.textContent =
     '#agc-lire{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:2147483600;display:flex;gap:6px;align-items:center;' +
-    'background:rgba(27,33,39,.92);border-radius:999px;padding:4px;box-shadow:0 4px 14px rgba(0,0,0,.3);font:600 14px/1 system-ui,sans-serif}' +
+    'background:#1b2127;border-radius:10px;padding:4px;box-shadow:0 4px 14px rgba(0,0,0,.3);font:600 14px/1 system-ui,sans-serif}' +
     '#agc-lire.ouvert{bottom:calc(64px + env(safe-area-inset-bottom));max-width:calc(100vw - 16px)}' +
-    '#agc-lire button{min-height:40px;min-width:40px;padding:0 12px;white-space:nowrap;border:0;border-radius:999px;background:transparent;color:#fff;font:inherit;cursor:pointer}' +
-    '#agc-lire button.p{background:#006e76}#agc-lire button:focus-visible{outline:3px solid #8fd3d7}#agc-lire .c{color:#cfd6dc;font-weight:500;padding:0 6px;white-space:nowrap}' +
+    '#agc-lire button{min-height:40px;min-width:40px;padding:0 12px;white-space:nowrap;border:0;border-radius:7px;background:transparent;color:#fff;font:inherit;cursor:pointer}' +
+    '#agc-lire button.p{background:#1b2127;color:#fff;text-transform:uppercase;letter-spacing:1px}#agc-lire.ouvert button.p{background:#ffc629;color:#1b2127}#agc-lire .ic{color:#ffc629;vertical-align:-3px;margin-right:8px}#agc-lire button:focus-visible{outline:3px solid #8fd3d7}#agc-lire .c{color:#cfd6dc;font-weight:500;padding:0 6px;white-space:nowrap}' +
     '#agc-lire[hidden]{display:none}::highlight(agc-lu){background:#ffe48a;color:#1b2127}.agc-lu-bloc{outline:3px solid #ffd23f!important;outline-offset:2px;border-radius:4px}' +
     '';
   document.head.appendChild(css);
@@ -27,7 +27,7 @@
   var bar = document.createElement('div'); bar.id = 'agc-lire'; bar.setAttribute('role', 'toolbar'); bar.setAttribute('aria-label', 'Lecture à voix haute');
   function dessine() {
     bar.classList.toggle('ouvert', ouvert);
-    if (!ouvert) { bar.innerHTML = '<button type="button" class="p" data-a="parler" aria-label="Lire la page à voix haute">🔊 Parler</button>'; return; }
+    if (!ouvert) { bar.innerHTML = '<button type="button" class="p" data-a="parler" aria-label="Lire la page à voix haute"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>Parler</button>'; return; }
     bar.innerHTML =
       '<button type="button" data-a="prec" aria-label="Phrase précédente">⏮</button>' +
       '<button type="button" class="p" data-a="pause" aria-label="' + (lecture ? 'Pause' : 'Lire') + '">' + (lecture ? '⏸' : '▶') + '</button>' +
@@ -57,7 +57,7 @@
     return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
   }
   function racine() {
-    var cand = ['#agc-eval', '#agc-fin', '#prof:not([hidden])', '#lock:not([hidden])'];
+    var cand = ['#agc-eval', '#agc-fin', '#prof:not([hidden])', '#lock:not([hidden])', '#menu:not([hidden])'];
     for (var k = 0; k < cand.length; k++) { var r = document.querySelector(cand[k]); if (r && affiche(r)) return r; }
     return document.body;
   }

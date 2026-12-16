@@ -12,14 +12,14 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Maison GC">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: atelier de plomberie, clair et direct, pour apprentis et formateur
    IDEA: un collecteur de chauffage ; chaque départ alimente un diplôme
    PICTURE: collecteur cuivre avec départs rouges cliquables (filtre par diplôme)
    COLOUR and TYPE: blanc, cuivre, rouge départ, bleu retour ; Barlow Condensed + Barlow
    LAYOUT: bandeau collecteur, bascule Apprenti/Formateur, grille de fiches */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14181c);--ink:light-dark(#1b2127,#eef1f3);--mut:light-dark(#5a636c,#a3adb6);--line:light-dark(#e1e4e8,#2b3239);--card:light-dark(#f6f7f8,#1c2227);--cu:light-dark(#b5652b,#e0904f);--red:light-dark(#c62f24,#ff6a5c);--blue:light-dark(#1f5fae,#6ea6f0);--band:light-dark(#f3ece5,#1e1a17)}
+:root{color-scheme:light dark;--bg:light-dark(#efece6,#14181c);--ink:light-dark(#1b2127,#eef1f3);--mut:light-dark(#4a5560,#a3adb6);--line:light-dark(#d4cfc5,#2b3239);--card:light-dark(#ffffff,#1c2227);--teal:#006e76;--jaune:#ffc629;--cu:light-dark(#b5652b,#e0904f);--red:light-dark(#c62f24,#ff6a5c);--blue:light-dark(#1f5fae,#6ea6f0);--band:light-dark(#f3ece5,#1e1a17)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
@@ -33,57 +33,142 @@ a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
 <body>
 
 <style>
-.hero{background:var(--band);border-bottom:1px solid var(--line)}
-.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,4vw,48px);align-items:center}
-.top h1{font-size:clamp(34px,5vw,52px)}
-.top p{color:var(--mut);max-width:46ch;margin:12px 0 20px}
-.seg{display:inline-grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);border-radius:999px;padding:3px;gap:3px;max-width:100%}
-.seg button{border:0;background:none;border-radius:999px;min-height:44px;padding:0 16px;font-weight:600;cursor:pointer;white-space:nowrap}
-@media(max-width:420px){.seg{display:grid}.seg button{padding:0 8px;font-size:15px}}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.ib{margin-top:14px;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--cu);color:#fff;font-weight:600;cursor:pointer}.tip{margin:10px 0 0;font-size:15px;color:var(--ink)}
-.fig{position:relative;min-height:280px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
-.fig .br{cursor:pointer}.fig .br:hover .pipe,.fig .br.on .pipe{stroke:var(--red)}
-.fig text{font-family:"Barlow Condensed",sans-serif;font-weight:700;fill:var(--ink)}
-@media(max-width:760px){.top{grid-template-columns:1fr}.fig{min-height:225px}}
+.hero{background:var(--teal);color:#fff;padding:18px max(5vw,16px) 18px}
+.hb{display:flex;flex-direction:column;gap:12px}
+.tt{display:flex;align-items:center;gap:12px}
+.tt h1{font:800 clamp(24px,6vw,40px)/1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.5px;max-width:14ch}
+.burger{width:46px;height:46px;flex:none;display:grid;place-items:center;border:0;border-radius:8px;background:var(--jaune);color:#1b2127;cursor:pointer}
+.maison{flex:none}
+.intro{margin:0;font-size:15px;opacity:.92;max-width:60ch}
+.hrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.seg[hidden],.apercu[hidden]{display:none}.apercu{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-weight:600;background:rgba(0,0,0,.18);border-radius:8px;padding:8px 10px}.apercu select{min-height:40px;font-size:16px;border:0;border-radius:6px;padding:0 8px;background:#fff;color:#1b2127}
+.seg{display:inline-grid;grid-template-columns:1fr 1fr;border:2px solid #fff;border-radius:8px;padding:3px;gap:3px}
+.seg button{border:0;background:none;color:#fff;border-radius:5px;min-height:40px;padding:0 14px;font:700 16px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.5px;cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed=true]{background:#fff;color:var(--teal)}
+.ib{min-height:44px;padding:0 18px;border-radius:8px;border:0;background:var(--jaune);color:#1b2127;font-weight:600;cursor:pointer}.tip{margin:10px 0 0;font-size:15px}
+.hero .who{margin:0;font-weight:600;color:#fff}.hero .who span{color:#fff;opacity:.85;font-weight:500}
+.collb{padding-bottom:0}
+.eyebrow{font:700 15px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:1.5px;color:var(--mut);margin:0 0 10px}
+.fig{position:relative;min-height:340px;max-width:760px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig .br{cursor:pointer}
+.fig .br:focus-visible{outline:none}.fig .br:focus-visible text{text-decoration:underline}
+.fig text{font-weight:700}
+@media(max-width:760px){.fig{min-height:320px}}
 </style>
-<header class="band hero">
- <div class="wrap top">
-  <div>
+<header class="hero">
+ <div class="wrap hb">
+  <div class="tt">
+   <button id="bM" class="burger" aria-label="Menu : tous les modules" aria-expanded="false" aria-controls="menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+   <svg class="maison" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M5 19 L20 6 L35 19" fill="none" stroke="#ffc629" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M9 17 V34 H31 V17" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M14 25 H26 M17 25 V31 M20 25 V31 M23 25 V31" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>
    <h1>La maison du génie climatique</h1>
-   <p>Tous les modules, simulateurs et jeux de chauffage, de sanitaire et d’électricité au même endroit. Choisissez votre diplôme sur le collecteur ou cherchez un module.</p>
-   <div class="seg" role="group" aria-label="Espace">
-    <button id="bA" aria-pressed="true">Espace apprenti</button>
-    <button id="bF" aria-pressed="false">Espace formateur</button>
-   </div>
-   <p id="who" class="who" hidden></p>
-   <div id="inst" hidden><button id="bI" class="ib">Installer l’application sur ce téléphone</button><p id="iosTip" class="tip" hidden>Sur iPhone : touchez <b>Partager</b> (le carré avec une flèche) puis <b>Sur l’écran d’accueil</b>.</p></div>
   </div>
-  <div class="fig" aria-label="Collecteur : un départ par diplôme"><svg id="coll"></svg></div>
+  <p class="intro">Tous les modules, simulateurs et jeux de chauffage, de sanitaire et d’électricité au même endroit.</p>
+  <div class="hrow">
+   <p id="who" class="who" hidden></p>
+   <div class="seg" id="seg" role="group" aria-label="Espace" hidden>
+    <button id="bF" aria-pressed="false">Formateur</button>
+    <button id="bA" aria-pressed="true">Vue apprenti</button>
+   </div>
+  </div>
+  <label id="apercu" class="apercu" hidden>Aperçu de la section
+   <select id="apS"><option value="MIT">CAP MIT</option><option value="MIS">CAP MIS</option><option value="TPPC">TP plombier chauffagiste</option><option value="BP">BP MIGCS</option><option value="PAC">TP pompe à chaleur et climatisation</option></select></label>
+  <div id="inst" hidden><button id="bI" class="ib">Installer l’application sur ce téléphone</button><p id="iosTip" class="tip" hidden>Sur iPhone : touchez <b>Partager</b> (le carré avec une flèche) puis <b>Sur l’écran d’accueil</b>.</p></div>
  </div>
 </header>
 
 <style>
-.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:22px}
-.tools input{flex:1 1 260px;min-height:44px;font-size:16px;border:1.5px solid var(--line);border-radius:10px;padding:0 14px;background:var(--bg)}
-.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-weight:600}
-.chip[aria-pressed=true]{border-color:var(--red);color:var(--red)}
-.sec{margin:26px 0 10px;display:flex;align-items:baseline;gap:10px}
-.sec h2{font-size:30px}.sec span{color:var(--mut)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
-.card h3{font-size:22px}
+.menu{position:fixed;inset:0;z-index:2147483645;display:flex}
+.menu[hidden]{display:none}
+.mpan{width:min(88vw,360px);height:100%;overflow-y:auto;background:var(--card);color:var(--ink);box-shadow:4px 0 18px rgba(0,0,0,.25);display:flex;flex-direction:column;animation:mIn .18s ease-out}
+@keyframes mIn{from{transform:translateX(-30px);opacity:.4}}
+.mfond{flex:1;border:0;background:rgba(0,0,0,.45);cursor:pointer}
+.mtop{background:var(--teal);color:#fff;padding:14px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:1}
+.mtop b{display:block;font:700 20px "Barlow Condensed",sans-serif;text-transform:uppercase}.mtop small{font-size:14px;opacity:.9}
+.mx{width:44px;height:44px;flex:none;display:grid;place-items:center;border:0;border-radius:8px;background:var(--jaune);color:#1b2127;cursor:pointer}
+.mcorps{padding:14px;display:flex;flex-direction:column;gap:10px}
+.mcorps input{min-height:46px;font-size:16px;border:2px solid var(--line);border-radius:8px;padding:0 12px;background:var(--card)}
+.mlien{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 10px;border:0;border-radius:8px;background:none;color:var(--ink);font:600 16px Barlow,sans-serif;text-decoration:none;cursor:pointer;text-align:left}
+.mlien svg{color:var(--teal);flex:none}
+.mlien[hidden],.msep[hidden]{display:none}
+.menu details{border:2px solid var(--ink);border-radius:8px;overflow:hidden}
+.menu summary{list-style:none;display:flex;align-items:center;justify-content:space-between;min-height:50px;padding:0 14px;font:700 18px "Barlow Condensed",sans-serif;text-transform:uppercase;cursor:pointer}
+.menu summary::-webkit-details-marker{display:none}
+.menu summary small{font:600 14px Barlow,sans-serif;text-transform:none;opacity:.8;margin-left:6px}
+.menu summary svg{transition:transform .15s}.menu details[open] summary svg{transform:rotate(180deg)}
+.menu details[open]{border-color:var(--ink)}.menu details[open] summary{background:var(--ink);color:var(--bg)}
+.msous{display:flex;justify-content:space-between;padding:12px 12px 4px;font:700 13px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.5px;color:var(--mut)}
+.mitem{display:flex;align-items:center;min-height:44px;padding:6px 12px;color:var(--ink);text-decoration:none;font-size:16px;line-height:1.25;border-radius:6px;margin:0 4px}
+.mitem:hover,.mitem:focus-visible{background:#fff4cf;color:#1b2127}
+.mitem.ici{background:#fff4cf;color:#1b2127}
+.mvide{color:var(--mut);padding:8px 10px;margin:0}
+.msep{height:1px;background:var(--line);margin:4px 0}
+</style>
+<div class="menu" id="menu" hidden role="dialog" aria-modal="true" aria-labelledby="menuT">
+ <nav class="mpan" aria-label="Tous les modules">
+  <div class="mtop"><button class="mx" id="mX" aria-label="Fermer le menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div><b id="menuT">Tous les modules</b><small id="mQui"></small></div></div>
+  <div class="mcorps">
+   <input id="mQ" type="search" placeholder="Chercher un module" aria-label="Chercher dans le menu">
+   <button class="mlien" id="mAcc"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/></svg>Accueil</button>
+   <div id="mListe" style="display:flex;flex-direction:column;gap:8px"></div>
+   <div class="msep"></div>
+   <button class="mlien" id="mEsp"></button>
+  </div>
+ </nav>
+ <button class="mfond" id="mFond" aria-label="Fermer le menu" tabindex="-1"></button>
+</div>
+<section class="band collb" aria-labelledby="collT"><div class="wrap">
+ <div id="progZone"></div>
+ <h2 id="collT" class="eyebrow">Mon collecteur</h2>
+ <div class="fig" aria-label="Collecteur : un départ par diplôme"><svg id="coll"></svg></div>
+</div></section>
+
+<style>
+.tools{display:flex;flex-direction:column;gap:6px;margin-bottom:8px}
+.tools label{font-weight:600;font-size:14px}
+.tools input{min-height:46px;font-size:16px;border:2px solid var(--ink);border-radius:8px;padding:0 14px;background:var(--card)}
+.chip{min-height:44px;padding:0 16px;border-radius:8px;border:2px solid var(--ink);background:var(--card);cursor:pointer;font-weight:600}
+.sec{margin:26px 0 10px;display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.sec h2{font:800 26px/1 "Barlow Condensed",sans-serif;text-transform:uppercase}.sec span{color:var(--mut);font-weight:600;font-size:14px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px}
+.card{background:var(--card);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;box-shadow:0 2px 0 var(--line);color:var(--ink);text-decoration:none}
+a.card:hover{box-shadow:0 0 0 2px var(--teal)}
+.card h3{font:600 19px/1.2 Barlow,sans-serif}
+.ch{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
-.tag{font-size:13px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
-.kind{color:var(--cu);font-size:14px;font-weight:600}
-.card .go{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600}
+.tag{font-size:13px;font-weight:600;padding:2px 8px;border-radius:4px;border:1px solid var(--line);color:var(--mut)}
+.kind{background:var(--jaune);color:#1b2127;font:700 13px "Barlow Condensed",sans-serif;text-transform:uppercase;padding:3px 8px;border-radius:4px;align-self:flex-start}
+.res{font-weight:700;font-size:14px;color:var(--teal);white-space:nowrap}
+.card .go{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:8px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600}
 .empty{color:var(--mut);padding:20px 0}
+.prog{background:var(--card);border-radius:12px;padding:16px;box-shadow:0 2px 0 var(--line);display:flex;flex-direction:column;gap:12px;margin-bottom:12px}
+.ph{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}.ph h2{font:800 24px/1.05 "Barlow Condensed",sans-serif;text-transform:uppercase;margin-top:4px}
+.pc{display:flex;align-items:baseline;color:var(--teal)}.pc b{font:800 46px/1 "Barlow Condensed",sans-serif}.pc span{font:700 22px "Barlow Condensed",sans-serif}
+.tube{position:relative;height:26px;border-radius:13px;background:light-dark(#e6e1d8,#2b3239);border:3px solid #b5652b;overflow:hidden}
+.eau{position:absolute;inset:0 auto 0 0;background:#d9452f;border-radius:0 10px 10px 0;transition:width .9s ease-out;min-width:0}
+.eau::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.22) 0 10px,transparent 10px 22px);animation:flot 1.6s linear infinite}
+@keyframes flot{to{background-position:44px 0}}
+.pm{position:absolute;top:0;bottom:0;width:3px;margin-left:-1.5px;background:rgba(27,33,39,.25)}.pm.on{background:rgba(255,255,255,.6)}
+.pchif{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:15px;color:var(--mut)}.pchif b{color:var(--ink);font-size:17px}
+.pnext{margin:0;font-size:15px}
+.badges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.badge{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border-radius:8px;border:2px dashed var(--line);color:var(--mut);text-align:center}
+.badge small{font-size:11.5px;line-height:1.15;font-weight:600}
+.badge.on{border:2px solid #1b2127;background:var(--jaune);color:#1b2127}
+.next{display:flex;flex-direction:column;gap:4px;background:#1b2127;color:#fff;border-radius:12px;padding:14px 16px;text-decoration:none;margin-bottom:22px}
+.next .nk{font:700 13px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:1px;color:var(--jaune)}.next b{font-size:18px;line-height:1.25}
+.next .ng{display:flex;align-items:center;gap:6px;justify-content:flex-end;font-weight:700;color:var(--jaune)}
+.mini{display:block;width:80%;height:6px;border-radius:3px;background:light-dark(#e6e1d8,#2b3239);overflow:hidden;margin-top:2px}.mini span{display:block;height:100%;background:#d9452f}
+
+.st{font-weight:700;font-size:13px;padding:3px 8px;border-radius:4px;white-space:nowrap}
+.st.ok{background:var(--teal);color:#fff}.st.cours{background:#fff4cf;color:#7a5200;border:1px solid #e3c05c}.st.af{color:var(--mut);border:1px solid var(--line)}
+.card.ok{box-shadow:0 2px 0 var(--line),inset 0 0 0 2px var(--teal)}
 .card .go.soon{background:none;color:var(--mut);border:1.5px dashed var(--line)}.soonf{flex:1 1 100%;color:var(--mut);font-size:14px}
 </style>
-<main class="band"><div class="wrap">
+<main class="band" style="padding-top:18px"><div class="wrap">
  <div class="tools">
-  <input id="q" type="search" placeholder="Chercher : cintrage, circulateur, piquage…" aria-label="Chercher un module">
-  <div id="chips" class="tags" style="gap:8px"></div>
+  <label for="q">Chercher un module</label>
+  <input id="q" type="search" placeholder="cintrage, circulateur, piquage…">
+  <div id="chips" hidden></div>
  </div>
  <div id="app"></div>
 </div></main>
@@ -137,10 +222,9 @@ a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
   <label class="pl" for="pP">Prénom</label><input class="pi" id="pP" required maxlength="40">
   <label class="pl" for="pN">Nom</label><input class="pi" id="pN" required maxlength="40">
   <label class="pl" for="pS">Section</label>
-  <select class="pi" id="pS" required><option value="">Choisis ta section…</option><option value="MIT">CAP MIT</option><option value="MIS">CAP MIS</option><option value="TPPC">TP plombier chauffagiste</option><option value="BP">BP MIGCS</option><option value="PAC">TP pompe à chaleur et climatisation</option></select>
+  <select class="pi" id="pS"><option value="">Choisis ta section…</option><option value="MIT">CAP MIT</option><option value="MIS">CAP MIS</option><option value="TPPC">TP plombier chauffagiste</option><option value="BP">BP MIGCS</option><option value="PAC">TP pompe à chaleur et climatisation</option></select>
   <p class="err" id="profE" role="alert"></p>
   <div class="act" style="grid-template-columns:1fr"><button type="submit" class="ok">Valider</button></div>
-  <button type="button" id="profF2" class="lnk">Espace formateur</button>
  </form>
 </div>
 <style>
@@ -212,45 +296,104 @@ const FILES=['Paquet SCORM chapeau de gendarme (scorm_chapeau_de_gendarme.zip)',
 const SEC={mod:'Modules de formation',anim:'Animations',jeu:'Jeux et quiz',doc:'Documents formateur'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+/* ---------- Progression de l'apprenti (sur cet appareil) ---------- */
+const EVALS=new Set(['adoucisseur','ambassadeurs-renovation','baionnette','chalumeau-oa','chantier-c12','chantier-c21','chantier-c22','chantier-c23','chantier-c24','chantier-c25','chapeau-gendarme','chauffe-eau-solaire','circulateur','coudes-90','dimensionner-sanitaire','evacuation','gaz-naturel','multimetre','piquage-coude','piquage-oblique','piquage-penetration','preparer-chantier','radiateurs','securites-hydrauliques','vmc']);
+const NOMS={
+ MIT:['Eau froide','Eau tiède','Eau chaude','Départ chauffage','Pleine puissance'],
+ MIS:['Première goutte','Robinet ouvert','Douche chaude','Pression maxi','Maison alimentée'],
+ TPPC:['Premier raccord','Tuyauterie','Réseau posé','Installation','Mise en service'],
+ BP:['Préparation','Approvisionnement','Pose','Mise en route','Réception du chantier'],
+ PAC:['Détente','Évaporation','Compression','Condensation','Cycle complet']};
+const PALIERS=[0,25,50,75,100];
+function niveaux(){const p=ls.get('agc-profil',null),k=(typeof unlocked!=='undefined'&&unlocked)?(ss.get('agc-apercu')||'BP'):(p&&p.spe);return PALIERS.map((x,i)=>[x,(NOMS[k]||NOMS.MIT)[i]])}
+const idDe=d=>d.u.replace(/^m\/|\/$/g,'');
+function etat(d){const id=idDe(d),ev=ls.get('agc-eval:'+id,null),vu=ls.get('agc-vu:'+id,null);
+ if(EVALS.has(id))return ev&&ev.fini?{s:'ok',note:ev.note}:(vu||ev?{s:'cours'}:{s:'afaire'});
+ return vu?{s:'ok'}:{s:'afaire'}}
+const comptables=V=>D.filter(d=>d.c!=='doc'&&!d.soon&&d.d.some(k=>V.includes(k)));
+function progression(){
+ const V=vis(),L=comptables(V),fait=L.filter(d=>etat(d).s==='ok'),pc=L.length?Math.round(100*fait.length/L.length):0;
+ const notes=L.map(etat).filter(e=>e.s==='ok'&&e.note!=null).map(e=>+e.note),moy=notes.length?(notes.reduce((a,b)=>a+b,0)/notes.length):null;
+ const NIV=niveaux();let n=0;NIV.forEach((x,i)=>{if(pc>=x[0])n=i});const suiv=NIV[n+1];
+ const prochain=L.find(d=>etat(d).s==='cours')||L.find(d=>etat(d).s==='afaire');
+ const marques=NIV.slice(1,4).map(x=>`<span class="pm${pc>=x[0]?' on':''}" style="left:${x[0]}%"></span>`).join('');
+ return `<section class="prog" aria-label="Ma progression">
+  <div class="ph"><div><span class="eyebrow" style="margin:0">Ma progression</span><h2>${NIV[n][1]}</h2></div><div class="pc"><b>${pc}</b><span>%</span></div></div>
+  <div class="tube" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pc}" aria-label="Modules terminés"><div class="eau" style="width:${pc}%"></div>${marques}</div>
+  <div class="pchif"><span><b>${fait.length}</b> / ${L.length} modules terminés</span>${moy!=null?`<span>Moyenne <b>${moy.toFixed(1).replace('.',',')}</b> / 20</span>`:''}</div>
+  <p class="pnext">${suiv?`Encore <b>${Math.max(1,Math.ceil(suiv[0]*L.length/100)-fait.length)}</b> module${Math.ceil(suiv[0]*L.length/100)-fait.length>1?'s':''} pour atteindre le niveau <b>« ${suiv[1]} »</b>`:'Bravo, tout est terminé !'}</p>
+  <div class="badges">${NIV.slice(1).map(x=>`<span class="badge${pc>=x[0]?' on':''}" title="${x[1]}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg><small>${x[1]}</small></span>`).join('')}</div>
+ </section>${prochain?`<a class="next" href="${prochain.u}"><span class="nk">${etat(prochain).s==='cours'?'Reprendre':'Prochain module'}</span><b>${esc(prochain.t)}</b><span class="ng">Continuer <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>`:''}`;
+}
 let mode='A',dip=ls.get('agc-dip',''),notes=ls.get('agc-notes',{});
 const app=document.getElementById('app'),q=document.getElementById('q'),chips=document.getElementById('chips'),svg=document.getElementById('coll');
-function vis(){if(typeof unlocked!=='undefined'&&unlocked)return Object.keys(DIP);const p=ls.get('agc-profil',null);return (p&&ACCES[p.spe])||[]}
+function vis(){if(typeof unlocked!=='undefined'&&unlocked)return mode==='A'?(ACCES[ss.get('agc-apercu')||'BP']||[]):Object.keys(DIP);const p=ls.get('agc-profil',null);return (p&&ACCES[p.spe])||[]}
 function drawColl(){
- const V=vis(),W=svg.clientWidth,H=svg.clientHeight,keys=Object.keys(DIP).filter(k=>V.includes(k)),n=Math.max(1,keys.length),x0=W*.06,x1=W*.94,y=Math.min(H*.3,40),step=(x1-x0)/n;
- let s=`<rect x="${x0-8}" y="${y-16}" width="${x1-x0+16}" height="32" rx="16" fill="var(--cu)"/><rect x="${x0}" y="${y-10}" width="${x1-x0}" height="6" rx="3" fill="#fff" opacity=".35"/>`;
- s+=`<path d="M${x0-8} ${y} H${Math.max(0,x0-40)}" stroke="var(--red)" stroke-width="14"/>`;
-const ML=Math.max(1,...keys.map(k=>(LAB[k]||[1]).length)),lh=W<420?13:17;
- keys.forEach((k,j)=>{const cx=x0+step*(j+.5),on=dip===k?' on':'',ls=LAB[k]||[DIP[k]];
-  s+=`<g class="br${on}" data-k="${k}" tabindex="0" role="button" aria-label="${DIP[k]}"><rect x="${cx-step/2}" y="${y}" width="${step}" height="${H-y}" fill="transparent"/>
-  <line class="pipe" x1="${cx}" y1="${y+16}" x2="${cx}" y2="${H-56-lh*(ML-1)}" stroke="${on?'var(--red)':'var(--mut)'}" stroke-width="10" stroke-linecap="round"/>
-  <circle cx="${cx}" cy="${y+38}" r="11" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/><line x1="${cx-7}" y1="${y+38}" x2="${cx+7}" y2="${y+38}" stroke="var(--ink)" stroke-width="3" transform="rotate(${on?90:0} ${cx} ${y+38})"/>
-  <text x="${cx}" y="${H-22-lh*(ls.length-1)}" text-anchor="middle" font-size="${Math.max(9.5,Math.min(W<420?14:19,step/(Math.max(...ls.map(l=>l.length))*.58))).toFixed(1)}">${ls.map((l,i)=>`<tspan x="${cx}" dy="${i?lh:0}">${l}</tspan>`).join('')}</text>
-  <text x="${cx}" y="${H-4}" text-anchor="middle" font-size="${W<420?11.5:13}" style="font-family:Barlow;font-weight:500;fill:var(--mut)">${D.filter(d=>d.d.includes(k)&&(mode==='F'||d.c!=='doc')).length} supports</text></g>`});
+ const V=vis(),W=svg.clientWidth,H=svg.clientHeight,keys=Object.keys(DIP).filter(k=>V.includes(k)),n=Math.max(1,keys.length);
+ const LBL=k=>k==='ELEC'?['Élec-','tricité']:(LAB[k]||[DIP[k]]);
+ const ML=Math.max(1,...keys.map(k=>LBL(k).length)),lh=W<420?14:18,yE=H-56-lh*(ML-1),z=W<520?.72:1,y0=58;
+ const LT='#f2c94c',LF='#8a6a12',GR='#7d8389',GF='#4f555b',EAU='#cfe9f5',xa=28*z,xb=xa+74*z,xc=W-58*z,step=(xc-xb)/n,u=Math.min(1,step/62);
+ let s='';
+ // flèche de sortie + vanne d'arrêt laiton à poignée bleue
+ s+=`<path d="M${xa-26*z} ${y0+35} l${14*z} -${9*z} v${5*z} h${9*z} v${8*z} h-${9*z} v${5*z} z" fill="#2f6fd0"/>`;
+ s+=`<g transform="translate(${xa} ${y0}) scale(${z})"><rect x="0" y="16" width="76" height="38" rx="5" fill="${LT}" stroke="${LF}" stroke-width="2"/>
+  <rect x="52" y="10" width="14" height="50" rx="2" fill="#e0b23a" stroke="${LF}" stroke-width="2"/><circle cx="30" cy="35" r="14" fill="${EAU}" stroke="${LF}" stroke-width="2"/>
+  <path d="M18 35h24" stroke="${LF}" stroke-width="2"/><rect x="26" y="-2" width="8" height="20" fill="#a9b0b6" stroke="${GF}" stroke-width="1.5"/>
+  <rect x="6" y="-12" width="46" height="12" rx="4" fill="#2f6fd0" stroke="#1d4a8f" stroke-width="2"/></g>`;
+ // corps du collecteur en coupe
+ s+=`<rect x="${xb-6}" y="${y0}" width="${xc-xb+12}" height="70" rx="6" fill="${GR}" stroke="${GF}" stroke-width="2"/>
+  <rect x="${xb-6}" y="${y0+18}" width="${xc-xb+12}" height="34" fill="${EAU}" stroke="${GF}" stroke-width="1.5"/>
+  <path d="M${xb} ${y0+26} H${xc-4}" stroke="#fff" stroke-width="3" opacity=".7" stroke-linecap="round"/>`;
+ // pot de terminaison noir, purgeur et vidange
+ s+=`<g transform="translate(${xc} ${y0}) scale(${z})"><rect x="0" y="-12" width="52" height="96" rx="16" fill="#2b2d30" stroke="#111" stroke-width="2"/>
+  <rect x="18" y="-34" width="16" height="24" rx="3" fill="#c9902c" stroke="${LF}" stroke-width="2"/><rect x="21" y="-42" width="10" height="9" rx="2" fill="#e0b23a" stroke="${LF}" stroke-width="1.5"/>
+  <rect x="14" y="84" width="24" height="30" rx="3" fill="#c9902c" stroke="${LF}" stroke-width="2"/><path d="M38 96 l16 10" stroke="#8d949a" stroke-width="7" stroke-linecap="round"/>
+  <rect x="17" y="114" width="18" height="16" rx="2" fill="#e0b23a" stroke="${LF}" stroke-width="1.5"/></g>`;
+ keys.forEach((k,j)=>{const cx=xb+step*(j+.5),on=dip===k,ls=LBL(k);
+  const PL=comptables([k]),PF=PL.filter(d=>etat(d).s==='ok').length,pc=PL.length?PF/PL.length:0;
+  const hw=15*u,nw=16*u,pw=8*u,top=y0+100,hEau=Math.max(0,(yE-top)*pc),cap=on?'var(--teal)':'#9aa3ab',capF=on?'rgba(0,110,118,.18)':'rgba(255,255,255,.55)';
+  s+=`<g class="br${on?' on':''}" data-k="${k}" tabindex="0" role="button" aria-label="${DIP[k]}"><rect x="${cx-step/2}" y="0" width="${step}" height="${H}" fill="transparent"/>
+   <rect x="${cx-hw}" y="${y0-48}" width="${2*hw}" height="36" rx="6" fill="${capF}" stroke="${cap}" stroke-width="${on?3:2}"/>
+   <path d="M${cx-hw*.45} ${y0-42} V${y0-16} M${cx} ${y0-44} V${y0-16} M${cx+hw*.45} ${y0-42} V${y0-16}" stroke="${cap}" stroke-width="1.5"/>
+   <rect x="${cx-hw*.8}" y="${y0-14}" width="${hw*1.6}" height="16" rx="2" fill="#e9ecef" stroke="${GF}" stroke-width="1.5"/>
+   <rect x="${cx-7*u}" y="${y0+4}" width="${14*u}" height="62" fill="#f4f6f8" stroke="${GF}" stroke-width="1.5"/>
+   <path d="M${cx-6*u} ${y0+30} a${6*u} ${6*u} 0 0 0 ${12*u} 0 z" fill="#1b2127"/>
+   <rect x="${cx-nw}" y="${y0+70}" width="${2*nw}" height="26" rx="3" fill="${LT}" stroke="${LF}" stroke-width="2"/>
+   <path d="M${cx-nw} ${y0+78} H${cx+nw} M${cx-nw} ${y0+88} H${cx+nw}" stroke="${LF}" stroke-width="1"/>
+   <rect x="${cx-nw*.8}" y="${y0+94}" width="${nw*1.6}" height="6" rx="2" fill="#1f4fa0"/>
+   <rect x="${cx-pw}" y="${top}" width="${2*pw}" height="${yE-top}" fill="#d6eef8" stroke="${on?'var(--teal)':'#7fb3c9'}" stroke-width="${on?2.5:1.5}"/>
+   ${mode==='A'&&hEau>0?`<rect x="${cx-pw+2}" y="${top}" width="${2*pw-4}" height="${hEau.toFixed(1)}" fill="var(--red)" opacity=".9"/>`:''}
+   ${mode==='A'&&pc>=1?`<circle cx="${cx}" cy="${yE+12}" r="9" fill="var(--teal)"/><path d="M${cx-4} ${yE+12} l3 3 l5 -6" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`:''}
+   <text x="${cx}" y="${H-24-lh*(ls.length-1)}" text-anchor="middle" font-size="${Math.max(9,Math.min(W<420?15:19,step/(Math.max(...ls.map(l=>l.length))*.52))).toFixed(1)}" style="font-family:'Barlow Condensed',sans-serif;fill:${on?'var(--teal)':'var(--ink)'}">${ls.map((l,i)=>`<tspan x="${cx}" dy="${i?lh:0}">${l}</tspan>`).join('')}</text>
+   <text x="${cx}" y="${H-4}" text-anchor="middle" font-size="${W<420?11.5:13}" style="font-family:Barlow,sans-serif;font-weight:500;fill:var(--mut)">${mode==='A'?PF+' / '+PL.length+(step<64?'':' faits'):D.filter(d=>d.d.includes(k)).length+(step<64?'':' supports')}</text></g>`});
  svg.innerHTML=s;
 }
 const ro=new ResizeObserver(drawColl);ro.observe(svg);
 svg.addEventListener('click',e=>{const g=e.target.closest('.br');if(g)setDip(g.dataset.k)});
 svg.addEventListener('keydown',e=>{const g=e.target.closest('.br');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();setDip(g.dataset.k)}});
+
 function setDip(k){dip=dip===k?'':k;ls.set('agc-dip',dip);render()}
 function card(d){
  const tags=d.d.map(k=>`<span class="tag">${DIP[k]}</span>`).join('');
- if(mode==='A')return `<article class="card"><span class="kind">${esc(d.k)}</span><h3>${esc(d.t)}</h3><div class="tags">${tags}</div>${d.soon?'<span class="go soon">Bientôt dans l’application</span>':`<a class="go" href="${d.u}">Ouvrir le module</a>`}</article>`;
+ if(mode==='A'){if(d.soon)return `<article class="card"><span class="kind">${esc(d.k)}</span><h3>${esc(d.t)}</h3><span class="go soon">Bientôt dans l’application</span></article>`;
+  const e=etat(d),res=e.s==='ok'?`<span class="st ok">✓ ${e.note!=null?e.note+' / 20':'Terminé'}</span>`:e.s==='cours'?'<span class="st cours">Commencé</span>':'<span class="st af">À faire</span>';
+  return `<a class="card ${e.s}" href="${d.u}"><span class="ch"><span class="kind">${esc(d.k)}</span>${res}</span><h3>${esc(d.t)}</h3><span class="tags">${tags}</span></a>`}
  return `<article class="card"><span class="kind">${esc(d.k)}</span><h3>${esc(d.t)}</h3><div class="tags">${tags}</div>
  <textarea data-n="${d.i}" placeholder="Mes notes (groupe, date, remarques…)" aria-label="Notes">${esc(notes[d.i]||'')}</textarea>
  <div class="row">${d.soon?'<span class="soonf">Bientôt dans l’application</span>':`<a href="${d.u}"${d.c==='doc'?' target="_blank" rel="noopener"':''}>Ouvrir</a><button data-c="${d.i}">Copier le lien</button>`}</div></article>`;
 }
 function render(){
- document.getElementById('bA').setAttribute('aria-pressed',mode==='A');document.getElementById('bF').setAttribute('aria-pressed',mode==='F');
+ document.getElementById('seg').hidden=!unlocked;document.getElementById('apercu').hidden=!(unlocked&&mode==='A');document.getElementById('apS').value=ss.get('agc-apercu')||'BP';document.getElementById('bA').setAttribute('aria-pressed',mode==='A');document.getElementById('bF').setAttribute('aria-pressed',mode==='F');
  const V=vis();if(dip&&!V.includes(dip))dip='';
  chips.innerHTML=[['','Tous'],...Object.entries(DIP).filter(([k])=>V.includes(k))].map(([k,l])=>`<button class="chip" data-k="${k}" aria-pressed="${dip===k}">${l}</button>`).join('');
  const s=q.value.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
  const list=D.filter(d=>(mode==='F'||d.c!=='doc')&&d.d.some(k=>V.includes(k))&&(!dip||d.d.includes(dip))&&(!s||(d.t+' '+d.k).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').includes(s)));
- let h='';
+ let h='';document.getElementById('progZone').innerHTML=mode==='A'?progression():'';
  if(mode==='F')h+=`<div class="stats"><div><b>${D.filter(d=>d.c!=='doc'&&!d.soon).length}</b>modules dans l’application</div><div><b>${D.filter(d=>d.c==='doc').length}</b>documents formateur</div></div>
   <div class="note">${(()=>{const p=ls.get('agc-profil',null);return p?`Profil de cet appareil : <b>${esc(p.prenom)} ${esc(p.nom)}</b> · ${esc(SPE[p.spe]||'')}. <button id="resetP" class="chip" style="margin-left:6px">Réinitialiser le profil</button>`:'Aucun profil apprenti sur cet appareil.'})()}</div>
   <div class="note">Les modules sont rangés dans l’application et marchent sans compte. Les documents formateur s’ouvrent sur claude.ai, avec votre compte. Vos notes restent sur cet appareil.</div><div id="suivi"></div>`;
  for(const c of Object.keys(SEC)){const it=list.filter(d=>d.c===c);if(!it.length)continue;
-  h+=`<div class="sec"><h2>${SEC[c]}</h2><span>${it.length}</span></div><div class="grid">${it.map(card).join('')}</div>`}
+  h+=`<div class="sec"><h2>${SEC[c]}${dip?' · '+DIP[dip]:''}</h2><span>${it.length} support${it.length>1?'s':''}</span></div><div class="grid">${it.map(card).join('')}</div>`}
  if(!list.length)h+=`<p class="empty">Aucun support ne correspond. Essayez un autre mot ou « Tous ».</p>`;
  if(mode==='F')h+=`<div class="sec"><h2>Fichiers et paquets hors ligne</h2><span>${FILES.length}</span></div><p style="color:var(--mut);margin:0">Livrés en fichiers (sur votre ordinateur ou dans le LMS), pas en page en ligne.</p><ul class="files">${FILES.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`;
  document.documentElement.classList.toggle('agc-formateur',mode==='F');app.innerHTML=h;drawColl();showWho();if(mode==='F')drawSuivi();
@@ -260,6 +403,9 @@ q.addEventListener('input',render);
 app.addEventListener('input',e=>{const t=e.target.closest('textarea[data-n]');if(t){notes[t.dataset.n]=t.value;ls.set('agc-notes',notes)}});
 app.addEventListener('click',e=>{if(e.target.id==='resetP'){try{localStorage.removeItem('agc-profil')}catch(x){}render()}});
 app.addEventListener('click',async e=>{const b=e.target.closest('button[data-c]');if(!b)return;try{await navigator.clipboard.writeText(new URL(D[b.dataset.c].u,location.href).href);b.textContent='Lien copié'}catch(err){b.textContent='Copie refusée'}setTimeout(()=>b.textContent='Copier le lien',1600)});
+const PROF_FORM={prenom:'christophe',nom:'vandermeersch'};
+const norm=t=>String(t||'').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z]/g,'');
+const estFormateur=(p,n)=>norm(p)===PROF_FORM.prenom&&norm(n)===PROF_FORM.nom;
 const HASH='5640a81a10754bf17130f79d013d6b83f6e615da2c3336c0f01acdd7188f4f85',SALT='maison-gc-2026:';
 const ss={get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}};
 let unlocked=ss.get('agc-ok')==='1';
@@ -267,17 +413,24 @@ const lock=document.getElementById('lock'),lockF=document.getElementById('lockF'
 async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 function setMode(m){window.agcLecture&&agcLecture.visible(m==='A');mode=m;history.replaceState(null,'',m==='F'?'#formateur':'#apprenti');render()}
 function askCode(){lockE.textContent='';lockI.value='';lock.hidden=false;setTimeout(()=>lockI.focus(),50)}
-const go=m=>{if(m==='F'&&!unlocked){askCode();return}setMode(m)};
-window.agcGoF=()=>go('F');
+const profForm=()=>{const p=ls.get('agc-profil',null);return !!(p&&p.formateur)};
+const go=(m,cache)=>{if(m==='F'&&!unlocked){if(cache||profForm())askCode();return}setMode(m)};
+window.agcGoF=()=>go('F',true);
 lockF.addEventListener('submit',async e=>{e.preventDefault();const v=lockI.value.trim();
  let ok=false;try{ok=(await sha(SALT+v))===HASH}catch(err){lockE.textContent='Vérification impossible sur cet appareil.';return}
  if(ok){unlocked=true;ss.set('agc-ok','1');ss.set('agc-code',v);lock.hidden=true;setMode('F');window.agcTemps&&agcTemps.tic()}
  else{lockE.textContent='Code incorrect.';lockI.value='';lockF.classList.remove('shake');void lockF.offsetWidth;lockF.classList.add('shake');lockI.focus()}});
-document.getElementById('lockC').onclick=()=>{lock.hidden=true;setMode('A')};
-lock.addEventListener('keydown',e=>{if(e.key==='Escape'){lock.hidden=true;setMode('A')}});
+document.getElementById('lockC').onclick=()=>{lock.hidden=true;if(profForm()&&!unlocked){try{localStorage.removeItem('agc-profil')}catch(x){}}setMode('A')};
+lock.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('lockC').click()});
 document.getElementById('bA').onclick=()=>go('A');document.getElementById('bF').onclick=()=>go('F');
 addEventListener('hashchange',()=>{location.hash==='#formateur'?go('F'):setMode('A')});
-if(location.hash==='#formateur')setTimeout(()=>go('F'),0);
+if(location.hash==='#acces'&&!unlocked){history.replaceState(null,'','#apprenti');setTimeout(askCode,0)}
+else if(location.hash==='#formateur'||(profForm()&&!unlocked))setTimeout(()=>{if(profForm()&&!unlocked)askCode();else go('F')},0);
+if(unlocked&&location.hash!=='#apprenti')setTimeout(()=>setMode('F'),0);
+document.getElementById('apS').onchange=e=>{ss.set('agc-apercu',e.target.value);dip='';render()};
+/* accès discret pour le formateur sur le téléphone d’un apprenti : appui long (2 s) sur la maison */
+{const mz=document.querySelector('.maison');let t=null;const st=()=>{clearTimeout(t);t=setTimeout(()=>{if(!unlocked)askCode()},2000)},sp=()=>clearTimeout(t);
+ mz.addEventListener('pointerdown',st);['pointerup','pointerleave','pointercancel'].forEach(ev=>mz.addEventListener(ev,sp));mz.addEventListener('contextmenu',e=>e.preventDefault());mz.style.touchAction='none';mz.style.webkitUserSelect='none'}
 const inst=document.getElementById('inst'),bI=document.getElementById('bI'),tip=document.getElementById('iosTip');
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
@@ -287,12 +440,12 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(!sta
 bI.addEventListener('click',async()=>{if(!deferred)return;deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;inst.hidden=true});
 addEventListener('appinstalled',()=>{inst.hidden=true});
 const prof=document.getElementById('prof'),profF=document.getElementById('profF'),who=document.getElementById('who');
-function showWho(){const p=ls.get('agc-profil',null);if(p&&!unlocked){who.hidden=false;who.innerHTML=`${esc(p.prenom)} ${esc(p.nom)} <span>· ${esc(SPE[p.spe]||'')}</span>`}else who.hidden=true}
+function showWho(){const p=ls.get('agc-profil',null);if(unlocked){who.hidden=false;who.innerHTML=mode==='F'?'Espace formateur':'Vue apprenti <span>· aperçu, rien n’est enregistré</span>';return}if(p&&!p.formateur){who.hidden=false;who.innerHTML=`${esc(p.prenom)} ${esc(p.nom)} <span>· ${esc(SPE[p.spe]||'')}</span>`}else who.hidden=true}
 function askProfil(){if(unlocked||ls.get('agc-profil',null))return;prof.hidden=false;setTimeout(()=>document.getElementById('pP').focus(),50)}
 profF.addEventListener('submit',e=>{e.preventDefault();const P=document.getElementById('pP').value.trim(),N=document.getElementById('pN').value.trim(),S=document.getElementById('pS').value;
+ if(P&&N&&estFormateur(P,N)){ls.set('agc-profil',{prenom:P,nom:N,spe:'',formateur:true});prof.hidden=true;askCode();return}
  if(!P||!N||!ACCES[S]){document.getElementById('profE').textContent='Remplis ton prénom, ton nom et ta section.';return}
  ls.set('agc-profil',{prenom:P,nom:N,spe:S});prof.hidden=true;dip='';render()});
-document.getElementById('profF2').onclick=()=>{prof.hidden=true;go('F')};
 document.getElementById('lockC').addEventListener('click',()=>setTimeout(askProfil,0));
 
 /* ---------- Suivi des apprenants (espace formateur) ---------- */
@@ -342,6 +495,33 @@ function chargeSuivi(){const code=ss.get('agc-code');if(!code){SV.err='Retapez v
  fetch(SCRIPT_URL+'?action=suivi&code='+encodeURIComponent(code)+'&t='+Date.now()).then(r=>r.json()).then(r=>{SV.load=false;
   if(!r.ok){SV.err=r.erreur==='code'?'Code refusé par le script.':'Le script ne connaît pas encore le suivi : installez la version 3 du script Google.';drawSuivi();return}
   SV.rows=r.lignes||[];SV.url=r.tableau||'';drawSuivi()}).catch(()=>{SV.load=false;SV.err='Pas de connexion, ou le script Google ne répond pas.';drawSuivi()})}
+
+
+/* ---------- Menu burger : tous les modules ---------- */
+const menu=document.getElementById('menu'),bM=document.getElementById('bM'),mQ=document.getElementById('mQ'),mListe=document.getElementById('mListe');
+const CHEV='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+const sansA=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function drawMenu(){
+ const V=vis(),keys=Object.keys(DIP).filter(k=>V.includes(k)),s=sansA(mQ.value.trim()),p=ls.get('agc-profil',null);
+ document.getElementById('mQui').textContent=unlocked?(mode==='F'?'Espace formateur':'Vue apprenti · '+(SPE[ss.get('agc-apercu')||'BP']||'')):(p?`${p.prenom} ${p.nom} · ${SPE[p.spe]||''}`:'');
+ const ouvert=dip&&keys.includes(dip)?dip:keys[0];
+ let h='';
+ keys.forEach(k=>{const it=D.filter(d=>d.d.includes(k)&&(mode==='F'||d.c!=='doc')&&(!s||sansA(d.t+' '+d.k).includes(s)));
+  if(s&&!it.length)return;
+  let c='';Object.keys(SEC).forEach(sc=>{const L=it.filter(d=>d.c===sc);if(!L.length)return;
+   c+=`<div class="msous"><span>${SEC[sc]}</span><span>${L.length}</span></div>`+L.map(d=>`<a class="mitem" href="${d.u}"${d.c==='doc'?' target="_blank" rel="noopener"':''}>${esc(d.t)}</a>`).join('')});
+  h+=`<details${s||k===ouvert?' open':''}><summary><span>${DIP[k]}<small>· ${it.length}</small></span>${CHEV}</summary><div style="padding-bottom:6px">${c}</div></details>`});
+ mListe.innerHTML=h||'<p class="mvide">Aucun module ne correspond.</p>';
+ const e=document.getElementById('mEsp');e.hidden=!unlocked;document.querySelector('#menu .msep').hidden=!unlocked;
+ e.innerHTML=(mode==='F'?'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Vue apprenti':'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Espace formateur');
+}
+function ouvreMenu(){mQ.value='';drawMenu();menu.hidden=false;bM.setAttribute('aria-expanded','true');document.body.style.overflow='hidden';setTimeout(()=>document.getElementById('mX').focus(),30)}
+function fermeMenu(){menu.hidden=true;bM.setAttribute('aria-expanded','false');document.body.style.overflow='';bM.focus()}
+bM.onclick=ouvreMenu;document.getElementById('mX').onclick=fermeMenu;document.getElementById('mFond').onclick=fermeMenu;
+menu.addEventListener('keydown',e=>{if(e.key==='Escape')fermeMenu()});
+mQ.addEventListener('input',drawMenu);
+document.getElementById('mAcc').onclick=()=>{fermeMenu();scrollTo({top:0,behavior:'smooth'})};
+document.getElementById('mEsp').onclick=()=>{fermeMenu();go(mode==='F'?'A':'F')};
 
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 render();askProfil();
