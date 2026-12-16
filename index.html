@@ -112,6 +112,7 @@ a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
    <div id="mListe" style="display:flex;flex-direction:column;gap:8px"></div>
    <div class="msep"></div>
    <button class="mlien" id="mEsp"></button>
+   <button class="mlien" id="mSortir"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h11"/></svg>Se déconnecter</button>
   </div>
  </nav>
  <button class="mfond" id="mFond" aria-label="Fermer le menu" tabindex="-1"></button>
@@ -215,20 +216,50 @@ a.card:hover{box-shadow:0 0 0 2px var(--teal)}
  </form>
 </div>
 
-<div class="lock" id="prof" hidden role="dialog" aria-modal="true" aria-labelledby="profT">
- <form class="lockbox" id="profF" autocomplete="off">
-  <h2 id="profT">Bienvenue</h2>
-  <p>Avant de commencer, indique ton prénom, ton nom et ta section. Tu verras ensuite les modules de ta section.</p>
-  <label class="pl" for="pP">Prénom</label><input class="pi" id="pP" required maxlength="40">
-  <label class="pl" for="pN">Nom</label><input class="pi" id="pN" required maxlength="40">
-  <label class="pl" for="pS">Section</label>
-  <select class="pi" id="pS"><option value="">Choisis ta section…</option><option value="MIT">CAP MIT</option><option value="MIS">CAP MIS</option><option value="TPPC">TP plombier chauffagiste</option><option value="BP">BP MIGCS</option><option value="PAC">TP pompe à chaleur et climatisation</option></select>
+<div class="cx" id="prof" hidden role="dialog" aria-modal="true" aria-labelledby="profT">
+ <div class="cxh">
+  <svg width="56" height="56" viewBox="0 0 40 40" aria-hidden="true"><path d="M5 19 L20 6 L35 19" fill="none" stroke="#ffc629" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M9 17 V34 H31 V17" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M14 25 H26 M17 25 V31 M20 25 V31 M23 25 V31" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>
+  <p class="cxt">La maison du<br>génie climatique</p>
+ </div>
+ <form class="cxb" id="profF" novalidate>
+  <h2 id="profT">Connexion</h2>
+  <p class="cxi" id="profI">Entre ton mail et ton mot de passe. Première fois ? Choisis un mot de passe : ton compte sera créé automatiquement.</p>
+  <div id="cxMail"><label class="pl" for="pM">Mail</label><input class="pi" id="pM" type="email" inputmode="email" autocomplete="username" maxlength="120" placeholder="prenom.nom@mail.fr"></div>
+  <div id="cxMdp"><label class="pl" for="pW">Mot de passe</label>
+   <div class="mdp"><input class="pi" id="pW" type="password" autocomplete="current-password" maxlength="80"><button type="button" class="voir" id="pV" aria-label="Afficher le mot de passe" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
+  <div id="cxNouv" hidden>
+   <label class="pl" for="pW2">Confirme le mot de passe</label><input class="pi" id="pW2" type="password" autocomplete="new-password" maxlength="80">
+   <label class="pl" for="pP">Prénom</label><input class="pi" id="pP" maxlength="40" autocomplete="given-name">
+   <label class="pl" for="pN">Nom</label><input class="pi" id="pN" maxlength="40" autocomplete="family-name">
+   <label class="pl" for="pS">Section</label>
+   <select class="pi" id="pS"><option value="">Choisis ta section…</option><option value="MIT">CAP MIT</option><option value="MIS">CAP MIS</option><option value="TPPC">TP plombier chauffagiste</option><option value="BP">BP MIGCS</option><option value="PAC">TP pompe à chaleur et climatisation</option></select>
+  </div>
   <p class="err" id="profE" role="alert"></p>
-  <div class="act" style="grid-template-columns:1fr"><button type="submit" class="ok">Valider</button></div>
+  <p class="okm" id="profO" role="status"></p>
+  <button type="submit" class="cxgo" id="profGo">Se connecter</button>
+  <button type="button" class="lnk" id="cxOubli">Mot de passe oublié ?</button>
+  <button type="button" class="lnk" id="cxRetour" hidden>← Retour à la connexion</button>
  </form>
 </div>
 <style>
 .pl{display:block;font-weight:600;margin:10px 0 4px;text-align:left}
+.cx{position:fixed;inset:0;z-index:2147483646;background:var(--bg);overflow-y:auto;display:flex;flex-direction:column}
+.cx[hidden]{display:none}
+.cx [hidden]{display:none!important}
+body:has(#prof:not([hidden])) #agc-badge,body:has(#prof:not([hidden])) #agc-lire{display:none!important}
+.cxh{background:var(--teal);color:#fff;display:flex;flex-direction:column;align-items:center;gap:10px;padding:34px 16px 30px}
+.cxt{margin:0;text-align:center;font:800 30px/1.02 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.5px}
+.cxb{width:min(100% - 32px,400px);margin:-14px auto 24px;background:var(--card);border-radius:14px;padding:20px;box-shadow:0 2px 0 var(--line),0 10px 30px rgba(0,0,0,.08)}
+.cxb h2{font:800 26px "Barlow Condensed",sans-serif;text-transform:uppercase;margin:0 0 6px}
+.cxi{margin:0 0 6px;color:var(--mut);font-size:15px}
+.cxb .pi{width:100%;min-height:48px;font-size:17px;padding:0 12px;border:2px solid var(--ink);border-radius:8px;background:var(--card);color:var(--ink)}
+.mdp{position:relative}.mdp .pi{padding-right:52px}
+.voir{position:absolute;right:2px;top:2px;width:44px;height:44px;border:0;background:none;color:var(--mut);display:grid;place-items:center;cursor:pointer}
+.voir[aria-pressed=true]{color:var(--teal)}
+.cxgo{width:100%;min-height:52px;margin-top:14px;border:0;border-radius:8px;background:#1b2127;color:#fff;font:700 19px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:1px;cursor:pointer}
+.cxgo:disabled{opacity:.6}
+.cxb .err{color:#b3261e;font-weight:600;margin:10px 0 0;min-height:0}.okm{color:var(--teal);font-weight:600;margin:10px 0 0}.okm:empty,.cxb .err:empty{display:none}
+.cxb .lnk{display:block;margin:10px auto 0;border:0;background:none;color:var(--mut);text-decoration:underline;font-weight:500;min-height:44px;cursor:pointer}
 .lockbox .pi{width:100%;min-height:48px;font-size:17px;letter-spacing:0;text-align:left;padding:0 12px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
 .lockbox .lnk{display:block;margin:12px auto 0;border:0;background:none;color:var(--mut);text-decoration:underline;font-weight:500;min-height:44px}
 .who{margin:12px 0 0;font-weight:600;color:var(--ink)}.who span{color:var(--mut);font-weight:500}
@@ -241,6 +272,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;text-ali
 
 <script>
 {
+let jetonReset=(location.hash.match(/^#nouveau-mdp=([a-f0-9]{16,64})$/)||[])[1]||'';
 const U='https://claude.ai/artifact/';
 const DIP={MIT:'CAP MIT',MIS:'CAP MIS',BP:'BP MIGCS',ELEC:'Électricité',PAC:'TP pompe à chaleur et climatisation'};
 const LAB={MIT:['CAP','MIT'],MIS:['CAP','MIS'],BP:['BP','MIGCS'],ELEC:['Électricité'],PAC:['TP pompe à','chaleur et','climatisation']};
@@ -390,7 +422,7 @@ function render(){
  const list=D.filter(d=>(mode==='F'||d.c!=='doc')&&d.d.some(k=>V.includes(k))&&(!dip||d.d.includes(dip))&&(!s||(d.t+' '+d.k).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').includes(s)));
  let h='';document.getElementById('progZone').innerHTML=mode==='A'?progression():'';
  if(mode==='F')h+=`<div class="stats"><div><b>${D.filter(d=>d.c!=='doc'&&!d.soon).length}</b>modules dans l’application</div><div><b>${D.filter(d=>d.c==='doc').length}</b>documents formateur</div></div>
-  <div class="note">${(()=>{const p=ls.get('agc-profil',null);return p?`Profil de cet appareil : <b>${esc(p.prenom)} ${esc(p.nom)}</b> · ${esc(SPE[p.spe]||'')}. <button id="resetP" class="chip" style="margin-left:6px">Réinitialiser le profil</button>`:'Aucun profil apprenti sur cet appareil.'})()}</div>
+  <div class="note">${(()=>{const p=ls.get('agc-profil',null);return p?`Profil de cet appareil : <b>${esc(p.prenom)} ${esc(p.nom)}</b> · ${esc(SPE[p.spe]||'')}. <button id="resetP" class="chip" style="margin-left:6px">Déconnecter cet appareil</button>`:'Aucun profil apprenti sur cet appareil.'})()}</div>
   <div class="note">Les modules sont rangés dans l’application et marchent sans compte. Les documents formateur s’ouvrent sur claude.ai, avec votre compte. Vos notes restent sur cet appareil.</div><div id="suivi"></div>`;
  for(const c of Object.keys(SEC)){const it=list.filter(d=>d.c===c);if(!it.length)continue;
   h+=`<div class="sec"><h2>${SEC[c]}${dip?' · '+DIP[dip]:''}</h2><span>${it.length} support${it.length>1?'s':''}</span></div><div class="grid">${it.map(card).join('')}</div>`}
@@ -401,11 +433,11 @@ function render(){
 chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){dip=b.dataset.k;ls.set('agc-dip',dip);render()}});
 q.addEventListener('input',render);
 app.addEventListener('input',e=>{const t=e.target.closest('textarea[data-n]');if(t){notes[t.dataset.n]=t.value;ls.set('agc-notes',notes)}});
-app.addEventListener('click',e=>{if(e.target.id==='resetP'){try{localStorage.removeItem('agc-profil')}catch(x){}render()}});
+app.addEventListener('click',e=>{if(e.target.id==='resetP')deconnecte()});
 app.addEventListener('click',async e=>{const b=e.target.closest('button[data-c]');if(!b)return;try{await navigator.clipboard.writeText(new URL(D[b.dataset.c].u,location.href).href);b.textContent='Lien copié'}catch(err){b.textContent='Copie refusée'}setTimeout(()=>b.textContent='Copier le lien',1600)});
 const PROF_FORM={prenom:'christophe',nom:'vandermeersch'};
 const norm=t=>String(t||'').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z]/g,'');
-const estFormateur=(p,n)=>norm(p)===PROF_FORM.prenom&&norm(n)===PROF_FORM.nom;
+const estFormateur=(p,n)=>{const a=norm(p),b=norm(n),k=PROF_FORM.prenom,f=PROF_FORM.nom;return (a===k&&b===f)||(a===f&&b===k)||a+b===k+f||a+b===f+k};
 const HASH='5640a81a10754bf17130f79d013d6b83f6e615da2c3336c0f01acdd7188f4f85',SALT='maison-gc-2026:';
 const ss={get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}};
 let unlocked=ss.get('agc-ok')==='1';
@@ -420,10 +452,10 @@ lockF.addEventListener('submit',async e=>{e.preventDefault();const v=lockI.value
  let ok=false;try{ok=(await sha(SALT+v))===HASH}catch(err){lockE.textContent='Vérification impossible sur cet appareil.';return}
  if(ok){unlocked=true;ss.set('agc-ok','1');ss.set('agc-code',v);lock.hidden=true;setMode('F');window.agcTemps&&agcTemps.tic()}
  else{lockE.textContent='Code incorrect.';lockI.value='';lockF.classList.remove('shake');void lockF.offsetWidth;lockF.classList.add('shake');lockI.focus()}});
-document.getElementById('lockC').onclick=()=>{lock.hidden=true;if(profForm()&&!unlocked){try{localStorage.removeItem('agc-profil')}catch(x){}}setMode('A')};
+document.getElementById('lockC').onclick=()=>{lock.hidden=true;if(profForm()&&!unlocked){['agc-profil','agc-compte'].forEach(k=>{try{localStorage.removeItem(k)}catch(x){}})}setMode('A')};
 lock.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('lockC').click()});
 document.getElementById('bA').onclick=()=>go('A');document.getElementById('bF').onclick=()=>go('F');
-addEventListener('hashchange',()=>{location.hash==='#formateur'?go('F'):setMode('A')});
+addEventListener('hashchange',()=>{const r=location.hash.match(/^#nouveau-mdp=([a-f0-9]{16,64})$/);if(r){jetonReset=r[1];history.replaceState(null,'',location.pathname);askProfil();return}location.hash==='#formateur'?go('F'):setMode('A')});
 if(location.hash==='#acces'&&!unlocked){history.replaceState(null,'','#apprenti');setTimeout(askCode,0)}
 else if(location.hash==='#formateur'||(profForm()&&!unlocked))setTimeout(()=>{if(profForm()&&!unlocked)askCode();else go('F')},0);
 if(unlocked&&location.hash!=='#apprenti')setTimeout(()=>setMode('F'),0);
@@ -441,11 +473,47 @@ bI.addEventListener('click',async()=>{if(!deferred)return;deferred.prompt();try{
 addEventListener('appinstalled',()=>{inst.hidden=true});
 const prof=document.getElementById('prof'),profF=document.getElementById('profF'),who=document.getElementById('who');
 function showWho(){const p=ls.get('agc-profil',null);if(unlocked){who.hidden=false;who.innerHTML=mode==='F'?'Espace formateur':'Vue apprenti <span>· aperçu, rien n’est enregistré</span>';return}if(p&&!p.formateur){who.hidden=false;who.innerHTML=`${esc(p.prenom)} ${esc(p.nom)} <span>· ${esc(SPE[p.spe]||'')}</span>`}else who.hidden=true}
-function askProfil(){if(unlocked||ls.get('agc-profil',null))return;prof.hidden=false;setTimeout(()=>document.getElementById('pP').focus(),50)}
-profF.addEventListener('submit',e=>{e.preventDefault();const P=document.getElementById('pP').value.trim(),N=document.getElementById('pN').value.trim(),S=document.getElementById('pS').value;
- if(P&&N&&estFormateur(P,N)){ls.set('agc-profil',{prenom:P,nom:N,spe:'',formateur:true});prof.hidden=true;askCode();return}
- if(!P||!N||!ACCES[S]){document.getElementById('profE').textContent='Remplis ton prénom, ton nom et ta section.';return}
- ls.set('agc-profil',{prenom:P,nom:N,spe:S});prof.hidden=true;dip='';render()});
+/* ---------- Connexion : mail + mot de passe (comptes gardés par le script Google) ---------- */
+const $=id=>document.getElementById(id),cx={etape:'connexion',jeton:''};
+function etape(e){cx.etape=e;$('profE').textContent='';$('profO').textContent='';
+ const T={connexion:['Connexion','Entre ton mail et ton mot de passe. Première fois ? Choisis un mot de passe : ton compte sera créé automatiquement.','Se connecter'],
+  creation:['Créer ton compte','Pas encore de compte avec ce mail : complète ces informations pour le créer.','Créer mon compte'],
+  oubli:['Mot de passe oublié','Entre ton mail : tu vas recevoir un lien pour choisir un nouveau mot de passe.','Recevoir le lien'],
+  nouveau:['Nouveau mot de passe','Choisis ton nouveau mot de passe (6 caractères au moins).','Enregistrer']}[e];
+ $('profT').textContent=T[0];$('profI').textContent=T[1];$('profGo').textContent=T[2];
+ $('cxMail').hidden=e==='nouveau';$('cxMdp').hidden=e==='oubli';$('cxNouv').hidden=!(e==='creation'||e==='nouveau');
+ ['pP','pN','pS'].forEach(i=>{const el=$(i),lb=document.querySelector(`label[for=${i}]`);el.hidden=lb.hidden=e!=='creation'});
+ $('pW').autocomplete=e==='connexion'?'current-password':'new-password';$('pM').readOnly=e==='creation';
+ $('cxOubli').hidden=e!=='connexion';$('cxRetour').hidden=e==='connexion';}
+function askProfil(){if(jetonReset){cx.jeton=jetonReset;jetonReset='';etape('nouveau');prof.hidden=false;document.body.style.overflow='hidden';setTimeout(()=>$('pW').focus(),60);return}
+ if(unlocked||ls.get('agc-compte',null))return;
+ const old=ls.get('agc-profil',null);if(old&&!old.formateur){$('pP').value=old.prenom||'';$('pN').value=old.nom||'';$('pS').value=old.spe||''}
+ etape(cx.etape==='nouveau'?'nouveau':'connexion');
+ prof.hidden=false;document.body.style.overflow='hidden';setTimeout(()=>$(cx.etape==='nouveau'?'pW':'pM').focus(),60)}
+function envoie(o){return fetch(SCRIPT_URL,{method:'POST',body:JSON.stringify(o)}).then(r=>r.json())}
+const MSG={mail:'Ce mail ne semble pas valide.',mdp:'Mot de passe incorrect.',court:'Le mot de passe doit faire au moins 6 caractères.',bloque:'Trop d’essais : attends 15 minutes avant de réessayer.',lien:'Ce lien n’est plus valable. Redemande un nouveau mot de passe.'};
+function connecte(c){ls.set('agc-compte',c);ls.set('agc-profil',{prenom:c.prenom,nom:c.nom,spe:c.spe||'',formateur:c.role==='admin',mail:c.mail});
+ prof.hidden=true;document.body.style.overflow='';dip='';if(c.role==='admin'&&!unlocked)askCode();else render()}
+$('pV').onclick=()=>{const v=$('pV').getAttribute('aria-pressed')!=='true';$('pV').setAttribute('aria-pressed',v);['pW','pW2'].forEach(i=>$(i).type=v?'text':'password')};
+$('cxOubli').onclick=()=>etape('oubli');$('cxRetour').onclick=()=>{$('pW').value='';$('pW2').value='';etape('connexion')};
+profF.addEventListener('submit',e=>{e.preventDefault();
+ const M=$('pM').value.trim().toLowerCase(),W=$('pW').value,W2=$('pW2').value,P=$('pP').value.trim(),N=$('pN').value.trim(),S=$('pS').value,E=$('profE'),go=$('profGo'),et=cx.etape;
+ E.textContent='';$('profO').textContent='';
+ if(et!=='nouveau'&&!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(M)){E.textContent=MSG.mail;return}
+ if(et!=='oubli'&&!W){E.textContent='Entre ton mot de passe.';return}
+ if(et==='creation'||et==='nouveau'){if(W.length<6){E.textContent=MSG.court;return}if(W!==W2){E.textContent='Les deux mots de passe ne sont pas identiques.';return}}
+ if(et==='creation'&&(!P||!N||!ACCES[S])){E.textContent='Remplis ton prénom, ton nom et ta section.';return}
+ const corps=et==='oubli'?{action:'oubli',mail:M}:et==='nouveau'?{action:'nouveaumdp',jeton:cx.jeton,mdp:W}:{action:'connexion',mail:M,mdp:W,...(et==='creation'?{prenom:P,nom:N,spe:S}:{})};
+ go.disabled=true;const txt=go.textContent;go.textContent='Un instant…';
+ envoie(corps).then(r=>{go.disabled=false;go.textContent=txt;
+   if(!r||!r.ok){E.textContent=MSG[r&&r.erreur]||'Une erreur est survenue, réessaie.';return}
+   if(et==='oubli'){$('profO').textContent='Si un compte existe avec ce mail, un lien vient de partir. Regarde ta boîte mail (et les indésirables).';return}
+   if(et==='nouveau'){$('pW').value='';$('pW2').value='';if(ls.get('agc-compte',null)){prof.hidden=true;document.body.style.overflow='';return}etape('connexion');$('pM').value=r.mail||'';$('profO').textContent='Mot de passe changé : tu peux te connecter.';return}
+   if(r.nouveau){etape('creation');$('pW2').focus();return}
+   if(r.compte)connecte(r.compte)})
+  .catch(()=>{go.disabled=false;go.textContent=txt;E.textContent='Pas de connexion internet : il en faut une pour te connecter.'})});
+function deconnecte(){['agc-compte','agc-profil'].forEach(k=>{try{localStorage.removeItem(k)}catch(x){}});try{sessionStorage.removeItem('agc-ok');sessionStorage.removeItem('agc-code')}catch(x){}
+ location.hash='';location.reload()}
 document.getElementById('lockC').addEventListener('click',()=>setTimeout(askProfil,0));
 
 /* ---------- Suivi des apprenants (espace formateur) ---------- */
@@ -512,7 +580,7 @@ function drawMenu(){
    c+=`<div class="msous"><span>${SEC[sc]}</span><span>${L.length}</span></div>`+L.map(d=>`<a class="mitem" href="${d.u}"${d.c==='doc'?' target="_blank" rel="noopener"':''}>${esc(d.t)}</a>`).join('')});
   h+=`<details${s||k===ouvert?' open':''}><summary><span>${DIP[k]}<small>· ${it.length}</small></span>${CHEV}</summary><div style="padding-bottom:6px">${c}</div></details>`});
  mListe.innerHTML=h||'<p class="mvide">Aucun module ne correspond.</p>';
- const e=document.getElementById('mEsp');e.hidden=!unlocked;document.querySelector('#menu .msep').hidden=!unlocked;
+ const e=document.getElementById('mEsp');e.hidden=!unlocked;
  e.innerHTML=(mode==='F'?'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Vue apprenti':'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Espace formateur');
 }
 function ouvreMenu(){mQ.value='';drawMenu();menu.hidden=false;bM.setAttribute('aria-expanded','true');document.body.style.overflow='hidden';setTimeout(()=>document.getElementById('mX').focus(),30)}
@@ -520,10 +588,11 @@ function fermeMenu(){menu.hidden=true;bM.setAttribute('aria-expanded','false');d
 bM.onclick=ouvreMenu;document.getElementById('mX').onclick=fermeMenu;document.getElementById('mFond').onclick=fermeMenu;
 menu.addEventListener('keydown',e=>{if(e.key==='Escape')fermeMenu()});
 mQ.addEventListener('input',drawMenu);
+document.getElementById('mSortir').onclick=()=>{fermeMenu();deconnecte()};
 document.getElementById('mAcc').onclick=()=>{fermeMenu();scrollTo({top:0,behavior:'smooth'})};
 document.getElementById('mEsp').onclick=()=>{fermeMenu();go(mode==='F'?'A':'F')};
 
-if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 render();askProfil();
 }
 </script>

@@ -1,5 +1,5 @@
-// Atelier numérique du CFA – mise en cache pour l'usage hors connexion
-const VERSION = 'cfa-b39215ac30';
+// La maison du génie climatique – mise en cache pour l'usage hors connexion
+const VERSION = 'maison-f0e975ccb2';
 const PRECACHE = [
 "./",
 "./lecture.js",
@@ -94,16 +94,16 @@ const PRECACHE = [
 "./m/vmc/"
 ];
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(PRECACHE.map(u => encodeURI(decodeURI(u))))).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VERSION).then(c => c.addAll(PRECACHE.map(u => new Request(encodeURI(decodeURI(u)), {cache: 'reload'})))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION && k !== 'cfa-fonts').map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION && k !== 'maison-fonts').map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', e => {
   const r = e.request, url = new URL(r.url);
   if (r.method !== 'GET' || r.headers.has('range') || url.pathname.endsWith('.mp4')) return; // vidéos : en ligne
   if (url.hostname.endsWith('fonts.googleapis.com') || url.hostname.endsWith('fonts.gstatic.com')) {
-    e.respondWith(caches.open('cfa-fonts').then(c => c.match(r).then(hit => {
+    e.respondWith(caches.open('maison-fonts').then(c => c.match(r).then(hit => {
       const net = fetch(r).then(res => { c.put(r, res.clone()); return res; }).catch(() => hit);
       return hit || net;
     })));
@@ -111,7 +111,7 @@ self.addEventListener('fetch', e => {
   }
   if (url.origin !== location.origin) return;
   if (r.mode === 'navigate') { // réseau d'abord, pour avoir les mises à jour
-    e.respondWith(fetch(r).then(res => { const cp = res.clone(); caches.open(VERSION).then(c => c.put(r, cp)); return res; })
+    e.respondWith(fetch(r.url, {cache: 'no-store', credentials: 'same-origin'}).then(res => { const cp = res.clone(); caches.open(VERSION).then(c => c.put(r, cp)); return res; })
       .catch(() => caches.match(r, {ignoreSearch: true}).then(hit => hit || caches.match('./index.html'))));
     return;
   }
