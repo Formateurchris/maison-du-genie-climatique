@@ -39,6 +39,7 @@
   function tic() {
     if (formateur()) { badge.remove(); if (ecran) { ecran.remove(); ecran = null; } return; }
     var reste = st.fin - Date.now();
+    try { document.dispatchEvent(new CustomEvent('agc-temps', { detail: { reste: Math.max(0, reste), texte: reste > 0 ? libelle(reste) : '' } })); } catch (e) {}
     if (reste > 0) {
       if (ecran) { ecran.remove(); ecran = null; }
       badge.textContent = '⏱ ' + libelle(reste);

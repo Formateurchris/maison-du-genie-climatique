@@ -46,6 +46,8 @@ a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
 .seg button{border:0;background:none;color:#fff;border-radius:5px;min-height:40px;padding:0 14px;font:700 16px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.5px;cursor:pointer;white-space:nowrap}
 .seg button[aria-pressed=true]{background:#fff;color:var(--teal)}
 .ib{min-height:44px;padding:0 18px;border-radius:8px;border:0;background:var(--jaune);color:#1b2127;font-weight:600;cursor:pointer}.tip{margin:10px 0 0;font-size:15px}
+.tps{display:inline-flex;align-items:center;gap:5px;margin-left:6px;padding:2px 9px;border-radius:999px;background:rgba(255,255,255,.16);color:#fff!important;font-size:13.5px;font-weight:600;vertical-align:1px;white-space:nowrap}.tps.bas{background:#ffc629;color:#1b2127!important}.tps[hidden]{display:none}
+html.tps-ici #agc-badge{display:none!important}
 .hero .who{margin:0;font-weight:600;color:#fff}.hero .who span{color:#fff;opacity:.85;font-weight:500}
 .collb{padding-bottom:0}
 .eyebrow{font:700 15px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:1.5px;color:var(--mut);margin:0 0 10px}
@@ -101,6 +103,8 @@ a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
 .mitem:hover,.mitem:focus-visible{background:#fff4cf;color:#1b2127}
 .mitem.ici{background:#fff4cf;color:#1b2127}
 .mvide{color:var(--mut);padding:8px 10px;margin:0}
+.mrub{display:flex;align-items:center;gap:8px;min-width:0}.mrub small{white-space:nowrap}.menu summary{gap:8px}.mrub svg{flex:none}
+.mitem{justify-content:space-between;gap:8px}.mok{flex:none;color:var(--teal);font-size:18px}.menu details[open] summary .mrub svg{color:var(--jaune)}
 .msep{height:1px;background:var(--line);margin:4px 0}
 </style>
 <div class="menu" id="menu" hidden role="dialog" aria-modal="true" aria-labelledby="menuT">
@@ -124,7 +128,7 @@ a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
 </div></section>
 
 <style>
-.tools{display:flex;flex-direction:column;gap:6px;margin-bottom:8px}
+.tools{display:flex;flex-direction:column;gap:6px;margin-bottom:8px}.tools[hidden]{display:none}
 .tools label{font-weight:600;font-size:14px}
 .tools input{min-height:46px;font-size:16px;border:2px solid var(--ink);border-radius:8px;padding:0 14px;background:var(--card)}
 .chip{min-height:44px;padding:0 16px;border-radius:8px;border:2px solid var(--ink);background:var(--card);cursor:pointer;font-weight:600}
@@ -141,6 +145,58 @@ a.card:hover{box-shadow:0 0 0 2px var(--teal)}
 .res{font-weight:700;font-size:14px;color:var(--teal);white-space:nowrap}
 .card .go{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:8px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600}
 .empty{color:var(--mut);padding:20px 0}
+.fhd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0 10px}.fhd h2{font:800 28px/1 "Barlow Condensed",sans-serif;text-transform:uppercase}
+.maj{width:44px;height:44px;border-radius:8px;border:2px solid var(--ink);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.fnav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:8px}
+.fnav button{min-height:44px;border:2px solid var(--ink);border-radius:8px;background:var(--card);color:var(--ink);font:700 15px "Barlow Condensed",sans-serif;text-transform:uppercase;cursor:pointer}
+.fnav button[aria-pressed=true]{background:#1b2127;color:#fff}
+.nb{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--jaune);color:#1b2127;font:700 13px Barlow,sans-serif}
+.exm{background:#fff4cf;color:#1b2127;border-radius:8px;padding:8px 10px;font-weight:600;font-size:14px;margin:0 0 8px}
+.fmaj{color:var(--mut);font-size:13.5px;margin:4px 0 10px}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.kpi>*{background:var(--card);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:2px;box-shadow:0 2px 0 var(--line);border:0;text-align:left;color:var(--ink);font:inherit}
+.kpi b{font:800 34px/1 "Barlow Condensed",sans-serif;color:var(--teal)}.kpi span{font-size:14px;color:var(--mut);font-weight:600}
+.kpi button{cursor:pointer}.kpi .chaud{background:var(--jaune)}.kpi .chaud b,.kpi .chaud span{color:#1b2127}
+.fbl{margin-top:18px}.fbl h3,.fsous{font:800 20px "Barlow Condensed",sans-serif;text-transform:uppercase;margin:0 0 8px}.fsous{margin-top:22px}
+.av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 16px Barlow,sans-serif}
+.ap{background:var(--card);border-radius:10px;box-shadow:0 2px 0 var(--line);margin-bottom:8px}
+.ap summary{list-style:none;display:flex;align-items:center;gap:12px;padding:12px;cursor:pointer}.ap summary::-webkit-details-marker{display:none}
+.apn{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}.apn b{font-size:17px}.apn small{color:var(--mut);font-size:13.5px}
+.apm{display:flex;flex-direction:column;align-items:center;flex:none}.apm b{font:800 22px/1 "Barlow Condensed",sans-serif;color:var(--teal)}.apm small{font-size:11.5px;color:var(--mut)}
+.pill{align-self:flex-start;font-size:12.5px;font-weight:700;padding:2px 8px;border-radius:999px}.pill.ok{background:#dff2ee;color:#0b6b5b}.pill.att{background:var(--jaune);color:#1b2127}.pill.off{background:var(--bg);color:var(--mut)}
+.apd{padding:0 12px 12px;border-top:1px solid var(--line)}.apg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.apg div{background:var(--bg);border-radius:8px;padding:8px}.apg small{display:block;color:var(--mut);font-size:12.5px}.apg b{font-size:16px}
+.apx{color:var(--mut);font-size:14px;margin:8px 0}.apd h4{margin:10px 0 4px;font-size:14px;text-transform:uppercase;color:var(--mut)}
+.apl{list-style:none;padding:0;margin:0}.apl li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14.5px}.apl b{white-space:nowrap}.apl .bon{color:var(--teal)}.apl .bas{color:#b3261e}
+.dm{background:var(--card);border-radius:10px;padding:12px;box-shadow:0 2px 0 var(--line);margin-bottom:8px;border-left:0}
+.dmh{display:flex;align-items:center;gap:12px}.dmb{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.dsel{flex:1 1 100%;display:flex;flex-direction:column;gap:4px;font-size:13.5px;font-weight:600;color:var(--mut)}.dsel select{min-height:48px;font-size:17px;font-weight:600;border:2px solid var(--ink);border-radius:8px;padding:0 10px;background:var(--card);color:var(--ink)}
+.dur{min-height:48px;flex:2 1 0;padding:0 12px;border-radius:8px;border:0;background:var(--teal);color:#fff;font-weight:700;cursor:pointer}.dur.plus{background:var(--bg);color:var(--ink);border:2px solid var(--line)}
+.ref{flex:1 1 0;min-height:48px;padding:0 12px;border-radius:8px;border:2px solid #b3261e;background:none;color:#b3261e;font-weight:700;cursor:pointer}
+.dmb button:disabled{opacity:.5}
+.lnkb{display:inline-block;margin-top:4px;border:0;background:none;color:var(--teal);font-weight:700;text-decoration:underline;cursor:pointer;min-height:44px;padding:0}
+.ffl{display:grid;grid-template-columns:1fr;gap:8px}@media(min-width:620px){.ffl{grid-template-columns:2fr 1fr 1fr}}
+.ffl input,.ffl select{min-height:46px;font-size:16px;border:2px solid var(--ink);border-radius:8px;padding:0 10px;background:var(--card);color:var(--ink)}
+.bar{display:grid;grid-template-columns:minmax(0,1.3fr) 2fr auto;gap:10px;align-items:center;margin:6px 0;font-size:14.5px}.bar i{height:12px;background:var(--line);border-radius:6px;overflow:hidden}.bar em{display:block;height:100%}
+.mform .mlien{width:100%}
+.tuile{flex:none;width:46px;height:46px;border-radius:10px;display:grid;place-items:center}
+.mitem .tuile{width:34px;height:34px;border-radius:8px}.mitem .tuile svg{width:20px;height:20px}
+.next{flex-direction:row!important;flex-wrap:wrap;align-items:center;column-gap:12px}.next .tuile{background:var(--jaune)!important;color:#1b2127!important}.next .nk{flex:1 1 60%}.next b{flex:1 1 100%}.next .ng{flex:1 1 100%}
+.rubs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 6px}
+@media(min-width:760px){.rubs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.rubb{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;min-height:64px;padding:8px 10px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer;text-align:left}
+.rubb .rubi{grid-row:1/3}
+.rubb b{font:700 15px/1.05 "Barlow Condensed",sans-serif;text-transform:uppercase;overflow-wrap:normal;hyphens:none}.rubb small{font-size:12.5px;color:var(--mut);font-weight:600}
+.rubi{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--bg);color:var(--teal)}
+.rubb[aria-selected=true]{border-color:#1b2127;background:#1b2127;color:#fff}.rubb[aria-selected=true] small{color:var(--jaune)}.rubb[aria-selected=true] .rubi{background:var(--jaune);color:#1b2127}
+.theme{margin:18px 0 0}.thh{display:flex;align-items:center;gap:10px;margin-bottom:8px}.thh h3{font:800 21px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;flex:1}
+.thi{width:36px;height:36px;border-radius:9px;display:grid;place-items:center;flex:none}.thc{font-weight:700;font-size:14px;color:var(--mut);white-space:nowrap}
+.rang{display:grid;grid-auto-flow:column;grid-auto-columns:min(78%,300px);gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px;margin:0 -2px;scrollbar-width:thin}
+.rang>*{scroll-snap-align:start}
+@media(min-width:900px){.rang{grid-auto-flow:row;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));overflow:visible}}
+.card.mc{flex-direction:row;align-items:flex-start;gap:12px;min-height:112px}
+.mcb{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1}.mcb h3{font:600 17px/1.2 Barlow,sans-serif}.mck{font-size:13px;color:var(--mut)}
+.mcb .st{align-self:flex-start}
 .prog{background:var(--card);border-radius:12px;padding:16px;box-shadow:0 2px 0 var(--line);display:flex;flex-direction:column;gap:12px;margin-bottom:12px}
 .ph{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}.ph h2{font:800 24px/1.05 "Barlow Condensed",sans-serif;text-transform:uppercase;margin-top:4px}
 .pc{display:flex;align-items:baseline;color:var(--teal)}.pc b{font:800 46px/1 "Barlow Condensed",sans-serif}.pc span{font:700 22px "Barlow Condensed",sans-serif}
@@ -303,7 +359,6 @@ const D=[
 ['Développé d\'un piquage par pénétration','piquage-penetration',['BP'],'Simulateur de traçage, QCM','mod'],
 ['Développé d\'un piquage oblique','piquage-oblique',['BP'],'Simulateur de traçage, QCM','mod'],
 ['Développé d\'un piquage dans le prolongement d\'un coude','piquage-coude',['BP'],'Simulateur de traçage, QCM','mod'],
-['Préparer son chantier (module complet)','preparer-chantier',['BP'],'Module complet','mod'],
 ['Préparation de chantier · Module 1 · C1.2','chantier-c12',['BP'],'Module par compétence','mod'],
 ['Préparation de chantier · Module 2 · C2.1','chantier-c21',['BP'],'Module par compétence','mod'],
 ['Préparation de chantier · Module 3 · C2.2','chantier-c22',['BP'],'Module par compétence','mod'],
@@ -328,6 +383,40 @@ const FILES=['Paquet SCORM chapeau de gendarme (scorm_chapeau_de_gendarme.zip)',
 const SEC={mod:'Modules de formation',anim:'Animations',jeu:'Jeux et quiz',doc:'Documents formateur'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+/* ---------- Icônes et thèmes des modules ---------- */
+const ICO={
+ flamme:'<path d="M12 3c1.5 3 5 5 5 9.5a5 5 0 0 1-10 0c0-2 .8-3.3 2-4.5.2 1.8 1 2.8 2 3-.8-3 0-5.5 1-8z"/>',
+ coude:'<path d="M5 21v-9a7 7 0 0 1 7-7h8"/><path d="M10 21v-8a3 3 0 0 1 3-3h7"/>',
+ chapeau:'<path d="M2 17h5l3-8h4l3 8h5"/><path d="M2 13h3M19 13h3"/>',
+ baionnette:'<path d="M2 8h7l4 8h9"/><path d="M2 12h5M17 12h5"/>',
+ pompe:'<circle cx="12" cy="12" r="6.5"/><path d="M10.2 9.2l4.6 2.8-4.6 2.8z"/><path d="M2 12h3.5M18.5 12H22"/>',
+ radiateur:'<rect x="3.5" y="6" width="17" height="12" rx="2"/><path d="M8 6v12M12 6v12M16 6v12"/>',
+ bouclier:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+ soleil:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/>',
+ eclair:'<path d="M13 2L4.5 14H11l-1 8 8.5-12H12z"/>',
+ multimetre:'<rect x="6" y="2.5" width="12" height="19" rx="2"/><rect x="8.5" y="5.5" width="7" height="4.5" rx="1"/><circle cx="12" cy="15.5" r="2.5"/>',
+ panneau:'<path d="M4 15l3-10h10l3 10z"/><path d="M5.5 10h13M10 5l-1 10M14 5l1 10M12 15v5M8 20h8"/>',
+ goutte:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
+ robinet:'<path d="M4 9h9a4 4 0 0 1 4 4v1"/><path d="M8 9V6M5 6h6"/><path d="M17 17.5c0 1-.7 2-1.5 2S14 18.5 14 17.5 15.5 15 15.5 15s1.5 1.5 1.5 2.5z"/>',
+ evacuation:'<path d="M5 3v8a4 4 0 0 0 4 4h11"/><path d="M16 11l4 4-4 4"/>',
+ adoucisseur:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M9 14.5c1 .8 2 .8 3 0s2-.8 3 0"/>',
+ ventilateur:'<circle cx="12" cy="12" r="1.8"/><path d="M12 10.2c0-4 1.5-6.7 3.8-6.7 2 0 1.6 4.3-2.3 6.4M13.8 12c4 0 6.7 1.5 6.7 3.8 0 2-4.3 1.6-6.4-2.3M12 13.8c0 4-1.5 6.7-3.8 6.7-2 0-1.6-4.3 2.3-6.4M10.2 12c-4 0-6.7-1.5-6.7-3.8 0-2 4.3-1.6 6.4 2.3"/>',
+ maison:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>',
+ chantier:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.5h6V4M8.5 10h7M8.5 14h7M8.5 18h4"/>',
+ compas:'<circle cx="12" cy="4.5" r="1.5"/><path d="M11 6l-5 15M13 6l5 15M8 15h8"/>',
+ flocon:'<path d="M12 2v20M3.3 7l17.4 10M20.7 7L3.3 17"/><path d="M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5"/>',
+ lecture:'<circle cx="12" cy="12" r="9"/><path d="M10 8.5l5.5 3.5-5.5 3.5z"/>',
+ manette:'<rect x="2" y="7" width="20" height="11" rx="5.5"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="16" cy="11.5" r=".9" fill="currentColor"/><circle cx="18" cy="13.8" r=".9" fill="currentColor"/>',
+ symboles:'<rect x="3" y="3" width="7" height="7" rx="1"/><circle cx="17.5" cy="6.5" r="3.5"/><path d="M3 21l3.5-7 3.5 7z"/><path d="M14 14h7v7h-7z"/>'
+};
+const MICO={'chalumeau-oa':'flamme','coudes-90':'coude','chapeau-gendarme':'chapeau',baionnette:'baionnette',circulateur:'pompe',radiateurs:'radiateur','securites-hydrauliques':'bouclier','chauffe-eau-solaire':'soleil',multimetre:'multimetre','atelier-cablage':'eclair','atelier-photovoltaique':'panneau','dimensionner-sanitaire':'robinet',evacuation:'evacuation',adoucisseur:'adoucisseur','gaz-naturel':'flamme',vmc:'ventilateur','ambassadeurs-renovation':'maison','preparer-chantier':'chantier','piquage-penetration':'compas','piquage-oblique':'compas','piquage-coude':'compas','froid-heiwa':'flocon','froid-rak':'flocon','anim-chauffage':'lecture','anim-circulateur':'lecture','anim-solaire':'soleil','jeu-circuit':'manette','jeu-symboles-chauffage':'symboles','jeu-symboles-sanitaires':'symboles'};
+const THEMES=[['tp','Travaux pratiques','flamme','#f6e3d3','#8a4b16'],['chauffage','Chauffage','radiateur','#fde3de','#a12b1e'],['sanitaire','Sanitaire','goutte','#dcecfb','#1d5a96'],['elec','Électricité','eclair','#fff1c2','#6e4a00'],['gaz','Gaz et ventilation','ventilateur','#dff2ee','#0b6b5b'],['chantier','Préparation de chantier','chantier','#e8e6e1','#3d4650'],['trace','Traçage et développés','compas','#ece4f6','#5b3a8c'],['froid','Froid et pompe à chaleur','flocon','#e2f3fb','#0e6a8c'],['reno','Rénovation','maison','#e0f0ef','#006e76'],['enr','Énergie solaire','soleil','#fff1c2','#6e4a00'],['jeux','Jeux pour s’entraîner','manette','#efe9ff','#5b3a8c']];
+const MTHEME={'chalumeau-oa':'tp','coudes-90':'tp','chapeau-gendarme':'tp',baionnette:'tp',circulateur:'chauffage',radiateurs:'chauffage','securites-hydrauliques':'chauffage','chauffe-eau-solaire':'chauffage','anim-chauffage':'chauffage','anim-circulateur':'chauffage',multimetre:'elec','atelier-cablage':'elec','atelier-photovoltaique':'elec','dimensionner-sanitaire':'sanitaire',evacuation:'sanitaire',adoucisseur:'sanitaire','gaz-naturel':'gaz',vmc:'gaz','ambassadeurs-renovation':'reno','piquage-penetration':'trace','piquage-oblique':'trace','piquage-coude':'trace','froid-heiwa':'froid','froid-rak':'froid','anim-solaire':'enr','jeu-circuit':'jeux','jeu-symboles-chauffage':'jeux','jeu-symboles-sanitaires':'jeux'};
+const themeDe=d=>{const id=idDe(d);return MTHEME[id]||(id.startsWith('chantier-')||id==='preparer-chantier'?'chantier':'chauffage')};
+const icoDe=d=>{const id=idDe(d);return MICO[id]||(id.startsWith('chantier-')?'chantier':d.c==='doc'?'chantier':'lecture')};
+const svgI=(n,sz=24)=>`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[n]||ICO.lecture}</svg>`;
+const TH=Object.fromEntries(THEMES.map(t=>[t[0],t]));
+const tuile=d=>{const t=TH[themeDe(d)]||THEMES[1];return `<span class="tuile" style="background:${t[3]};color:${t[4]}">${svgI(icoDe(d),26)}</span>`};
 /* ---------- Progression de l'apprenti (sur cet appareil) ---------- */
 const EVALS=new Set(['adoucisseur','ambassadeurs-renovation','baionnette','chalumeau-oa','chantier-c12','chantier-c21','chantier-c22','chantier-c23','chantier-c24','chantier-c25','chapeau-gendarme','chauffe-eau-solaire','circulateur','coudes-90','dimensionner-sanitaire','evacuation','gaz-naturel','multimetre','piquage-coude','piquage-oblique','piquage-penetration','preparer-chantier','radiateurs','securites-hydrauliques','vmc']);
 const NOMS={
@@ -355,7 +444,7 @@ function progression(){
   <div class="pchif"><span><b>${fait.length}</b> / ${L.length} modules terminés</span>${moy!=null?`<span>Moyenne <b>${moy.toFixed(1).replace('.',',')}</b> / 20</span>`:''}</div>
   <p class="pnext">${suiv?`Encore <b>${Math.max(1,Math.ceil(suiv[0]*L.length/100)-fait.length)}</b> module${Math.ceil(suiv[0]*L.length/100)-fait.length>1?'s':''} pour atteindre le niveau <b>« ${suiv[1]} »</b>`:'Bravo, tout est terminé !'}</p>
   <div class="badges">${NIV.slice(1).map(x=>`<span class="badge${pc>=x[0]?' on':''}" title="${x[1]}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg><small>${x[1]}</small></span>`).join('')}</div>
- </section>${prochain?`<a class="next" href="${prochain.u}"><span class="nk">${etat(prochain).s==='cours'?'Reprendre':'Prochain module'}</span><b>${esc(prochain.t)}</b><span class="ng">Continuer <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>`:''}`;
+ </section>${prochain?`<a class="next" href="${prochain.u}">${tuile(prochain)}<span class="nk">${etat(prochain).s==='cours'?'Reprendre':'Prochain module'}</span><b>${esc(prochain.t)}</b><span class="ng">Continuer <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>`:''}`;
 }
 let mode='A',dip=ls.get('agc-dip',''),notes=ls.get('agc-notes',{});
 const app=document.getElementById('app'),q=document.getElementById('q'),chips=document.getElementById('chips'),svg=document.getElementById('coll');
@@ -409,10 +498,101 @@ function card(d){
  const tags=d.d.map(k=>`<span class="tag">${DIP[k]}</span>`).join('');
  if(mode==='A'){if(d.soon)return `<article class="card"><span class="kind">${esc(d.k)}</span><h3>${esc(d.t)}</h3><span class="go soon">Bientôt dans l’application</span></article>`;
   const e=etat(d),res=e.s==='ok'?`<span class="st ok">✓ ${e.note!=null?e.note+' / 20':'Terminé'}</span>`:e.s==='cours'?'<span class="st cours">Commencé</span>':'<span class="st af">À faire</span>';
-  return `<a class="card ${e.s}" href="${d.u}"><span class="ch"><span class="kind">${esc(d.k)}</span>${res}</span><h3>${esc(d.t)}</h3><span class="tags">${tags}</span></a>`}
+  return `<a class="card mc ${e.s}" href="${d.u}">${tuile(d)}<span class="mcb"><h3>${esc(d.t)}</h3><span class="mck">${esc(d.k)}</span>${res}</span></a>`}
  return `<article class="card"><span class="kind">${esc(d.k)}</span><h3>${esc(d.t)}</h3><div class="tags">${tags}</div>
  <textarea data-n="${d.i}" placeholder="Mes notes (groupe, date, remarques…)" aria-label="Notes">${esc(notes[d.i]||'')}</textarea>
  <div class="row">${d.soon?'<span class="soonf">Bientôt dans l’application</span>':`<a href="${d.u}"${d.c==='doc'?' target="_blank" rel="noopener"':''}>Ouvrir</a><button data-c="${d.i}">Copier le lien</button>`}</div></article>`;
+}
+/* ---------- Espace formateur : tableau de bord, suivi des apprentis, demandes d'accès ---------- */
+const getJSON=u=>fetch(u).then(r=>r.json()),postJSON=o=>fetch(SCRIPT_URL,{method:'POST',body:JSON.stringify(o)}).then(r=>r.json());
+const FD={data:null,load:false,err:'',t:0,q:'',sec:'',tri:'activite',ouvert:''};
+const DUREES_F=[60,120,240,480,1440,2880,5760,43200,86400];
+const lib=m=>m>=43200&&m%43200===0?(m/43200)+' mois':m>=10080&&m%10080===0?(m/10080===1?'1 semaine':m/10080+' semaines'):m>=1440&&m%1440===0?(m/1440===1?'1 jour':m/1440+' jours'):m<60?m+' min':(m%60?Math.floor(m/60)+' h '+String(m%60).padStart(2,'0'):m/60+' h');
+const nk=(p,n)=>(String(p||'').trim()+'|'+String(n||'').trim()).toLowerCase();
+function depuis(t){if(!t)return '—';const d=(Date.now()-t)/60000;if(d<1)return 'à l’instant';if(d<60)return 'il y a '+Math.round(d)+' min';
+ const a=new Date(t),j=new Date();const hm=a.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+ if(a.toDateString()===j.toDateString())return 'aujourd’hui '+hm;const h=new Date(j);h.setDate(j.getDate()-1);if(a.toDateString()===h.toDateString())return 'hier '+hm;
+ const jr=Math.round(d/1440);return jr<30?'il y a '+jr+' j':a.toLocaleDateString('fr-FR')}
+const SPE_DE=t=>{const e=Object.entries(SPE).find(([k,v])=>k===t||v===t);return e?e[0]:''};
+function chargeTableau(){if(FD.load)return;const code=ss.get('agc-code');
+ if(!code){FD.err='Rouvrez l’espace formateur avec votre code pour charger les données.';return}
+ FD.load=true;getJSON(SCRIPT_URL+'?action=tableau&code='+encodeURIComponent(code)+'&t='+Date.now()).then(r=>{FD.load=false;
+   if(!r||!r.ok){FD.err=r&&r.erreur==='code'?'Code refusé par le script Google.':'Le script Google ne donne pas ces informations : vérifiez qu’il est en version 5.'}else{FD.data=r;FD.err='';FD.t=Date.now()}
+   if(mode==='F')render()}).catch(()=>{FD.load=false;FD.err='Pas de connexion internet : impossible de charger les données.';if(mode==='F')render()})}
+function apprentis(){const r=FD.data;if(!r)return [];const M={},now=Date.now();
+ const ajoute=(p,n,spe)=>{const k=nk(p,n);if(!p&&!n)return null;M[k]=M[k]||{k,prenom:String(p).trim(),nom:String(n).trim(),spe:'',mail:'',cree:0,derniere:0,dem:[],acc:[]};if(spe&&!M[k].spe)M[k].spe=SPE_DE(spe)||'';return M[k]};
+ (r.comptes||[]).filter(c=>c.role!=='administrateur'&&c.role!=='admin').forEach(c=>{const a=ajoute(c.prenom,c.nom,c.spe);if(!a)return;a.mail=c.mail;a.cree=c.cree;a.derniere=Math.max(a.derniere,c.derniere||0)});
+ (r.demandes||[]).forEach(d=>{const a=ajoute(d.prenom,d.nom,d.spe);a&&a.dem.push(d)});
+ (r.acces||[]).forEach(x=>{const a=ajoute(x.prenom,x.nom,x.spe);a&&a.acc.push(x)});
+ return Object.values(M).map(a=>{const en=a.dem.filter(d=>d.statut==='accord').map(d=>d.accordeA+d.minutes*60000-now).filter(x=>x>0);
+  a.reste=en.length?Math.max(...en):0;a.attente=a.dem.some(d=>d.statut==='attente');
+  a.semaine=a.acc.filter(x=>x.decision==='accord'&&now-x.t<7*86400000).reduce((s,x)=>s+(+x.minutes||0),0);
+  a.total=a.acc.filter(x=>x.decision==='accord').reduce((s,x)=>s+(+x.minutes||0),0);
+  const N=Object.entries((r.notes||{})[a.k]||{});a.notes=N.map(([m,v])=>({m,...v})).sort((x,y)=>y.t-x.t);
+  a.moy=N.length?N.reduce((s,[m,v])=>s+v.note/(v.sur||20)*20,0)/N.length:null;
+  a.activite=Math.max(a.derniere||0,...a.dem.map(d=>d.t||0),...a.acc.map(x=>x.t||0));return a})}
+const COUL={MIT:'#a12b1e',MIS:'#1d5a96',TPPC:'#0b6b5b',BP:'#3d4650',PAC:'#0e6a8c'};
+const init=a=>`<span class="av" style="background:${COUL[a.spe]||'#6b7177'}">${esc((a.prenom[0]||'')+(a.nom[0]||'')).toUpperCase()}</span>`;
+function etatAcces(a){return a.reste>0?`<span class="pill ok">Accès en cours · reste ${lib(Math.ceil(a.reste/60000))}</span>`:a.attente?'<span class="pill att">Demande en attente</span>':'<span class="pill off">Pas de temps en cours</span>'}
+function ligneApp(a,detail){const moy=a.moy!=null?a.moy.toFixed(1).replace('.',','):'—';
+ return `<details class="ap"${FD.ouvert===a.k?' open':''} data-k="${esc(a.k)}"><summary>${init(a)}<span class="apn"><b>${esc(a.prenom)} ${esc(a.nom)}</b><small>${esc(SPE[a.spe]||'Section inconnue')} · vu ${depuis(a.activite)}</small>${etatAcces(a)}</span><span class="apm"><b>${moy}</b><small>moy.</small></span></summary>
+ <div class="apd"><div class="apg"><div><small>Temps accordé (7 jours)</small><b>${a.semaine?lib(a.semaine):'aucun'}</b></div><div><small>Temps accordé (total)</small><b>${a.total?lib(a.total):'aucun'}</b></div><div><small>Évaluations finales</small><b>${a.notes.length}</b></div><div><small>Dernière connexion</small><b>${depuis(a.derniere)}</b></div></div>
+ ${a.mail?`<p class="apx">Compte : ${esc(a.mail)}${a.cree?' · créé '+depuis(a.cree):''}</p>`:'<p class="apx">Pas encore de compte (seulement des demandes de temps).</p>'}
+ ${a.notes.length?`<h4>Notes</h4><ul class="apl">${a.notes.map(n=>`<li><span>${esc(n.titre||n.m)}</span><b class="${n.note/(n.sur||20)>=.5?'bon':'bas'}">${n.note} / ${n.sur||20}</b></li>`).join('')}</ul>`:''}
+ ${a.acc.length?`<h4>Accès accordés</h4><ul class="apl">${a.acc.slice().sort((x,y)=>y.t-x.t).slice(0,6).map(x=>`<li><span>${depuis(x.t)}</span><b>${x.decision==='accord'?lib(+x.minutes):'refusé'}</b></li>`).join('')}</ul>`:''}</div></details>`}
+function carteDemande(d,court){const a=FD.data&&apprentis().find(x=>x.k===nk(d.prenom,d.nom));
+
+ return `<div class="dm"><div class="dmh">${init({prenom:d.prenom,nom:d.nom,spe:SPE_DE(d.spe)})}<span class="apn"><b>${esc(d.prenom)} ${esc(d.nom)}</b><small>${esc(d.spe||'')} · demandé ${depuis(d.t)}</small></span></div>
+ ${a&&a.moy!=null?`<p class="apx">Moyenne ${a.moy.toFixed(1).replace('.',',')} / 20 · ${a.notes.length} évaluation${a.notes.length>1?'s':''} · déjà ${a.semaine?lib(a.semaine):'aucun temps'} cette semaine</p>`:''}
+ <div class="dmb"><label class="dsel"><span>Durée à accorder</span><select data-sel="${esc(d.id)}">${DUREES_F.map(m=>`<option value="${m}"${m===60?' selected':''}>${lib(m)}</option>`).join('')}</select></label><button class="dur" data-id="${esc(d.id)}" data-acc="1">Accorder</button><button class="ref" data-id="${esc(d.id)}" data-refus="1">Refuser</button></div></div>`}
+function vueFormateur(){const v=ss.get('agc-fvue')||'tableau';
+ if(!FD.data&&!FD.load&&!FD.err)chargeTableau();
+ const titre={tableau:'Tableau de bord',suivi:'Suivi des apprentis',demandes:'Demandes d’accès'}[v]||'Tableau de bord';
+ let h=`<div class="fhd"><h2>${titre}</h2><button class="maj" data-maj="1" aria-label="Actualiser"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg></button></div>`;
+ h+=`<nav class="fnav" aria-label="Espace formateur">${[['tableau','Tableau de bord'],['suivi','Suivi'],['demandes','Demandes']].map(([k,l])=>`<button data-vue="${k}" aria-pressed="${k===v}">${l}${k==='demandes'&&FD.data?` <span class="nb">${(FD.data.demandes||[]).filter(d=>d.statut==='attente').length}</span>`:''}</button>`).join('')}</nav>`;
+ if(FD.data&&FD.data.exemple)h+='<p class="exm">Exemples fictifs (version test) : rien n’est réel ici.</p>';
+ if(FD.err)h+=`<p class="ko">${esc(FD.err)}</p>`;
+ if(!FD.data){h+=`<p class="empty">${FD.load?'Chargement des données…':''}</p>`;if(v==='suivi')h+='<div id="suivi"></div>';return h}
+ const A=apprentis(),att=(FD.data.demandes||[]).filter(d=>d.statut==='attente').sort((a,b)=>a.t-b.t),now=Date.now();
+ h+=`<p class="fmaj">Actualisé ${depuis(FD.t)}</p>`;
+ if(v==='tableau'){
+  const sem=A.filter(a=>now-a.activite<7*86400000).length,enc=A.filter(a=>a.reste>0).length,M=A.filter(a=>a.moy!=null),moy=M.length?(M.reduce((s,a)=>s+a.moy,0)/M.length).toFixed(1).replace('.',','):'—';
+  h+=`<div class="kpi"><div><b>${A.length}</b><span>apprentis</span></div><button data-vue="demandes" class="${att.length?'chaud':''}"><b>${att.length}</b><span>demande${att.length>1?'s':''} en attente</span></button><div><b>${enc}</b><span>accès en cours</span></div><div><b>${sem}</b><span>actifs cette semaine</span></div><div><b>${moy}</b><span>moyenne générale /20</span></div></div>`;
+  h+=`<section class="fbl"><h3>Demandes en attente</h3>${att.length?att.slice(0,3).map(d=>carteDemande(d,true)).join('')+(att.length>3?`<button class="lnkb" data-vue="demandes">Voir les ${att.length} demandes →</button>`:''):'<p class="empty">Aucune demande pour le moment.</p>'}</section>`;
+  const recents=A.slice().sort((a,b)=>(b.reste>0)-(a.reste>0)||b.activite-a.activite).slice(0,6);
+  h+=`<section class="fbl"><h3>Apprentis actifs</h3>${recents.length?recents.map(a=>ligneApp(a)).join(''):'<p class="empty">Aucun apprenti pour le moment.</p>'}<button class="lnkb" data-vue="suivi">Tout le suivi des apprentis →</button></section>`;
+  const parS=Object.keys(SPE).map(k=>[k,A.filter(a=>a.spe===k).length]).filter(x=>x[1]);const mx=Math.max(1,...parS.map(x=>x[1]));
+  if(parS.length)h+=`<section class="fbl"><h3>Par section</h3>${parS.map(([k,n])=>`<div class="bar"><span>${SPE[k]}</span><i><em style="width:${n/mx*100}%;background:${COUL[k]}"></em></i><b>${n}</b></div>`).join('')}</section>`;
+ }
+ if(v==='suivi'){
+  let L=A.filter(a=>(!FD.sec||a.spe===FD.sec)&&(!FD.q||sansA(a.prenom+' '+a.nom).includes(sansA(FD.q))));
+  L.sort(FD.tri==='nom'?(a,b)=>a.nom.localeCompare(b.nom,'fr'):FD.tri==='moy'?(a,b)=>(b.moy??-1)-(a.moy??-1):FD.tri==='temps'?(a,b)=>b.semaine-a.semaine:(a,b)=>b.activite-a.activite);
+  h+=`<div class="ffl"><input id="fq" type="search" placeholder="Chercher un apprenti" value="${esc(FD.q)}" aria-label="Chercher un apprenti"><select id="fsec" aria-label="Section"><option value="">Toutes les sections</option>${Object.entries(SPE).map(([k,l])=>`<option value="${k}"${FD.sec===k?' selected':''}>${l}</option>`).join('')}</select><select id="ftri" aria-label="Trier"><option value="activite"${FD.tri==='activite'?' selected':''}>Les plus récents</option><option value="nom"${FD.tri==='nom'?' selected':''}>Par nom</option><option value="moy"${FD.tri==='moy'?' selected':''}>Par moyenne</option><option value="temps"${FD.tri==='temps'?' selected':''}>Par temps accordé</option></select></div>`;
+  h+=`<p class="fmaj">${L.length} apprenti${L.length>1?'s':''} · touchez un nom pour le détail</p>`+(L.length?L.map(a=>ligneApp(a)).join(''):'<p class="empty">Aucun apprenti ne correspond.</p>');
+  h+=`${FD.data.tableau?`<p><a class="lnkb" href="${esc(FD.data.tableau)}" target="_blank" rel="noopener">Ouvrir le tableau Google Sheets →</a></p>`:''}<h3 class="fsous">Réponses détaillées aux QCM et évaluations</h3><div id="suivi"></div>`;
+ }
+ if(v==='demandes'){
+  h+=`<section class="fbl"><h3>En attente (${att.length})</h3>${att.length?att.map(d=>carteDemande(d,false)).join(''):'<p class="empty">Aucune demande pour le moment. Elles arrivent aussi dans votre boîte mail.</p>'}</section>`;
+  const fait=(FD.data.demandes||[]).filter(d=>d.statut!=='attente').sort((a,b)=>(b.accordeA||b.t)-(a.accordeA||a.t)).slice(0,20);
+  if(fait.length)h+=`<section class="fbl"><h3>Traitées ces derniers jours</h3><ul class="apl">${fait.map(d=>`<li><span>${esc(d.prenom)} ${esc(d.nom)} · ${depuis(d.accordeA||d.t)}</span><b class="${d.statut==='accord'?'bon':'bas'}">${d.statut==='accord'?lib(d.minutes):'refusée'}</b></li>`).join('')}</ul></section>`;
+ }
+ return h}
+function decide(id,min,refus){const code=ss.get('agc-code');if(!code)return;
+ postJSON({action:'decision',code,id,min,refus:!!refus}).then(r=>{if(!r||!r.ok)FD.err=r&&r.erreur==='deja'?'Cette demande a déjà été traitée (peut-être depuis le mail).':'La réponse n’a pas pu être enregistrée.';FD.data=null;chargeTableau();render()})
+  .catch(()=>{FD.err='Pas de connexion internet : réponse non envoyée.';render()})}
+setInterval(()=>{if(mode==='F'&&!document.hidden&&(ss.get('agc-fvue')||'tableau')!=='suivi'){FD.data&&chargeTableau()}},30000);
+function accueilModules(list){
+ const L=list.filter(d=>!d.soon),parRub={},RV=rubsVis();RV.forEach(r=>parRub[r[0]]=L.filter(d=>rubDe(d)===r[0]));
+ let rub=ss.get('agc-rub')||'';if(!parRub[rub]||(!parRub[rub].length&&rub!=='plan'&&rub!=='bpchantier'))rub=(RV.find(r=>parRub[r[0]].length)||RV[0])[0];
+ let h=`<div class="sec" style="margin-top:8px"><h2>Mes modules${dip?' · '+DIP[dip]:''}</h2></div><div class="rubs" role="tablist" aria-label="Rubriques">`;
+ RV.forEach(([k,nom])=>{const it=parRub[k],f=it.filter(d=>etat(d).s==='ok').length;
+  h+=`<button role="tab" class="rubb" data-rub="${k}" aria-selected="${k===rub}"><span class="rubi">${svgI({tp:'flamme',techno:'radiateur',plan:'symboles',enr:'soleil',bpchantier:'chantier'}[k],22)}</span><b>${nom}</b><small>${it.length?f+' / '+it.length:'bientôt'}</small></button>`});
+ h+='</div><div class="rubp" role="tabpanel">';
+ const it=parRub[rub];
+ if(!it.length)h+=`<p class="empty">Rien pour l’instant dans « ${(RUB.find(r=>r[0]===rub)||RUB[0])[1]} » : bientôt disponible.</p>`;
+ THEMES.forEach(t=>{const g=it.filter(d=>themeDe(d)===t[0]);if(!g.length)return;const f=g.filter(d=>etat(d).s==='ok').length;
+  h+=`<section class="theme"><div class="thh"><span class="thi" style="background:${t[3]};color:${t[4]}">${svgI(t[2],22)}</span><h3>${t[1]}</h3><span class="thc">${f} / ${g.length}</span></div><div class="rang">${g.map(card).join('')}</div></section>`});
+ return h+'</div>';
 }
 function render(){
  document.getElementById('seg').hidden=!unlocked;document.getElementById('apercu').hidden=!(unlocked&&mode==='A');document.getElementById('apS').value=ss.get('agc-apercu')||'BP';document.getElementById('bA').setAttribute('aria-pressed',mode==='A');document.getElementById('bF').setAttribute('aria-pressed',mode==='F');
@@ -421,10 +601,13 @@ function render(){
  const s=q.value.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
  const list=D.filter(d=>(mode==='F'||d.c!=='doc')&&d.d.some(k=>V.includes(k))&&(!dip||d.d.includes(dip))&&(!s||(d.t+' '+d.k).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').includes(s)));
  let h='';document.getElementById('progZone').innerHTML=mode==='A'?progression():'';
+ document.querySelector('.collb').hidden=mode==='F';document.querySelector('main .tools').hidden=mode==='F';
+ if(mode==='F'){document.documentElement.classList.add('agc-formateur');app.innerHTML=vueFormateur()+`<div class="note">${(()=>{const p=ls.get('agc-profil',null);return p?`Appareil connecté : <b>${esc(p.prenom)} ${esc(p.nom)}</b>. <button id="resetP" class="chip" style="margin-left:6px">Déconnecter cet appareil</button>`:''})()}</div>`;showWho();if(document.getElementById('suivi'))drawSuivi();return}
  if(mode==='F')h+=`<div class="stats"><div><b>${D.filter(d=>d.c!=='doc'&&!d.soon).length}</b>modules dans l’application</div><div><b>${D.filter(d=>d.c==='doc').length}</b>documents formateur</div></div>
   <div class="note">${(()=>{const p=ls.get('agc-profil',null);return p?`Profil de cet appareil : <b>${esc(p.prenom)} ${esc(p.nom)}</b> · ${esc(SPE[p.spe]||'')}. <button id="resetP" class="chip" style="margin-left:6px">Déconnecter cet appareil</button>`:'Aucun profil apprenti sur cet appareil.'})()}</div>
   <div class="note">Les modules sont rangés dans l’application et marchent sans compte. Les documents formateur s’ouvrent sur claude.ai, avec votre compte. Vos notes restent sur cet appareil.</div><div id="suivi"></div>`;
- for(const c of Object.keys(SEC)){const it=list.filter(d=>d.c===c);if(!it.length)continue;
+ if(mode==='A'&&!s){h+=accueilModules(list)}
+ else for(const c of Object.keys(SEC)){const it=list.filter(d=>d.c===c);if(!it.length)continue;
   h+=`<div class="sec"><h2>${SEC[c]}${dip?' · '+DIP[dip]:''}</h2><span>${it.length} support${it.length>1?'s':''}</span></div><div class="grid">${it.map(card).join('')}</div>`}
  if(!list.length)h+=`<p class="empty">Aucun support ne correspond. Essayez un autre mot ou « Tous ».</p>`;
  if(mode==='F')h+=`<div class="sec"><h2>Fichiers et paquets hors ligne</h2><span>${FILES.length}</span></div><p style="color:var(--mut);margin:0">Livrés en fichiers (sur votre ordinateur ou dans le LMS), pas en page en ligne.</p><ul class="files">${FILES.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`;
@@ -433,7 +616,13 @@ function render(){
 chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){dip=b.dataset.k;ls.set('agc-dip',dip);render()}});
 q.addEventListener('input',render);
 app.addEventListener('input',e=>{const t=e.target.closest('textarea[data-n]');if(t){notes[t.dataset.n]=t.value;ls.set('agc-notes',notes)}});
-app.addEventListener('click',e=>{if(e.target.id==='resetP')deconnecte()});
+app.addEventListener('toggle',e=>{const d=e.target;if(d.classList&&d.classList.contains('ap')&&d.open)FD.ouvert=d.dataset.k},true);
+app.addEventListener('input',e=>{if(e.target.id==='fq'){FD.q=e.target.value;const c=e.target.selectionStart;render();const i=document.getElementById('fq');i&&(i.focus(),i.setSelectionRange(c,c))}});
+app.addEventListener('change',e=>{if(e.target.id==='fsec'){FD.sec=e.target.value;render()}if(e.target.id==='ftri'){FD.tri=e.target.value;render()}});
+app.addEventListener('click',e=>{const vb=e.target.closest('[data-vue]');if(vb&&mode==='F'){ss.set('agc-fvue',vb.dataset.vue);render();scrollTo({top:app.offsetTop-10,behavior:'smooth'});return}
+ if(e.target.closest('[data-maj]')){FD.data=null;FD.err='';chargeTableau();render();return}
+ const db=e.target.closest('button[data-id]');if(db){const sel=db.closest('.dmb').querySelector('select'),min=+(sel&&sel.value)||0;db.closest('.dmb').querySelectorAll('button,select').forEach(b=>b.disabled=true);decide(db.dataset.id,min,db.dataset.refus);return}
+ if(e.target.id==='resetP')deconnecte();const r=e.target.closest('.rubb');if(r){ss.set('agc-rub',r.dataset.rub);render();const t=app.querySelector('.rubs');t&&t.scrollIntoView({block:'start',behavior:'smooth'})}});
 app.addEventListener('click',async e=>{const b=e.target.closest('button[data-c]');if(!b)return;try{await navigator.clipboard.writeText(new URL(D[b.dataset.c].u,location.href).href);b.textContent='Lien copié'}catch(err){b.textContent='Copie refusée'}setTimeout(()=>b.textContent='Copier le lien',1600)});
 const PROF_FORM={prenom:'christophe',nom:'vandermeersch'};
 const norm=t=>String(t||'').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z]/g,'');
@@ -472,7 +661,12 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(!sta
 bI.addEventListener('click',async()=>{if(!deferred)return;deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;inst.hidden=true});
 addEventListener('appinstalled',()=>{inst.hidden=true});
 const prof=document.getElementById('prof'),profF=document.getElementById('profF'),who=document.getElementById('who');
-function showWho(){const p=ls.get('agc-profil',null);if(unlocked){who.hidden=false;who.innerHTML=mode==='F'?'Espace formateur':'Vue apprenti <span>· aperçu, rien n’est enregistré</span>';return}if(p&&!p.formateur){who.hidden=false;who.innerHTML=`${esc(p.prenom)} ${esc(p.nom)} <span>· ${esc(SPE[p.spe]||'')}</span>`}else who.hidden=true}
+let dernierTemps=null;
+function majTemps(d){if(d)dernierTemps=d;const el=document.getElementById('tps');if(!el)return;const x=dernierTemps;
+ if(!x||!x.texte||mode==='F'||unlocked){el.hidden=true;document.documentElement.classList.remove('tps-ici');return}
+ el.hidden=false;el.className='tps'+(x.reste<5*60000?' bas':'');el.innerHTML=`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>reste ${x.texte}`;el.title='Temps d’accès restant';document.documentElement.classList.add('tps-ici')}
+document.addEventListener('agc-temps',e=>majTemps(e.detail));
+function showWho(){const p=ls.get('agc-profil',null);if(unlocked){who.hidden=false;who.innerHTML=mode==='F'?'Espace formateur':'Vue apprenti <span>· aperçu, rien n’est enregistré</span>';return}if(p&&!p.formateur){who.hidden=false;who.innerHTML=`${esc(p.prenom)} ${esc(p.nom)} <span>· ${esc(SPE[p.spe]||'')}</span> <span class="tps" id="tps" hidden></span>`;majTemps()}else who.hidden=true}
 /* ---------- Connexion : mail + mot de passe (comptes gardés par le script Google) ---------- */
 const $=id=>document.getElementById(id),cx={etape:'connexion',jeton:''};
 function etape(e){cx.etape=e;$('profE').textContent='';$('profO').textContent='';
@@ -560,7 +754,7 @@ app.addEventListener('change',e=>{const id=e.target.id;if(id==='svM'){SV.mod=e.t
 app.addEventListener('input',e=>{if(e.target.id==='svT'){SV.txt=e.target.value;SV.sel=null;clearTimeout(SV.ti);SV.ti=setTimeout(()=>{drawSuivi();const i=document.getElementById('svT');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}},350)}});
 function chargeSuivi(){const code=ss.get('agc-code');if(!code){SV.err='Retapez votre code formateur pour charger les résultats.';drawSuivi();return}
  SV.load=true;SV.err='';drawSuivi();
- fetch(SCRIPT_URL+'?action=suivi&code='+encodeURIComponent(code)+'&t='+Date.now()).then(r=>r.json()).then(r=>{SV.load=false;
+ getJSON(SCRIPT_URL+'?action=suivi&code='+encodeURIComponent(code)+'&t='+Date.now()).then(r=>{SV.load=false;
   if(!r.ok){SV.err=r.erreur==='code'?'Code refusé par le script.':'Le script ne connaît pas encore le suivi : installez la version 3 du script Google.';drawSuivi();return}
   SV.rows=r.lignes||[];SV.url=r.tableau||'';drawSuivi()}).catch(()=>{SV.load=false;SV.err='Pas de connexion, ou le script Google ne répond pas.';drawSuivi()})}
 
@@ -569,17 +763,25 @@ function chargeSuivi(){const code=ss.get('agc-code');if(!code){SV.err='Retapez v
 const menu=document.getElementById('menu'),bM=document.getElementById('bM'),mQ=document.getElementById('mQ'),mListe=document.getElementById('mListe');
 const CHEV='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 const sansA=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+/* rubriques du menu : les modules non listés vont dans « Technologie » */
+const RUB=[['tp','Travaux pratiques',['chalumeau-oa','coudes-90','baionnette','chapeau-gendarme']],['techno','Technologie',null],['plan','Lecture de plan',[]],['enr','Énergie renouvelable',['anim-solaire']],['bpchantier','Préparation de chantier',['chantier-c12','chantier-c21','chantier-c22','chantier-c23','chantier-c24','chantier-c25'],'BP']];
+/* rubriques réservées à un diplôme (4e case) : visibles seulement si l’apprenti y a accès */
+const rubsVis=()=>{const V=vis();return RUB.filter(r=>!r[3]||V.includes(r[3]))};
+const RUB_ICO={tp:'<path d="M14 7l3-3 3 3-3 3M17 4v0M4 20l9-9M11 9l4 4"/>',techno:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',plan:'<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/>',bpchantier:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.5h6V4M8.5 10h7M8.5 14h7M8.5 18h4"/>',enr:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'};
+function rubDe(d){const id=idDe(d);for(const r of RUB)if(r[2]&&r[2].includes(id))return r[0];return 'techno'}
 function drawMenu(){
- const V=vis(),keys=Object.keys(DIP).filter(k=>V.includes(k)),s=sansA(mQ.value.trim()),p=ls.get('agc-profil',null);
+ const V=vis(),s=sansA(mQ.value.trim()),p=ls.get('agc-profil',null);
  document.getElementById('mQui').textContent=unlocked?(mode==='F'?'Espace formateur':'Vue apprenti · '+(SPE[ss.get('agc-apercu')||'BP']||'')):(p?`${p.prenom} ${p.nom} · ${SPE[p.spe]||''}`:'');
- const ouvert=dip&&keys.includes(dip)?dip:keys[0];
- let h='';
- keys.forEach(k=>{const it=D.filter(d=>d.d.includes(k)&&(mode==='F'||d.c!=='doc')&&(!s||sansA(d.t+' '+d.k).includes(s)));
+ const tous=D.filter(d=>d.d.some(k=>V.includes(k))&&(mode==='F'||d.c!=='doc'));
+ let h='',premier=true;
+ rubsVis().forEach(([k,nom])=>{const it=tous.filter(d=>rubDe(d)===k&&(!s||sansA(d.t+' '+d.k).includes(s)));
   if(s&&!it.length)return;
-  let c='';Object.keys(SEC).forEach(sc=>{const L=it.filter(d=>d.c===sc);if(!L.length)return;
-   c+=`<div class="msous"><span>${SEC[sc]}</span><span>${L.length}</span></div>`+L.map(d=>`<a class="mitem" href="${d.u}"${d.c==='doc'?' target="_blank" rel="noopener"':''}>${esc(d.t)}</a>`).join('')});
-  h+=`<details${s||k===ouvert?' open':''}><summary><span>${DIP[k]}<small>· ${it.length}</small></span>${CHEV}</summary><div style="padding-bottom:6px">${c}</div></details>`});
- mListe.innerHTML=h||'<p class="mvide">Aucun module ne correspond.</p>';
+  const liste=it.length?it.map(d=>{const e=mode==='A'&&d.c!=='doc'&&!d.soon?etat(d):null;
+    return `<a class="mitem" href="${d.u}"${d.c==='doc'?' target="_blank" rel="noopener"':''}>${tuile(d)}<span style="flex:1">${esc(d.t)}</span>${e&&e.s==='ok'?'<b class="mok" aria-label="terminé">✓</b>':''}</a>`}).join(''):'<p class="mvide">Bientôt disponible.</p>';
+  h+=`<details${s||premier?' open':''}><summary><span class="mrub"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${RUB_ICO[k]}</svg>${nom}<small>· ${it.length}</small></span>${CHEV}</summary><div style="padding:4px 0 6px">${liste}</div></details>`;premier=false});
+ const nAtt=FD.data?(FD.data.demandes||[]).filter(d=>d.statut==='attente').length:0;
+ const fnav=unlocked&&!s?`<div class="mform"><p class="msous" style="padding-left:0"><span>Espace formateur</span></p>${[['tableau','Tableau de bord','<path d="M3 13h8V3H3zM13 21h8V11h-8zM13 3v6h8V3zM3 21h8v-6H3z"/>'],['suivi','Suivi des apprentis','<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2 .7 3.2 2.5 3.6 5.2"/>'],['demandes','Demandes d’accès','<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/>']].map(([k,l,ic])=>`<button class="mlien" data-fvue="${k}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg><span style="flex:1">${l}</span>${k==='demandes'&&nAtt?`<span class="nb">${nAtt}</span>`:''}</button>`).join('')}<p class="msous" style="padding-left:0"><span>Modules</span></p></div>`:'';
+ mListe.innerHTML=fnav+(h||'<p class="mvide">Aucun module ne correspond.</p>');
  const e=document.getElementById('mEsp');e.hidden=!unlocked;
  e.innerHTML=(mode==='F'?'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Vue apprenti':'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Espace formateur');
 }
@@ -588,6 +790,7 @@ function fermeMenu(){menu.hidden=true;bM.setAttribute('aria-expanded','false');d
 bM.onclick=ouvreMenu;document.getElementById('mX').onclick=fermeMenu;document.getElementById('mFond').onclick=fermeMenu;
 menu.addEventListener('keydown',e=>{if(e.key==='Escape')fermeMenu()});
 mQ.addEventListener('input',drawMenu);
+mListe.addEventListener('click',e=>{const b=e.target.closest('[data-fvue]');if(!b)return;ss.set('agc-fvue',b.dataset.fvue);fermeMenu();setMode('F');scrollTo({top:0})});
 document.getElementById('mSortir').onclick=()=>{fermeMenu();deconnecte()};
 document.getElementById('mAcc').onclick=()=>{fermeMenu();scrollTo({top:0,behavior:'smooth'})};
 document.getElementById('mEsp').onclick=()=>{fermeMenu();go(mode==='F'?'A':'F')};
