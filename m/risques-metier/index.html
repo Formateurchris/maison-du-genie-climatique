@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Identifier les risques du métier – CAP MIT</title>
+<meta name="claude:search" content="Module de formation numérique pour apprentis de CAP Monteur en installations thermiques : identifier les risques du métier (brasage, coupure, chute, manutention, amiante). L'apprenti suit des onglets avec QCM formatifs, des activités de mise en situation, une évaluation finale et un volet Qualiopi. Présentation à onglets sur bandeau beige, façon module e-learning.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f3,#16130f);--band:light-dark(#e9dcc6,#2b2219);--ink:light-dark(#231b13,#f1e9dd);--mut:light-dark(#6b5a48,#bfae98);--card:light-dark(#fff,#211b15);--line:light-dark(#dccbb2,#3d3226);--red:light-dark(#c81e32,#ff5a6c);--ok:light-dark(#1f8a4c,#4fd08a);--okb:light-dark(#e3f4ea,#12301f);--kob:light-dark(#fbe4e6,#3a1519);--acc:light-dark(#8a5a2b,#e0a86a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.08;margin:0 0 .4em}
+h2{font-size:clamp(28px,4vw,40px)}h3{font-size:22px}
+button,select,input,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#wm{position:fixed;inset:-50%;pointer-events:none;z-index:50;display:flex;flex-wrap:wrap;gap:90px 120px;align-content:flex-start;transform:rotate(-30deg);opacity:.07;font:600 22px Barlow,sans-serif;white-space:nowrap}
+header{background:var(--band);border-bottom:1px solid var(--line)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center;padding:26px 0 18px}
+.kick{font-weight:600;color:var(--red)}
+h1{font-size:clamp(32px,5vw,52px)}
+.sub{color:var(--mut);margin:0 0 6px}
+.five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.five div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 4px 8px;text-align:center;font:600 15px "Barlow Condensed",sans-serif}
+.five svg{width:54%;height:auto;display:block;margin:0 auto 4px;color:var(--red)}
+nav{display:flex;gap:4px;overflow-x:auto;padding-top:6px}
+nav button{flex:none;border:1px solid var(--line);border-bottom:0;background:transparent;border-radius:10px 10px 0 0;padding:10px 14px;min-height:44px;color:var(--mut);font-weight:600}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+nav button.ok::after{content:" ✓";color:var(--ok)}
+nav button:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:760px){.hero{grid-template-columns:1fr}}
+</style>
+<div id="wm" aria-hidden="true"></div>
+<header>
+ <div class="wrap">
+  <div class="hero">
+   <div>
+    <p class="kick">Module 2 · CAP Monteur en installations thermiques</p>
+    <h1>Identifier les risques du métier</h1>
+    <p class="sub">Mission : rentrer entier ce soir. Moi, j'aime l'eau chaude. Les urgences de l'hôpital, beaucoup moins.</p>
+    <p class="sub">Durée indicative : 1 h · Public : apprentis CAP MIT</p>
+   </div>
+   <div class="five" id="five"></div>
+  </div>
+  <nav id="tabs" role="tablist"></nav>
+ </div>
+</header>
+
+<style>
+main{padding:26px 0 30px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.box h3{margin-top:0}
+ul.l{margin:0;padding-left:1.2em}ul.l li{margin:.25em 0}
+.joke{border-left:4px solid var(--red);padding:10px 14px;background:var(--kob);border-radius:0 10px 10px 0;margin:18px 0;font-weight:500}
+.ref{border-left:4px solid var(--acc);padding:10px 14px;background:var(--band);border-radius:0 10px 10px 0;margin:14px 0}
+.obj{display:grid;gap:10px;counter-reset:o;margin:0;padding:0;list-style:none}
+.obj li{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.obj li::before{counter-increment:o;content:counter(o);flex:none;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:700}
+.chain{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+.chain button{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px;text-align:left;min-height:140px}
+.chain b{display:block;font:700 22px "Barlow Condensed",sans-serif;color:var(--red)}
+.chain .hid{opacity:0;transition:opacity .3s}.chain .on .hid{opacity:1}
+.chain small{display:block;color:var(--mut)}
+@media(max-width:760px){.grid2,.chain{grid-template-columns:1fr}}
+.risk{display:flex;gap:14px;align-items:center;margin-bottom:10px}
+.risk svg{width:64px;height:64px;flex:none;color:var(--red)}
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+.q p{margin:0 0 10px;font-weight:600}
+.opts{display:grid;gap:8px}
+.opts button{text-align:left;border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;min-height:44px}
+.opts button.good{border-color:var(--ok);background:var(--okb)}
+.opts button.bad{border-color:var(--red);background:var(--kob)}
+.fb{margin-top:8px;font-size:15px}.fb.g{color:var(--ok)}.fb.b{color:var(--red)}
+.sec{font:700 20px "Barlow Condensed",sans-serif;margin:24px 0 4px;color:var(--acc)}
+.next{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.btn{border:0;border-radius:10px;padding:12px 20px;min-height:44px;background:var(--red);color:#fff;font-weight:600}
+.btn:disabled{background:var(--line);color:var(--mut);cursor:not-allowed}
+.btn.alt{background:var(--acc)}
+.hint{color:var(--mut);font-size:15px}
+.sit{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+.sit .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+@media(max-width:600px){.sit .row{grid-template-columns:1fr}}
+select,input,textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);min-height:44px}
+label{font-size:15px;color:var(--mut)}
+table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+.bars div{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr) 3.5em;gap:10px;align-items:center;margin:6px 0}
+.bars i{display:block;height:14px;border-radius:7px;background:var(--line)}.bars i b{display:block;height:100%;border-radius:7px}
+.score{font:700 46px "Barlow Condensed",sans-serif}
+.scale{display:flex;gap:6px;flex-wrap:wrap}.scale button{min-width:44px;min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg)}
+.scale button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:12px 0}summary{font-weight:600;cursor:pointer}
+footer.f{margin-top:26px;padding-top:12px;border-top:1px dashed var(--line);font-size:13px;color:var(--mut)}
+</style>
+<main class="wrap" id="main" role="tabpanel"></main>
+
+<script>
+{
+const AUT="Auteur : Vandermeersch Christophe";
+const wm=document.getElementById('wm');wm.innerHTML=Array(160).fill('<span>'+AUT+'</span>').join('');
+
+const IC={
+brasage:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"><path d="M32 6c4 10 14 16 14 30a14 14 0 0 1-28 0c0-8 4-12 6-16 2 6 4 8 6 8 0-8-2-14 2-22z"/><path d="M32 42c2 3 4 4 4 8a4 4 0 0 1-8 0c0-3 2-5 4-8z"/></svg>',
+coupure:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"><path d="M6 44 40 10l8 8-34 34z"/><path d="M40 10l18 6-10 2z"/><path d="M14 52l-6 6"/></svg>',
+chute:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M20 6 12 58M44 6l8 52M17 18h30M15 32h34M13 46h38"/></svg>',
+manut:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"><rect x="10" y="26" width="44" height="30" rx="3"/><path d="M10 36h44M32 4v16M24 12l8 8 8-8"/></svg>',
+amiante:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"><path d="M32 6 60 56H4z"/><path d="M32 24v16" stroke-linecap="round"/><circle cx="32" cy="48" r="2.5" fill="currentColor"/></svg>'};
+document.getElementById('five').innerHTML=[['brasage','Brasage'],['coupure','Coupure'],['chute','Chute'],['manut','Manutention'],['amiante','Amiante']].map(([k,t])=>'<div>'+IC[k]+t+'</div>').join('');
+
+/* ---------- Contenus (issus du diaporama Module 2) ---------- */
+const RISKS=[
+{id:'brasage',n:1,t:'Le brasage',
+ arr:["Brûlures : flamme, tube brûlant, eau chaude de l'installation","Incendie : isolant, bois, poussières, chiffons","Projections dans les yeux","Fumées du décapant (flux)","Fuite de gaz de la bouteille"],
+ ref:["Permis de feu quand il est demandé","Écran ou plaque de protection derrière le raccord","Extincteur à portée de main","Éloigner tout ce qui brûle, aérer","Fermer la bouteille après usage","Surveiller la zone après le travail : un feu peut couver"],
+ joke:"Le radiateur vient d'être purgé ? L'eau qui sort n'est pas un thé : elle est bien plus chaude. Gants !",
+ plus:"Après un travail par point chaud, un isolant ou une poussière de bois peut couver puis s'enflammer longtemps après le départ de l'équipe.",
+ q:[["Pourquoi faut-il surveiller la zone après un brasage ?",["Pour ranger le chalumeau","Parce qu'un feu peut couver et démarrer plus tard","Pour vérifier l'étanchéité du raccord"],1,"Un isolant ou une poussière de bois peut couver puis s'enflammer longtemps après le départ de l'équipe."],
+    ["Que place-t-on derrière le raccord à braser ?",["Un chiffon humide","Rien, la flamme est petite","Un écran ou une plaque de protection"],2,"L'écran protège ce qui pourrait brûler derrière le raccord."],
+    ["Que fait-on de la bouteille de gaz après usage ?",["On la ferme","On la laisse ouverte pour la prochaine fois","On la couche par terre"],0,"Fermer la bouteille après usage évite une fuite de gaz."],
+    ["Quel matériel doit être à portée de main pendant le brasage ?",["Un seau de sable seulement","Un extincteur","Un aspirateur"],1,"Extincteur à portée de main : c'est un des bons réflexes du brasage."]]},
+{id:'coupure',n:2,t:'La coupure',
+ arr:["Coupe-tube, scie à métaux, cutter","Bavures du tube cuivre ou acier coupé","Tôles d'habillage de chaudière, ailettes de convecteur","Disque de meuleuse"],
+ ref:["Gants anti-coupure","Ébavurer systématiquement","Lame du cutter toujours rentrée","Couper en éloignant la main de la lame","Lunettes pour la meuleuse","Ranger les outils après usage"],
+ joke:"Les ailettes d'un convecteur, c'est joli… et ça coupe comme un rasoir.",
+ q:[["Je viens de couper un tube cuivre. Que dois-je faire systématiquement ?",["L'ébavurer","Le chauffer","Le poser par terre"],0,"Les bavures coupent : on ébavure systématiquement."],
+    ["Quand je n'utilise pas mon cutter, la lame est…",["Sortie, pour gagner du temps","Toujours rentrée","Retirée et posée à côté"],1,"Lame du cutter toujours rentrée."],
+    ["Quelle protection est indispensable avec la meuleuse ?",["Des lunettes","Un bonnet","Des genouillères"],0,"Lunettes pour la meuleuse (et gants)."],
+    ["Pour couper, où place-t-on la main ?",["Devant la lame pour bien tenir","En l'éloignant de la lame","Sous la lame"],1,"On coupe en éloignant la main de la lame."]]},
+{id:'chute',n:3,t:'La chute',
+ arr:["Chute de hauteur : escabeau, échafaudage, combles, toiture (sortie de conduit)","Chute de plain-pied : sol mouillé après une vidange, tubes qui traînent","Entorses, fractures, et parfois bien pire"],
+ ref:["Escabeau stable, bien ouvert, jamais sur la dernière marche","Préférer une plateforme individuelle roulante (PIRL)","Garde-corps autour des trémies, plancher stable dans les combles","Chantier rangé, chutes de tube ramassées","Éponger l'eau après une vidange"],
+ joke:"La gravité ne prend jamais de jour de congé. Même pas le vendredi.",
+ plus:"La chute de hauteur est une des premières causes d'accidents graves dans le BTP.",
+ q:[["Sur un escabeau, quelle règle respecter ?",["Monter sur la dernière marche si besoin","Jamais sur la dernière marche, escabeau stable et bien ouvert","L'utiliser à moitié ouvert contre le mur"],1,"Escabeau stable, bien ouvert, jamais sur la dernière marche."],
+    ["Que préférer à l'escabeau quand c'est possible ?",["Une chaise","Une plateforme individuelle roulante (PIRL)","Un carton de radiateur"],1,"La PIRL est plus stable et protège mieux."],
+    ["Je viens de faire une vidange, il y a de l'eau au sol. Je…",["Éponge l'eau","Laisse sécher tout seul","Pose un tube dessus"],0,"Sol mouillé = chute de plain-pied : on éponge l'eau après une vidange."],
+    ["Dans les combles, il faut…",["Marcher sur l'isolant","Un plancher stable","Sauter de solive en solive"],1,"Plancher stable dans les combles, garde-corps autour des trémies."]]},
+{id:'manut',n:4,t:'La manutention',
+ arr:["Mal de dos (lombalgie), hernie discale","Doigts ou pieds écrasés","Objets lourds : radiateurs en fonte, chaudière au sol, ballon, couronnes de tube"],
+ ref:["Utiliser un diable ou un chariot","Porter à deux quand c'est lourd ou encombrant","Dos droit, jambes pliées, charge près du corps","Pas de torsion du dos : on tourne avec les pieds","Radiateur ou ballon : toujours le vidanger avant de le déplacer"],
+ joke:"Ton dos, tu n'en as qu'un. Et il n'est pas vendu chez le grossiste.",
+ plus:"Un vieux radiateur en fonte de 15 éléments pèse facilement plus de 100 kg avec son eau.",
+ q:[["Quelle est la bonne posture pour soulever une charge ?",["Dos rond, jambes tendues","Dos droit, jambes pliées, charge près du corps","Bras tendus, charge loin du corps"],1,"Dos droit, jambes pliées, charge près du corps."],
+    ["Pour changer de direction avec une charge, je…",["Tourne avec les pieds","Tourne le dos","Lance la charge"],0,"Pas de torsion du dos : on tourne avec les pieds."],
+    ["Avant de déplacer un radiateur ou un ballon, je le…",["Peins","Vidange","Chauffe"],1,"Toujours le vidanger avant de le déplacer : l'eau pèse lourd."],
+    ["Un vieux radiateur en fonte de 15 éléments plein d'eau pèse…",["Environ 10 kg","Facilement plus de 100 kg","Environ 30 kg"],1,"Facilement plus de 100 kg : à deux, avec un chariot, après vidange."]]},
+{id:'amiante',n:5,t:"L'amiante",
+ arr:["Bâtiments construits avant juillet 1997 (permis de construire)","Conduits de fumée en fibrociment, tresses et joints de vieilles chaudières, calorifuges de chaufferie, dalles de sol","Fibres invisibles respirées : maladies graves des poumons, parfois des dizaines d'années plus tard"],
+ ref:["Demander le repérage amiante avant les travaux","Un doute ? STOP : on ne perce pas, on ne casse pas, on ne ponce pas","Prévenir son tuteur ou son chef","Les interventions sont réservées aux personnes formées (sous-section 4), avec les protections adaptées"],
+ joke:"Là, je ne rigole pas : l'amiante ne se voit pas, ne se sent pas… et ne pardonne pas.",
+ plus:"L'amiante est interdit en France depuis 1997, mais il est encore présent dans de nombreux bâtiments. La règle pour l'apprenti : en cas de doute, il s'arrête et prévient.",
+ q:[["Quels bâtiments peuvent contenir de l'amiante ?",["Ceux construits avant juillet 1997 (permis de construire)","Seulement les bâtiments publics","Seulement les bâtiments d'avant 1950"],0,"Bâtiments dont le permis de construire date d'avant juillet 1997."],
+    ["J'ai un doute sur un matériau. Je…",["Le perce pour voir","STOP : je ne perce pas, ne casse pas, ne ponce pas, et je préviens","Le ponce doucement"],1,"Un doute ? STOP, et on prévient son tuteur ou son chef."],
+    ["Que faut-il demander avant les travaux ?",["Le repérage amiante","La facture de la chaudière","Le plan du jardin"],0,"Le repérage amiante dit s'il y a de l'amiante."],
+    ["Les maladies dues aux fibres d'amiante apparaissent…",["Le jour même","Parfois des dizaines d'années plus tard","Jamais si on est jeune"],1,"Fibres invisibles respirées : maladies graves des poumons, parfois des dizaines d'années plus tard."]]}
+];
+
+const CHAIN=[["DANGER","Ce qui peut faire mal","ex. : la flamme du chalumeau"],["SITUATION","Je suis exposé au danger","ex. : je brase à côté d'un isolant"],["RISQUE","Ce qui peut arriver","ex. : un départ de feu"],["DOMMAGE","La conséquence","ex. : brûlure, incendie"]];
+const QCHAIN=[["La flamme du chalumeau, c'est…",["Un danger","Un dommage","Une situation"],0,"Le danger, c'est ce qui peut faire mal."],
+ ["« Je brase à côté d'un isolant », c'est…",["Un dommage","Une situation : je suis exposé au danger","Un risque"],1,"La situation, c'est quand je suis exposé au danger."],
+ ["Un départ de feu, c'est…",["Un danger","Une situation","Un risque : ce qui peut arriver"],2,"Le risque, c'est ce qui peut arriver."],
+ ["Brûlure, incendie, c'est…",["Le dommage : la conséquence","Le danger","La situation"],0,"Le dommage, c'est la conséquence."],
+ ["Comment fait-on de la prévention ?",["On travaille plus vite","On casse la chaîne : on supprime la situation dangereuse","On attend le dommage"],1,"J'éloigne l'isolant, je pose un écran, j'ai un extincteur → plus de situation dangereuse, plus de risque."]];
+
+const SITS=[["Kévin brase le té de réglage juste sous les rideaux de M. Martin, sans écran.",0,0],
+ ["Jordan marche dans les combles sur une planche posée en travers des solives.",1,1],
+ ["Enzo décroche seul le radiateur en fonte de 15 éléments, encore plein d'eau.",2,2],
+ ["Lucas nettoie à mains nues les ailettes du vieux convecteur.",3,3],
+ ["Maison de 1975 : Mattéo veut casser à la masse le vieux conduit gris de la chaufferie.",4,4]];
+const SR=["Brasage → incendie","Chute de hauteur","Manutention → dos","Coupure","Amiante possible !"];
+const SF=["Écran, éloigner ce qui brûle, extincteur","Plancher stable, passerelle","Vidanger, à deux, chariot","Gants anti-coupure","STOP, on ne touche pas, on prévient"];
+const SRo=[3,0,4,1,2],SFo=[2,4,0,3,1]; /* ordre d'affichage mélangé */
+
+const QCONDUIT=[["Chaufferie de 1975 : le vieux conduit de fumée de la chaudière fioul est gris, en fibrociment. Il faut le déposer. Que fais-tu ?",["Je le casse à la masse, ça ira plus vite","Je mets un masque en papier et je le découpe","J'arrête tout et je préviens mon tuteur"],2,"Avant 1997, un conduit en fibrociment peut contenir de l'amiante. Seul un repérage le dira. En attendant : on ne touche à rien."]];
+
+const POS=["Je sais faire la différence entre un danger et un risque.","Je sais citer les grands risques du métier de monteur MIT.","Je connais les bons réflexes quand je brase.","Je sais quoi faire si je pense qu'un matériau contient de l'amiante."];
+const POSL=["Oui","Un peu","Non"];
+
+const EVAL=[
+ ["Quels sont les 5 grands risques du métier vus dans ce module ?",["Brasage, coupure, chute, manutention, amiante","Bruit, froid, pluie, vent, soleil","Électricité, gaz, eau, fioul, bois"],0,'C1'],
+ ["Danger + situation = …",["Dommage","Risque","Prévention"],1,'C1'],
+ ["Kévin brase sous des rideaux sans écran. Quel dommage peut arriver ?",["Une entorse","Une brûlure, un incendie","Une hernie discale"],1,'C2'],
+ ["Après un travail par point chaud, que dois-je faire ?",["Partir tout de suite","Surveiller la zone : un feu peut couver","Arroser l'isolant"],1,'C3'],
+ ["Les ailettes d'un vieux convecteur peuvent provoquer…",["Une coupure","Une chute","Une intoxication"],0,'C2'],
+ ["Sur un escabeau, la bonne règle est :",["Escabeau stable, bien ouvert, jamais sur la dernière marche","Monter sur la dernière marche pour aller plus haut","Le poser sur des tubes pour le caler"],0,'C3'],
+ ["Jordan marche dans les combles sur une planche posée en travers des solives. Quel risque ?",["Coupure","Chute de hauteur","Amiante"],1,'C1'],
+ ["Avant de déplacer un radiateur ou un ballon, je dois…",["Le vidanger","Le chauffer","Le démonter en morceaux"],0,'C3'],
+ ["Les fibres d'amiante respirées peuvent provoquer…",["Un simple rhume","Des maladies graves des poumons, parfois des dizaines d'années plus tard","Rien si on porte un masque en papier"],1,'C2'],
+ ["Maison de 1975 : il faut casser un vieux conduit gris. Que fais-tu ?",["Je le casse à la masse","STOP : je ne touche à rien et je préviens mon tuteur","Je le ponce pour voir la matière"],1,'C3']];
+const COMP={C1:"C1 · Repérer les grands risques du métier",C2:"C2 · Expliquer ce qui peut arriver (le dommage)",C3:"C3 · Citer les bons réflexes de prévention"};
+
+/* ---------- État ---------- */
+const TABS=[{k:'pos',t:'1. Positionnement'},{k:'chain',t:'2. Danger, risque, dommage'},...RISKS.map((r,i)=>({k:r.id,t:(i+3)+'. '+r.t.replace(/^L[ea']\s?/,'').replace(/^./,c=>c.toUpperCase())})),{k:'act',t:'8. Activités'},{k:'eval',t:'9. Évaluation finale'},{k:'qualiopi',t:'10. Qualiopi'}];
+let S={tab:0,a:{},pos:{},sit:{},sitChk:false,ev:{},evDone:false,name:'',sat:{},com:'',ff:{},chain:[]};
+const hot=window.claude?.hot;
+function save(){try{localStorage.setItem('mit2_risques',JSON.stringify(S))}catch(e){}}
+function start(d){
+ if(d&&d.S)S=Object.assign(S,d.S);else{try{const x=JSON.parse(localStorage.getItem('mit2_risques')||'null');if(x)S=Object.assign(S,x)}catch(e){}}
+ hot?.snapshot?.(()=>({S}));render();
+}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- Validation des onglets ---------- */
+const qsOk=(p,list)=>list.every((q,i)=>S.a[p+i]===q[2]);
+function tabOk(k){
+ if(k==='pos')return POS.every((_,i)=>S.pos[i]!=null);
+ if(k==='chain')return S.chain.length===4&&qsOk('ch',QCHAIN);
+ const r=RISKS.find(r=>r.id===k);if(r)return qsOk(k,r.q);
+ if(k==='act')return SITS.every((s,i)=>S.sit[i]&&+S.sit[i].r===s[1]&&+S.sit[i].f===s[2])&&qsOk('cd',QCONDUIT);
+ if(k==='eval')return S.evDone;
+ if(k==='qualiopi')return true;
+}
+const evalOpen=()=>TABS.slice(0,8).every(t=>tabOk(t.k));
+
+/* ---------- Composants ---------- */
+function qcm(p,list){return list.map((q,i)=>{const id=p+i,c=S.a[id];return '<div class="q"><p>'+esc(q[0])+'</p><div class="opts">'+q[1].map((o,j)=>'<button data-q="'+id+'" data-i="'+j+'" class="'+(c===j?(j===q[2]?'good':'bad'):'')+'">'+esc(o)+'</button>').join('')+'</div>'+(c==null?'':'<div class="fb '+(c===q[2]?'g">✓ Bonne réponse. ':'b">✗ Pas tout à fait, réessaie. ')+(c===q[2]?esc(q[3]):'')+'</div>')+'</div>'}).join('')}
+const foot='<footer class="f">© 2026 '+AUT+' — Reproduction interdite sans autorisation de l\'auteur (article L122-4 du Code de la propriété intellectuelle).</footer>';
+function nextBar(k){const i=TABS.findIndex(t=>t.k===k),ok=tabOk(k),last=i===TABS.length-1;
+ if(last)return '';
+ const lock=TABS[i+1].k==='eval'&&!evalOpen();
+ return '<div class="next"><span class="hint">'+(ok?(lock?'Onglet validé. L\'évaluation finale s\'ouvre quand les onglets 1 à 8 sont tous validés.':'Onglet validé, tu peux continuer.'):'Réponds juste à toutes les questions de l\'onglet pour activer « Suivant ».')+'</span><button class="btn" data-next="'+(i+1)+'" '+(ok&&!lock?'':'disabled')+'>Suivant ▶</button></div>'}
+
+/* ---------- Pages ---------- */
+const P={};
+P.pos=()=>`<h2>Ce que tu sauras faire à la fin</h2>
+<ol class="obj"><li>Repérer les 5 grands risques du métier de monteur MIT</li><li>Expliquer ce qui peut arriver (le dommage)</li><li>Citer les bons réflexes de prévention pour chaque risque</li></ol>
+<div class="ref"><b>Lien avec le référentiel CAP MIT</b> — Santé et sécurité au travail : identifier les risques liés à son activité et appliquer les mesures de prévention.</div>
+<p class="joke">Le meilleur chantier, c'est celui où tout le monde rentre chez soi le soir.</p>
+<div class="sec">Positionnement de départ</div>
+<p class="hint">Avant de commencer, dis honnêtement où tu en es. Ce n'est pas noté : ça aide ton formateur à adapter la séance.</p>
+${POS.map((t,i)=>'<div class="q"><p>'+esc(t)+'</p><div class="scale">'+POSL.map((l,j)=>'<button data-pos="'+i+'" data-i="'+j+'" class="'+(S.pos[i]===j?'on':'')+'" style="padding:0 16px">'+l+'</button>').join('')+'</div></div>').join('')}
+<p class="hint">Question pour démarrer : qui s'est déjà brûlé, coupé ou fait mal au dos au travail ?</p>`;
+
+P.chain=()=>`<h2>Danger, risque, dommage : la différence</h2>
+<p>Clique sur chaque maillon de la chaîne pour le découvrir.</p>
+<div class="chain">${CHAIN.map((c,i)=>'<button data-ch="'+i+'" class="'+(S.chain.includes(i)?'on':'')+'"><b>'+(i?['','+','=','→'][i]+' ':'')+c[0]+'</b><span class="hid">'+c[1]+'<small>'+c[2]+'</small></span></button>').join('')}</div>
+<div class="ref"><b>La prévention, c'est casser la chaîne</b> : j'éloigne l'isolant, je pose un écran, j'ai un extincteur → plus de situation dangereuse, plus de risque.</div>
+<div class="sec">QCM formatif</div>${qcm('ch',QCHAIN)}`;
+
+RISKS.forEach(r=>{P[r.id]=()=>`<div class="risk">${IC[r.id]}<div><p class="kick" style="margin:0">Risque n°${r.n}</p><h2 style="margin:0">${r.t}</h2></div></div>
+<div class="grid2"><div class="box"><h3>Ce qui peut arriver</h3><ul class="l">${r.arr.map(x=>'<li>'+x+'</li>').join('')}</ul></div>
+<div class="box"><h3>Les bons réflexes</h3><ul class="l">${r.ref.map(x=>'<li>'+x+'</li>').join('')}</ul></div></div>
+${r.plus?'<div class="ref">'+r.plus+'</div>':''}<p class="joke">${r.joke}</p>
+<div class="sec">QCM formatif</div>${qcm(r.id,r.q)}`});
+
+P.act=()=>`<h2>Activité 1 · La chasse aux risques</h2>
+<p>Pour chaque situation, trouve le risque <b>et</b> le bon réflexe, puis clique sur « Vérifier ».</p>
+${SITS.map((s,i)=>{const v=S.sit[i]||{},ok=S.sitChk&&+v.r===s[1]&&+v.f===s[2],ko=S.sitChk&&!ok;return '<div class="sit" style="'+(ok?'border-color:var(--ok)':ko?'border-color:var(--red)':'')+'"><b>'+(i+1)+'. '+esc(s[0])+'</b><div class="row"><div><label for="sr'+i+'">Le risque</label><select id="sr'+i+'" data-sr="'+i+'"><option value="">— choisir —</option>'+SRo.map(j=>'<option value="'+j+'"'+(v.r==j&&v.r!==''&&v.r!=null?' selected':'')+'>'+SR[j]+'</option>').join('')+'</select></div><div><label for="sf'+i+'">Le bon réflexe</label><select id="sf'+i+'" data-sf="'+i+'"><option value="">— choisir —</option>'+SFo.map(j=>'<option value="'+j+'"'+(v.f==j&&v.f!==''&&v.f!=null?' selected':'')+'>'+SF[j]+'</option>').join('')+'</select></div></div>'+(S.sitChk?'<div class="fb '+(ok?'g">✓ Correct : '+SR[s[1]]+' — '+SF[s[2]]:'b">✗ Revois le risque ou le réflexe de cette situation.')+'</div>':'')+'</div>'}).join('')}
+<button class="btn alt" id="chk">Vérifier mes réponses</button>
+<p class="hint">Les prénoms sont fictifs.</p>
+<h2 style="margin-top:28px">Activité 2 · Le bon réflexe</h2>${qcm('cd',QCONDUIT)}`;
+
+P.eval=()=>{
+ const done=S.evDone;let sc=0,by={C1:[0,0],C2:[0,0],C3:[0,0]};
+ EVAL.forEach((q,i)=>{by[q[4]][1]++;if(S.ev[i]===q[2]){sc++;by[q[4]][0]++}});
+ return `<h2>À retenir</h2>
+<ol class="obj"><li>Danger + situation = risque. Supprimer la situation, c'est supprimer le risque.</li><li>Brasage, coupure, chute, manutention, amiante : à chaque risque son bon réflexe.</li><li>Amiante, doute, situation bizarre : STOP. On ne touche à rien et on prévient son tuteur.</li></ol>
+<p class="joke">Un accident, ça ne prévient pas. Toi, si : tu préviens ton chef dès qu'un truc te paraît louche !</p>
+<h2 style="margin-top:26px">Évaluation finale</h2>
+<p>10 questions · réussite à partir de 8/10 · une seule réponse par question. Les corrections s'affichent après validation.</p>
+<label for="nom">Nom et prénom</label><input id="nom" value="${esc(S.name)}" ${done?'disabled':''} style="max-width:420px;display:block;margin-bottom:8px">
+${EVAL.map((q,i)=>{const c=S.ev[i];return '<div class="q"><p>'+(i+1)+'. '+esc(q[0])+'</p><div class="opts">'+q[1].map((o,j)=>'<button data-ev="'+i+'" data-i="'+j+'" '+(done?'disabled ':'')+'class="'+(done?(j===q[2]?'good':(c===j?'bad':'')):(c===j?'good':''))+'"'+(!done&&c===j?' style="border-color:var(--acc);background:var(--band)"':'')+'>'+esc(o)+'</button>').join('')+'</div>'+(done?'<div class="fb '+(c===q[2]?'g">✓':'b">✗ Bonne réponse : '+esc(q[1][q[2]]))+'</div>':'')+'</div>'}).join('')}
+${done?`<div class="box" style="margin-top:18px"><div class="score" style="color:${sc>=8?'var(--ok)':'var(--red)'}">${sc}/10</div><p><b>${esc(S.name||'Apprenti')}</b> — ${sc>=8?'Objectif atteint. Bravo, tu rentres entier ce soir !':'Objectif pas encore atteint : relis les onglets des risques puis recommence.'}</p>
+<h3>Bilan par compétence</h3><div class="bars">${Object.keys(COMP).map(k=>{const[a,b]=by[k],p=Math.round(a/b*100);return '<div><span>'+COMP[k]+'</span><i><b style="width:'+p+'%;background:'+(p>=80?'var(--ok)':'var(--red)')+'"></b></i><span>'+a+'/'+b+'</span></div>'}).join('')}</div>
+<button class="btn alt" id="evr" style="margin-top:12px">Recommencer l'évaluation</button></div>`
+ :`<button class="btn" id="evv" ${Object.keys(S.ev).length===10?'':'disabled'} style="margin-top:12px">Valider l'évaluation</button> <span class="hint">${Object.keys(S.ev).length}/10 réponses</span>`}`};
+
+const IND=[["Indicateur 5","Objectifs opérationnels et évaluables","Onglet 1 : 3 objectifs affichés, liés au référentiel CAP MIT"],
+ ["Indicateur 8","Positionnement à l'entrée","Onglet 1 : auto-positionnement de l'apprenti avant la séance"],
+ ["Indicateur 10","Adaptation et suivi de la prestation","QCM formatifs à chaque onglet, correction immédiate, onglet validé seulement si tout est juste"],
+ ["Indicateur 11","Évaluation de l'atteinte des objectifs","Onglet 9 : évaluation sommative (10 questions, seuil 8/10, bilan par compétence)"],
+ ["Indicateur 19","Ressources pédagogiques","Module numérique, activités de mise en situation"],
+ ["Indicateur 30","Recueil des appréciations","Questionnaire de satisfaction ci-dessous"],
+ ["Indicateur 32","Amélioration continue","Fiche formateur et commentaires utilisés pour faire évoluer le module"]];
+const SAT=["Les explications étaient claires","Les exemples ressemblent à mon travail en entreprise","Les QCM m'ont aidé à comprendre","Je saurai appliquer les bons réflexes sur le chantier"];
+const NOTES=[["Accroche","« Qui s'est déjà brûlé, coupé ou fait mal au dos au travail ? » Faire raconter (sans moquerie) une ou deux anecdotes : elles serviront d'exemples."],
+ ["Danger, risque, dommage","Faire trouver un autre exemple à la classe avec le cutter ou l'escabeau."],
+ ["Brasage","Insister sur la surveillance après le travail par point chaud."],
+ ["Coupure","Montrer un tube acier coupé à la scie avant et après ébavurage, et un vieux convecteur. Faire toucher (prudemment !) la différence."],
+ ["Chute","Montrer comment vérifier un escabeau avant de monter."],
+ ["Manutention","Faire un exercice pratique de levé de charge (carton vide) dos droit / jambes pliées."],
+ ["Amiante","Ton sérieux. La règle pour l'apprenti : en cas de doute, il s'arrête et prévient."],
+ ["Chasse aux risques","En binôme : 1 minute par situation pour trouver le risque ET le réflexe. On peut remplacer les prénoms par ceux du groupe (avec leur accord !)."],
+ ["À retenir","Faire reformuler chaque point par un apprenti."]];
+const FF=[["ff1","Apprenti / entreprise"],["ff2","Situation à risque observée ou rapportée"],["ff3","Risque concerné (brasage, coupure, chute, manutention, amiante…)"],["ff4","Action ou suite à donner"]];
+P.qualiopi=()=>`<h2>Qualiopi · traçabilité de la séance</h2>
+<div class="box"><table class="stack"><thead><tr><th>Indicateur</th><th>Attendu</th><th>Dans ce module</th></tr></thead><tbody>${IND.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')}</tbody></table></div>
+<div class="sec">Questionnaire de satisfaction (apprenti)</div>
+${SAT.map((t,i)=>'<div class="q"><p>'+t+'</p><div class="scale">'+[1,2,3,4].map(n=>'<button data-sat="'+i+'" data-i="'+n+'" class="'+(S.sat[i]===n?'on':'')+'" aria-label="'+n+' sur 4">'+n+'</button>').join('')+'<span class="hint" style="align-self:center">1 = pas du tout · 4 = tout à fait</span></div></div>').join('')}
+<label for="com">Tes commentaires libres</label><textarea id="com" rows="3">${esc(S.com)}</textarea>
+<div class="sec">Fiche formateur · remontée terrain</div>
+<p class="hint">À remplir par le formateur : ce qui nous alerte sur le terrain (situations à risque vues ou racontées par les apprentis).</p>
+<div class="grid2">${FF.map(([id,l])=>'<div><label for="'+id+'">'+l+'</label><textarea id="'+id+'" data-ff="'+id+'" rows="2">'+esc(S.ff[id]||'')+'</textarea></div>').join('')}</div>
+<p><button class="btn alt" id="cp">Copier le bilan (satisfaction + fiche)</button> <span class="hint" id="cpm"></span></p>
+<details><summary>Pistes d'animation pour le formateur</summary><ul class="l">${NOTES.map(n=>'<li><b>'+n[0]+'</b> : '+n[1]+'</li>').join('')}</ul></details>`;
+
+/* ---------- Rendu ---------- */
+const main=document.getElementById('main'),tabs=document.getElementById('tabs');
+function render(){
+ tabs.innerHTML=TABS.map((t,i)=>'<button role="tab" data-t="'+i+'" aria-selected="'+(S.tab===i)+'" class="'+(tabOk(t.k)&&t.k!=='qualiopi'?'ok':'')+'" '+(t.k==='eval'&&!evalOpen()?'disabled title="Valide d\'abord les onglets 1 à 8"':'')+'>'+t.t+'</button>').join('');
+ const k=TABS[S.tab].k;main.innerHTML=P[k]()+nextBar(k)+foot;save();
+}
+function go(i){S.tab=i;render();scrollTo({top:document.querySelector('header').offsetHeight-60,behavior:'smooth'})}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.t){go(+d.t);return}
+ if(d.next){go(+d.next);return}
+ if(d.q){S.a[d.q]=+d.i;render();return}
+ if(d.pos){S.pos[d.pos]=+d.i;render();return}
+ if(d.ch){const i=+d.ch;if(!S.chain.includes(i))S.chain.push(i);render();return}
+ if(d.ev!=null&&!S.evDone){S.ev[d.ev]=+d.i;render();return}
+ if(d.sat){S.sat[d.sat]=+d.i;render();return}
+ if(b.id==='chk'){S.sitChk=true;render();return}
+ if(b.id==='evv'){S.evDone=true;render();return}
+ if(b.id==='evr'){S.ev={};S.evDone=false;render();return}
+ if(b.id==='cp'){const sc=EVAL.filter((q,i)=>S.ev[i]===q[2]).length;
+  const t=['Module 2 CAP MIT · Identifier les risques','Apprenti : '+(S.name||'—'),'Évaluation finale : '+(S.evDone?sc+'/10':'non passée'),'Satisfaction (1 à 4) :',...SAT.map((s,i)=>' - '+s+' : '+(S.sat[i]||'—')),'Commentaires : '+(S.com||'—'),'Fiche formateur :',...FF.map(([id,l])=>' - '+l+' : '+(S.ff[id]||'—'))].join('\n');
+  navigator.clipboard.writeText(t).then(()=>document.getElementById('cpm').textContent='Bilan copié.',()=>document.getElementById('cpm').textContent='Copie refusée par le navigateur.')}
+});
+document.addEventListener('change',e=>{const d=e.target.dataset;
+ if(d.sr!=null){(S.sit[d.sr]=S.sit[d.sr]||{}).r=e.target.value;S.sitChk=false;render()}
+ if(d.sf!=null){(S.sit[d.sf]=S.sit[d.sf]||{}).f=e.target.value;S.sitChk=false;render()}});
+document.addEventListener('input',e=>{const t=e.target;
+ if(t.id==='nom')S.name=t.value;if(t.id==='com')S.com=t.value;if(t.dataset.ff)S.ff[t.dataset.ff]=t.value;save()});
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script>
+<a href="../../" id="agc-home" aria-label="Retour à l'accueil" style="position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:2147483647;display:flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;background:rgba(27,33,39,.88);color:#fff;font:600 14px/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.3)">&#8592; Accueil</a><script src="../../timer.js"></script><script src="../../lecture.js"></script><script src="../../suivi.js"></script>
+<script src="../../activite.js"></script></body>
+</html>
