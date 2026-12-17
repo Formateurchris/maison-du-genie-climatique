@@ -173,6 +173,15 @@ a.card:hover{box-shadow:0 0 0 2px var(--teal)}
 .fnav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:8px}
 .fnav button{min-height:44px;border:2px solid var(--ink);border-radius:8px;background:var(--card);color:var(--ink);font:700 15px "Barlow Condensed",sans-serif;text-transform:uppercase;cursor:pointer}
 .fnav button[aria-pressed=true]{background:#1b2127;color:#fff}
+.fvg .fvgi{margin:0 0 12px;color:#4a545d;font-size:15px}
+.fvgl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;align-items:center;padding:12px 0;border-top:1px solid #e3e7ea}
+.fvgs{width:66px;min-height:52px;border-radius:10px;color:#fff;display:grid;place-content:center;text-align:center;font:700 12px/1.05 "Barlow Condensed",sans-serif;letter-spacing:.03em}.fvgs b{font-size:17px}
+.fvgn{font-weight:600;line-height:1.3}
+.fvgb{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+.fvgb a{flex:1 1 120px;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:46px;padding:0 10px;white-space:nowrap;font-size:15px;border-radius:10px;font-weight:700;text-decoration:none}
+.fvgp{background:#006e76;color:#fff}.fvgw{background:#fff;color:#1b2127;border:2px solid #1b2127}
+@media(min-width:720px){.fvgl{grid-template-columns:auto minmax(0,1fr) auto}.fvgb{grid-column:auto;flex-wrap:nowrap}.fvgb a{flex:0 0 auto}}
+
 .nb{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--jaune);color:#1b2127;font:700 13px Barlow,sans-serif}
 .exm{background:#fff4cf;color:#1b2127;border-radius:8px;padding:8px 10px;font-weight:600;font-size:14px;margin:0 0 8px}
 .fmaj{color:var(--mut);font-size:13.5px;margin:4px 0 10px}
@@ -607,7 +616,12 @@ function carteDemande(d,court){const a=FD.data&&apprentis().find(x=>x.k===nk(d.p
  return `<div class="dm"><div class="dmh">${init({prenom:d.prenom,nom:d.nom,spe:SPE_DE(d.spe)})}<span class="apn"><b>${esc(d.prenom)} ${esc(d.nom)}</b><small>${esc(d.spe||'')} · demandé ${depuis(d.t)}${d.pour?' · envoyée à '+esc(d.pour):''}</small></span></div>
  ${a&&a.moy!=null?`<p class="apx">Moyenne ${a.moy.toFixed(1).replace('.',',')} / 20 · ${a.notes.length} évaluation${a.notes.length>1?'s':''} · déjà ${a.semaine?lib(a.semaine):'aucun temps'} cette semaine</p>`:''}
  ${LECTV()?'<p class="apx"><i>Seul l’admin peut accorder ou refuser du temps.</i></p></div>':''}${LECTV()?'':`<div class="dmb"><label class="dsel"><span>Durée à accorder</span><select data-sel="${esc(d.id)}">${DUREES_F.map(m=>`<option value="${m}"${m===60?' selected':''}>${lib(m)}</option>`).join('')}</select></label><button class="dur" data-id="${esc(d.id)}" data-acc="1">Accorder</button><button class="ref" data-id="${esc(d.id)}" data-refus="1">Refuser</button></div></div>`}`}
-function vueFormateur(){const v=ss.get('agc-fvue')||'tableau';
+const VIERGES=[['MIT','CAP Monteur en installations thermiques','CAP-MIT'],['MIS','CAP Monteur en installations sanitaires','CAP-MIS'],['BP','BP Monteur en installations du génie climatique et sanitaire','BP-MIGCS']];
+function blocVierges(){const ic='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+ return `<section class="fbl fvg" aria-labelledby="fvgT"><h3 id="fvgT">Fiches A3 vierges à imprimer</h3><p class="fvgi">Pour remplir la fiche « Suivi de formation » à la main avec l’entreprise, lors d’une visite, si elle ne peut pas se connecter. Imprimez en A3 paysage, recto verso.</p>${VIERGES.map(([k,l,f])=>{const n='fiches-vierges/Fiche-suivi-A3-'+f+'-vierge';
+  return `<div class="fvgl"><span class="fvgs" style="background:${COUL[k]||'#006e76'}">${k==='BP'?'BP':'CAP'}<b>${k==='BP'?'MIGCS':k}</b></span><span class="fvgn">${l}</span><span class="fvgb"><a class="fvgp" href="${n}.pdf" target="_blank" rel="noopener">${ic}<path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><path d="M6 14h12v7H6z"/></svg>Imprimer (PDF)</a><a class="fvgw" href="${n}.docx" download data-vierge="${f}">${ic}<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Word</a></span></div>`}).join('')}</section>`}
+function vueFormateur(){return vueF0()+blocVierges()}
+function vueF0(){const v=ss.get('agc-fvue')||'tableau';
  if(!FD.data&&!FD.load&&!FD.err)chargeTableau();
  const titre={tableau:'Tableau de bord',suivi:'Suivi des apprentis',demandes:'Demandes d’accès',fiches:'Suivi de formation'}[v]||'Tableau de bord';
  let h=`<div class="fhd"><h2>${titre}</h2><button class="maj" data-maj="1" aria-label="Actualiser"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg></button></div>`;

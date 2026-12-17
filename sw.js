@@ -1,5 +1,5 @@
 // La maison du génie climatique – mise en cache pour l'usage hors connexion
-const VERSION = 'maison-fde04f9a84';
+const VERSION = 'maison-44a182b030';
 const PRECACHE = [
 "./",
 "./activite.js",
@@ -11,6 +11,12 @@ const PRECACHE = [
 "./modules.js",
 "./suivi.js",
 "./timer.js",
+"./fiches-vierges/Fiche-suivi-A3-BP-MIGCS-vierge.docx",
+"./fiches-vierges/Fiche-suivi-A3-BP-MIGCS-vierge.pdf",
+"./fiches-vierges/Fiche-suivi-A3-CAP-MIS-vierge.docx",
+"./fiches-vierges/Fiche-suivi-A3-CAP-MIS-vierge.pdf",
+"./fiches-vierges/Fiche-suivi-A3-CAP-MIT-vierge.docx",
+"./fiches-vierges/Fiche-suivi-A3-CAP-MIT-vierge.pdf",
 "./fiches-word/BP.docx",
 "./fiches-word/MIS.docx",
 "./fiches-word/MIT.docx",
