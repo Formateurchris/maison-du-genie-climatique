@@ -50,6 +50,10 @@ a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
 html.tps-ici #agc-badge{display:none!important}
 .hero .who{margin:0;font-weight:600;color:#fff}.hero .who span{color:#fff;opacity:.85;font-weight:500}
 .collb{padding-bottom:0}
+html.agc-fusion .progh{border-radius:12px 12px 0 0;margin-bottom:0;box-shadow:none;padding-bottom:4px}
+html.agc-fusion .collb .fig{background:var(--card);margin:0;max-width:none}
+html.agc-fusion .progb{border-radius:0 0 12px 12px;margin-top:0;padding-top:4px}
+.pfil{display:none}
 .eyebrow{font:700 15px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:1.5px;color:var(--mut);margin:0 0 10px}
 .fig{position:relative;min-height:340px;max-width:760px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
 .fig .br{cursor:pointer}
@@ -107,7 +111,22 @@ html.tps-ici #agc-badge{display:none!important}
 .mvide{color:var(--mut);padding:8px 10px;margin:0}
 .mrub{display:flex;align-items:center;gap:8px;min-width:0}.mrub small{white-space:nowrap}.menu summary{gap:8px}.mrub svg{flex:none}
 .mitem{justify-content:space-between;gap:8px}.mok{flex:none;color:var(--teal);font-size:18px}.menu details[open] summary .mrub svg{color:var(--jaune)}
-.msep{height:1px;background:var(--line);margin:4px 0}
+.msep{height:1px;background:var(--line);margin:4px 0}#mSortir{color:var(--red)}#mSortir svg{color:var(--red)}
+/* ---------- version ordinateur (écran large) ---------- */
+html.ordi body{padding-left:300px}
+html.ordi #menu,html.ordi #menu[hidden]{display:flex;position:fixed;inset:0 auto 0 0;width:300px;z-index:60}
+html.ordi .mpan{width:100%;box-shadow:1px 0 0 var(--line);animation:none}
+html.ordi .mfond,html.ordi #mX,html.ordi #bM{display:none}
+html.ordi .mtop{padding-left:18px}
+html.ordi .tt .marque{justify-content:flex-start}
+html.ordi .hero{padding:16px 40px}
+html.ordi.agc-fusion #bureau{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:28px;align-items:start;padding:28px 40px 0;max-width:1600px;margin:0 auto}
+html.ordi.agc-fusion #bureau>.band{padding:0}
+html.ordi.agc-fusion #bureau>.collb{position:sticky;top:16px}
+html.ordi.agc-fusion #bureau>.collb .wrap,html.ordi.agc-fusion #bureau>main .wrap{max-width:none}
+html.ordi.agc-fusion .collb .fig{min-height:300px}
+html.ordi .lock,html.ordi .cx{left:0}
+html.ordi.agc-fusion .rubs{grid-template-columns:repeat(2,minmax(0,1fr))}
 </style>
 <div class="menu" id="menu" hidden role="dialog" aria-modal="true" aria-labelledby="menuT">
  <nav class="mpan" aria-label="Tous les modules">
@@ -115,18 +134,20 @@ html.tps-ici #agc-badge{display:none!important}
   <div class="mcorps">
    <input id="mQ" type="search" placeholder="Chercher un module" aria-label="Chercher dans le menu">
    <button class="mlien" id="mAcc"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/></svg>Accueil</button>
+   <button class="mlien" id="mSortir"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h11"/></svg>Se déconnecter</button>
    <div id="mListe" style="display:flex;flex-direction:column;gap:8px"></div>
    <div class="msep"></div>
    <button class="mlien" id="mEsp"></button>
-   <button class="mlien" id="mSortir"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h11"/></svg>Se déconnecter</button>
   </div>
  </nav>
  <button class="mfond" id="mFond" aria-label="Fermer le menu" tabindex="-1"></button>
 </div>
+<div id="bureau">
 <section class="band collb" aria-labelledby="collT"><div class="wrap">
  <div id="progZone"></div>
  <h2 id="collT" class="eyebrow">Mon collecteur</h2>
  <div class="fig" aria-label="Collecteur : un départ par diplôme"><svg id="coll"></svg></div>
+ <div id="progBas"></div>
 </div></section>
 
 <style>
@@ -231,6 +252,7 @@ a.card:hover{box-shadow:0 0 0 2px var(--teal)}
  </div>
  <div id="app"></div>
 </div></main>
+</div>
 
 <style>
 .st{font-size:13px;font-weight:600}.st.priv{color:var(--red)}.st.pub{color:var(--blue)}
@@ -459,11 +481,17 @@ function progression(){
  const V=vis(),L=comptables(V),fait=L.filter(d=>etat(d).s==='ok'),pc=L.length?Math.round(100*fait.length/L.length):0;
  const notes=L.map(etat).filter(e=>e.s==='ok'&&e.note!=null).map(e=>+e.note),moy=notes.length?(notes.reduce((a,b)=>a+b,0)/notes.length):null;
  const NIV=niveaux();let n=0;NIV.forEach((x,i)=>{if(pc>=x[0])n=i});const suiv=NIV[n+1];
- const prochain=L.find(d=>etat(d).s==='cours')||L.find(d=>etat(d).s==='afaire');
- const marques=NIV.slice(1,4).map(x=>`<span class="pm${pc>=x[0]?' on':''}" style="left:${x[0]}%"></span>`).join('');
- return `<section class="prog" aria-label="Ma progression">
+ return `<section class="prog progh" aria-label="Ma progression">
   <div class="ph"><div><span class="eyebrow" style="margin:0">Ma progression</span><h2>${NIV[n][1]}</h2></div><div class="pc"><b>${pc}</b><span>%</span></div></div>
-  <div class="tube" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pc}" aria-label="Modules terminés"><div class="eau" style="width:${pc}%"></div>${marques}</div>
+  <span class="pfil" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pc}" aria-label="Modules terminés : ${pc} %"></span>
+ </section>`;
+}
+function progressionBas(){
+ const V=vis(),L=comptables(V),fait=L.filter(d=>etat(d).s==='ok'),pc=L.length?Math.round(100*fait.length/L.length):0;
+ const notes=L.map(etat).filter(e=>e.s==='ok'&&e.note!=null).map(e=>+e.note),moy=notes.length?(notes.reduce((a,b)=>a+b,0)/notes.length):null;
+ const NIV=niveaux();let n=0;NIV.forEach((x,i)=>{if(pc>=x[0])n=i});const suiv=NIV[n+1];
+ const prochain=L.find(d=>etat(d).s==='cours')||L.find(d=>etat(d).s==='afaire');
+ return `<section class="prog progb" aria-label="Ma progression, suite">
   <div class="pchif"><span><b>${fait.length}</b> / ${L.length} modules terminés</span>${moy!=null?`<span>Moyenne <b>${moy.toFixed(1).replace('.',',')}</b> / 20</span>`:''}</div>
   <p class="pnext">${suiv?`Encore <b>${Math.max(1,Math.ceil(suiv[0]*L.length/100)-fait.length)}</b> module${Math.ceil(suiv[0]*L.length/100)-fait.length>1?'s':''} pour atteindre le niveau <b>« ${suiv[1]} »</b>`:'Bravo, tout est terminé !'}</p>
   <div class="badges">${NIV.slice(1).map(x=>`<span class="badge${pc>=x[0]?' on':''}" title="${x[1]}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg><small>${x[1]}</small></span>`).join('')}</div>
@@ -490,6 +518,12 @@ function drawColl(){
  s+=`<rect x="${xb-6}" y="${y0}" width="${xc-xb+12}" height="70" rx="6" fill="${GR}" stroke="${GF}" stroke-width="2"/>
   <rect x="${xb-6}" y="${y0+18}" width="${xc-xb+12}" height="34" fill="${EAU}" stroke="${GF}" stroke-width="1.5"/>
   <path d="M${xb} ${y0+26} H${xc-4}" stroke="#fff" stroke-width="3" opacity=".7" stroke-linecap="round"/>`;
+ if(mode==='A'){ // le tube principal se remplit avec la progression générale, de l'arrivée (à gauche) vers le pot
+  const L=comptables(V),pcG=L.length?L.filter(d=>etat(d).s==='ok').length/L.length:0,lg=xc-xb+12,NIV=niveaux();
+  if(pcG>0)s+=`<rect x="${xb-6}" y="${y0+19}" width="${(lg*pcG).toFixed(1)}" height="32" fill="var(--red)" opacity=".9"/>`;
+  NIV.slice(1,4).forEach(x=>{const xx=xb-6+lg*x[0]/100;s+=`<path d="M${xx.toFixed(1)} ${y0+19} V${y0+51}" stroke="${pcG*100>=x[0]?'#fff':'#5c6268'}" stroke-width="2" stroke-dasharray="3 3" opacity=".8"/>`});
+  s+=`<text x="${(xb+xc)/2}" y="${y0+41}" text-anchor="middle" font-size="${W<420?13:15}" style="font-family:Barlow,sans-serif;font-weight:800;fill:#1b2127;paint-order:stroke;stroke:#fff;stroke-width:3px">${Math.round(pcG*100)} %</text>`;
+ }
  // pot de terminaison noir, purgeur et vidange
  s+=`<g transform="translate(${xc} ${y0}) scale(${z})"><rect x="0" y="-12" width="52" height="96" rx="16" fill="#2b2d30" stroke="#111" stroke-width="2"/>
   <rect x="18" y="-34" width="16" height="24" rx="3" fill="#c9902c" stroke="${LF}" stroke-width="2"/><rect x="21" y="-42" width="10" height="9" rx="2" fill="#e0b23a" stroke="${LF}" stroke-width="1.5"/>
@@ -624,16 +658,16 @@ function accueilModules(list){
  return h+'</div>';
 }
 function monteSuivi(){const z=document.getElementById('sfZone');if(z&&window.AGC_SUIVI)AGC_SUIVI.zone(z,z.dataset.role,!!z.dataset.apercu)}
-function render(){
+function render(){setTimeout(()=>{try{modePC()}catch(e){}},0);
  document.getElementById('seg').hidden=!unlocked;document.getElementById('apercu').hidden=!(unlocked&&mode==='A');document.getElementById('apS').value=ss.get('agc-apercu')||'BP';document.getElementById('bA').setAttribute('aria-pressed',mode==='A');document.getElementById('bF').setAttribute('aria-pressed',mode==='F'&&!LECTV());document.getElementById('bL').setAttribute('aria-pressed',mode==='F'&&LECTV());document.getElementById('bE').setAttribute('aria-pressed',mode==='E');
  const CPT=ls.get('agc-compte',null),ENTR=(!unlocked&&CPT&&CPT.role==='entreprise')||(unlocked&&mode==='E');
  document.documentElement.classList.toggle('agc-entreprise',!!ENTR);
- if(ENTR){document.getElementById('progZone').innerHTML='';document.querySelector('.collb').hidden=true;document.querySelector('main .tools').hidden=true;document.documentElement.classList.remove('agc-formateur');app.innerHTML=`<div class="fhd"><h2>Espace entreprise</h2></div><nav class="fnav" aria-label="Espace entreprise"><button aria-pressed="true">Fiches</button></nav>${unlocked?'<p class="exm">Aperçu : chaque entreprise ne voit ici que les fiches des apprentis qu’elle a ajoutés.</p>':''}<div id="sfZone" data-role="entreprise"${unlocked?' data-apercu="1"':''}></div>`;showWho();monteSuivi();return}
+ if(ENTR){document.getElementById('progZone').innerHTML='';document.getElementById('progBas').innerHTML='';document.querySelector('.collb').hidden=true;document.querySelector('main .tools').hidden=true;document.documentElement.classList.remove('agc-formateur');app.innerHTML=`<div class="fhd"><h2>Espace entreprise</h2></div><nav class="fnav" aria-label="Espace entreprise"><button aria-pressed="true">Fiches</button></nav>${unlocked?'<p class="exm">Aperçu : chaque entreprise ne voit ici que les fiches des apprentis qu’elle a ajoutés.</p>':''}<div id="sfZone" data-role="entreprise"${unlocked?' data-apercu="1"':''}></div>`;showWho();monteSuivi();return}
  const V=vis();if(dip&&!V.includes(dip))dip='';
  chips.innerHTML=[['','Tous'],...Object.entries(DIP).filter(([k])=>V.includes(k))].map(([k,l])=>`<button class="chip" data-k="${k}" aria-pressed="${dip===k}">${l}</button>`).join('');
  const s=q.value.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
  const list=D.filter(d=>(mode==='F'||d.c!=='doc')&&d.d.some(k=>V.includes(k))&&(!dip||d.d.includes(dip))&&(!s||(d.t+' '+d.k).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').includes(s)));
- let h='';document.getElementById('progZone').innerHTML=mode==='A'?progression():'';
+ let h='';document.getElementById('progZone').innerHTML=mode==='A'?progression():'';document.getElementById('progBas').innerHTML=mode==='A'?progressionBas():'';document.getElementById('collT').hidden=mode==='A';document.documentElement.classList.toggle('agc-fusion',mode==='A');
  document.querySelector('.collb').hidden=mode==='F';document.querySelector('main .tools').hidden=mode==='F';
  if(mode==='F'){document.documentElement.classList.add('agc-formateur');app.innerHTML=vueFormateur()+`<div class="note">${(()=>{const p=ls.get('agc-profil',null);return p?`Appareil connecté : <b>${esc(p.prenom)} ${esc(p.nom)}</b>. <button id="resetP" class="chip" style="margin-left:6px">Déconnecter cet appareil</button>`:''})()}</div>`;showWho();if(document.getElementById('suivi'))drawSuivi();monteSuivi();return}
  if(mode==='F')h+=`<div class="stats"><div><b>${D.filter(d=>d.c!=='doc'&&!d.soon).length}</b>modules dans l’application</div><div><b>${D.filter(d=>d.c==='doc').length}</b>documents formateur</div></div>
@@ -851,8 +885,12 @@ function drawMenu(){
  const e=document.getElementById('mEsp');e.hidden=!unlocked;
  e.innerHTML=(mode==='F'?'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Vue apprenti':'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Espace admin');
 }
+var PC=matchMedia('(min-width:1100px)');
+function modePC(){if(!PC)return;const on=PC.matches;document.documentElement.classList.toggle('ordi',on);
+ if(on){menu.setAttribute('role','navigation');menu.removeAttribute('aria-modal');try{drawMenu()}catch(e){}}else{menu.setAttribute('role','dialog');menu.setAttribute('aria-modal','true')}}
+PC.addEventListener('change',()=>{modePC();if(typeof drawColl==='function')drawColl()});
 function ouvreMenu(){mQ.value='';drawMenu();menu.hidden=false;bM.setAttribute('aria-expanded','true');document.body.style.overflow='hidden';setTimeout(()=>document.getElementById('mX').focus(),30)}
-function fermeMenu(){menu.hidden=true;bM.setAttribute('aria-expanded','false');document.body.style.overflow='';bM.focus()}
+function fermeMenu(){menu.hidden=true;bM.setAttribute('aria-expanded','false');document.body.style.overflow='';if(!PC.matches)bM.focus();else setTimeout(()=>{try{drawMenu()}catch(e){}},0)}
 bM.onclick=ouvreMenu;document.getElementById('mX').onclick=fermeMenu;document.getElementById('mFond').onclick=fermeMenu;
 menu.addEventListener('keydown',e=>{if(e.key==='Escape')fermeMenu()});
 mQ.addEventListener('input',drawMenu);
