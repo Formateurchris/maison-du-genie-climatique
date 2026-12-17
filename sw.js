@@ -1,13 +1,19 @@
 // La maison du génie climatique – mise en cache pour l'usage hors connexion
-const VERSION = 'maison-5e75e91a7b';
+const VERSION = 'maison-3a1c10aebe';
 const PRECACHE = [
 "./",
 "./activite.js",
+"./fiche.js",
+"./fiches-data.js",
+"./jszip.min.js",
 "./lecture.js",
 "./manifest.webmanifest",
 "./modules.js",
 "./suivi.js",
 "./timer.js",
+"./fiches-word/BP.docx",
+"./fiches-word/MIS.docx",
+"./fiches-word/MIT.docx",
 "./icons/apple-touch-icon.png",
 "./icons/icon-192.png",
 "./icons/icon-512.png",
