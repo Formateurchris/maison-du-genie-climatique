@@ -11,6 +11,8 @@
   function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function formateur() { try { return sessionStorage.getItem('agc-ok') === '1'; } catch (e) { return false; } }
   function profil() { return lsGet('agc-profil', null); }
+  function compte() { return lsGet('agc-compte', null) || {}; }
+  var REFUS = 'agc-file-refus';   // lignes refusées par le script (compte non reconnu) : renvoyées après reconnexion
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function norm(s) { return String(s || '').replace(/\s+/g, ' ').replace(/^\s*\d+\s*[.)]\s*/, '').trim().toLowerCase(); }
   function titre() { var h = document.querySelector('h1'); return (h ? h.textContent : document.title).replace(/\s+/g, ' ').trim().slice(0, 120); }
@@ -20,7 +22,9 @@
   function ajoute(ev) {
     if (formateur()) return;               // les essais du formateur ne sont pas enregistrés
     var p = profil(); if (!p) return;
+    var c = compte(); if (c.role && c.role !== 'apprenti') return;   // seuls les comptes apprentis envoient des résultats
     var f = lsGet(FILE, []);
+    ev.jeton = c.jeton || ''; ev.mail = c.mail || '';
     ev.t = new Date().toISOString(); ev.module = MOD; ev.titre = titre();
     ev.prenom = p.prenom; ev.nom = p.nom; ev.section = (window.AGC_SPE || {})[p.spe] || p.spe;
     f.push(ev); lsSet(FILE, f.slice(-500));
@@ -28,13 +32,27 @@
   }
   function envoie() {
     if (envoiEnCours || !SCRIPT_URL) return;
-    var f = lsGet(FILE, []); if (!f.length) return;
+    // après une reconnexion, les lignes de ce compte reprennent le nouveau jeton
+    var c = compte(), p = profil() || {}, f = lsGet(FILE, []), rf = lsGet(REFUS, []);
+    var aMoi = function (l) { return c.jeton && (l.mail ? l.mail === c.mail : (l.prenom === p.prenom && l.nom === p.nom)); };
+    if (c.jeton) {
+      f.forEach(function (l) { if (aMoi(l)) l.jeton = c.jeton; });
+      var garde = [];
+      rf.forEach(function (l) { if (aMoi(l) && l.jeton !== c.jeton) { l.jeton = c.jeton; l.mail = c.mail; f.push(l); } else garde.push(l); });
+      if (garde.length !== rf.length) lsSet(REFUS, garde);
+      lsSet(FILE, f.slice(-500));
+    }
+    if (!f.length) return;
     var lot = f.slice(0, 40); envoiEnCours = true;
     fetch(SCRIPT_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'resultats', lignes: lot }) })
       .then(function (r) { return r.json(); })
       .then(function (r) {
         envoiEnCours = false;
-        if (r && r.ok) { var g = lsGet(FILE, []); lsSet(FILE, g.slice(lot.length)); if (g.length > lot.length) setTimeout(envoie, 500); }
+        if (r && r.ok) {
+          var g = lsGet(FILE, []); lsSet(FILE, g.slice(lot.length));
+          if (r.refus && r.refus.length) lsSet(REFUS, lsGet(REFUS, []).concat(r.refus.map(function (i) { return lot[i]; }).filter(Boolean)).slice(-200));
+          if (g.length > lot.length) setTimeout(envoie, 500);
+        }
       })
       .catch(function () { envoiEnCours = false; });
   }

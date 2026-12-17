@@ -174,7 +174,7 @@
         })
         .catch(function (er) {
           btn.disabled = false;
-          info(er && er.metier === 'formateur' ? 'Ce mail n’est pas celui d’un formateur inscrit dans l’application. Vérifie-le, ou envoie la demande à l’administrateur.' : 'Pas de connexion : réessaie dans un instant.', 'err');
+          info(er && er.metier === 'formateur' ? 'Ce mail n’est pas celui d’un formateur inscrit dans l’application. Vérifie-le, ou envoie la demande à l’administrateur.' : er && er.metier === 'trop' ? 'Trop de demandes : attends 2 minutes avant de redemander.' : 'Pas de connexion : réessaie dans un instant.', 'err');
         });
     });
   }

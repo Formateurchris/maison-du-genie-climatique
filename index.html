@@ -298,8 +298,8 @@ a.card:hover{box-shadow:0 0 0 2px var(--teal)}
 <div class="lock" id="lock" hidden role="dialog" aria-modal="true" aria-labelledby="lockT">
  <form class="lockbox" id="lockF" autocomplete="off">
   <h2 id="lockT">Espace admin</h2>
-  <p>Entrez le code à 6 chiffres.</p>
-  <input id="lockI" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" aria-label="Code à 6 chiffres">
+  <p>Entrez votre code administrateur.</p>
+  <input id="lockI" type="password" maxlength="80" autocomplete="current-password" aria-label="Code administrateur">
   <p class="err" id="lockE" role="alert"></p>
   <div class="act"><button type="button" id="lockC">Annuler</button><button type="submit" class="ok">Valider</button></div>
  </form>
@@ -317,7 +317,7 @@ a.card:hover{box-shadow:0 0 0 2px var(--teal)}
   <h2 id="profT">Connexion</h2>
   <p class="cxi" id="profI">Entre ton mail et ton mot de passe. Première fois ? Choisis un mot de passe : ton compte sera créé automatiquement.</p>
   <div id="cxMail"><label class="pl" for="pM">Mail</label><input class="pi" id="pM" type="email" inputmode="email" autocomplete="username" maxlength="120" placeholder="prenom.nom@mail.fr"></div>
-  <div id="cxCode" hidden><label class="pl" for="pC">Code</label><input class="pi" id="pC" type="password" inputmode="numeric" maxlength="6" autocomplete="off"></div>
+  <div id="cxCode" hidden><label class="pl" for="pC">Code</label><input class="pi" id="pC" type="password" maxlength="80" autocomplete="current-password"></div>
   <div id="cxMdp"><label class="pl" for="pW">Mot de passe</label>
    <div class="mdp"><input class="pi" id="pW" type="password" autocomplete="current-password" maxlength="80"><button type="button" class="voir" id="pV" aria-label="Afficher le mot de passe" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
   <div id="cxNouv" hidden>
@@ -586,10 +586,11 @@ function depuis(t){if(!t)return '—';const d=(Date.now()-t)/60000;if(d<1)return
  const jr=Math.round(d/1440);return jr<30?'il y a '+jr+' j':a.toLocaleDateString('fr-FR')}
 const SPE_DE=t=>{const e=Object.entries(SPE).find(([k,v])=>k===t||v===t);return e?e[0]:''};
 function acces(){const c=ss.get('agc-code');if(c)return '&code='+encodeURIComponent(c);const k=(ls.get('agc-compte',null)||{}).jeton;return LECT()&&k?'&jeton='+encodeURIComponent(k):''}
+function accesO(){const c=ss.get('agc-code');if(c)return {code:c};const k=(ls.get('agc-compte',null)||{}).jeton;return LECT()&&k?{jeton:k}:{}}
 function chargeTableau(){if(FD.load)return;const code=acces();
  if(!code){FD.err='Rouvrez l’espace formateur avec votre code pour charger les données.';return}
- FD.load=true;getJSON(SCRIPT_URL+'?action=tableau'+code+'&t='+Date.now()).then(r=>{FD.load=false;
-   if(!r||!r.ok){FD.err=r&&r.erreur==='code'?'Code refusé par le script Google.':'Le script Google ne donne pas ces informations : vérifiez qu’il est en version 5.'}else{FD.data=r;FD.err='';FD.t=Date.now()}
+ FD.load=true;postJSON({action:'tableau',...accesO()}).then(r=>{FD.load=false;
+   if(!r||!r.ok){FD.err=r&&r.erreur==='code'?'Code refusé par le script Google.':'Le script Google ne donne pas ces informations : vérifiez qu’il est en version 8.'}else{FD.data=r;FD.err='';FD.t=Date.now()}
    if(mode==='F')render()}).catch(()=>{FD.load=false;FD.err='Pas de connexion internet : impossible de charger les données.';if(mode==='F')render()})}
 function apprentis(){const r=FD.data;if(!r)return [];const M={},now=Date.now();
  const ajoute=(p,n,spe)=>{const k=nk(p,n);if(!p&&!n)return null;M[k]=M[k]||{k,prenom:String(p).trim(),nom:String(n).trim(),spe:'',mail:'',cree:0,derniere:0,dem:[],acc:[]};if(spe&&!M[k].spe)M[k].spe=SPE_DE(spe)||'';return M[k]};
@@ -709,7 +710,8 @@ app.addEventListener('click',async e=>{const b=e.target.closest('button[data-c]'
 const PROF_FORM={prenom:'christophe',nom:'vandermeersch'},ADMIN_MAIL='christophe.vandermeersch@gmail.com';
 const norm=t=>String(t||'').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z]/g,'');
 const estFormateur=(p,n)=>{const a=norm(p),b=norm(n),k=PROF_FORM.prenom,f=PROF_FORM.nom;return (a===k&&b===f)||(a===f&&b===k)||a+b===k+f||a+b===f+k};
-const HASH='5640a81a10754bf17130f79d013d6b83f6e615da2c3336c0f01acdd7188f4f85',SALT='maison-gc-2026:';
+// le code administrateur est vérifié par le script Google (il n'est plus écrit dans cette page publique)
+function codeServeur(code,mail){return fetch(SCRIPT_URL,{method:'POST',body:JSON.stringify({action:'code',code,mail:mail||ADMIN_MAIL})}).then(r=>r.json())}
 const ss={get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}};
 let unlocked=ss.get('agc-ok')==='1';
 const lock=document.getElementById('lock'),lockF=document.getElementById('lockF'),lockI=document.getElementById('lockI'),lockE=document.getElementById('lockE');
@@ -719,8 +721,9 @@ function askCode(){lockE.textContent='';lockI.value='';lock.hidden=false;setTime
 const profForm=()=>{const p=ls.get('agc-profil',null);return !!(p&&p.formateur)};
 const go=(m,cache)=>{if((m==='F'||m==='E')&&!unlocked){if(cache||profForm())askCode();return}setMode(m)};
 window.agcGoF=()=>go('F',true);
-lockF.addEventListener('submit',async e=>{e.preventDefault();const v=lockI.value.trim();
- let ok=false;try{ok=(await sha(SALT+v))===HASH}catch(err){lockE.textContent='Vérification impossible sur cet appareil.';return}
+lockF.addEventListener('submit',async e=>{e.preventDefault();const v=lockI.value.trim();if(!v)return;
+ let ok=false,rep=null;try{rep=await codeServeur(v);ok=!!(rep&&rep.ok)}catch(err){lockE.textContent='Pas de connexion internet : il en faut une pour entrer.';return}
+ if(!ok&&rep&&rep.erreur==='bloque'){lockE.textContent='Trop d’essais : attendez 15 minutes avant de réessayer.';lockI.value='';return}
  if(ok){unlocked=true;ss.set('agc-ok','1');ss.set('agc-code',v);lock.hidden=true;setMode('F');window.agcTemps&&agcTemps.tic()}
  else{lockE.textContent='Code incorrect.';lockI.value='';lockF.classList.remove('shake');void lockF.offsetWidth;lockF.classList.add('shake');lockI.focus()}});
 document.getElementById('lockC').onclick=()=>{lock.hidden=true;if(profForm()&&!unlocked){['agc-profil','agc-compte'].forEach(k=>{try{localStorage.removeItem(k)}catch(x){}})}setMode('A')};
@@ -773,7 +776,7 @@ function askProfil(){if(jetonReset){cx.jeton=jetonReset;jetonReset='';etape('nou
  etape(cx.etape==='nouveau'?'nouveau':'connexion');
  prof.hidden=false;document.body.style.overflow='hidden';setTimeout(()=>$(cx.etape==='nouveau'?'pW':'pM').focus(),60)}
 function envoie(o){return fetch(SCRIPT_URL,{method:'POST',body:JSON.stringify(o)}).then(r=>r.json())}
-const MSG={mail:'Ce mail ne semble pas valide.',mdp:'Mot de passe incorrect.',court:'Le mot de passe doit faire au moins 6 caractères.',bloque:'Trop d’essais : attends 15 minutes avant de réessayer.',lien:'Ce lien n’est plus valable. Redemande un nouveau mot de passe.'};
+const MSG={mail:'Ce mail ne semble pas valide.',mdp:'Mot de passe incorrect.',court:'Le mot de passe doit faire au moins 6 caractères.',bloque:'Trop d’essais : attends 15 minutes avant de réessayer.',lien:'Ce lien n’est plus valable. Redemande un nouveau mot de passe.',attente:'Compte formateur enregistré : il doit être validé par l’administrateur avant de pouvoir servir. Reconnectez-vous une fois prévenu.',desactive:'Ce compte est désactivé. Demande à ton formateur.'};
 function connecte(c){if(c.role==='formateur'){ls.set('agc-compte',c);ls.set('agc-profil',{prenom:c.prenom,nom:c.nom,spe:'',formateur:false,lecteur:true,entreprise:'',mail:c.mail});prof.hidden=true;document.body.style.overflow='';window.AGC_SUIVI&&AGC_SUIVI.oublie();FD.data=null;window.agcTemps&&agcTemps.tic&&agcTemps.tic();setMode('F');return}
  ls.set('agc-compte',c);ls.set('agc-profil',{prenom:c.prenom,nom:c.nom,spe:c.spe||'',formateur:c.role==='admin',entreprise:c.role==='entreprise'?(c.entreprise||'Entreprise'):'',mail:c.mail});window.AGC_SUIVI&&AGC_SUIVI.oublie();window.agcTemps&&agcTemps.tic&&agcTemps.tic();
  prof.hidden=true;document.body.style.overflow='';dip='';if(c.role==='admin'&&!unlocked)askCode();else render()}
@@ -783,10 +786,11 @@ profF.addEventListener('submit',e=>{e.preventDefault();
  const M=$('pM').value.trim().toLowerCase(),W=$('pW').value,W2=$('pW2').value,P=$('pP').value.trim(),N=$('pN').value.trim(),S=$('pS').value,E=$('profE'),go=$('profGo'),et=cx.etape;
  E.textContent='';$('profO').textContent='';
  if(et==='connexion'&&cx.type==='admin'){const C=$('pC').value.trim();if(!M||!C){E.textContent='Entrez votre mail et votre code.';return}
-  sha(SALT+C).then(h=>{if(M!==ADMIN_MAIL||h!==HASH){E.textContent='Mail ou code incorrect.';$('pC').value='';return}
+  if(M!==ADMIN_MAIL){E.textContent='Mail ou code incorrect.';$('pC').value='';return}
+  codeServeur(C,M).then(r=>{if(!r||!r.ok){E.textContent=r&&r.erreur==='bloque'?'Trop d’essais : attendez 15 minutes avant de réessayer.':'Mail ou code incorrect.';$('pC').value='';return}
    unlocked=true;ss.set('agc-ok','1');ss.set('agc-code',C);$('pC').value='';
    const c={mail:M,prenom:'Christophe',nom:'Vandermeersch',spe:'',role:'admin'};ls.set('agc-compte',c);ls.set('agc-profil',{prenom:c.prenom,nom:c.nom,spe:'',formateur:true,entreprise:'',mail:M});
-   window.AGC_SUIVI&&AGC_SUIVI.oublie();prof.hidden=true;document.body.style.overflow='';setMode('F');window.agcTemps&&agcTemps.tic&&agcTemps.tic()}).catch(()=>{E.textContent='Vérification impossible sur cet appareil.'});return}
+   window.AGC_SUIVI&&AGC_SUIVI.oublie();prof.hidden=true;document.body.style.overflow='';setMode('F');window.agcTemps&&agcTemps.tic&&agcTemps.tic()}).catch(()=>{E.textContent='Pas de connexion internet : il en faut une pour entrer.'});return}
  if(et!=='nouveau'&&!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(M)){E.textContent=MSG.mail;return}
  if(et!=='oubli'&&!W){E.textContent='Entre ton mot de passe.';return}
  if(et==='creation'||et==='nouveau'){if(W.length<6){E.textContent=MSG.court;return}if(W!==W2){E.textContent='Les deux mots de passe ne sont pas identiques.';return}}
@@ -853,8 +857,8 @@ app.addEventListener('change',e=>{const id=e.target.id;if(id==='svM'){SV.mod=e.t
 app.addEventListener('input',e=>{if(e.target.id==='svT'){SV.txt=e.target.value;SV.sel=null;clearTimeout(SV.ti);SV.ti=setTimeout(()=>{drawSuivi();const i=document.getElementById('svT');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}},350)}});
 function chargeSuivi(){const code=acces();if(!code){SV.err='Retapez votre code formateur pour charger les résultats.';drawSuivi();return}
  SV.load=true;SV.err='';drawSuivi();
- getJSON(SCRIPT_URL+'?action=suivi'+code+'&t='+Date.now()).then(r=>{SV.load=false;
-  if(!r.ok){SV.err=r.erreur==='code'?'Code refusé par le script.':'Le script ne connaît pas encore le suivi : installez la version 3 du script Google.';drawSuivi();return}
+ postJSON({action:'suivi',...accesO()}).then(r=>{SV.load=false;
+  if(!r.ok){SV.err=r.erreur==='code'?'Code refusé par le script.':'Le script ne connaît pas encore le suivi : installez la version 8 du script Google.';drawSuivi();return}
   SV.rows=r.lignes||[];SV.url=r.tableau||'';drawSuivi()}).catch(()=>{SV.load=false;SV.err='Pas de connexion, ou le script Google ne répond pas.';drawSuivi()})}
 
 
@@ -918,7 +922,8 @@ if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWor
 window.agcApi=o=>fetch(SCRIPT_URL,{method:'POST',body:JSON.stringify(o)}).then(r=>r.json());
 if(window.AGC_SUIVI)AGC_SUIVI.init({api:o=>window.agcApi(o),ctx:()=>{const c=ls.get('agc-compte',null)||{};return{compte:c,jeton:c.jeton||'',code:unlocked?(ss.get('agc-code')||''):''}},reconnecte:deconnecte});
 if(LECT())mode='F';
-render();askProfil();
+// compte ouvert avant les jetons de session : une nouvelle connexion est demandée une seule fois
+{const c0=ls.get('agc-compte',null);if(c0&&c0.role!=='admin'&&!c0.jeton&&!unlocked)deconnecte();else{render();askProfil()}}
 }
 </script>
 <script src="timer.js"></script>
