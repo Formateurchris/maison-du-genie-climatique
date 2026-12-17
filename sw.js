@@ -1,5 +1,5 @@
 // La maison du génie climatique – mise en cache pour l'usage hors connexion
-const VERSION = 'maison-4a8bc89d2b';
+const VERSION = 'maison-fde04f9a84';
 const PRECACHE = [
 "./",
 "./activite.js",
@@ -108,6 +108,13 @@ const PRECACHE = [
 "./m/vmc/agc-data.js",
 "./m/vmc/"
 ];
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  e.waitUntil(clients.matchAll({ type: 'window', includeUncontrolled: true }).then(l => {
+    for (const c of l) if ('focus' in c) return c.focus();
+    return clients.openWindow(self.registration.scope);
+  }));
+});
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(PRECACHE.map(u => new Request(encodeURI(decodeURI(u)), {cache: 'reload'})))).then(() => self.skipWaiting()));
 });

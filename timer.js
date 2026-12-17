@@ -29,7 +29,10 @@
     '#agc-fin label.r{display:flex;align-items:center;gap:10px;min-height:46px;margin:0 0 6px;padding:0 12px;border:2px solid #d6dbe0;border-radius:12px;font-weight:600;cursor:pointer}' +
     '#agc-fin label.r input{width:22px;height:22px;min-height:0;margin:0;accent-color:#006e76}#agc-fin .mf[hidden]{display:none}' +
     '#agc-fin button.sortir{margin-top:10px;background:#fff;color:#1b2127;border:2px solid #1b2127}' +
-    '#agc-fin button[disabled]{opacity:.55}#agc-fin .m{margin-top:12px;font-weight:600;min-height:1.5em}#agc-fin .m.err{color:#c62f24}#agc-fin .m.ok{color:#006e76}';
+    '#agc-fin button[disabled]{opacity:.55}#agc-fin .m{margin-top:12px;font-weight:600;min-height:1.5em}#agc-fin .m.err{color:#c62f24}#agc-fin .m.ok{color:#006e76}' +
+    '#agc-recu{position:fixed;left:50%;top:max(14px,env(safe-area-inset-top));transform:translate(-50%,-140%);z-index:2147483646;width:min(92vw,420px);box-sizing:border-box;display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:16px;background:#006e76;color:#fff;font:16px/1.35 system-ui,sans-serif;box-shadow:0 14px 40px rgba(0,0,0,.3);transition:transform .35s ease}' +
+    '#agc-recu.v{transform:translate(-50%,0)}#agc-recu .i{flex:none;width:40px;height:40px;border-radius:50%;background:#ffc527;color:#1b2127;display:grid;place-items:center;font:700 22px system-ui}' +
+    '#agc-recu b{display:block;font-size:17px}#agc-recu button{margin-left:auto;flex:none;width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font:700 18px system-ui;cursor:pointer}';
   document.head.appendChild(css);
 
   var badge = document.createElement('div'); badge.id = 'agc-badge'; badge.setAttribute('aria-live', 'off');
@@ -39,6 +42,35 @@
     var m = Math.max(0, Math.ceil(ms / 60000));
     if (m >= 1440) { var j = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60); return j + ' j ' + String(h).padStart(2, '0') + ' h'; }
     return m >= 60 ? Math.floor(m / 60) + ' h ' + String(m % 60).padStart(2, '0') : m + ' min';
+  }
+
+  // durée accordée, en toutes lettres (1 h, 2 jours, 1 mois…)
+  function duree(m) {
+    if (m >= 43200 && m % 43200 === 0) return (m / 43200) + ' mois';
+    if (m >= 1440 && m % 1440 === 0) { var j = m / 1440; return j + (j > 1 ? ' jours' : ' jour'); }
+    if (m >= 60 && m % 60 === 0) return (m / 60) + ' h';
+    return m + ' min';
+  }
+  // avis « temps reçu » : bandeau dans l'application + notification du téléphone si elle est autorisée
+  function recu(min) {
+    var txt = 'Tu as ' + duree(min) + ' de plus. Bon travail !';
+    var old = document.getElementById('agc-recu'); if (old) old.remove();
+    var b = document.createElement('div'); b.id = 'agc-recu'; b.setAttribute('role', 'status'); b.setAttribute('aria-live', 'polite');
+    b.innerHTML = '<span class="i" aria-hidden="true">✓</span><span><b>Temps reçu !</b>' + esc(txt) + '</span><button type="button" aria-label="Fermer">×</button>';
+    document.body.appendChild(b);
+    var ferme = function () { b.classList.remove('v'); setTimeout(function () { b.remove(); }, 400); };
+    b.querySelector('button').onclick = ferme;
+    requestAnimationFrame(function () { requestAnimationFrame(function () { b.classList.add('v'); }); });
+    setTimeout(ferme, 9000);
+    try { if (navigator.vibrate) navigator.vibrate([180, 90, 180]); } catch (e) {}
+    try {
+      if (window.Notification && Notification.permission === 'granted') {
+        var ic = (location.pathname.indexOf('/m/') >= 0 ? '../../' : './') + 'icons/icon-192.png';
+        var opt = { body: txt, icon: ic, badge: ic, tag: 'agc-temps', lang: 'fr' };
+        if (navigator.serviceWorker && navigator.serviceWorker.ready) navigator.serviceWorker.ready.then(function (r) { r.showNotification('Temps reçu', opt); }).catch(function () {});
+        else new Notification('Temps reçu', opt);
+      }
+    } catch (e) {}
   }
 
   function tic() {
@@ -118,6 +150,7 @@
       }
       if (!prenom || !nom) { info('Reconnecte-toi pour faire une demande.', 'err'); return; }
       if (!SCRIPT_URL) { info('Demande impossible pour l’instant : préviens ton formateur.', 'err'); return; }
+      try { if (window.Notification && Notification.permission === 'default') Notification.requestPermission(); } catch (x) {}
       btn.disabled = true; btn.textContent = 'Demander du temps'; info('Envoi…');
       var id = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2)).replace(/-/g, '');
       var pr2 = profil(), speL = pr2 && window.AGC_SPE ? window.AGC_SPE[pr2.spe] : (pr2 ? pr2.spe : '');
@@ -148,7 +181,7 @@
           if (r.statut === 'accord') {
             clearInterval(attente);
             st = lit() || st; st.fin = Date.now() + r.minutes * 60000; delete st.demande; ecrit(st);
-            tic();
+            tic(); recu(r.minutes);
           } else if (r.statut === 'refus' || r.statut === 'inconnue') {
             clearInterval(attente);
             st = lit() || st; delete st.demande; ecrit(st);
