@@ -1,3 +1,13 @@
+/* Protection des contenus (filigrane, copie, masquage) : charge protege.js, à côté de ce fichier */
+(function () {
+  try {
+    var src = (document.currentScript && document.currentScript.src) || '';
+    var s = document.createElement('script');
+    s.src = src ? src.replace(/timer\.js(\?.*)?$/, 'protege.js') : 'protege.js';
+    (document.head || document.documentElement).appendChild(s);
+  } catch (e) {}
+})();
+
 /* La maison du génie climatique – temps de travail des apprentis
    30 min à la première ouverture, puis demande au formateur (mail), qui choisit la durée. */
 (function () {
