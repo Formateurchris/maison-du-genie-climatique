@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Calculer et régler un vase d'expansion à membrane – CAP MIT</title>
+<meta name="claude:search" content="Module de formation numérique ludique pour apprentis de CAP Monteur en installations thermiques sur le calcul et le réglage d'un vase d'expansion à membrane. On y suit une mascotte, gagne des points et des badges, joue avec un vase animé, un simulateur de calcul et des missions chantier. Onglets avec QCM formatifs, évaluation finale de 20 questions et fiche Qualiopi.">
+<style>
+:root{--ink:#12252f;--bg:#eef3f6;--card:#fff;--eau:#1f6f8b;--cu:#a8581e;--ok:#1c7a4d;--ko:#b3261e;--line:#c9d6dd;--soft:#dfe8ed;--mute:#4b6573;--hd:#12252f;--bx:#f7f1ea;--gd:#e3f4ea;--bd:#fbe6e4;--go:#1f6f8b;--az:#c9d3da;--rouge:#c0392b;color-scheme:light;box-sizing:border-box}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--ink:#e6eef2;--bg:#0f1b21;--card:#16262e;--eau:#7cc3dc;--cu:#e3a56f;--ok:#5fd29a;--ko:#ff8a80;--line:#2f4652;--hd:#0a1318;--bx:#2a2118;--gd:#16382a;--bd:#3d1f1c;--soft:#22363f;--mute:#9db3bf;--az:#4a5862;color-scheme:dark}}
+:root[data-theme=dark]{--ink:#e6eef2;--bg:#0f1b21;--card:#16262e;--eau:#7cc3dc;--cu:#e3a56f;--ok:#5fd29a;--ko:#ff8a80;--line:#2f4652;--hd:#0a1318;--bx:#2a2118;--gd:#16382a;--bd:#3d1f1c;--soft:#22363f;--mute:#9db3bf;--az:#4a5862;color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 "Segoe UI","Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);padding-bottom:env(safe-area-inset-bottom,0px)}
+body::before{content:"Auteur : Vandermeersch Christophe";position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-size:min(7vw,3.8rem);font-weight:700;color:currentColor;opacity:.045;transform:rotate(-28deg);pointer-events:none;z-index:0;white-space:nowrap}
+header,main,footer{position:relative;z-index:1}
+header{background:var(--hd);color:#fff;padding:calc(16px + env(safe-area-inset-top,0px)) 20px 0}
+h1{font-size:1.3rem;margin:0 0 2px;max-width:46rem}header p{margin:0 0 8px;color:#b9cdd6;font-size:.88rem}
+.hud{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px;font-size:.88rem}
+.hud .pill{background:#24404d;border-radius:999px;padding:4px 12px;color:#e8f3f7}.hud .pill b{color:#ffd166}
+.badges{display:flex;gap:4px;flex-wrap:wrap}.badges span{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#24404d;font-size:15px;filter:grayscale(1);opacity:.45;transition:.3s}.badges span.on{filter:none;opacity:1;background:#2f5868;box-shadow:0 0 0 2px #ffd166}
+#nav{display:flex;gap:2px;overflow-x:auto}#nav button{flex:1 0 auto;border:0;padding:10px 13px;background:#24404d;color:#cfe0e7;font:inherit;font-size:.86rem;cursor:pointer;border-radius:6px 6px 0 0}
+#nav button[aria-current=true]{background:var(--bg);color:var(--ink);font-weight:600}#nav button.done::after{content:" ✓";color:#7fd6a6}#nav button:disabled{opacity:.4;cursor:not-allowed}
+main{max-width:52rem;margin:0 auto;padding:18px 16px}h2{margin:0 0 8px;color:var(--eau);font-size:1.15rem}h3{margin:18px 0 6px;font-size:1rem;color:var(--cu)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:14px}
+.box{border-left:4px solid var(--cu);background:var(--bx);padding:8px 12px;margin:12px 0;border-radius:0 6px 6px 0}
+.formule{font-size:1.05rem;text-align:center;border:2px dashed var(--eau);border-radius:8px;padding:10px;margin:12px 0;background:var(--soft)}
+.vasco{display:flex;gap:12px;align-items:flex-start;margin:12px 0}.vasco svg{flex:none;width:58px;height:70px}
+.bulle{position:relative;background:var(--soft);border-radius:12px;padding:9px 13px;font-size:.95rem}.bulle::before{content:"";position:absolute;left:-8px;top:16px;border:8px solid transparent;border-left:0;border-right-color:var(--soft)}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin:8px 0}td,th{border:1px solid var(--line);padding:5px 8px;text-align:left}th{background:var(--soft)}
+.q{border-top:1px solid var(--line);padding:12px 0}.qt{font-weight:600;margin:0 0 6px}
+label.opt{display:flex;gap:8px;align-items:flex-start;margin:4px 0;padding:8px 11px;border:1px solid var(--line);border-radius:6px;cursor:pointer;background:var(--card)}
+label.opt.good{background:var(--gd);border-color:var(--ok)}label.opt.bad{background:var(--bd);border-color:var(--ko)}
+.fb{margin:5px 0 0;font-size:.92rem}.fb.good{color:var(--ok)}.fb.bad{color:var(--ko)}
+.go{background:var(--go);color:#fff;border:0;border-radius:6px;padding:10px 18px;font:inherit;font-weight:600;cursor:pointer;margin:4px 6px 0 0}.go:disabled{background:#9fb6c0;cursor:not-allowed}
+.go.alt{background:var(--cu)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}.hint{font-size:.86rem;color:var(--mute)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}@media (max-width:640px){.grid2{grid-template-columns:1fr}}
+.ctl{display:grid;gap:10px}.ctl label{font-size:.9rem;display:block}.ctl input[type=range]{width:100%;accent-color:var(--eau)}
+input[type=number],select,textarea{background:var(--card);color:var(--ink);padding:8px;font:inherit;border:1px solid var(--line);border-radius:6px;width:100%}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}.seg button{border:0;border-right:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;padding:7px 12px;cursor:pointer}.seg button:last-child{border-right:0}.seg button[aria-pressed=true]{background:var(--eau);color:#fff;font-weight:600}
+.big{font-size:1.5rem;font-weight:700;color:var(--cu)}
+.msg{padding:9px 12px;border-radius:6px;margin:8px 0;font-weight:600}.msg.ok{background:var(--gd);color:var(--ok)}.msg.ko{background:var(--bd);color:var(--ko)}.msg.info{background:var(--soft)}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px}.match .col{display:grid;gap:6px}.tile{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--card);color:var(--ink);font:inherit;text-align:left;cursor:pointer;font-size:.92rem}
+.tile.sel{border-color:var(--eau);box-shadow:0 0 0 2px var(--eau)}.tile.done{background:var(--gd);border-color:var(--ok);cursor:default}.tile.err{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}.gcard{border:1px solid var(--line);border-radius:8px;padding:10px}.gcard .choix{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.gcard .choix button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;padding:5px 9px;font:inherit;cursor:pointer}
+.gcard.ok{border-color:var(--ok);background:var(--gd)}.gcard .choix button.ko{background:var(--bd);border-color:var(--ko)}
+.jauge{height:22px;background:var(--soft);border-radius:11px;overflow:hidden;position:relative}.jauge i{display:block;height:100%;background:var(--eau);transition:width .3s}.jauge span{position:absolute;inset:0;display:grid;place-items:center;font-size:.85rem;font-weight:700;color:var(--ink)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:8px 0}.steps li{counter-increment:s;position:relative;padding:6px 0 6px 38px;border-bottom:1px dashed var(--line)}.steps li::before{content:counter(s);position:absolute;left:0;top:6px;width:26px;height:26px;border-radius:50%;background:var(--eau);color:#fff;display:grid;place-items:center;font-weight:700;font-size:.85rem}
+.mis{border:1px solid var(--line);border-radius:8px;padding:12px;margin:10px 0}.mis .row{display:grid;grid-template-columns:1fr 8rem 2rem;gap:8px;align-items:center;margin:6px 0;font-size:.93rem}.mis .row .st{font-size:1.1rem}
+@media (max-width:520px){.mis .row{grid-template-columns:1fr 6.5rem 1.6rem}}
+svg text{font-family:inherit}
+footer{max-width:52rem;margin:0 auto;padding:4px 20px 30px;font-size:.8rem;color:var(--mute);text-align:center}
+.toast{position:fixed;left:50%;top:18px;transform:translateX(-50%) translateY(-120%);background:#12252f;color:#fff;padding:10px 18px;border-radius:999px;z-index:50;transition:.35s;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.3)}.toast.on{transform:translateX(-50%) translateY(0)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+</style></head><body>
+<header>
+<h1>Calculer et régler un vase d'expansion à membrane</h1>
+<p>CAP Monteur en installations thermiques (MIT) · module numérique ludique · ≈ 2 h · d'après la documentation technique Flamco « Calcul d'un vase Flexcon »</p>
+<div class="hud"><span class="pill">💧 XP : <b id="xp">0</b></span><span class="pill" id="rang">Rang : Apprenti bulle</span><div class="badges" id="badges"></div></div>
+<nav id="nav" role="tablist"></nav>
+</header>
+<main id="main"></main>
+<footer>© 2026 Auteur : Vandermeersch Christophe · Module CAP MIT : le vase d'expansion · Reproduction interdite (article L122-4 du Code de la propriété intellectuelle)</footer>
+<div class="toast" id="toast"></div>
+<script>
+/* ===== Réglage formateur : true = onglets bloqués tant que le précédent n'est pas validé ===== */
+const VERROU=false;
+const APP=true; /* version application : l'évaluation finale (20 questions) est gérée par l'application */
+
+const VASCO=`<svg viewBox="0 0 58 70" aria-hidden="true"><rect x="9" y="6" width="40" height="56" rx="18" fill="#c0392b"/><rect x="24" y="62" width="10" height="7" fill="#a8581e"/><rect x="25" y="0" width="8" height="7" rx="2" fill="#7f8c8d"/><circle cx="22" cy="28" r="6" fill="#fff"/><circle cx="36" cy="28" r="6" fill="#fff"/><circle cx="23" cy="29" r="3" fill="#12252f"/><circle cx="37" cy="29" r="3" fill="#12252f"/><path d="M20 42 Q29 50 38 42" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
+const vasco=t=>`<div class="vasco">${VASCO}<div class="bulle">${t}</div></div>`;
+
+/* Données de la documentation (Flamco) */
+const DIL=[[10,0],[40,.75],[50,1.18],[60,1.68],[70,2.25],[80,2.89],[90,3.58],[100,4.34],[110,5.16]];
+const CAPA=[["Convecteurs et/ou aérothermes",5.2],["Installations de conditionnement d'air",6.9],["Radiateurs à panneaux",8.6],["Radiateurs à colonnes",12.0],["Plafonds rayonnants et/ou chauffage par le sol",21.5],["Systèmes de conduites étendus (chauffage urbain)",25.8]];
+const fr=(x,d=2)=>Number(x).toLocaleString("fr-FR",{maximumFractionDigits:d,minimumFractionDigits:d==1?1:0});
+const gonflage=h=>Math.max(.5,Math.ceil(h/10*2-1e-9)/2);
+const EU=(pi,pf)=>((pf+1)-(pi+1))/(pf+1);
+
+/* ===== Gamification ===== */
+let xp=0;const BADGES=["🎯","🫧","🧭","🌡️","⚖️","🧮","🏆","📋"];
+const RANGS=[[0,"Apprenti bulle"],[120,"Compagnon pression"],[260,"Chef d'équipe expansion"],[420,"Maître du vase"]];
+function gain(n,txt){xp+=n;document.getElementById("xp").textContent=xp;let r=RANGS.filter(x=>xp>=x[0]).pop()[1];document.getElementById("rang").textContent="Rang : "+r;if(txt)toast(`+${n} XP · ${txt}`)}
+function toast(t){const e=document.getElementById("toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2200)}
+function drawBadges(){document.getElementById("badges").innerHTML=BADGES.map((b,i)=>`<span class="${ok[i]?"on":""}" title="Badge onglet ${i+1}">${b}</span>`).join("")}
+
+/* ===== Référentiel (codes repris du module circulateur CAP MIT) ===== */
+const REF={"C2.1":"Décoder un dossier technique","C2.2":"Choisir les matériels","C4.2":"Réaliser une mise en service","C4.3":"Réaliser une maintenance préventive"};
+
+/* ===== Contenus des onglets ===== */
+const TABS=[];
+
+TABS.push({t:"1. Mission & prérequis",h:()=>`<div class="panel"><h2>🎯 Ta mission</h2>
+${vasco("Salut, moi c'est <b>Vasco</b>, le vase d'expansion ! Quand l'eau du chauffage chauffe, elle gonfle… et c'est moi qui encaisse. Si on me choisit trop petit ou mal gonflé, la soupape crache et le client t'appelle un dimanche. Aide-moi à être bien calculé !")}
+<p>À la fin du module, tu sauras :</p><ul><li>nommer les grandeurs d'un vase à membrane (capacité brute, capacité utile, pression de gonflage, pression finale, effet utile) ;</li><li>régler la <b>pression de gonflage</b> et la <b>pression de remplissage</b> d'une installation ;</li><li>calculer le <b>volume d'expansion</b> et la <b>capacité brute</b> du vase à choisir ;</li><li>vérifier ton résultat avec le simulateur et réussir 3 missions de calcul.</li></ul>
+<h3>Lien avec le référentiel du CAP MIT</h3>
+<table><tr><th>Compétence</th><th>Dans ce module</th></tr>
+<tr><td><b>C2.1</b> Décoder un dossier technique</td><td>Lire une documentation fabricant, les tableaux de dilatation et d'effet utile (onglets 2, 4, 5)</td></tr>
+<tr><td><b>C2.2</b> Choisir les matériels</td><td>Calculer la capacité brute et choisir le vase (onglets 5 et 6)</td></tr>
+<tr><td><b>C4.2</b> Réaliser une mise en service</td><td>Régler la pression de gonflage et la pression de remplissage (onglet 3)</td></tr>
+<tr><td><b>C4.3</b> Maintenance préventive</td><td>Contrôler le gonflage, repérer un vase « sec » ou une membrane abîmée (onglets 3 et 5)</td></tr></table>
+<p class="hint">Savoirs associés : S9.1 unités, S9.2 hydraulique, S11.4 organes des réseaux, S15 mise en service, S16 maintenance.</p>
+<h3>Comment ça marche ?</h3><ul><li><b>Formatif</b> : un QCM ou un mini-jeu à la fin de chaque onglet. Le bouton <b>Suivant</b> s'active quand tout est juste.</li><li><b>XP et badges</b> : chaque bonne réponse du premier coup rapporte des points, chaque onglet validé te donne un badge.</li><li><b>Sommatif</b> : évaluation finale de 20 questions (1 point par question), avec un bilan par compétence.</li></ul>
+<h3>✅ Vérifie tes prérequis</h3><p class="hint">Unités de pression, pourcentages, divisions simples.</p></div>`,
+q:[{q:"1 mètre de colonne d'eau (1 m CE) correspond à :",o:["1 bar","0,1 bar","10 bar"],a:1,e:"1 m CE = 0,1 bar. Un immeuble de 10 m donne donc 1 bar de hauteur statique."},
+{q:"Un manomètre affiche 2 bar. En pression absolue, cela fait :",o:["2 bar","1 bar","3 bar"],a:2,e:"Pression absolue = pression lue + 1 bar (la pression atmosphérique)."},
+{q:"3 % de 200 litres, c'est :",o:["6 litres","0,6 litre","60 litres"],a:0,e:"200 × 3 ÷ 100 = 6 litres."},
+{q:"12 ÷ 0,5 =",o:["6","24","12,5"],a:1,e:"Diviser par 0,5, c'est multiplier par 2 : 24. Retiens-le, ça va servir !"}]});
+
+TABS.push({t:"2. Le vase qui respire",h:()=>`<div class="panel"><h2>🫧 Comment fonctionne un vase à membrane ?</h2>
+<p>Le vase contient d'un côté de l'<b>azote</b> sous pression, de l'autre l'<b>eau</b> de l'installation, séparés par une <b>membrane</b>. Quand l'eau chauffe, son volume augmente : l'eau entre dans le vase, la membrane monte et comprime l'azote. Quand l'eau refroidit, l'azote repousse l'eau dans l'installation.</p>
+${vasco("Joue avec le thermostat : regarde ma membrane monter et l'aiguille du manomètre bouger. Puis essaie la version « vase trop petit »… âmes sensibles s'abstenir.")}
+<div class="grid2"><div id="anim"></div><div class="ctl">
+<div><span class="hint">Vase :</span> <span class="seg" id="vsz"><button data-v="25" aria-pressed="true">25 L (bien calculé)</button><button data-v="12">12 L (trop petit)</button></span></div>
+<label>Température moyenne de l'eau : <b id="tval">10 °C</b><input type="range" id="tsl" min="0" max="8" step="1" value="0"></label>
+<div class="hint">Installation : 340 L d'eau · gonflage 1,0 bar · remplissage à froid 1,2 bar · soupape tarée à 3 bar (exemple 1 de la documentation).</div>
+<div id="aout"></div></div></div>
+<h3>Le vocabulaire du vase</h3>
+<table><tr><th>Capacité brute</th><td>Capacité totale du vase.</td></tr>
+<tr><th>Capacité utile (nette)</th><td>Quantité maximale d'eau que le vase peut recevoir côté raccord d'eau de la membrane.</td></tr>
+<tr><th>Hauteur statique</th><td>Hauteur entre le point de raccordement du vase et le point le plus haut de l'installation, en m CE (1 m CE = 0,1 bar).</td></tr>
+<tr><th>Pression de gonflage</th><td>Pression mesurée sur la valve d'azote, <b>sans eau</b> et à température ambiante.</td></tr>
+<tr><th>Pression finale</th><td>Pression maximale dans l'installation à l'endroit du vase : en général la pression de tarage de la soupape de sécurité.</td></tr>
+<tr><th>Effet utile</th><td>Rapport capacité nette ÷ capacité brute.</td></tr>
+<tr><th>Capacité en eau</th><td>Somme des volumes d'eau du générateur, des émetteurs, des conduites… après remplissage et purge.</td></tr></table>
+<h3>🎮 Mini-jeu : associe chaque mot à sa définition</h3><p class="hint">Touche un mot, puis sa définition.</p><div id="match"></div></div>`,
+init:()=>{initAnim();initMatch()},gate:()=>matchDone,
+q:[{q:"De quel côté de la membrane se trouve l'azote ?",o:["Du côté du raccord d'eau","Du côté opposé au raccord d'eau, derrière la valve de gonflage","Mélangé à l'eau"],a:1,e:"L'azote est enfermé du côté de la valve ; l'eau arrive par le raccord."},
+{q:"Quand l'installation chauffe, la pression au manomètre :",o:["Monte","Baisse","Ne bouge pas"],a:0,e:"L'eau entre dans le vase et comprime l'azote : la pression monte."},
+{q:"Le vase est trop petit et l'eau est très chaude. Que se passe-t-il ?",o:["Le vase se met à chanter","La pression atteint le tarage et la soupape de sécurité s'ouvre","La chaudière s'arrête de chauffer pour lui faire plaisir"],a:1,e:"Sans place pour l'expansion, la pression grimpe jusqu'à l'ouverture de la soupape."}]});
+
+TABS.push({t:"3. Les pressions",h:()=>`<div class="panel"><h2>🧭 Gonflage, remplissage, pression finale</h2>
+<h3>1. La pression de gonflage</h3><p>Elle doit correspondre à la pression due à la <b>hauteur statique, arrondie au 0,5 bar supérieur</b>. Cela évite que l'eau ne soit refoulée dans le vase quand l'installation est froide.</p>
+<div class="formule">Hauteur statique 8 m → 0,8 bar → arrondi à <b>1,0 bar</b></div>
+<p>Si le vase est placé <b>en haut</b> de l'installation, la hauteur statique au-dessus du vase est faible : un gonflage de 0,5 bar suffit (exemple 2 de la documentation : vase en haut d'un bâtiment de 30 m, gonflé à 0,5 bar).</p>
+<h3>🎮 Mini-jeu : règle le bon gonflage</h3><p class="hint">Vase et chaudière en bas. Choisis le gonflage pour chaque bâtiment.</p><div id="gjeu" class="cards"></div>
+<h3>2. La pression finale</h3><p>C'est la pression maximale à l'endroit du vase : la pression de tarage de la soupape de sécurité, à condition que la soupape soit à la même hauteur que le vase et qu'aucune pompe ne soit montée entre les deux. <b>Elle ne doit jamais dépasser la valeur maximale indiquée sur le vase.</b></p>
+<h3>3. La pression de remplissage</h3><p>Le vase ne doit jamais être « sec » (sans eau), sinon dépression et problèmes d'air. On remplit l'installation <b>à froid</b> à la pression de gonflage <b>+ 0,2 à 0,3 bar</b>. Un appoint à chaud se fait à une pression plus élevée.</p>
+<div class="formule">Gonflage 0,5 bar → remplissage à froid 0,7 à 0,8 bar</div>
+<h3>🎮 Le piège du remplissage</h3>${vasco("Le collègue pressé remplit « à 2 bar, comme ça on est tranquille »… Bouge le curseur et regarde ce qui me reste pour encaisser la dilatation !")}
+<div class="ctl"><label>Pression de remplissage à froid : <b id="prv">0,8 bar</b><input type="range" id="prs" min="0.5" max="2.5" step="0.1" value="0.8"></label>
+<div class="hint">Vase gonflé à 0,5 bar, soupape tarée à 3 bar. Part du vase encore disponible pour la dilatation = ((3 + 1) − (remplissage + 1)) ÷ (3 + 1)</div>
+<div class="jauge"><i id="prj"></i><span id="prt"></span></div><div id="prm"></div></div>
+<div class="box">D'après la documentation : remplir à 2 bar au lieu de 0,8 bar fait passer la part disponible de <b>55 %</b> à <b>25 %</b>. <b>30 %</b> de la capacité brute sont consommés avant même que l'eau ne chauffe !</div>
+<h3>4. La pression de service minimale</h3><p>Certains circulateurs ou chaudières demandent une pression minimale (0,8 ou 1,0 bar par exemple). Avec une faible hauteur statique, on peut alors choisir un vase gonflé à 1,0 bar au lieu de 0,5 bar. Mais attention : sous 1,0 bar, ce vase n'a plus d'eau et ne peut plus en renvoyer dans l'installation. <b>La pression minimale de l'installation doit toujours rester supérieure à la pression de gonflage du vase.</b></p></div>`,
+init:()=>{initGonfle();initPiege()},gate:()=>gjeuDone,
+q:[{q:"Hauteur statique de 12 m, vase en bas. Pression de gonflage ?",o:["1,2 bar","1,5 bar","1,0 bar"],a:1,e:"12 m → 1,2 bar → arrondi au 0,5 bar supérieur : 1,5 bar (exemple 3 de la documentation)."},
+{q:"Vase gonflé à 1,0 bar. À quelle pression remplis-tu l'installation à froid ?",o:["1,0 bar pile","1,2 à 1,3 bar","3 bar, plus c'est mieux"],a:1,e:"Gonflage + 0,2 à 0,3 bar."},
+{q:"On règle la pression de gonflage :",o:["Vase plein d'eau et installation chaude","Vase sans eau, à température ambiante, sur la valve d'azote","N'importe quand, l'azote n'a pas d'avis"],a:1,e:"La pression de gonflage se mesure sans eau, à température ambiante."}]});
+
+TABS.push({t:"4. L'eau gonfle",h:()=>`<div class="panel"><h2>🌡️ Le volume d'expansion</h2>
+<h3>1. La capacité en eau de l'installation</h3><p>On l'additionne (générateur, émetteurs, conduites). Si ce n'est pas possible, on l'estime : <b>puissance (kW) × litres par kW</b> (installations neuves, régime 90/70 °C ; prendre des valeurs plus élevées pour une installation ancienne).</p>
+<table><tr><th>Installation de chauffage avec</th><th>Litres pour 1 kW</th></tr>${CAPA.map(c=>`<tr><td>${c[0]}</td><td>${fr(c[1],1)}</td></tr>`).join("")}</table>
+<p class="hint">Méthode indicative : elle ne garantit pas à elle seule un dimensionnement correct.</p>
+<h3>2. L'augmentation de volume</h3><p>Quand l'eau passe de 10 °C à la température moyenne de chauffe, son volume augmente :</p>
+<table><tr><th>Accroissement de température</th>${DIL.slice(1).map(d=>`<th>10 → ${d[0]} °C</th>`).join("")}</tr><tr><td>Augmentation de volume</td>${DIL.slice(1).map(d=>`<td>${fr(d[1])} %</td>`).join("")}</tr></table>
+<p>Température moyenne de chauffe = (départ + retour) ÷ 2. Exemple : 90/70 °C → 80 °C → <b>2,89 %</b> (arrondi à 2,9 % dans les exemples).</p>
+<div class="formule">Volume d'expansion = capacité en eau × augmentation de volume (%) ÷ 100<br>puis <b>+ 25 % de sécurité</b> : volume d'expansion × 1,25</div>
+<h3>🎮 Le thermomètre magique</h3>${vasco("Choisis ton installation et ta température : je te dis combien de litres je vais devoir avaler.")}
+<div class="grid2"><div class="ctl">
+<label>Puissance de la chaudière (kW)<input type="number" id="tp" value="55" min="1" step="1"></label>
+<label>Émetteurs<select id="tt">${CAPA.map((c,i)=>`<option value="${i}" ${i==2?"selected":""}>${c[0]}</option>`).join("")}</select></label>
+<label>Température moyenne : <b id="tmv">80 °C</b><input type="range" id="tms" min="1" max="8" step="1" value="5"></label></div>
+<div id="tout"></div></div></div>`,
+init:()=>initThermo(),
+q:[{q:"Régime 90/70 °C. Température moyenne de chauffe ?",o:["90 °C","80 °C","70 °C"],a:1,e:"(90 + 70) ÷ 2 = 80 °C."},
+{q:"Installation de 340 L à 80 °C (2,9 %). Volume d'expansion sans réserve ?",o:["≈ 9,9 L","≈ 98,6 L","≈ 2,9 L"],a:0,e:"340 × 2,9 ÷ 100 = 9,86 L ≈ 9,9 L."},
+{q:"Pourquoi ajoute-t-on 25 % au volume d'expansion ?",o:["Pour payer le vase plus cher","C'est un facteur de sécurité recommandé","Pour compenser la TVA de l'azote"],a:1,e:"La documentation recommande un supplément de 25 % de sécurité."},
+{q:"Chaudière de 20 kW, radiateurs à panneaux (8,6 L/kW). Capacité en eau estimée ?",o:["172 L","28,6 L","86 L"],a:0,e:"20 × 8,6 = 172 L."}]});
+
+TABS.push({t:"5. Effet utile & capacité",h:()=>`<div class="panel"><h2>⚖️ L'effet utile et la capacité brute</h2>
+<p>Tout le volume du vase n'est pas utilisable : il faut garder de la place pour l'azote comprimé. La part utilisable s'appelle l'<b>effet utile</b>. Il dépend de la pression de gonflage (initiale) et de la pression finale (loi de Boyle).</p>
+<div class="formule">Effet utile = (pression finale − pression initiale) ÷ pression finale<br><span class="hint">⚠️ en <b>bars absolus</b> : on ajoute 1 à chaque pression</span></div>
+<p>Exemple : gonflage 1,0 bar, soupape 3,0 bar → ((3,0 + 1) − (1,0 + 1)) ÷ (3,0 + 1) = 2 ÷ 4 = <b>0,50</b></p>
+<div class="formule">Capacité brute du vase = volume d'expansion × 1,25 ÷ effet utile</div>
+<h3>Tableau de l'effet utile (documentation)</h3>
+<table><tr><th>Hauteur statique</th><th>Gonflage</th><th>Pf 3,0 bar</th><th>Pf 6,0 bar</th><th>Pf 10,0 bar</th></tr>
+${[[5,.5,.62,"-","-"],[10,1,.5,"-","-"],[15,1.5,.38,"-","-"],[20,2,.25,.57,"-"],[25,2.5,.13,.5,"-"],[30,3,"-",.43,"-"],[35,3.5,"-",.36,.59],[40,4,"-",.29,.55],[45,4.5,"-",.21,.5],[50,5,"-","-",.45],[55,5.5,"-","-",.41],[60,6,"-","-",.36]].map(r=>`<tr><td>${r[0]} m</td><td>${fr(r[1],1)} bar</td><td>${r[2]==="-"?"–":fr(r[2])}</td><td>${r[3]==="-"?"–":fr(r[3])}</td><td>${r[4]==="-"?"–":fr(r[4])}</td></tr>`).join("")}</table>
+<div class="box">⚠️ Si on dépasse l'effet utile maximal, la membrane subit un effort de traction : elle peut s'abîmer, voire se rompre. Et la température dans le vase ne doit pas dépasser <b>70 °C en continu</b>.</div>
+<h3>🎮 Calcul express</h3>${vasco("Règle les deux pressions et regarde ma part utile. Petit défi : trouve un réglage où je ne sers plus à rien du tout…")}
+<div class="grid2"><div class="ctl"><label>Pression de gonflage : <b id="piv">1,0 bar</b><input type="range" id="pis" min="0.5" max="6" step="0.5" value="1"></label>
+<label>Pression finale (soupape) : <b id="pfv">3,0 bar</b><input type="range" id="pfs" min="1.5" max="10" step="0.5" value="3"></label></div><div id="eout"></div></div></div>`,
+init:()=>initEU(),
+q:[{q:"Gonflage 1,5 bar, pression finale 3,0 bar. Effet utile ?",o:["0,50","0,375","0,625"],a:1,e:"(4 − 2,5) ÷ 4 = 0,375."},
+{q:"Volume d'expansion avec réserve : 12,4 L ; effet utile 0,50. Capacité brute minimale ?",o:["6,2 L","24,8 L","12,4 L"],a:1,e:"12,4 ÷ 0,50 = 24,8 L → vase de 25 L gonflé à 1,0 bar (exemple 1)."},
+{q:"Dans la formule de l'effet utile, les pressions sont :",o:["Relatives (lues au manomètre)","Absolues (on ajoute 1 bar)","En m CE"],a:1,e:"Loi de Boyle : on travaille en bars absolus."},
+{q:"Température maximale en continu dans le vase :",o:["70 °C","90 °C","110 °C"],a:0,e:"70 °C en continu, d'où l'intérêt de raccorder le vase sur le retour, plus froid."}]});
+
+TABS.push({t:"6. Simulateur & missions",h:()=>`<div class="panel"><h2>🧮 Le simulateur de vase</h2>${vasco("Entre les données du chantier, je fais le calcul complet et je te montre comment je serai à chaud.")}
+<div class="grid2"><div class="ctl">
+<div><span class="hint">Capacité en eau :</span> <span class="seg" id="smode"><button data-m="c" aria-pressed="true">Connue</button><button data-m="p">Estimée par la puissance</button></span></div>
+<div id="sc"><label>Capacité en eau (L)<input type="number" id="s_c" value="340" min="1"></label></div>
+<div id="sp" hidden><label>Puissance (kW)<input type="number" id="s_p" value="55" min="1"></label><label>Émetteurs<select id="s_t">${CAPA.map((c,i)=>`<option value="${i}" ${i==2?"selected":""}>${c[0]}</option>`).join("")}</select></label></div>
+<label>Température moyenne de chauffe<select id="s_tm">${DIL.slice(1).map(d=>`<option value="${d[0]}" ${d[0]==80?"selected":""}>${d[0]} °C (${fr(d[1])} %)</option>`).join("")}</select></label>
+<label>Hauteur statique au-dessus du vase (m)<input type="number" id="s_h" value="8" min="0" step="0.5"></label>
+<label>Pression finale = tarage soupape (bar)<input type="number" id="s_pf" value="3" min="1" step="0.5"></label>
+</div><div><div id="svase"></div></div></div>
+<ol class="steps" id="sres"></ol><div id="sfin"></div>
+<p class="hint">Choisis ensuite au catalogue du fabricant un vase de capacité brute <b>au moins égale</b> au résultat, gonflé à la pression indiquée, et dont la pression maximale admissible est supérieure à la pression finale.</p></div>
+<div class="panel"><h2>🚨 Missions chantier</h2>${vasco("Trois clients, trois chantiers : radiateurs en 80/60 °C, pompe à chaleur et chaudière à condensation. Calcule toi-même chaque étape (calculatrice autorisée !). Chaque mission réussie : +50 XP. La mission 1 est obligatoire pour valider l'onglet.")}
+<div id="missions"></div></div>`,
+init:()=>{initSim();initMissions()},gate:()=>missOK[0],
+q:[{q:"Dans le simulateur, passe la pression finale de 3 à 6 bar sans toucher au reste. La capacité brute nécessaire :",o:["Diminue","Augmente","Ne change pas"],a:0,e:"L'effet utile augmente, donc il faut un vase plus petit (si la pression maximale du vase le permet !)."},
+{q:"Pour l'exemple 3 (45,6 L calculés), quel vase choisit la documentation ?",o:["Un vase de 25 L gonflé à 1,5 bar","Un vase de 50 L gonflé à 1,5 bar","Un vase de 50 L gonflé à 3 bar"],a:1,e:"On prend la capacité immédiatement supérieure (50 L), gonflée à la pression calculée (1,5 bar)."}]});
+
+const EVAL=[
+{q:"Le vase d'expansion sert à :",o:["Absorber l'augmentation de volume de l'eau quand elle chauffe","Augmenter le débit des radiateurs","Évacuer l'air de l'installation"],a:0,c:"C2.1"},
+{q:"La capacité brute d'un vase, c'est :",o:["Le volume d'eau qu'il peut recevoir","Sa capacité totale","Le volume d'azote à 3 bar"],a:1,c:"C2.1"},
+{q:"La capacité utile (nette), c'est :",o:["La quantité maximale d'eau recueillie côté raccord d'eau","La capacité totale","Le volume de la chaudière"],a:0,c:"C2.1"},
+{q:"1 m CE correspond à :",o:["1 bar","0,1 bar","0,01 bar"],a:1,c:"C2.1"},
+{q:"Hauteur statique de 8 m, vase en bas. Pression de gonflage :",o:["0,8 bar","1,0 bar","0,5 bar"],a:1,c:"C4.2"},
+{q:"Hauteur statique de 15 m, vase en bas. Pression de gonflage :",o:["1,5 bar","2,0 bar","1,0 bar"],a:0,c:"C4.2"},
+{q:"Vase gonflé à 0,5 bar : pression de remplissage à froid conseillée :",o:["0,5 bar","0,7 à 0,8 bar","2 bar"],a:1,c:"C4.2"},
+{q:"La pression de gonflage se contrôle :",o:["Installation en chauffe","Sans eau dans le vase, à température ambiante","Soupape ouverte"],a:1,c:"C4.3"},
+{q:"Remplir à 2 bar au lieu de 0,8 bar (vase 0,5 bar, soupape 3 bar) :",o:["Ne change rien","Consomme environ 30 % de la capacité brute avant toute dilatation","Augmente l'effet utile"],a:1,c:"C4.2"},
+{q:"La pression finale correspond en général :",o:["À la pression de tarage de la soupape de sécurité","À la pression de gonflage","À la hauteur statique"],a:0,c:"C2.2"},
+{q:"Pour que la pression minimale de l'installation reste correcte, elle doit être :",o:["Inférieure à la pression de gonflage","Supérieure à la pression de gonflage","Égale à 0 bar"],a:1,c:"C4.2"},
+{q:"Régime 90/70 °C : augmentation de volume (documentation) :",o:["2,25 %","2,89 %","3,58 %"],a:1,c:"C2.1"},
+{q:"Installation de 7 000 L à 2,9 % : volume d'expansion sans réserve :",o:["203 L","2 030 L","20,3 L"],a:0,c:"C2.2"},
+{q:"Volume d'expansion de 13,7 L ; avec la réserve de 25 % :",o:["≈ 17,1 L","≈ 13,95 L","≈ 34,3 L"],a:0,c:"C2.2"},
+{q:"Chaudière de 55 kW, radiateurs à panneaux (8,6 L/kW) : capacité en eau estimée :",o:["473 L","63,6 L","860 L"],a:0,c:"C2.1"},
+{q:"Gonflage 0,5 bar, pression finale 2,5 bar : effet utile :",o:["≈ 0,57","0,80","0,20"],a:0,c:"C2.2"},
+{q:"Dans la formule de l'effet utile, on ajoute 1 à chaque pression car :",o:["On travaille en bars absolus","C'est une marge de sécurité","On compte la hauteur du vase"],a:0,c:"C2.1"},
+{q:"Volume avec réserve 254 L, effet utile 0,57 : capacité brute minimale :",o:["≈ 446 L","≈ 145 L","≈ 254 L"],a:0,c:"C2.2"},
+{q:"Si l'effet utile maximal est dépassé :",o:["La membrane travaille en traction et peut se rompre","Le vase se regonfle tout seul","La chaudière chauffe mieux"],a:0,c:"C4.3"},
+{q:"Température maximale en continu dans le vase :",o:["70 °C","90 °C","110 °C"],a:0,c:"C4.3"}];
+TABS.push({t:"7. Évaluation finale",final:1,h:()=>APP?`<section><div class="panel"><h2>🏆 Évaluation finale</h2>${vasco("Dernier défi ! 20 questions, 1 point par question, une seule tentative : tes réponses sont envoyées à ton formateur.")}</div></section>`:`<div class="panel"><h2>🏆 Évaluation finale</h2>${vasco("Dernier défi ! 20 questions, 1 point par question. Pas de correction pendant l'épreuve : tu découvres ta note et ton bilan par compétence à la fin.")}</div>`});
+
+TABS.push({t:"8. Qualiopi",info:1,h:()=>`<div class="panel"><h2>📋 Fiche de synthèse de l'action de formation</h2>
+<table><tr><th>Intitulé</th><td>Calculer et régler un vase d'expansion à membrane</td></tr><tr><th>Public</th><td>Apprentis de CAP Monteur en installations thermiques (MIT)</td></tr><tr><th>Prérequis</th><td>Unités de pression (bar, m CE), pourcentages, calculs simples</td></tr><tr><th>Durée</th><td>≈ 2 h (formation numérique, à ton rythme)</td></tr><tr><th>Modalités pédagogiques</th><td>Apports à partir d'une documentation fabricant, animation, mini-jeux, simulateur, missions de calcul, QCM corrigés</td></tr><tr><th>Évaluation</th><td>Positionnement (onglet 1), formatif à chaque onglet, évaluation sommative de 20 questions avec bilan par compétence</td></tr><tr><th>Accessibilité</th><td>Contacter le référent handicap de l'établissement pour toute adaptation</td></tr></table>
+<h3>Repères Qualiopi</h3><table><tr><th>Critère / indicateur</th><th>Dans ce module</th></tr>
+<tr><td>1 – Information du public (ind. 1 à 3)</td><td>Objectifs, prérequis, durée, modalités annoncés dès l'onglet 1</td></tr>
+<tr><td>2 – Objectifs opérationnels et évaluables (ind. 4 à 8)</td><td>Objectifs « tu sauras… », lien avec les compétences C2.1, C2.2, C4.2, C4.3, positionnement sur les prérequis</td></tr>
+<tr><td>3 – Adaptation et suivi (ind. 9 à 12)</td><td>Parcours progressif, explications après chaque réponse, possibilité de revenir sur les onglets, XP et badges pour la motivation</td></tr>
+<tr><td>3 – Évaluation des acquis (ind. 11)</td><td>Formatif par onglet, missions de calcul, évaluation sommative avec bilan par compétence</td></tr>
+<tr><td>7 – Appréciations et réclamations (ind. 30 à 32)</td><td>Questionnaire de satisfaction et fiche formateur ci-dessous</td></tr></table>
+<p class="hint">Repères indicatifs : à confronter au guide de lecture du référentiel national qualité en vigueur et aux procédures de ton organisme.</p>
+<h3>Ton avis sur le module (1 = pas du tout, 5 = tout à fait)</h3>
+<div class="ctl">${["Les objectifs étaient clairs","Le côté ludique (Vasco, XP, missions) m'a motivé","Le simulateur m'a aidé à comprendre","Je me sens capable de calculer un vase seul"].map(t=>`<label>${t}<select class="sat"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></label>`).join("")}
+<label>Commentaire libre<textarea id="satc" rows="3" placeholder="Ce que tu as aimé, ce qui t'a gêné…"></textarea></label></div>
+<p><button class="go" id="satb">Envoyer mon avis</button></p><div id="sato"></div>
+<h3>Fiche formateur – observations terrain</h3>
+<div class="ctl"><label>Points de vigilance observés en atelier ou sur chantier<textarea rows="3" placeholder="Ex. : erreurs fréquentes sur la pression de remplissage, oubli du passage en bars absolus…"></textarea></label>
+<label>Actions correctives prévues<textarea rows="2"></textarea></label></div>
+<p class="hint">Exemple de formulaire : les réponses ne sont pas enregistrées dans cette version. Pour une collecte réelle, utilise l'outil de recueil de ton organisme ou le suivi de la plateforme (SCORM).</p></div>`,
+init:()=>{document.getElementById("satb").onclick=()=>{const v=[...document.querySelectorAll(".sat")].map(s=>+s.value),m=v.reduce((a,b)=>a+b,0)/v.length;document.getElementById("sato").innerHTML=`<div class="msg ok">Merci pour ton retour ! Moyenne : ${fr(m,1)} / 5</div>`}}});
+
+/* ===== Navigation ===== */
+let cur=0;const ok=TABS.map(()=>false);const firstTry={};
+const nav=document.getElementById("nav"),main=document.getElementById("main");
+function drawNav(){nav.innerHTML="";TABS.forEach((t,i)=>{const b=document.createElement("button");b.textContent=t.t;b.setAttribute("aria-current",i==cur);if(ok[i])b.className="done";b.disabled=VERROU&&i>0&&!ok[i-1]&&i!=cur;b.onclick=()=>{cur=i;render()};nav.appendChild(b)});drawBadges()}
+function validerOnglet(i){if(!ok[i]){ok[i]=true;gain(30,"Badge "+BADGES[i]+" débloqué !")}drawNav()}
+function render(){const T=TABS[cur];drawNav();let h=T.h();
+if(T.final&&!APP){h+=evalHTML()}else if(T.q&&T.q.length){h+=`<div class="panel"><h2>${cur==0?"Positionnement":"QCM formatif"}</h2>`+T.q.map((q,i)=>`<div class="q"><p class="qt">${i+1}. ${q.q}</p>${q.o.map((o,j)=>`<label class="opt"><input type="radio" name="q${i}" value="${j}"> <span>${o}</span></label>`).join("")}<div class="fb" id="fb${i}"></div></div>`).join("")+
+`<div class="bar"><button class="go" id="val">Valider mes réponses</button><span id="score" class="hint"></span><button class="go" id="next" disabled>Suivant →</button></div></div>`}
+main.innerHTML=h;window.scrollTo(0,0);if(T.init)T.init();
+if(T.info){validerOnglet(cur);return}if(T.final){if(!APP)initEval();return}
+const nx=document.getElementById("next");nx.onclick=()=>{cur++;render()};
+if(ok[cur])nx.disabled=false;
+document.getElementById("val").onclick=()=>{let n=0;T.q.forEach((q,i)=>{const s=document.querySelector(`input[name=q${i}]:checked`),f=document.getElementById("fb"+i);document.querySelectorAll(`input[name=q${i}]`).forEach(r=>r.parentNode.classList.remove("good","bad"));
+const k=cur+"-"+i;if(!s){f.className="fb bad";f.textContent="Sans réponse.";firstTry[k]=firstTry[k]||"x";return}
+if(+s.value==q.a){n++;s.parentNode.classList.add("good");f.className="fb good";f.textContent="✓ "+(q.e||"Correct.");if(!firstTry[k]){firstTry[k]="ok";gain(10)}else if(firstTry[k]!=="ok"&&firstTry[k]!=="ok2"){firstTry[k]="ok2"}}
+else{s.parentNode.classList.add("bad");f.className="fb bad";f.textContent="✗ Pas tout à fait… relis l'onglet et réessaie.";firstTry[k]=firstTry[k]||"x"}});
+const g=T.gate?T.gate():true,sc=document.getElementById("score");
+if(n==T.q.length&&g){sc.innerHTML=`<b style="color:var(--ok)">Onglet validé ✓</b>`;validerOnglet(cur);nx.disabled=false}
+else if(n==T.q.length){sc.innerHTML=`<b style="color:var(--cu)">QCM juste ! Termine aussi le mini-jeu ou la mission de l'onglet.</b>`}
+else sc.textContent=`${n}/${T.q.length} bonnes réponses : corrige pour valider l'onglet.`}}
+
+/* ===== Onglet 2 : animation du vase ===== */
+function vaseSVG(fracEau,p,pmax,crache,label){const H=200,top=20,bot=top+H,y=bot-fracEau*H;const ang=-120+Math.min(p/Math.max(pmax*1.4,4),1)*240;
+const drops=crache?[0,1,2].map(i=>`<circle cx="${262+i*6}" cy="${250+i*12}" r="4" fill="#3498db"><animate attributeName="cy" values="${240};${290}" dur="${.6+i*.15}s" repeatCount="indefinite"/></circle>`).join(""):"";
+return `<svg viewBox="0 0 345 300" width="100%" style="max-width:360px" role="img" aria-label="${label}">
+<rect x="40" y="${top}" width="110" height="${H}" rx="40" fill="var(--az)" stroke="var(--rouge)" stroke-width="6"/>
+<clipPath id="cl${label.length}"><rect x="43" y="${top+3}" width="104" height="${H-6}" rx="37"/></clipPath>
+<g clip-path="url(#cl${label.length})"><rect x="40" y="${y}" width="110" height="${bot-y+5}" fill="#3498db" opacity=".85"/></g>
+<path d="M44 ${y} Q95 ${y-14} 146 ${y}" stroke="#2c3e50" stroke-width="4" fill="none"/>
+<text x="95" y="${Math.min(y-22,top+40)}" text-anchor="middle" font-size="13" fill="var(--ink)">azote</text>
+${fracEau>.12?`<text x="95" y="${(y+bot)/2+5}" text-anchor="middle" font-size="13" fill="#fff" font-weight="700">eau</text>`:""}
+<rect x="88" y="${top-14}" width="14" height="12" fill="#7f8c8d"/><text x="108" y="${top-4}" font-size="11" fill="var(--mute)">valve</text>
+<rect x="88" y="${bot}" width="14" height="24" fill="#a8581e"/><path d="M95 ${bot+24} H240" stroke="#a8581e" stroke-width="10"/>
+<circle cx="230" cy="95" r="42" fill="var(--card)" stroke="var(--ink)" stroke-width="3"/>
+<text x="230" y="130" text-anchor="middle" font-size="11" fill="var(--mute)">bar</text>
+<line x1="230" y1="95" x2="${230+34*Math.sin(ang*Math.PI/180)}" y2="${95-34*Math.cos(ang*Math.PI/180)}" stroke="${p>=pmax-0.01?"#c0392b":"var(--ink)"}" stroke-width="3"/><circle cx="230" cy="95" r="4" fill="var(--ink)"/>
+<text x="230" y="78" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">${fr(p,2)}</text>
+<line x1="230" y1="137" x2="230" y2="${bot+24}" stroke="#a8581e" stroke-width="6"/>
+<rect x="246" y="${bot+8}" width="30" height="30" rx="4" fill="${crache?"#c0392b":"#7f8c8d"}"/><text x="261" y="${bot+28}" text-anchor="middle" font-size="10" fill="#fff">S</text>
+<text x="290" y="${bot+20}" font-size="10" fill="var(--mute)">soupape</text><text x="290" y="${bot+32}" font-size="10" fill="var(--mute)">${fr(pmax,1)} bar</text>${drops}</svg>`}
+function etat(Vb,pi,pr,pf,C,pct){const Pa=pi+1;let Vw0=pr>pi?Vb*(1-Pa/(pr+1)):0;let Vw=Vw0+C*pct/100;const Vmax=Vb*(1-Pa/(pf+1));let crache=false,perte=0;if(Vw>Vmax){perte=Vw-Vmax;Vw=Vmax;crache=true}
+const p=Pa*Vb/(Vb-Vw)-1;return{Vw,p:crache?pf:p,crache,perte}}
+let vb=25;
+function initAnim(){const sl=document.getElementById("tsl");document.querySelectorAll("#vsz button").forEach(b=>b.onclick=()=>{vb=+b.dataset.v;document.querySelectorAll("#vsz button").forEach(x=>x.setAttribute("aria-pressed",x===b));upd()});
+function upd(){const d=DIL[+sl.value];document.getElementById("tval").textContent=d[0]+" °C";const e=etat(vb,1,1.2,3,340,d[1]);
+document.getElementById("anim").innerHTML=vaseSVG(e.Vw/vb,e.p,3,e.crache,"Vase "+vb);
+document.getElementById("aout").innerHTML=`<div class="msg ${e.crache?"ko":"info"}">Eau dans le vase : ${fr(e.Vw,1)} L · pression : ${fr(e.p,2)} bar<br>${e.crache?`💦 La soupape s'ouvre ! ${fr(e.perte,1)} L d'eau partent à l'égout… et il faudra refaire l'appoint.`:d[0]==10?"Installation froide : il y a juste un peu d'eau dans le vase (remplissage 0,2 bar au-dessus du gonflage).":"Tout va bien, la membrane encaisse la dilatation."}</div>`;
+if(vb==12&&e.crache&&!window._sp){window._sp=1;gain(5,"Tu as fait cracher la soupape 😅")}}
+sl.oninput=upd;upd()}
+
+/* Mini-jeu d'association */
+let matchDone=false;
+function initMatch(){const P=[["Capacité brute","Capacité totale du vase"],["Capacité utile","Eau maximale reçue côté raccord d'eau"],["Pression de gonflage","Pression d'azote, sans eau, à température ambiante"],["Pression finale","Pression de tarage de la soupape de sécurité"],["Hauteur statique","Hauteur entre le vase et le point le plus haut"],["Effet utile","Capacité nette ÷ capacité brute"]];
+const z=document.getElementById("match");const R=P.map((p,i)=>i).sort(()=>Math.random()-.5);let sel=null,n=0;
+z.innerHTML=`<div class="match"><div class="col">${P.map((p,i)=>`<button class="tile" data-l="${i}">${p[0]}</button>`).join("")}</div><div class="col">${R.map(i=>`<button class="tile" data-r="${i}">${P[i][1]}</button>`).join("")}</div></div><div id="mres" class="hint"></div>`;
+if(matchDone){z.querySelectorAll(".tile").forEach(t=>t.classList.add("done"));document.getElementById("mres").innerHTML=`<div class="msg ok">Toutes les paires sont trouvées ✓</div>`;return}
+z.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{if(b.classList.contains("done"))return;z.querySelectorAll("[data-l]").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");sel=+b.dataset.l});
+z.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{if(sel===null||b.classList.contains("done"))return;const l=z.querySelector(`[data-l="${sel}"]`);
+if(+b.dataset.r===sel){l.classList.remove("sel");l.classList.add("done");b.classList.add("done");n++;gain(5);sel=null;if(n==P.length){matchDone=true;document.getElementById("mres").innerHTML=`<div class="msg ok">Bravo, Vasco est fier de toi ! Toutes les paires sont trouvées ✓</div>`;gain(20,"Mini-jeu réussi")}}
+else{b.classList.add("err");setTimeout(()=>b.classList.remove("err"),400)}})}
+
+/* ===== Onglet 3 ===== */
+let gjeuDone=false;const GJ=[["🏠 Pavillon de plain-pied",3],["🏡 Maison à étage",6],["🏢 Petit immeuble",12],["🏬 Immeuble R+5",20]];const gjOK=GJ.map(()=>false);
+function initGonfle(){const z=document.getElementById("gjeu");z.innerHTML=GJ.map((g,i)=>`<div class="gcard ${gjOK[i]?"ok":""}" id="gc${i}"><b>${g[0]}</b><div class="hint">Hauteur statique : ${g[1]} m</div><div class="choix">${[.5,1,1.5,2,2.5].map(v=>`<button data-i="${i}" data-v="${v}">${fr(v,1)} bar</button>`).join("")}</div><div class="fb" id="gf${i}">${gjOK[i]?"✓ "+fr(gonflage(g[1]),1)+" bar":""}</div></div>`).join("")+`<div id="gres"></div>`;
+z.querySelectorAll("button").forEach(b=>b.onclick=()=>{const i=+b.dataset.i,v=+b.dataset.v;if(gjOK[i])return;const bon=gonflage(GJ[i][1]);const f=document.getElementById("gf"+i);
+if(Math.abs(v-bon)<1e-6){gjOK[i]=true;document.getElementById("gc"+i).classList.add("ok");f.className="fb good";f.textContent=`✓ ${fr(GJ[i][1]/10,1)} bar arrondi à ${fr(bon,1)} bar`;gain(10)}
+else{b.classList.add("ko");f.className="fb bad";f.textContent=v<bon?"Trop faible : l'eau serait refoulée dans le vase à froid.":"Trop fort : arrondis au 0,5 bar supérieur, pas plus !"}
+if(gjOK.every(x=>x)&&!gjeuDone){gjeuDone=true;document.getElementById("gres").innerHTML=`<div class="msg ok">Tous les vases sont bien gonflés ✓</div>`;gain(20,"Gonfleur d'or")}})
+if(gjeuDone)document.getElementById("gres").innerHTML=`<div class="msg ok">Tous les vases sont bien gonflés ✓</div>`}
+function initPiege(){const s=document.getElementById("prs");function u(){const pr=+s.value,part=((3+1)-(pr+1))/(3+1);document.getElementById("prv").textContent=fr(pr,1)+" bar";document.getElementById("prj").style.width=Math.max(0,part*100)+"%";document.getElementById("prt").textContent=Math.round(part*100)+" % disponible";
+document.getElementById("prm").innerHTML=pr<=0.81?`<div class="msg ok">Remplissage correct (gonflage + 0,2 à 0,3 bar) : je respire !</div>`:pr>=1.9?`<div class="msg ko">Aïe ! Je suis déjà à moitié plein avant de chauffer. À la première montée en température, la soupape risque de cracher.</div>`:`<div class="msg info">Trop rempli : on gaspille de la place dans le vase.</div>`}s.oninput=u;u()}
+
+/* ===== Onglet 4 ===== */
+function initThermo(){const P=document.getElementById("tp"),T=document.getElementById("tt"),S=document.getElementById("tms");function u(){const d=DIL[+S.value],kw=+P.value||0,C=kw*CAPA[+T.value][1],v=C*d[1]/100;document.getElementById("tmv").textContent=d[0]+" °C";
+const lv=Math.min(1,v/80);document.getElementById("tout").innerHTML=`<svg viewBox="0 0 120 200" width="90" style="float:right" aria-hidden="true"><rect x="50" y="10" width="20" height="150" rx="10" fill="var(--soft)" stroke="var(--line)"/><rect x="54" y="${150-((d[0]-10)/100)*136}" width="12" height="${((d[0]-10)/100)*136+12}" fill="#c0392b"/><circle cx="60" cy="172" r="18" fill="#c0392b"/></svg>
+<p>Capacité en eau estimée : <b>${fr(kw,0)} × ${fr(CAPA[+T.value][1],1)} = ${fr(C,1)} L</b></p><p>Augmentation de volume à ${d[0]} °C : <b>${fr(d[1])} %</b></p><p>Volume d'expansion : <span class="big">${fr(v,1)} L</span></p><p>Avec 25 % de sécurité : <span class="big">${fr(v*1.25,1)} L</span></p>`}[P,T,S].forEach(e=>e.oninput=u);u()}
+
+/* ===== Onglet 5 ===== */
+function initEU(){const a=document.getElementById("pis"),b=document.getElementById("pfs");function u(){const pi=+a.value,pf=+b.value;document.getElementById("piv").textContent=fr(pi,1)+" bar";document.getElementById("pfv").textContent=fr(pf,1)+" bar";const e=EU(pi,pf),o=document.getElementById("eout");
+if(e<=0){o.innerHTML=`<div class="msg ko">Pression finale ≤ gonflage : effet utile nul. Le vase ne peut recevoir aucune eau… je ne sers à rien ! 😵</div>`;if(!window._eu0){window._eu0=1;gain(5,"Défi trouvé")}return}
+o.innerHTML=`<p>((${fr(pf,1)} + 1) − (${fr(pi,1)} + 1)) ÷ (${fr(pf,1)} + 1)</p><p>Effet utile = <span class="big">${fr(e,3)}</span></p><div class="jauge"><i style="width:${e*100}%"></i><span>${Math.round(e*100)} % du vase utilisable</span></div>`}a.oninput=b.oninput=u;u()}
+
+/* ===== Onglet 6 : simulateur ===== */
+let smode="c";
+function initSim(){document.querySelectorAll("#smode button").forEach(b=>b.onclick=()=>{smode=b.dataset.m;document.querySelectorAll("#smode button").forEach(x=>x.setAttribute("aria-pressed",x===b));document.getElementById("sc").hidden=smode!="c";document.getElementById("sp").hidden=smode!="p";sim()});
+["s_c","s_p","s_t","s_tm","s_h","s_pf"].forEach(id=>document.getElementById(id).oninput=sim);sim()}
+function sim(){const g=id=>parseFloat(document.getElementById(id).value);let C,lC;if(smode=="c"){C=g("s_c");lC=`Capacité en eau : <b>${fr(C,0)} L</b>`}else{const t=CAPA[+document.getElementById("s_t").value];C=g("s_p")*t[1];lC=`Capacité en eau estimée : ${fr(g("s_p"),0)} kW × ${fr(t[1],1)} L/kW = <b>${fr(C,0)} L</b>`}
+const tm=g("s_tm"),pct=DIL.find(d=>d[0]==tm)[1],h=g("s_h"),pf=g("s_pf"),pi=gonflage(h),e=EU(pi,pf),R=document.getElementById("sres"),F=document.getElementById("sfin");
+if(!(C>0)||!(h>=0)||!(pf>0)){R.innerHTML="";F.innerHTML=`<div class="msg ko">Vérifie les valeurs saisies.</div>`;document.getElementById("svase").innerHTML="";return}
+const v=C*pct/100,vr=v*1.25;
+let s=`<li>${lC}</li><li>Augmentation de volume à ${tm} °C : <b>${fr(pct)} %</b> → volume d'expansion = ${fr(C,0)} × ${fr(pct)} ÷ 100 = <b>${fr(v,1)} L</b></li><li>Réserve de 25 % : ${fr(v,1)} × 1,25 = <b>${fr(vr,1)} L</b></li><li>Pression de gonflage : ${fr(h,1)} m → ${fr(h/10,2)} bar → arrondi au 0,5 bar supérieur = <b>${fr(pi,1)} bar</b>${h<5?" (0,5 bar minimum)":""}</li>`;
+if(e<=0){R.innerHTML=s+`<li>Effet utile : pression finale trop faible par rapport au gonflage.</li>`;F.innerHTML=`<div class="msg ko">Impossible : la pression finale (${fr(pf,1)} bar) doit être supérieure à la pression de gonflage (${fr(pi,1)} bar).</div>`;document.getElementById("svase").innerHTML="";return}
+const cb=vr/e;s+=`<li>Effet utile = ((${fr(pf,1)} + 1) − (${fr(pi,1)} + 1)) ÷ (${fr(pf,1)} + 1) = <b>${fr(e,3)}</b></li><li>Capacité brute = ${fr(vr,1)} ÷ ${fr(e,3)} = <b>${fr(cb,1)} L</b></li>`;R.innerHTML=s;
+F.innerHTML=`<div class="msg ok">Vase de capacité brute ≥ <span class="big">${fr(cb,1)} L</span>, gonflé à <b>${fr(pi,1)} bar</b>. Remplissage à froid : <b>${fr(pi+.2,1)} à ${fr(pi+.3,1)} bar</b>.</div>`;
+const st=etat(cb,pi,pi+.2,pf,C,pct);document.getElementById("svase").innerHTML=vaseSVG(st.Vw/cb,st.p,pf,st.crache,"Vase a chaud")+`<p class="hint" style="text-align:center">État du vase calculé à chaud, rempli à froid à ${fr(pi+.2,1)} bar : ${fr(st.Vw,1)} L d'eau, ${fr(st.p,2)} bar. La réserve de 25 % laisse de la marge avant la soupape.</p>`}
+
+/* Missions */
+const MIS=[
+{t:"Mission 1 – Maison de M. Lafont",d:"Contenance en eau 340 L · régime 80/60 °C · hauteur statique 8 m · soupape 3,0 bar · vase et chaudière en bas.",src:"méthode de la documentation : moyenne (80 + 60) ÷ 2 = 70 °C, soit 2,25 %",
+k:[["Température moyenne de chauffe (°C)",70],["Augmentation de volume (%)",2.25],["Volume d'expansion (L)",7.65],["Volume avec réserve de 25 % (L)",9.56],["Pression de gonflage (bar)",1.0],["Effet utile",0.5],["Capacité brute minimale (L)",19.1]],c:{q:"Vase à choisir :",o:["Capacité brute d'au moins 19,1 L, gonflé à 1,0 bar","Capacité brute d'au moins 19,1 L, gonflé à 0,5 bar","Capacité brute d'au moins 9,56 L, gonflé à 1,0 bar"],a:0},
+bravo:"À retenir : la même maison en 90/70 °C (2,89 %) demanderait un vase d'au moins 24,6 L (exemple 1 de la documentation)."},
+{t:"Mission 2 – Maison chauffée par pompe à chaleur",d:"Pompe à chaleur air/eau en basse température · contenance en eau 400 L · régime 45/35 °C · hauteur statique 6 m · soupape 3,0 bar · vase et chaudière en bas.",src:"calcul fait avec la méthode de la documentation : moyenne (45 + 35) ÷ 2 = 40 °C, soit 0,75 %",
+k:[["Température moyenne de chauffe (°C)",40],["Augmentation de volume (%)",0.75],["Volume d'expansion (L)",3],["Volume avec réserve de 25 % (L)",3.75],["Pression de gonflage (bar)",1.0],["Effet utile",0.5],["Capacité brute minimale (L)",7.5]],c:{q:"Vase à choisir :",o:["Capacité brute d'au moins 7,5 L, gonflé à 1,0 bar","Capacité brute d'au moins 7,5 L, gonflé à 0,5 bar","Capacité brute d'au moins 3,75 L, gonflé à 1,0 bar"],a:0},
+bravo:"À retenir : la même installation en 90/70 °C (2,89 %) demanderait un vase d'au moins 28,9 L. En basse température, l'eau se dilate presque 4 fois moins, donc le vase est beaucoup plus petit."},
+{t:"Mission 3 – Atelier de Mme Roux",d:"Chaudière à condensation · contenance en eau 473 L · radiateurs à panneaux · régime 55/45 °C · hauteur statique 12 m · soupape 3,0 bar · vase et chaudière en bas.",src:"méthode de la documentation : moyenne (55 + 45) ÷ 2 = 50 °C, soit 1,18 %",
+k:[["Température moyenne de chauffe (°C)",50],["Augmentation de volume (%)",1.18],["Volume d'expansion (L)",5.58],["Volume avec réserve de 25 % (L)",6.98],["Pression de gonflage (bar)",1.5],["Effet utile",0.375],["Capacité brute minimale (L)",18.6]],c:{q:"Vase à choisir :",o:["Capacité brute d'au moins 18,6 L, gonflé à 1,5 bar","Capacité brute d'au moins 18,6 L, gonflé à 1,0 bar","Capacité brute d'au moins 6,98 L, gonflé à 1,5 bar"],a:0},
+bravo:"À retenir : le même atelier avec une chaudière classique en 90/70 °C demanderait un vase d'au moins 45,6 L (exemple 3 de la documentation). La condensation travaille plus bas en température : moins de dilatation, vase plus petit."}];
+const missOK=MIS.map(()=>false);
+function initMissions(){const z=document.getElementById("missions");z.innerHTML=MIS.map((m,i)=>`<div class="mis" id="m${i}"><b>${missOK[i]?"✅ ":"🚨 "}${m.t}</b><div class="hint">${m.d}</div>
+${m.k.map((k,j)=>`<div class="row"><span>${k[0]}</span><input type="text" id="m${i}k${j}" inputmode="decimal" autocomplete="off"><span class="st" id="m${i}s${j}"></span></div>`).join("")}
+<div class="q"><p class="qt">${m.c.q}</p>${m.c.o.map((o,j)=>`<label class="opt"><input type="radio" name="mc${i}" value="${j}"> <span>${o}</span></label>`).join("")}</div>
+<button class="go alt" data-i="${i}">Vérifier la mission</button> <button class="go" style="background:var(--mute)" data-sol="${i}">Voir la correction</button><div id="mr${i}"></div></div>`).join("");
+z.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>checkMis(+b.dataset.i));z.querySelectorAll("[data-sol]").forEach(b=>b.onclick=()=>{const i=+b.dataset.sol;MIS[i].k.forEach((k,j)=>{document.getElementById(`m${i}k${j}`).value=k[1]});document.getElementById("mr"+i).innerHTML=`<div class="msg info">Correction affichée (${MIS[i].src}). Pas d'XP cette fois : recommence une autre mission sans aide !</div>`;MIS[i].vu=1})}
+function checkMis(i){const m=MIS[i];let all=true;m.k.forEach((k,j)=>{const v=parseFloat(String(document.getElementById(`m${i}k${j}`).value).replace(",","."));const good=isFinite(v)&&Math.abs(v-k[1])<=Math.max(.02,Math.abs(k[1])*.03);document.getElementById(`m${i}s${j}`).textContent=good?"✅":"❌";if(!good)all=false});
+const s=document.querySelector(`input[name=mc${i}]:checked`),cg=s&&+s.value==m.c.a;if(!cg)all=false;const r=document.getElementById("mr"+i);
+if(all){r.innerHTML=`<div class="msg ok">Mission accomplie ! Le client est au chaud et la soupape reste sèche. 🔥</div>${m.bravo?`<div class="box">${m.bravo}</div>`:""}`;if(!missOK[i]){missOK[i]=true;if(!m.vu)gain(50,"Mission "+(i+1)+" réussie");document.querySelector(`#m${i} b`).textContent="✅ "+m.t}}
+else r.innerHTML=`<div class="msg ko">Il reste des erreurs ${cg?"":"(vérifie aussi le choix du vase) "}: tolérance de 3 %. Utilise le simulateur pour t'aider !</div>`}
+
+/* ===== Évaluation finale ===== */
+let evalOrder=null;
+function evalHTML(){evalOrder=EVAL.map((q,i)=>i).sort(()=>Math.random()-.5);return `<div class="panel">`+evalOrder.map((k,i)=>{const q=EVAL[k];return `<div class="q"><p class="qt">${i+1}. ${q.q}</p>${q.o.map((o,j)=>[o,j]).sort(()=>Math.random()-.5).map(([o,j])=>`<label class="opt"><input type="radio" name="e${k}" value="${j}"> <span>${o}</span></label>`).join("")}<div class="fb" id="ef${k}"></div></div>`}).join("")+`<div class="bar"><button class="go" id="eval">Valider l'évaluation</button><button class="go alt" id="eagain" hidden>Recommencer</button></div><div id="eres"></div></div>`}
+function initEval(){document.getElementById("eagain").onclick=()=>render();document.getElementById("eval").onclick=()=>{const manque=EVAL.filter((q,k)=>!document.querySelector(`input[name=e${k}]:checked`)).length;
+if(manque){document.getElementById("eres").innerHTML=`<div class="msg ko">Il reste ${manque} question(s) sans réponse.</div>`;return}
+let n=0;const bil={};EVAL.forEach((q,k)=>{const v=+document.querySelector(`input[name=e${k}]:checked`).value,g=v==q.a;bil[q.c]=bil[q.c]||[0,0];bil[q.c][1]++;if(g){n++;bil[q.c][0]++}
+const f=document.getElementById("ef"+k);f.className="fb "+(g?"good":"bad");f.textContent=g?"✓ Juste":"✗ Réponse attendue : "+q.o[q.a];document.querySelectorAll(`input[name=e${k}]`).forEach(r=>r.disabled=true)});
+document.getElementById("eval").disabled=true;document.getElementById("eagain").hidden=false;
+const msg=n>=16?"Maître du vase ! 🏆":n>=12?"Bon travail, encore quelques réglages à peaufiner.":n>=8?"Des bases sont là : reprends les onglets où tu as perdu des points.":"Vasco a la membrane qui tremble… reprends le module tranquillement.";
+document.getElementById("eres").innerHTML=`<div class="msg ${n>=10?"ok":"ko"}">Note : <span class="big">${n} / 20</span> — ${msg}</div><h3>Bilan par compétence</h3><table><tr><th>Compétence</th><th>Résultat</th><th>Niveau</th></tr>${Object.keys(REF).filter(c=>bil[c]).map(c=>{const r=bil[c][0]/bil[c][1];return `<tr><td><b>${c}</b> ${REF[c]}</td><td>${bil[c][0]} / ${bil[c][1]}</td><td>${r>=.75?"✅ Acquis":r>=.5?"🟠 En cours d'acquisition":"❌ Non acquis"}</td></tr>`}).join("")}</table>`;
+if(!ok[cur]){gain(n*5,"Évaluation terminée");validerOnglet(cur)}window.scrollTo(0,document.getElementById("eres").offsetTop-80)}}
+
+render();
+</script><a href="../../" id="agc-home" aria-label="Retour à l'accueil" style="position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:2147483647;display:flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;background:rgba(27,33,39,.88);color:#fff;font:600 14px/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.3)">&#8592; Accueil</a><script src="../../timer.js"></script><script src="../../lecture.js"></script><script src="../../suivi.js"></script>
+<script src="../../activite.js"></script></body></html>
