@@ -57,9 +57,86 @@ footer{max-width:50rem;margin:0 auto;padding:6px 20px 24px;font-size:.82rem;colo
 .an .te{cursor:ns-resize;touch-action:none;outline:none}
 .an .te .ring{opacity:0;transition:opacity .15s}
 .an .te:hover .ring,.an .te:focus-visible .ring{opacity:1}
+
+/* ===== Habillage ludique ===== */
+header{background:linear-gradient(135deg,#0d2a37 0%,#17607b 58%,#2a9bb8 100%);position:relative;overflow:hidden;padding-bottom:0}
+header::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 12% 30%,rgba(255,255,255,.13) 0 22px,transparent 23px),radial-gradient(circle at 78% 18%,rgba(255,255,255,.10) 0 34px,transparent 35px),radial-gradient(circle at 90% 70%,rgba(255,255,255,.12) 0 16px,transparent 17px),radial-gradient(circle at 45% 12%,rgba(255,255,255,.09) 0 12px,transparent 13px);pointer-events:none}
+header>*{position:relative}
+h1::before{content:"💧 "}
+header p{color:#e3f2f7}
+#hud{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:0 0 14px}
+#hud .lv{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.14);border-radius:999px;padding:6px 16px 6px 8px;min-width:14rem;flex:1 1 15rem;max-width:22rem}
+#lvIco{font-size:1.6rem;line-height:1;background:rgba(255,255,255,.2);border-radius:50%;width:2.3rem;height:2.3rem;display:grid;place-items:center}
+#hud .lv>div{flex:1;min-width:0}
+#lvName{font-size:.92rem;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#lvNum{font-size:.72rem;color:#cfe8f0;display:block}
+.xpt{height:9px;border-radius:6px;background:rgba(255,255,255,.25);overflow:hidden;margin-top:3px}
+#xpf{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,#ffd54a,#ff9f1c);transition:width .5s cubic-bezier(.3,1.4,.5,1)}
+#hud .st{background:rgba(255,255,255,.14);border-radius:999px;padding:6px 14px;font-weight:700;font-size:.95rem;white-space:nowrap}
+#badges{display:flex;gap:6px;flex-wrap:wrap}
+#badges button{width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);font-size:1.05rem;line-height:1;padding:0;cursor:pointer;filter:grayscale(1);opacity:.5;transition:transform .2s}
+#badges button.on{filter:none;opacity:1;background:linear-gradient(135deg,#ffe082,#ffb300);border-color:#fff;animation:pop .6s}
+#badges button:hover{transform:scale(1.15)}
+#nav{gap:4px;padding-top:2px}
+#nav button{border-radius:12px 12px 0 0;background:rgba(10,30,40,.55);transition:background .2s,transform .15s}
+#nav button:hover:not([aria-current=true]){background:rgba(10,30,40,.8);transform:translateY(-2px)}
+#nav button::before{margin-right:5px}
+#nav button:nth-child(1)::before{content:"🎯"}#nav button:nth-child(2)::before{content:"🪜"}#nav button:nth-child(3)::before{content:"🎬"}#nav button:nth-child(4)::before{content:"🧮"}#nav button:nth-child(5)::before{content:"🧩"}#nav button:nth-child(6)::before{content:"🏆"}#nav button:nth-child(7)::before{content:"💬"}
+#nav button.done::after{content:" ⭐";color:inherit}
+main{padding-bottom:110px}
+.panel{border-radius:18px;border:2px solid var(--line);border-top:6px solid var(--eau);box-shadow:0 6px 0 rgba(31,111,139,.12)}
+.panel.pop{animation:panelin .4s ease-out}
+h2{font-size:1.6rem;display:inline-block;background:linear-gradient(90deg,var(--eau),var(--cu));-webkit-background-clip:text;background-clip:text;color:transparent}
+.box{border-radius:0 14px 14px 0}
+.q{counter-reset:o;border-top:2px dashed var(--line);border-radius:12px;padding:14px 10px;transition:background .4s}
+.q.won{background:linear-gradient(90deg,var(--gd),transparent 55%)}
+.qt .chip{display:inline-block;margin-left:8px;padding:1px 9px;border-radius:999px;background:#ffd54a;color:#4a3300;font-size:.75rem;font-weight:800;vertical-align:middle;animation:pop .5s}
+button.opt{display:flex;align-items:center;gap:10px;border-width:2px;border-radius:14px;padding:10px 14px;transition:transform .12s,border-color .12s,box-shadow .12s}
+button.opt::before{counter-increment:o;content:counter(o,upper-alpha);flex:none;display:grid;place-items:center;width:1.9em;height:1.9em;border-radius:50%;background:var(--soft);font-weight:800;font-size:.85rem}
+button.opt:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 4px 0 var(--line)}
+button.opt:active:not(:disabled){transform:translateY(1px);box-shadow:none}
+button.opt.good{animation:pop .5s;box-shadow:0 4px 0 var(--ok)}button.opt.good::before{content:"✓";background:var(--ok);color:#fff}
+button.opt.bad{animation:shake .4s}button.opt.bad::before{content:"✕";background:var(--ko);color:#fff}
+label.opt{border-width:2px;border-radius:14px;transition:transform .12s,border-color .12s}label.opt:hover{transform:translateY(-1px);border-color:var(--eau)}
+.go{border-radius:999px;background:linear-gradient(180deg,#2a9bb8,#1f6f8b);box-shadow:0 4px 0 #14495c;padding:11px 22px;transition:transform .1s,box-shadow .1s}
+.go:hover:not(:disabled){transform:translateY(-1px)}.go:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 #14495c}
+.go:disabled{background:#9fb6c0;box-shadow:0 4px 0 #7f98a3}
+.an .seg{border-radius:999px;border-width:2px}.an .seg button[aria-pressed=true]{background:linear-gradient(180deg,#2a9bb8,#1f6f8b)}
+.an .card{border-radius:16px;border-width:2px}
+.an .msg{border-radius:0 14px 14px 0}
+.recap{margin-top:16px;padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,#fff3c4,#ffe082);color:#3d2c00;font-weight:600;border:2px solid #ffb300}
+#mas{position:fixed;right:12px;bottom:10px;z-index:40;display:flex;align-items:flex-end;gap:8px;pointer-events:none}
+#mbtn{pointer-events:auto;width:64px;height:64px;border:0;background:none;padding:0;cursor:pointer;animation:idle 3.2s ease-in-out infinite;filter:drop-shadow(0 4px 4px rgba(0,0,0,.25))}
+#mas.jump #mbtn{animation:jump .6s}
+#mbtn .eye{transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite}
+#bub{pointer-events:auto;position:relative;max-width:min(260px,58vw);background:var(--card);color:var(--ink);border:2px solid var(--eau);border-radius:16px;padding:9px 12px;font-size:.88rem;line-height:1.35;margin-bottom:22px;box-shadow:0 4px 10px rgba(0,0,0,.18);animation:panelin .25s ease-out}
+#bub::after{content:"";position:absolute;right:-9px;bottom:10px;border:6px solid transparent;border-left:9px solid var(--eau)}
+#bub[hidden]{display:none}
+#toasts{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:60;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;width:min(94vw,30rem)}
+.toast{display:flex;gap:10px;align-items:center;background:#12252f;color:#fff;border:2px solid #ffd54a;border-radius:16px;padding:9px 14px;font-size:.9rem;box-shadow:0 8px 20px rgba(0,0,0,.3);animation:toastin .4s cubic-bezier(.3,1.5,.5,1)}
+.toast .ti{font-size:1.5rem}
+.flt{position:fixed;z-index:70;pointer-events:none;font-weight:800;color:#ffb300;text-shadow:0 1px 0 #fff,0 0 6px #fff;animation:rise 1.1s ease-out forwards;transform:translate(-50%,-50%)}
+#cf{position:fixed;inset:0;pointer-events:none;z-index:50}
+@keyframes pop{0%{transform:scale(.7)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+@keyframes panelin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes toastin{from{opacity:0;transform:translateY(-20px) scale(.9)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:1;transform:translate(-50%,-50%)}to{opacity:0;transform:translate(-50%,-190%)}}
+@keyframes idle{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes jump{0%{transform:translateY(0)}35%{transform:translateY(-18px) rotate(-6deg)}70%{transform:translateY(0) rotate(4deg)}100%{transform:none}}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (max-width:520px){#hud .lv{max-width:none}#nav button{padding:9px 10px}}
+
+/* --- ajustements dans l'application (barre d'étapes et boutons du bas) --- */
+#mas{z-index:2147483000}
+body:has(#hab-bas) #mas{bottom:140px}
+#toasts{z-index:2147483601;top:calc(env(safe-area-inset-top,0px) + 150px)}
+.flt,#cf{z-index:2147483601}
+header{padding-top:14px}
 </style></head><body>
 <header><h1>Choisir, installer et régler un circulateur de chauffage central</h1>
-<p>CAP Monteur en installations thermiques. Compétences travaillées : C2.1, C2.2, C3.7, C4.2, C4.3, C4.4.</p><nav id="nav" aria-label="Étapes du module"></nav></header>
+<p>CAP Monteur en installations thermiques. Compétences travaillées : C2.1, C2.2, C3.7, C4.2, C4.3, C4.4.</p><div id="hud"><div class="lv"><span id="lvIco" aria-hidden="true">💧</span><div><b id="lvName">Petite goutte</b><span id="lvNum"></span><div class="xpt"><i id="xpf"></i></div></div></div><div class="st"><span id="xpn">0</span> XP</div><div class="st" id="stk" title="Série de bonnes réponses d’affilée">🔥 <span id="stkn">0</span></div><div id="badges" role="group" aria-label="Badges"></div></div><nav id="nav" aria-label="Étapes du module"></nav></header>
 <main id="main"></main>
 <footer>© Vandermeersch Christophe · Module CAP MIT : le circulateur</footer>
 <script>
@@ -69,7 +146,7 @@ function S(){}
 var T=[
 {title:"1. Présentation",html:`<p><b>Objectif :</b> à la fin du module, vous savez choisir, installer et régler un circulateur sur une installation de chauffage central simple.</p>
 <div class="box"><b>Référentiel du CAP MIT</b> (arrêté du 11 avril 2018)<br>Compétences : C2.1 décoder un dossier technique ; C2.2 choisir les matériels ; C3.7 raccorder les réseaux ; C4.2 réaliser une mise en service ; C4.3 maintenance préventive ; C4.4 maintenance corrective.<br>Savoirs : S9.1 unités, S9.2 hydraulique, S9.7 pertes de charge, S11.4 organes des réseaux, S15 mise en service, S16 maintenance.</div>
-<p><b>Déroulé :</b> pas à pas, animation du circuit de chauffage, méthodologie avec simulateur, quiz d’entraînement de 10 questions corrigées au fil de l’eau, évaluation sommative de 8 questions (réussite à 70 %), puis un court questionnaire sur le module.</p>
+<p><b>Déroulé :</b> pas à pas, animation du circuit de chauffage, méthodologie avec simulateur, quiz d’entraînement de 10 questions corrigées au fil de l’eau, évaluation finale de 20 questions (1 point par question), puis un court questionnaire sur le module.</p>
 <p>Ce module prépare aux situations d’évaluation en contrôle en cours de formation (EP1, EP3) sans s’y substituer.</p>`,qs:[]},
 {title:"2. Pas à pas",html:`<ol>
 <li><b>Comprendre le besoin.</b> L’eau circule grâce à un écart de pression ; le circulateur compense les pertes de charge du circuit le plus défavorisé.</li>
@@ -252,14 +329,188 @@ qs:[{q:"Pour que l’eau circule de A vers B, il faut :",o:["la même pression e
 {q:"Après un long arrêt, la pompe ne tourne pas alors qu’elle est alimentée. Première piste ?",o:["Arbre moteur bloqué : le débloquer en sécurité","Remplacer le radiateur","Augmenter la HMT"],a:0,fb:"On consigne, puis on tourne l’arbre à la lame de tournevis."}]}
 ];
 var FINAL=[
-{q:"Débit d’un radiateur de 1 500 W, Δt de 20 K :",o:["43 l/h","65 l/h","130 l/h","1 500 l/h"],a:1},
-{q:"Δt de calcul pour un plancher chauffant :",o:["5 K","10 K","20 K"],a:1},
-{q:"1 mCE correspond à environ :",o:["98 kPa","9,81 kPa","0,98 bar"],a:1},
-{q:"Petit immeuble (15 mmCE/m), circuit de 200 m : perte de charge du réseau :",o:["0,3 mCE","3 mCE","30 mCE"],a:1},
-{q:"Vitesse à ne pas dépasser dans un tube en habitation :",o:["0,5 m/s","1,5 m/s","3 m/s"],a:0},
-{q:"La HMT se mesure avec :",o:["refoulement + aspiration","refoulement − aspiration","aspiration seule"],a:1},
-{q:"Avant de démonter un circulateur :",o:["on ferme seulement le robinet du radiateur","on consigne l’alimentation et on ferme les vannes d’isolement","on monte la vitesse"],a:1},
-{q:"Un radiateur est mal irrigué quand l’écart entre entrée et sortie est :",o:["grand : ne pas le brider","faible : le brider","nul : changer la pompe"],a:0}];
+{
+"q": "Débit d’un radiateur de 1 500 W, Δt de 20 K :",
+"o": [
+"43 l/h",
+"65 l/h",
+"130 l/h",
+"1 500 l/h"
+],
+"a": 1
+},
+{
+"q": "Δt de calcul pour un plancher chauffant :",
+"o": [
+"5 K",
+"10 K",
+"20 K"
+],
+"a": 1
+},
+{
+"q": "1 mCE correspond à environ :",
+"o": [
+"98 kPa",
+"9,81 kPa",
+"0,98 bar"
+],
+"a": 1
+},
+{
+"q": "Petit immeuble (15 mmCE/m), circuit de 200 m : perte de charge du réseau :",
+"o": [
+"0,3 mCE",
+"3 mCE",
+"30 mCE"
+],
+"a": 1
+},
+{
+"q": "Vitesse à ne pas dépasser dans un tube en habitation :",
+"o": [
+"0,5 m/s",
+"1,5 m/s",
+"3 m/s"
+],
+"a": 0
+},
+{
+"q": "La HMT se mesure avec :",
+"o": [
+"refoulement + aspiration",
+"refoulement − aspiration",
+"aspiration seule"
+],
+"a": 1
+},
+{
+"q": "Avant de démonter un circulateur :",
+"o": [
+"on ferme seulement le robinet du radiateur",
+"on consigne l’alimentation et on ferme les vannes d’isolement",
+"on monte la vitesse"
+],
+"a": 1
+},
+{
+"q": "Un radiateur est mal irrigué quand l’écart entre entrée et sortie est :",
+"o": [
+"grand : ne pas le brider",
+"faible : le brider",
+"nul : changer la pompe"
+],
+"a": 0
+},
+{
+"q": "Quelle étape vient juste avant le choix du circulateur ?",
+"o": [
+"Équilibrer les radiateurs",
+"Estimer la HMT et le débit",
+"Débloquer l’arbre moteur"
+],
+"a": 1
+},
+{
+"q": "Quand mesure-t-on la HMT au kit ?",
+"o": [
+"Avant le rinçage",
+"À la mise en service, pour vérifier le point de fonctionnement",
+"Seulement en maintenance corrective"
+],
+"a": 1
+},
+{
+"q": "Quelle étape se fait avec un thermomètre de contact ou infrarouge ?",
+"o": [
+"L’équilibrage",
+"Le rinçage",
+"Le choix des tubes"
+],
+"a": 0
+},
+{
+"q": "Vous passez de la vitesse 3 à la vitesse 1. Que devient le débit ?",
+"o": [
+"Il augmente",
+"Il diminue",
+"Il ne change pas"
+],
+"a": 1
+},
+{
+"q": "À faible débit, l’eau qui sort d’un radiateur est :",
+"o": [
+"plus chaude qu’à fort débit",
+"plus froide qu’à fort débit : elle a le temps de se refroidir",
+"à la même température"
+],
+"a": 1
+},
+{
+"q": "Avec la vitesse 3, quel risque observe-t-on dans une petite installation ?",
+"o": [
+"Des bruits de circulation et une consommation inutile",
+"Des radiateurs toujours froids",
+"Un vase d’expansion vide"
+],
+"a": 0
+},
+{
+"q": "Sur le graphique, vous passez de la vitesse 3 à la vitesse 1. Le point de fonctionnement :",
+"o": [
+"monte vers la droite",
+"descend vers la gauche, le long de la courbe du réseau",
+"reste en place"
+],
+"a": 1
+},
+{
+"q": "Vous bridez le té de réglage du radiateur 1. Que devient le débit dans ce radiateur ?",
+"o": [
+"Il augmente",
+"Il diminue",
+"Il ne change pas"
+],
+"a": 1
+},
+{
+"q": "Pour équilibrer l’installation, quel radiateur faut-il brider ?",
+"o": [
+"Celui dont l’écart de température entre entrée et sortie est le plus faible",
+"Celui dont l’écart de température est le plus grand",
+"Toujours le plus éloigné du circulateur"
+],
+"a": 0
+},
+{
+"q": "Pour que l’eau circule de A vers B, il faut :",
+"o": [
+"la même pression en A et en B",
+"une pression supérieure en A",
+"uniquement une chaudière"
+],
+"a": 1
+},
+{
+"q": "À quoi sert le circulateur ?",
+"o": [
+"À créer de la chaleur",
+"À compenser les pertes de charge du circuit le plus défavorisé",
+"À augmenter la température de la chaudière"
+],
+"a": 1
+},
+{
+"q": "Si on divise le débit par 2, les pertes de charge sont divisées par :",
+"o": [
+"2",
+"4",
+"8"
+],
+"a": 1
+}
+];
 
 
 function initAnim(){
@@ -422,13 +673,13 @@ function buildTab(t,i){
  s.append(nb.bar);return s}
 
 function buildFinal(i){
- var s=h("section","panel");s.append(h("h2",null,"Évaluation sommative"),h("p",null,"8 questions, une seule réponse possible par question. Réussite à partir de 6 bonnes réponses (70 %). Vous pouvez recommencer."));
+ var s=h("section","panel");s.append(h("h2",null,"Évaluation sommative"),h("p",null,"20 questions, une seule réponse possible par question, 1 point par question. Il n’y a pas de seuil : la note est conservée même si elle est basse."));
  FINAL.forEach(function(q,k){var d=h("div","q");d.append(h("p","qt",(k+1)+". "+q.q));q.o.forEach(function(o,j){var l=h("label","opt"),r=h("input");r.type="radio";r.name="f"+k;r.value=j;l.append(r,document.createTextNode(o));d.append(l)});s.append(d)});
  var res=h("p","fb");res.setAttribute("aria-live","polite");var bar=h("div","bar"),v=h("button","go","Valider l’évaluation"),nx=h("button","go","Suivant");nx.disabled=true;nx.onclick=function(){show(i+1)};bar.append(v,nx);s.append(res,bar);
  v.onclick=function(){var good=0,blank=0;FINAL.forEach(function(q,k){var c=s.querySelector("input[name=f"+k+"]:checked");if(!c)blank++;else if(+c.value===q.a)good++});
   if(blank){res.className="fb bad";res.textContent="Répondez aux "+blank+" question(s) restante(s) avant de valider.";return}
-  var sc=Math.round(good*100/FINAL.length),pass=sc>=70;S("cmi.core.score.min",0);S("cmi.core.score.max",100);S("cmi.core.score.raw",sc);S("cmi.core.lesson_status",pass?"passed":"failed");
-  res.className="fb "+(pass?"good":"bad");res.textContent=good+" bonnes réponses sur "+FINAL.length+" ("+sc+" %). "+(pass?"Évaluation réussie.":"Seuil de 70 % non atteint : revoyez les étapes 2 à 4 puis recommencez.");
+  var sc=Math.round(good*100/FINAL.length),pass=true;S("cmi.core.score.min",0);S("cmi.core.score.max",100);S("cmi.core.score.raw",sc);S("cmi.core.lesson_status",pass?"passed":"failed");
+  res.className="fb "+(pass?"good":"bad");res.textContent=good+" bonnes réponses sur "+FINAL.length+" ("+sc+" %). "+"Évaluation terminée : votre note est conservée.";
   if(pass){unlock(i);nx.disabled=false}};
  return s}
 
@@ -445,6 +696,115 @@ function buildBilan(i){
 T.forEach(function(t,i){main.append(buildTab(t,i))});main.append(buildFinal(T.length));main.append(buildBilan(T.length+1));
 T.map(function(t){return t.title}).concat(["6. Évaluation sommative","7. Votre avis"]).forEach(function(n,i){var b=h("button",null,n);b.type="button";b.onclick=function(){show(i)};nav.append(b)});
 refreshNav();show(0);sim();initAnim();
+</script>
+<script>
+
+/* ===== Habillage ludique : points, niveaux, badges, mascotte ===== */
+(function(){
+var RM=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
+function g(i){return document.getElementById(i)}
+var qc=0;T.forEach(function(t){qc+=t.qs.length});
+var BADGES=[
+{id:"start",ico:"🚀",n:"Premier pas",d:"première bonne réponse"},
+{id:"fire",ico:"🔥",n:"En feu",d:"5 bonnes réponses d’affilée"},
+{id:"spin",ico:"🌀",n:"Tourbillon",d:"essayer les 3 vitesses du circulateur"},
+{id:"bal",ico:"⚖️",n:"Équilibriste",d:"équilibrer le réseau en bridant un té"},
+{id:"clean",ico:"🎯",n:"Sans faute",d:"valider un onglet sans aucune erreur"},
+{id:"champ",ico:"🏆",n:"Champion",d:"obtenir au moins 70 % à l’évaluation finale"},
+{id:"grad",ico:"🎓",n:"Diplômé",d:"terminer le module"}];
+var MAX=qc*10+120+BADGES.length*15+50;
+var LV=[[0,"Petite goutte","💧"],[.12,"Apprenti tuyauteur","🔧"],[.3,"Chauffagiste en herbe","🔥"],[.55,"Maître du débit","🌊"],[.8,"Roi du circulateur","👑"]].map(function(l){return[Math.round(l[0]*MAX),l[1],l[2]]});
+var xp=0,streak=0,best=0,lvl=0,got={},wrongTab={},fired={},visited={},lx=innerWidth/2,ly=innerHeight/2;
+
+/* confettis */
+var cv=document.createElement("canvas");cv.id="cf";cv.setAttribute("aria-hidden","true");document.body.append(cv);
+var cx=cv.getContext("2d"),P=[],run=false;
+function fit(){cv.width=innerWidth;cv.height=innerHeight}fit();addEventListener("resize",fit);
+function confetti(x,y,n){if(RM)return;var C=["#ffd54a","#ff7043","#42c0f0","#7bd88f","#c58bff","#ff6fa5"];
+ for(var i=0;i<n;i++){var a=Math.random()*Math.PI*2,v=4+Math.random()*7;P.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-5,r:3+Math.random()*4,c:C[i%C.length],rot:Math.random()*6,vr:(Math.random()-.5)*.4,life:0})}
+ if(!run){run=true;requestAnimationFrame(tick)}}
+function tick(){cx.clearRect(0,0,cv.width,cv.height);
+ P=P.filter(function(p){p.life++;p.vy+=.25;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;return p.life<110&&p.y<cv.height+20});
+ P.forEach(function(p){cx.save();cx.globalAlpha=Math.max(0,1-p.life/110);cx.translate(p.x,p.y);cx.rotate(p.rot);cx.fillStyle=p.c;cx.fillRect(-p.r,-p.r/2,p.r*2,p.r);cx.restore()});
+ if(P.length)requestAnimationFrame(tick);else{run=false;cx.clearRect(0,0,cv.width,cv.height)}}
+
+/* toasts et points flottants */
+var tw=document.createElement("div");tw.id="toasts";tw.setAttribute("role","status");tw.setAttribute("aria-live","polite");document.body.append(tw);
+function toast(ico,txt){var t=h("div","toast"),a=h("span","ti"),b=h("span","tt");a.textContent=ico;b.textContent=txt;t.append(a,b);tw.append(t);setTimeout(function(){t.remove()},3800)}
+function flt(t){var e=h("span","flt");e.textContent=t;e.style.left=lx+"px";e.style.top=(ly-10)+"px";document.body.append(e);setTimeout(function(){e.remove()},1150)}
+
+/* mascotte */
+var mas=h("div",null);mas.id="mas";
+mas.innerHTML='<div id="bub" role="status" aria-live="polite" hidden></div><button type="button" id="mbtn" aria-label="Goutte, la mascotte : cliquez pour un conseil"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="gdrop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fdcf7"/><stop offset="1" stop-color="#2b8fc4"/></linearGradient></defs><path d="M32 3C32 3 11 27 11 42a21 21 0 0 0 42 0C53 27 32 3 32 3Z" fill="url(#gdrop)" stroke="#1d6f9c" stroke-width="2"/><ellipse cx="23" cy="27" rx="3" ry="6" fill="#fff" opacity=".45" transform="rotate(25 23 27)"/><circle class="eye" cx="25" cy="40" r="3.2" fill="#12252f"/><circle class="eye" cx="39" cy="40" r="3.2" fill="#12252f"/><circle cx="20" cy="46" r="3" fill="#ff8fa3" opacity=".6"/><circle cx="44" cy="46" r="3" fill="#ff8fa3" opacity=".6"/><path id="mouth" d="M27 47Q32 51 37 47" fill="none" stroke="#12252f" stroke-width="2.4" stroke-linecap="round"/></svg></button>';
+document.body.append(mas);
+var MO={idle:"M27 47Q32 51 37 47",happy:"M25 46Q32 56 39 46",oops:"M26 51Q32 45 38 51"},bt=null;
+function say(mood,txt){var b=g("bub");b.textContent=txt;b.hidden=false;g("mouth").setAttribute("d",MO[mood]||MO.idle);
+ mas.classList.remove("jump");void mas.offsetWidth;mas.classList.add("jump");
+ clearTimeout(bt);bt=setTimeout(function(){b.hidden=true;g("mouth").setAttribute("d",MO.idle)},5200)}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+
+/* points, niveaux, badges */
+var bw=g("badges");BADGES.forEach(function(b){var e=h("button",null,b.ico);e.type="button";e.id="bd-"+b.id;e.title=b.n+" : "+b.d;e.setAttribute("aria-label","Badge "+b.n+" : "+b.d);e.onclick=function(){toast(b.ico,b.n+" : "+b.d+(got[b.id]?" (obtenu)":" (à débloquer)"))};bw.append(e)});
+function hud(){var l=0;for(var k=0;k<LV.length;k++)if(xp>=LV[k][0])l=k;
+ var lo=LV[l][0],hi=l<LV.length-1?LV[l+1][0]:lo;
+ g("lvIco").textContent=LV[l][2];g("lvName").textContent=LV[l][1];g("lvNum").textContent="Niveau "+(l+1)+" sur "+LV.length;
+ g("xpf").style.width=(hi>lo?Math.min(100,(xp-lo)*100/(hi-lo)):100)+"%";g("xpn").textContent=xp;g("stkn").textContent=streak;
+ if(l>lvl){lvl=l;toast("⬆️","Niveau "+(l+1)+" : "+LV[l][1]+" !");confetti(innerWidth/2,110,70);say("happy","Niveau supérieur ! Te voilà « "+LV[l][1].toLowerCase()+" ».")}}
+function gain(n){xp+=n;hud();flt("+"+n+" XP")}
+function award(id){if(got[id])return;got[id]=1;var b=BADGES.filter(function(x){return x.id===id})[0],e=g("bd-"+id);e.classList.add("on");
+ toast(b.ico,"Badge débloqué : "+b.n+" — "+b.d);confetti(innerWidth/2,100,45);gain(15)}
+
+/* bonnes et mauvaises réponses */
+var pre=false;
+main.addEventListener("click",function(e){lx=e.clientX;ly=e.clientY;
+ var b=e.target.closest&&e.target.closest("button.opt,.go");if(!b)return;
+ var q=b.closest(".q"),txt=b.textContent;
+ if(!q)return;
+ if(b.classList.contains("good")||q.dataset.done)return;
+ setTimeout(function(){if(q.dataset.done)return;
+  var okq=q.querySelector("button.opt.good,.fb.good"),sec=q.closest("section"),ti=[].indexOf.call(main.children,sec);
+  if(okq){q.dataset.done=1;var pts=q.dataset.wrong?5:10;q.classList.add("won");
+   var c=h("span","chip","+"+pts+" XP");q.querySelector(".qt").append(c);
+   streak++;if(streak>best)best=streak;
+   say("happy",pick(["Bien joué !","Exact !","Dans le mille !","Bravo, continue comme ça !"])+(streak>=3?" "+streak+" d’affilée !":""));
+   confetti(lx,ly,pts===10?22:12);gain(pts);award("start");if(streak>=5)award("fire")}
+  else{q.dataset.wrong=(+q.dataset.wrong||0)+1;wrongTab[ti]=1;streak=0;hud();
+   say("oops",pick(["Presque ! Réessaie.","Pas tout à fait, tu peux y arriver.","Aïe, relis bien la question."]))}
+ },0)},true);
+
+/* évaluation finale : note sur 20, sans seuil ; badge Champion à partir de 70 % */
+var evDone=false;
+function finalEval(n,tot){if(evDone)return;evDone=true;var r=n/tot,st=r>=.9?"⭐⭐⭐":r>=.7?"⭐⭐":"⭐";
+ toast("🎓","Évaluation terminée : "+n+" / "+tot+" "+st);confetti(innerWidth/2,130,r>=.7?120:50);
+ if(r>=.7){award("champ");gain(50);say("happy","Évaluation réussie, champion !")}else{gain(20);say("happy","Évaluation terminée. Relis les passages difficiles pour progresser !")}}
+new MutationObserver(function(){if(evDone)return;var e=document.querySelector("#agc-eval .note");if(!e)return;var m=e.textContent.match(/(\d+)\s*\/\s*(\d+)/);if(m)finalEval(+m[1],+m[2])}).observe(document.body,{childList:true,subtree:true});
+
+/* onglet validé : bonus, confettis, badges */
+for(var k=0;k<nav.children.length;k++)fired[k]=nav.children[k].classList.contains("done");
+new MutationObserver(function(){for(var k=0;k<nav.children.length;k++){
+ if(nav.children[k].classList.contains("done")&&!fired[k]){fired[k]=1;
+  if(k===N-1){award("grad");confetti(innerWidth/2,150,140);say("happy","Module terminé, bravo !");toast("🎓","Module terminé !");
+   var cnt=0;for(var id in got)cnt++;var sec=main.children[k];
+   sec.append(h("div","recap","🎓 Bilan de la partie : "+xp+" XP · niveau « "+LV[lvl][1]+" » · meilleure série "+best+" · badges "+cnt+" sur "+BADGES.length));}
+  else if(k===T.length){var f=main.children[k].querySelector(".fb").textContent,m=f.match(/(\d+) bonnes/);finalEval(m?+m[1]:0,FINAL.length)}
+  else{toast("✅","Onglet validé : +20 XP");gain(20);confetti(innerWidth/2,90,60);if(T[k].qs.length&&!wrongTab[k])award("clean")}
+ }}}).observe(nav,{attributes:true,subtree:true,attributeFilter:["class"]});
+
+/* animation : vitesses et équilibrage */
+[].forEach.call(document.querySelectorAll(".an .seg button"),function(b){b.addEventListener("click",function(){var l=+b.dataset.l;visited[l]=1;
+ say("idle",l===0?"Le circulateur est à l’arrêt : l’eau ne circule plus.":"Vitesse "+l+" : regarde le point de fonctionnement sur la courbe !");
+ if(visited[1]&&visited[2]&&visited[3])award("spin")})});
+var bal=g("an-bal");
+new MutationObserver(function(){if(got.bal||!bal.classList.contains("ok"))return;
+ var br=[].some.call(document.querySelectorAll(".an .te"),function(t){return +t.getAttribute("aria-valuenow")<100});
+ if(br){say("happy","Réseau équilibré : bien joué !");award("bal")}}).observe(bal,{attributes:true,attributeFilter:["class"],childList:true,characterData:true,subtree:true});
+
+/* mascotte : conseils par onglet */
+var TIPS=["Salut ! Je suis Goutte. Réponds juste pour gagner des XP et des badges.","Les 9 étapes se suivent dans l’ordre du chantier.","Essaie les trois vitesses, puis bride un té en cliquant dessus !","Garde cette formule : Qv = P ÷ (Δt × 1,16).","Une bonne réponse du premier coup rapporte 10 XP.","Il faut 70 % pour réussir, et tu peux recommencer.","Dernière étape : ton avis aide à améliorer le module."];
+var _show=show;show=function(i){_show(i);var p=main.children[i];p.classList.remove("pop");void p.offsetWidth;p.classList.add("pop");say("idle",TIPS[i]||"")};
+g("mbtn").onclick=function(){say("happy",TIPS[cur]||"")};
+hud();setTimeout(function(){say("happy",TIPS[0])},700);
+})();
 </script><!-- Onglet Synthèse : 5 points clés à retenir -->
 <script id="syn-js">
 (function(){var C={"nav": "#nav", "hide": "main", "active": "", "before": "valuation", "label": "📌 Synthèse", "color": "var(--cu,#a8581e)", "html": "<div class=\"syn-card\"><h2>📌 Synthèse : les 5 points clés à retenir<\/h2><p class=\"syn-sub\">Choisir, installer et régler un circulateur de chauffage central<\/p><ol><li><span class=\"syn-n\">1<\/span><div><span class=\"syn-t\">Le rôle du circulateur<\/span>Il fait circuler l’eau en <b>compensant les pertes de charge du circuit le plus défavorisé<\/b>.<\/div><\/li><li><span class=\"syn-n\">2<\/span><div><span class=\"syn-t\">Calculer le débit et la HMT<\/span><b>Qv (l/h) = P (W) ÷ (Δt × 1,16)<\/b> pour chaque émetteur, puis on additionne sur le circuit. HMT = longueur × ratio, plus les pertes des équipements.<\/div><\/li><li><span class=\"syn-n\">3<\/span><div><span class=\"syn-t\">Choisir les tubes et le circulateur<\/span>Vitesse de <b>0,3 à 0,5 m/s<\/b> en habitation (15 mmCE/m au plus). On place le point (débit ; HMT) sur la courbe constructeur : le <b>point de fonctionnement<\/b> est à l’intersection de la courbe de la pompe et de la courbe du réseau.<\/div><\/li><li><span class=\"syn-n\">4<\/span><div><span class=\"syn-t\">Installer et mettre en service<\/span>Rincer, <b>flèche dans le sens de l’eau<\/b>, jamais sans eau, vannes d’isolement. Remplir, purger, mesurer la HMT au kit (refoulement − aspiration).<\/div><\/li><li><span class=\"syn-n\">5<\/span><div><span class=\"syn-t\">Équilibrer et entretenir<\/span><b>Brider les émetteurs favorisés<\/b> (écart entrée/sortie le plus faible) jusqu’à un écart semblable partout. Après un long arrêt, débloquer l’arbre moteur en sécurité.<\/div><\/li><\/ol><div class=\"syn-bar\"><button type=\"button\" class=\"syn-pr\">🖨️ Imprimer la fiche synthèse<\/button><button type=\"button\" class=\"syn-go\">Suivant →<\/button><\/div><\/div><p class=\"syn-legal\">© 2026 Auteur : Vandermeersch Christophe. Reproduction interdite (article L122-4 du Code de la propriété intellectuelle).<\/p>", "css": "#syn-panel{display:none;max-width:900px;margin:0 auto 24px;padding:16px;box-sizing:border-box;color:inherit;font-family:inherit;line-height:1.5}\nbody.syn-on #syn-panel{display:block}\n#syn-panel .syn-card{border:1px solid rgba(127,127,127,.35);border-radius:14px;padding:16px;background:rgba(127,127,127,.05)}\n#syn-panel h2{margin:0 0 4px;font-size:1.25rem}\n#syn-panel .syn-sub{margin:0 0 14px;opacity:.75;font-size:.92rem}\n#syn-panel ol{list-style:none;padding:0;margin:0;display:grid;gap:10px}\n#syn-panel li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid rgba(127,127,127,.3);border-left:5px solid var(--syn-c);border-radius:10px;background:rgba(127,127,127,.04)}\n#syn-panel .syn-n{flex:none;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;background:var(--syn-c);font-size:1.05rem}\n#syn-panel .syn-t{display:block;font-weight:700;margin-bottom:2px}\n#syn-panel .syn-bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}\n#syn-panel .syn-bar button{font:inherit;padding:10px 14px;border-radius:10px;border:1px solid rgba(127,127,127,.5);background:transparent;color:inherit;cursor:pointer;min-height:44px}\n#syn-panel .syn-bar button.syn-go{background:var(--syn-c);color:#fff;border-color:var(--syn-c);font-weight:600}\n#syn-panel .syn-legal{text-align:center;opacity:.7;font-size:.78rem;margin:12px 0 0}\n@media print{body.syn-on *{visibility:hidden!important}body.syn-on #syn-panel,body.syn-on #syn-panel *{visibility:visible!important}body.syn-on #syn-panel{position:absolute;left:0;top:0;width:100%;max-width:none}#syn-panel .syn-bar{display:none!important}#syn-panel li{break-inside:avoid}}"};
