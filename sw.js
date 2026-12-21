@@ -1,5 +1,5 @@
 // La maison du génie climatique – mise en cache pour l'usage hors connexion
-const VERSION = 'maison-20261217-protege';
+const VERSION = 'maison-20261221-vanne3voies';
 const PRECACHE = [
 "./",
 "./activite.js",
@@ -110,6 +110,8 @@ const PRECACHE = [
 "./m/risques-metier/",
 "./m/securites-hydrauliques/agc-data.js",
 "./m/securites-hydrauliques/",
+"./m/vanne-3-voies/agc-data.js",
+"./m/vanne-3-voies/",
 "./m/vase-expansion/agc-data.js",
 "./m/vase-expansion/",
 "./m/tri-dechets/agc-data.js",
