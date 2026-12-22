@@ -30,7 +30,7 @@
     '#hab-bas{position:fixed;left:0;right:0;bottom:0;z-index:2147483600;background:#fff;padding:10px 14px 14px;display:grid;gap:10px;box-shadow:0 -2px 12px rgba(0,0,0,.12);font-family:"Barlow Condensed",system-ui,sans-serif}' +
     '#hab-bas button{min-height:54px;border-radius:10px;font:700 18px "Barlow Condensed",system-ui,sans-serif;text-transform:uppercase;letter-spacing:.5px;cursor:pointer}' +
     '#hab-bas .fin{background:#006e76!important}#hab-bas .p{border:2px solid #1b2127;background:#fff;color:#1b2127}#hab-bas .s{border:0;background:#1b2127;color:#fff}#hab-bas button:disabled{opacity:.35}' +
-    'body{padding-bottom:92px!important}#agc-home{display:none!important}[data-hab-cache]{display:none!important}[data-hab-titre]{display:none!important}' +
+    'html:not(.hab-sans) body{padding-bottom:92px!important}html:not(.hab-sans) #agc-home{display:none!important}[data-hab-cache]{display:none!important}[data-hab-titre]{display:none!important}' +
     '#agc-badge{bottom:90px!important}';
   document.head.appendChild(css);
 
@@ -110,7 +110,7 @@
 
   var essais = 0;
   function init() {
-    var n = nav(); if (!n) { if (++essais < 15) setTimeout(init, 200); return; }
+    var n = nav(); document.documentElement.classList.toggle('hab-sans', !n); if (!n) { if (++essais < 15) setTimeout(init, 200); return; }
     n.setAttribute('data-hab-cache', ''); if (h1) h1.setAttribute('data-hab-titre', '');
     document.body.insertBefore(top, document.body.firstChild);
     if (fil) document.body.insertBefore(fil, top.nextSibling);
