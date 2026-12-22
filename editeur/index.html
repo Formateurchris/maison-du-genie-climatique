@@ -419,7 +419,7 @@ function renderNav(){
 }
 function applyTheme(){ document.body.className = "th-tableau"; }
 function render(){
-  applyTheme(); renderNav();
+  autoRelier(); applyTheme(); renderNav();
   const titles = {dash:"Tableau de bord", sections:"Sections", section:"Section", apprentis:"Suivi des apprentis", apprenti:"Suivi de l'apprenti", grille:"Grille de compétences", ccf:"CCF et titre professionnel", ccfev:"CCF et titre professionnel", fiches:"Fiches A3", modules:"Modules et accès", demandes:"Demandes d'accès", editeur:"Éditeur de documents", planning:"Planning", params:"Paramètres"};
   $("#ttl").textContent = titles[R.v] || "";
   if(R.v==="section"||R.v==="apprenti") document.querySelectorAll('.lnk').forEach(a=>a.classList.toggle("on", a.dataset.go === (R.v==="section"?"sections":"apprentis")));
@@ -442,7 +442,26 @@ const plat = t => String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").
 const personne = a => a.lien ? EXT.personnes.find(p=>empreinte(p.k)===a.lien) : null;
 const relies = () => new Set(S.apprentis.map(a=>a.lien).filter(Boolean));
 const libres = () => { const r=relies(); return EXT.personnes.filter(p=>!r.has(empreinte(p.k))); };
-const ressemble = (a,p) => plat(a.prenom)===plat(p.prenom) && plat(a.nom)[0]===plat(p.nom)[0];
+const mots = t => plat(t).replace(/[^\p{L}]+/gu," ").trim();
+const memeInit = (a,p) => mots(a.nom)[0]===mots(p.nom)[0];
+const pareil = (a,p) => mots(a.prenom)===mots(p.prenom) && !!mots(a.prenom) && memeInit(a,p);
+const ressemble = (a,p) => { if(pareil(a,p)) return true; const x=mots(a.prenom).split(" ").filter(Boolean), y=mots(p.prenom).split(" ").filter(Boolean); return !!x.length && !!y.length && memeInit(a,p) && (x.every(m=>y.includes(m)) || y.every(m=>x.includes(m))); };
+/* Lien automatique avec le groupe : même prénom, même initiale, même diplôme, et une seule possibilité. Dans le doute, rien n'est relié. */
+const DIPL = {"cap mit":"MIT","cap mis":"MIS","bp migcs":"BP","tp plombier chauffagiste":"TPPC"};
+function autoRelier(){
+  if(!CLE || !S || !EXT.pret || EXT.err || EXT.chargeFiches || (S.meta.demo && !EXT.exemple)) return 0;
+  const r=relies(), ref=a=>{ const s=sec(a.sectionId); return s?devineRef(s):""; }; let n=0;
+  EXT.personnes.forEach(p=>{ const h=empreinte(p.k), d=DIPL[plat(p.section)]; if(r.has(h) || !d) return;
+    const c=S.apprentis.filter(a=>pareil(a,p) && ref(a)===d); if(c.length!==1) return; const a=c[0];
+    if(a.lien || (a.refus||[]).includes(h) || EXT.personnes.filter(q=>pareil(a,q) && DIPL[plat(q.section)]===d).length!==1) return;
+    a.lien=h; a.auto=1; r.add(h); n++; });
+  if(n){ save(); toast(n>1?`${n} apprentis reliés automatiquement à leur groupe.`:"1 apprenti relié automatiquement à son groupe."); }
+  return n;
+}
+function blocAuto(){
+  const l=S.apprentis.map(a=>[a,a.auto?personne(a):null]).filter(x=>x[1]); if(!l.length) return "";
+  return `<details class="card" id="autoRelies" style="margin-bottom:14px"><summary style="cursor:pointer"><b>${l.length} apprenti(s) relié(s) automatiquement</b> <span class="small muted">à vérifier d'un coup d'œil</span></summary><div class="list" style="margin-top:10px">${l.map(([a,p])=>`<div class="li"><div style="flex:1"><b>${esc(p.prenom)} ${esc(p.nom)}</b><div class="small muted">${esc(fullName(a))} · ${esc(sec(a.sectionId)?.nom||"")}</div></div><button class="btn sm" data-act="delier" data-app="${a.id}">Ce n'est pas lui</button></div>`).join("")}</div><button class="btn pri" style="margin-top:12px" data-act="autook">Tout est juste</button></details>`;
+}
 const VUES_APP = {fiches:"fiches", modules:"suivi", demandes:"demandes"};
 function allerVers(v){ if(v==="verrou"){ verrouiller(""); return; } go(["dash","sections","apprentis","grille","ccf","fiches","modules","editeur","planning","demandes","params"].includes(v)?v:"dash"); }
 const vueMenu = () => !CLE ? "" : ({section:"sections",apprenti:"apprentis",ccfev:"ccf"}[R.v]||R.v);
@@ -458,7 +477,7 @@ addEventListener("message",e=>{
   if(!INTEGRE || e.source!==parent || !e.data || e.data.ef!==1) return; const d=e.data;
   if(location.protocol.startsWith("http") && e.origin!==location.origin) return;
   if(d.t==="aller"){ if(CLE){ document.querySelectorAll(".ov").forEach(x=>x.remove()); allerVers(d.v); } else if(d.v!=="verrou") versApres=d.v; }
-  if(d.t==="donnees"){ EXT=d.ext; EXT.pret=true; if(!CLE) return;
+  if(d.t==="donnees"){ EXT=d.ext; EXT.pret=true; if(!CLE) return; autoRelier();
     if(["apprentis","apprenti"].includes(R.v) && !["TEXTAREA","INPUT","SELECT"].includes(document.activeElement?.tagName) && !saisieEnCours()) render(); else renderNav(); }
 });
 const saisieEnCours = () => { const t=document.querySelector("#fSuivi textarea"); return !!(t && t.value.trim()) || !!document.querySelector(".ov"); };
@@ -508,7 +527,7 @@ function vGrille(){
 document.addEventListener("change",e=>{ if(e.target.id==="gSec"){ gSec=e.target.value; render(); } });
 function blocLibres(){
   const l=libres(); if(!INTEGRE || !l.length) return "";
-  return `<details class="card" id="aRelier" style="margin-bottom:14px"><summary style="cursor:pointer"><b>${l.length} apprenti(s) de l'application à relier</b> <span class="small muted">une seule fois par apprenti</span></summary><div class="list" style="margin-top:10px">${l.map(p=>{ const c=S.apprentis.find(a=>!a.lien&&ressemble(a,p));
+  return `<details class="card" id="aRelier" style="margin-bottom:14px"><summary style="cursor:pointer"><b>${l.length} apprenti(s) de l'application à relier</b> <span class="small muted">pas de correspondance sûre : à vous de choisir</span></summary><div class="list" style="margin-top:10px">${l.map(p=>{ const cs=S.apprentis.filter(a=>!a.lien&&ressemble(a,p)&&!(a.refus||[]).includes(empreinte(p.k))), d=DIPL[plat(p.section)], c=cs.length===1&&(!d||!sec(cs[0].sectionId)||devineRef(sec(cs[0].sectionId))===d)?cs[0]:null;
     return `<div class="li"><div style="flex:1"><b>${esc(p.prenom)} ${esc(p.nom)}</b><div class="small muted">${esc(p.section||"")}${p.fiches.length?" · fiche A3":""}${p.compte?" · compte":""}</div></div>${c?`<button class="btn sm pri" data-act="relier" data-app="${c.id}" data-k="${empreinte(p.k)}">Relier à ${esc(fullName(c))}</button>`:""}<button class="btn sm" data-act="relierautre" data-k="${empreinte(p.k)}">${c?"Autre choix":"Relier ou ajouter"}</button></div>`; }).join("")}</div></details>`;
 }
 function mRelier(h){
@@ -516,13 +535,13 @@ function mRelier(h){
   if(!S.sections.length){ toast("Créez d'abord une section."); return; }
   const l=S.apprentis.filter(a=>!a.lien).sort((a,b)=>a.prenom.localeCompare(b.prenom));
   modal(`Relier ${esc(p.prenom)} ${esc(p.nom)}`, `<label class="f">Apprenti de votre suivi<select class="inp" name="id"><option value="">+ L'ajouter (${esc(p.prenom)} ${esc(initiale(p.nom))})</option>${l.map(a=>`<option value="${a.id}" ${ressemble(a,p)?"selected":""}>${esc(fullName(a))} — ${esc(sec(a.sectionId)?.nom||"")}</option>`).join("")}</select></label>${secSelect("").replace("<label class=\"f\">Section","<label class=\"f\">Section (seulement pour un ajout)")}`,
-   d => { let a=app(d.id); if(!a){ a={id:uid(),prenom:p.prenom,nom:initiale(p.nom),sectionId:d.sectionId,entreprise:p.fiches[0]?.entreprise||"",tuteur:"",debut:"",fin:"",notes:"",suivis:[],evals:{}}; S.apprentis.push(a); homonymes(S); } a.lien=h; R={v:"apprenti",id:a.id,tab:"modules"}; });
+   d => { let a=app(d.id); if(!a){ a={id:uid(),prenom:p.prenom,nom:initiale(p.nom),sectionId:d.sectionId,entreprise:p.fiches[0]?.entreprise||"",tuteur:"",debut:"",fin:"",notes:"",suivis:[],evals:{}}; S.apprentis.push(a); homonymes(S); } a.lien=h; delete a.auto; delete a.refus; R={v:"apprenti",id:a.id,tab:"modules"}; });
 }
 function invitation(a){
   const c=libres().filter(p=>ressemble(a,p));
   if(!EXT.pret) return `<div class="empty">Chargement des données de l'application…</div>`;
   if(EXT.err) return `<div class="empty">${esc(EXT.err)}</div>`;
-  return `<p>${esc(fullName(a))} n'est pas encore relié à l'application.</p>`+(c.length?c.map(p=>`<div class="row" style="margin-bottom:8px"><button class="btn pri" data-act="relier" data-app="${a.id}" data-k="${empreinte(p.k)}">Relier à ${esc(p.prenom)} ${esc(p.nom)}</button><span class="small muted">${esc(p.section||"")}</span></div>`).join(""):`<p class="muted small">Aucun compte ni fiche A3 ne correspond à ce prénom et à cette initiale. Il apparaîtra ici dès que l'apprenti aura un compte ou que l'entreprise aura créé sa fiche.</p>`);
+  return `<p>${esc(fullName(a))} n'est pas encore relié à l'application.</p>`+(c.length?c.map(p=>`<div class="row" style="margin-bottom:8px"><button class="btn pri" data-act="relier" data-app="${a.id}" data-k="${empreinte(p.k)}">Relier à ${esc(p.prenom)} ${esc(p.nom)}</button><span class="small muted">${esc(p.section||"")}</span></div>`).join(""):`<p class="muted small">Aucun compte ni fiche A3 ne correspond à ce prénom et à cette initiale. Le lien se fera tout seul dès que l'apprenti aura un compte ou que l'entreprise aura créé sa fiche.</p>`);
 }
 function vModules(a){
   const p=personne(a); if(!p) return `<div class="card"><h2>Résultats des modules</h2>${a.lien&&EXT.pret&&!EXT.err?`<div class="empty">Le compte relié n'est plus dans l'application.</div>`:invitation(a)}</div>`;
@@ -732,7 +751,7 @@ function vApprentis(){
   let aps = S.apprentis.slice().sort((a,b)=>a.nom.localeCompare(b.nom));
   if(fSec) aps = aps.filter(a=>a.sectionId===fSec);
   if(fQ){ const q=fQ.toLowerCase(); aps = aps.filter(a=>(fullName(a)+" "+a.entreprise+" "+a.tuteur).toLowerCase().includes(q)); }
-  return blocLibres() + `<div class="head"><h2>Apprentis</h2><span class="sp"></span>
+  return blocAuto() + blocLibres() + `<div class="head"><h2>Apprentis</h2><span class="sp"></span>
     <select class="inp" style="width:220px" id="fSec"><option value="">Toutes les sections</option>${S.sections.map(s=>`<option value="${s.id}" ${fSec===s.id?"selected":""}>${esc(s.type)} · ${esc(s.nom)}</option>`).join("")}</select>
     <input class="inp" id="fQ" placeholder="Rechercher (nom, entreprise, tuteur)…" style="width:260px" value="${esc(fQ)}">
     <button class="btn pri" data-act="newapp">${ico("plus")} Ajouter</button></div>` + tableApprentis(aps, true);
@@ -1197,8 +1216,8 @@ document.addEventListener("click", e=>{
       toast("Reformulé. Relisez avant d'enregistrer."); },
     wkgo: ()=>{ wk = mondayOf(A.d); render(); },
     wk: ()=>{ wk = +A.n===0 ? startWeek() : addDays(wk, +A.n); render(); },
-    relier: ()=>{ const a=app(A.app); a.lien=A.k; save(); go("apprenti",a.id,"modules"); toast("Apprenti relié."); }, relierautre: ()=>mRelier(A.k),
-    delier: ()=>{ const a=app(A.app); if(confirm("Défaire le lien avec l'application ? Rien n'est supprimé.")){ delete a.lien; save(); render(); } }, ouvrefiche: ()=>dire({t:"fiche",id:A.id}),
+    relier: ()=>{ const a=app(A.app); a.lien=A.k; delete a.auto; delete a.refus; save(); go("apprenti",a.id,"modules"); toast("Apprenti relié."); }, relierautre: ()=>mRelier(A.k),
+    delier: ()=>{ const a=app(A.app); if(confirm("Défaire le lien avec l'application ? Rien n'est supprimé.")){ a.refus=[...(a.refus||[]),a.lien]; delete a.lien; delete a.auto; save(); render(); } }, autook: ()=>{ S.apprentis.forEach(a=>delete a.auto); save(); render(); toast("C'est noté."); }, ouvrefiche: ()=>dire({t:"fiche",id:A.id}),
     verrou: ()=>verrouiller(""),
     chgmdp: async()=>{ const p=await demanderMdp("Nouveau mot de passe (12 caractères minimum)"); if(p===null) return; if(p.length<12){ alert("Il faut au moins 12 caractères."); return; }
       const c=await demanderMdp("Confirmer le nouveau mot de passe"); if(c===null) return; if(c!==p){ alert("Les deux mots de passe sont différents."); return; }

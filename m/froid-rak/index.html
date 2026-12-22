@@ -221,6 +221,7 @@ tank:{n:'Bouteille d\'aspiration (suction tank)',s:['bpv'],r:"Réservoir sur la 
 acc:{n:'Cylindre accolé au compresseur',s:['bpv'],r:"Cylindre placé sur l'aspiration, contre le compresseur. Il n'a pas de nom sur le schéma ni dans le manuel.",F:"Sur l'aspiration.",C:"Sur l'aspiration.",src:"Schéma constructeur (sans nom)."}
 };
 const SY={comp:"Cercle : compresseur. Le point qui tourne indique la marche.",v4v:"Corps à 4 raccords avec sa bobine. Le dessin bascule entre la position froid et la position chaud.",ext:"Rectangle avec serpentin et ventilateur.",chg:"Piquage fermé.",s1:"Losange avec trait pointillé : filtre.",s2:"Losange avec trait pointillé : filtre.",eev:"Vanne de réglage commandée par un moteur.",vl:"Deux triangles opposés par la pointe : vanne d'arrêt.",vg:"Vanne d'arrêt avec son piquage.",ui:"Rectangle avec serpentin et ventilateur.",uni:"Deux demi-raccords serrés l'un contre l'autre.",tank:"Réservoir.",acc:"Réservoir."};
+const EN={comp:'Compressor',v4v:'Reversing valve',chg:'Charging pipe',s1:'Strainer',s2:'Strainer',eev:'Electric expansion valve',vl:'Service valve (1/4)',vg:'Service valve (3/8)',ui:'Indoor unit',uni:'Single-ended union',tank:'Suction tank',acc:'sans nom'};
 let mode='F',step=-1,sel='comp',play=true;
 const $=q=>document.querySelector(q),sv=$('#sv');
 const segs=[...document.querySelectorAll('.sg')],bxs=[...document.querySelectorAll('.bx')];
@@ -242,7 +243,7 @@ info();
 }
 function info(){
 const d=D[sel],m=mode==='F'?'froid':'chaud';
-$('#info').innerHTML=`<h2>${d.n}</h2><p style="color:var(--mut);font-style:italic;margin-top:4px">Sur le schéma constructeur : ${EN[sel]}</p>`+d.s.map(s=>`<span class="tag" style="background:${COL[s]}">${NAME[s]}</span> `).join('')+`<h3>Rôle</h3><p>${d.r}</p><h3>En mode ${m}</h3><p>${d[mode]}</p><h3>Symbole sur ce dessin</h3><p>${SY[sel]}</p><h3>Source</h3><p>${d.src}</p>`;
+$('#info').innerHTML=`<h2>${d.n}</h2>${EN[sel]?`<p style="color:var(--mut);font-style:italic;margin-top:4px">Sur le schéma constructeur : ${EN[sel]}</p>`:''}`+d.s.map(s=>`<span class="tag" style="background:${COL[s]}">${NAME[s]}</span> `).join('')+`<h3>Rôle</h3><p>${d.r}</p><h3>En mode ${m}</h3><p>${d[mode]}</p><h3>Symbole sur ce dessin</h3><p>${SY[sel]}</p><h3>Source</h3><p>${d.src}</p>`;
 }
 function pick(id){sel=id;if(step>=0){const i=ORD[mode].indexOf(DEP[id]||id);if(i>step)step=i}draw()}
 $('#bF').onclick=()=>{mode='F';if(step>=0)step=0,sel='comp';draw()};
