@@ -213,7 +213,7 @@
 
   // progression : on note qu'un module a été ouvert (sur cet appareil)
   (function () { var m = location.pathname.match(/\/m\/([^\/]+)\//); if (!m) return;
-    try { if (!localStorage.getItem('agc-vu:' + m[1])) localStorage.setItem('agc-vu:' + m[1], JSON.stringify(Date.now())); } catch (e) {} })();
+    try { if (!localStorage.getItem('agc-vu:' + m[1])) localStorage.setItem('agc-vu:' + m[1], JSON.stringify(Date.now())); if (sessionStorage.getItem('agc-ok') !== '1') localStorage.setItem('agc-der:' + m[1], JSON.stringify(Date.now())); } catch (e) {} })();
   var base = location.pathname.indexOf('/m/') >= 0 ? '../../' : './', acces = null;
   function verifAcces() {
     var m = location.pathname.match(/\/m\/([^\/]+)\//);

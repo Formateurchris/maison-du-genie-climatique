@@ -510,12 +510,12 @@ function progressionBas(){
  const V=vis(),L=comptables(V),fait=L.filter(d=>etat(d).s==='ok'),pc=L.length?Math.round(100*fait.length/L.length):0;
  const notes=L.map(etat).filter(e=>e.s==='ok'&&e.note!=null).map(e=>+e.note),moy=notes.length?(notes.reduce((a,b)=>a+b,0)/notes.length):null;
  const NIV=niveaux();let n=0;NIV.forEach((x,i)=>{if(pc>=x[0])n=i});const suiv=NIV[n+1];
- const prochain=L.find(d=>etat(d).s==='cours')||L.find(d=>etat(d).s==='afaire');
+ const der=d=>+ls.get('agc-der:'+idDe(d),0)||+ls.get('agc-vu:'+idDe(d),0)||0,prochain=unlocked?null:L.filter(d=>etat(d).s==='cours').sort((a,b)=>der(b)-der(a))[0];
  return `<section class="prog progb" aria-label="Ma progression, suite">
   <div class="pchif"><span><b>${fait.length}</b> / ${L.length} modules terminés</span>${moy!=null?`<span>Moyenne <b>${moy.toFixed(1).replace('.',',')}</b> / 20</span>`:''}</div>
   <p class="pnext">${suiv?`Encore <b>${Math.max(1,Math.ceil(suiv[0]*L.length/100)-fait.length)}</b> module${Math.ceil(suiv[0]*L.length/100)-fait.length>1?'s':''} pour atteindre le niveau <b>« ${suiv[1]} »</b>`:'Bravo, tout est terminé !'}</p>
   <div class="badges">${NIV.slice(1).map(x=>`<span class="badge${pc>=x[0]?' on':''}" title="${x[1]}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg><small>${x[1]}</small></span>`).join('')}</div>
- </section>${prochain?`<a class="next" href="${prochain.u}">${tuile(prochain)}<span class="nk">${etat(prochain).s==='cours'?'Reprendre':'Prochain module'}</span><b>${esc(prochain.t)}</b><span class="ng">Continuer <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>`:''}`;
+ </section>${prochain?`<a class="next" href="${prochain.u}">${tuile(prochain)}<span class="nk">Reprendre</span><b>${esc(prochain.t)}</b><span class="ng">Continuer <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>`:''}`;
 }
 let mode='A',dip=ls.get('agc-dip',''),notes=ls.get('agc-notes',{});
 const app=document.getElementById('app'),q=document.getElementById('q'),chips=document.getElementById('chips'),svg=document.getElementById('coll');
@@ -674,11 +674,12 @@ function decide(id,min,refus){const code=ss.get('agc-code');if(!code||LECTV())re
 setInterval(()=>{if(mode==='F'&&!document.hidden&&!['suivi','fiches'].includes(ss.get('agc-fvue')||'tableau')){FD.data&&chargeTableau()}},30000);
 function accueilModules(list){
  const L=list.filter(d=>!d.soon),parRub={},RV=rubsVis();RV.forEach(r=>parRub[r[0]]=L.filter(d=>rubDe(d)===r[0]));
- let rub=ss.get('agc-rub')||'';if(!parRub[rub]||(!parRub[rub].length&&rub!=='plan'&&rub!=='bpchantier'))rub=(RV.find(r=>parRub[r[0]].length)||RV[0])[0];
+ let rub=ss.get('agc-rub')||'';if(!parRub[rub]||(!parRub[rub].length&&rub!=='plan'&&rub!=='bpchantier'))rub='';
  let h=`<div class="sec" style="margin-top:8px"><h2>Mes modules${dip?' · '+DIP[dip]:''}</h2></div><div class="rubs" role="tablist" aria-label="Rubriques">`;
  RV.forEach(([k,nom])=>{const it=parRub[k],f=it.filter(d=>etat(d).s==='ok').length;
   h+=`<button role="tab" class="rubb" data-rub="${k}" aria-selected="${k===rub}"><span class="rubi">${svgI({tp:'flamme',techno:'radiateur',plan:'symboles',enr:'soleil',bpchantier:'chantier'}[k],22)}</span><b>${nom}</b><small>${it.length?f+' / '+it.length:'bientôt'}</small></button>`});
  h+='</div><div class="rubp" role="tabpanel">';
+ if(!rub)return h+'<p class="empty">Choisis une rubrique pour voir ses modules.</p></div>';
  const it=parRub[rub];
  if(!it.length)h+=`<p class="empty">Rien pour l’instant dans « ${(RUB.find(r=>r[0]===rub)||RUB[0])[1]} » : bientôt disponible.</p>`;
  THEMES.forEach(t=>{const g=it.filter(d=>themeDe(d)===t[0]);if(!g.length)return;const f=g.filter(d=>etat(d).s==='ok').length;
@@ -748,7 +749,7 @@ app.addEventListener('change',e=>{if(e.target.id==='fsec'){FD.sec=e.target.value
 app.addEventListener('click',e=>{const vb=e.target.closest('[data-vue]');if(vb&&mode==='F'){ss.set('agc-fvue',vb.dataset.vue);render();scrollTo({top:app.offsetTop-10,behavior:'smooth'});return}
  if(e.target.closest('[data-maj]')){FD.data=null;FD.err='';chargeTableau();render();return}
  const db=e.target.closest('button[data-id]');if(db){const sel=db.closest('.dmb').querySelector('select'),min=+(sel&&sel.value)||0;db.closest('.dmb').querySelectorAll('button,select').forEach(b=>b.disabled=true);decide(db.dataset.id,min,db.dataset.refus);return}
- if(e.target.id==='resetP')deconnecte();const r=e.target.closest('.rubb');if(r){ss.set('agc-rub',r.dataset.rub);render();const t=app.querySelector('.rubs');t&&t.scrollIntoView({block:'start',behavior:'smooth'})}});
+ if(e.target.id==='resetP')deconnecte();const r=e.target.closest('.rubb');if(r){ss.set('agc-rub',r.getAttribute('aria-selected')==='true'?'':r.dataset.rub);render();const t=app.querySelector('.rubs');t&&t.scrollIntoView({block:'start',behavior:'smooth'})}});
 app.addEventListener('click',async e=>{const b=e.target.closest('button[data-c]');if(!b)return;try{await navigator.clipboard.writeText(new URL(D[b.dataset.c].u,location.href).href);b.textContent='Lien copié'}catch(err){b.textContent='Copie refusée'}setTimeout(()=>b.textContent='Copier le lien',1600)});
 const PROF_FORM={prenom:'christophe',nom:'vandermeersch'},ADMIN_MAIL='christophe.vandermeersch@gmail.com';
 const norm=t=>String(t||'').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z]/g,'');
@@ -927,16 +928,17 @@ const rubsVis=()=>{const V=vis();return RUB.filter(r=>!r[3]||V.includes(r[3]))};
 const RUB_ICO={tp:'<path d="M14 7l3-3 3 3-3 3M17 4v0M4 20l9-9M11 9l4 4"/>',techno:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',plan:'<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/>',bpchantier:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.5h6V4M8.5 10h7M8.5 14h7M8.5 18h4"/>',enr:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'};
 function rubDe(d){const id=idDe(d);for(const r of RUB)if(r[2]&&r[2].includes(id))return r[0];return 'techno'}
 const SFI='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/></svg>';
+const rubOuv=new Set();mListe.addEventListener('toggle',e=>{const k=e.target.dataset&&e.target.dataset.rub;if(!k||mQ.value.trim())return;e.target.open?rubOuv.add(k):rubOuv.delete(k)},true);
 function drawMenu(){
  const V=vis(),s=sansA(mQ.value.trim()),p=ls.get('agc-profil',null);
  document.getElementById('mQui').textContent=LECT()?'Espace formateur · consultation':unlocked?(mode==='F'?(LECTV()?'Espace formateur':'Espace admin'):'Vue apprenti · '+(SPE[ss.get('agc-apercu')||'BP']||'')):(p?`${p.prenom} ${p.nom} · ${SPE[p.spe]||''}`:'');
  const tous=D.filter(d=>d.d.some(k=>V.includes(k))&&(mode==='F'||d.c!=='doc'));
- let h='',premier=true;
+ let h='';
  rubsVis().forEach(([k,nom])=>{const it=tous.filter(d=>rubDe(d)===k&&(!s||sansA(d.t+' '+d.k).includes(s)));
   if(s&&!it.length)return;
   const liste=it.length?it.map(d=>{const e=mode==='A'&&d.c!=='doc'&&!d.soon?etat(d):null;
     return `<a class="mitem" href="${d.u}"${d.c==='doc'?' target="_blank" rel="noopener"':''}>${tuile(d)}<span style="flex:1">${esc(d.t)}</span>${e&&e.s==='ok'?'<b class="mok" aria-label="terminé">✓</b>':''}</a>`}).join(''):'<p class="mvide">Bientôt disponible.</p>';
-  h+=`<details${s||premier?' open':''}><summary><span class="mrub"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${RUB_ICO[k]}</svg>${nom}<small>· ${it.length}</small></span>${CHEV}</summary><div style="padding:4px 0 6px">${liste}</div></details>`;premier=false});
+  h+=`<details data-rub="${k}"${s||rubOuv.has(k)?' open':''}><summary><span class="mrub"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${RUB_ICO[k]}</svg>${nom}<small>· ${it.length}</small></span>${CHEV}</summary><div style="padding:4px 0 6px">${liste}</div></details>`});
  const nAtt=FD.data?(FD.data.demandes||[]).filter(d=>d.statut==='attente').length:0;
  const fnav=LECTV()&&mode==='F'?(s?'':edMenu(nAtt)):(unlocked||LECT())&&mode==='F'&&!s?`<div class="mform"><p class="msous" style="padding-left:0"><span>${LECTV()?'Espace formateur':'Espace admin'}</span></p>${[['tableau','Tableau de bord','<path d="M3 13h8V3H3zM13 21h8V11h-8zM13 3v6h8V3zM3 21h8v-6H3z"/>'],['suivi','Suivi des apprentis','<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2 .7 3.2 2.5 3.6 5.2"/>'],['fiches','Suivi de formation','<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/>'],['demandes','Demandes d’accès','<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/>']].map(([k,l,ic])=>`<button class="mlien" data-fvue="${k}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg><span style="flex:1">${l}</span>${k==='demandes'&&nAtt?`<span class="nb">${nAtt}</span>`:''}</button>`).join('')}<p class="msous" style="padding-left:0"><span>Modules</span></p></div>`:'';
  const pa=ls.get('agc-profil',null),ent=(!unlocked&&pa&&pa.entreprise)||(unlocked&&mode==='E');
