@@ -102,8 +102,8 @@
       S.load = false;
       if (!r || !r.ok) { S.err = r && r.erreur === 'session' ? 'session' : 'Les fiches n’ont pas pu être chargées.'; }
       else { S.err = ''; S.liste = r.fiches || []; S.moi = r.moi || null; S.t = Date.now(); if (S.ouvert) rafraichitOuverte(); }
-      dessine();
-    }).catch(function () { S.load = false; S.err = 'Pas de connexion internet : les fiches ne peuvent pas être chargées.'; dessine(); });
+      dessine(); cfg.surListe && cfg.surListe();
+    }).catch(function () { S.load = false; S.err = 'Pas de connexion internet : les fiches ne peuvent pas être chargées.'; dessine(); cfg.surListe && cfg.surListe(); });
   }
 
   /* ---------- listes ---------- */
@@ -471,6 +471,9 @@
       dessine();
     },
     ouvre: ouvre,
+    // espace Formateur : liste des fiches sans les afficher, et ouverture directe d'une fiche
+    liste: function (role) { if (S.role !== role) { S.role = role; S.apercu = false; S.liste = null; S.err = ''; } if (!S.liste && !S.load && !S.err) charge(); return { liste: S.liste, err: S.err }; },
+    ouvreLecteur: function (id) { S.role = 'lecteur'; ouvre(id); },
     oublie: function () { S.liste = null; S.err = ''; S.role = ''; },
     aDesFiches: function (spe) { return !!(F && F.fiches[spe]); }
   };

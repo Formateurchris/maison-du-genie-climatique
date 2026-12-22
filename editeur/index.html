@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Éditeur formateur – La maison du génie climatique</title>
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; frame-src 'self'; base-uri 'none'; form-action 'none'">
+<style>
+/* ====== Base (aucune ressource externe) ====== */
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:var(--font);background:var(--bg);color:var(--txt);font-size:14.5px;line-height:1.45}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--accent)}
+h1,h2,h3{font-family:var(--font-title);margin:0}
+.muted{color:var(--muted)}
+.small{font-size:12.5px}
+#app{min-height:100vh;display:grid;grid-template-columns:var(--nav-w) 1fr}
+.nav{background:var(--nav-bg);color:var(--nav-txt);display:flex;flex-direction:column;gap:4px;padding:18px 12px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 18px}
+.brand .logo{width:34px;height:34px;border-radius:var(--r-sm);background:var(--accent);color:var(--accent-txt);display:grid;place-items:center;font-weight:800;flex:none}
+.brand b{display:block;font-family:var(--font-title);font-size:15px;letter-spacing:var(--title-ls)}
+.brand span{font-size:11.5px;opacity:.65}
+.nav a.lnk{display:flex;align-items:center;gap:11px;padding:9px 11px;border-radius:var(--r-sm);color:inherit;text-decoration:none;cursor:pointer;opacity:.8;font-weight:500}
+.nav a.lnk:hover{opacity:1;background:var(--nav-hover)}
+.nav a.lnk.on{opacity:1;background:var(--nav-on);color:var(--nav-on-txt)}
+.nav svg{width:19px;height:19px;flex:none}
+.nav .grow{flex:1}
+.navfoot{font-size:11.5px;opacity:.7;padding:8px 10px;line-height:1.4}
+main{min-width:0;display:flex;flex-direction:column}
+.topbar{display:flex;align-items:center;gap:14px;padding:16px 28px;border-bottom:1px solid var(--line);background:var(--top-bg);position:sticky;top:0;z-index:5}
+.topbar h1{font-size:20px;letter-spacing:var(--title-ls);text-transform:var(--title-tt)}
+.topbar .sp{flex:1}
+.savestate{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.savestate i{width:8px;height:8px;border-radius:50%;background:var(--ok);display:inline-block}
+.savestate.warn i{background:var(--danger)}
+#view{padding:24px 28px 60px;max-width:1400px;width:100%}
+.demo{background:var(--warn-bg);color:var(--warn-txt);border-radius:var(--r);padding:10px 14px;margin-bottom:18px;display:flex;gap:12px;align-items:center;font-size:13.5px}
+.demo .sp{flex:1}
+
+/* ====== Composants ====== */
+.card{background:var(--card);border:var(--card-border);border-radius:var(--r);box-shadow:var(--shadow);padding:18px}
+.card h2{font-size:15px;margin-bottom:12px;letter-spacing:var(--title-ls);text-transform:var(--title-tt)}
+.grid{display:grid;gap:18px}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g21{grid-template-columns:2fr 1fr;align-items:start}
+.g21>.grid{align-content:start}
+@media(max-width:1000px){.g4,.g3{grid-template-columns:repeat(2,1fr)}.g21,.g2{grid-template-columns:1fr}}
+.stat .n{font-size:32px;font-weight:800;font-family:var(--font-title);line-height:1.1}
+.stat .l{color:var(--muted);font-size:13px}
+.stat .bar{height:4px;border-radius:4px;background:var(--accent);margin-top:12px;width:40px}
+.btn{border:1px solid var(--line);background:var(--card);padding:8px 14px;border-radius:var(--r-sm);cursor:pointer;display:inline-flex;align-items:center;gap:7px;font-weight:500;white-space:nowrap}
+.btn:hover{border-color:var(--accent)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-txt)}
+.btn.pri:hover{filter:brightness(1.07)}
+.btn.dng{color:var(--danger)}
+.btn.sm{padding:5px 10px;font-size:13px}
+.btn svg{width:16px;height:16px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.row .sp{flex:1}
+.head{display:flex;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.head h2{font-size:22px;letter-spacing:var(--title-ls);text-transform:var(--title-tt)}
+.head .sp{flex:1}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:700;letter-spacing:.03em;color:#fff;background:var(--c,#777)}
+.t-CAP{--c:var(--cap)}.t-BP{--c:var(--bp)}.t-TP{--c:var(--tp)}.t-Autre{--c:var(--autre)}
+table.tb{width:100%;border-collapse:collapse}
+.tb th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600;padding:9px 10px;border-bottom:1px solid var(--line)}
+.tb td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tb tr.clk{cursor:pointer}
+.tb tr.clk:hover td{background:var(--hover)}
+.av{border-radius:50%;object-fit:cover;flex:none;background:var(--chip);display:inline-grid;place-items:center;font-weight:700;color:var(--accent);vertical-align:middle}
+.who{display:flex;align-items:center;gap:10px}
+.prog{height:7px;background:var(--chip);border-radius:7px;overflow:hidden;min-width:80px}
+.prog b{display:block;height:100%;background:var(--ok)}
+input.inp,select.inp,textarea.inp{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--input-bg)}
+.inp:focus{outline:2px solid var(--accent);outline-offset:-1px}
+label.f{display:block;font-size:12.5px;color:var(--muted);margin-bottom:12px}
+label.f .inp{margin-top:4px;color:var(--txt)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.tabs a{padding:9px 14px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;color:var(--muted);font-weight:500}
+.tabs a.on{color:var(--txt);border-color:var(--accent)}
+.list{display:flex;flex-direction:column}
+.li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.li:last-child{border:0}
+.dot{width:9px;height:9px;border-radius:50%;margin-top:6px;flex:none;background:var(--accent)}
+.dot.d{background:var(--danger)}.dot.w{background:var(--warnc)}
+.empty{color:var(--muted);padding:18px;text-align:center;font-size:13.5px}
+.seccard{cursor:pointer;transition:transform .12s}
+.seccard:hover{transform:translateY(-2px)}
+.seccard .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.seccard h3{font-size:17px;margin-bottom:4px}
+.seccard .stripe{height:5px;border-radius:5px;background:var(--c);margin:-4px 0 14px;opacity:.9}
+.mini{display:flex;gap:18px;margin-top:12px;font-size:13px;color:var(--muted)}
+.mini b{color:var(--txt);font-size:16px;display:block}
+/* Matrice compétences */
+.mx{overflow:auto}
+.mx table{border-collapse:separate;border-spacing:3px}
+.mx th{font-size:11.5px;font-weight:600;color:var(--muted);padding:4px 6px;text-align:left}
+.mx th.v{writing-mode:vertical-rl;transform:rotate(180deg);height:200px;white-space:nowrap;text-align:left;vertical-align:bottom}
+.cell{width:34px;height:30px;border-radius:6px;display:grid;place-items:center;font-size:11px;font-weight:700;cursor:pointer;background:var(--chip);color:var(--muted);user-select:none;border:0}
+.e1{background:var(--e1);color:#fff}.e2{background:var(--e2);color:#fff}.e3{background:var(--e3);color:#fff}
+.legend{display:flex;gap:14px;font-size:12.5px;color:var(--muted);margin:8px 0 14px;flex-wrap:wrap}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend .cell{width:22px;height:18px;cursor:default}
+.comp{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.comp .code{font-weight:700;min-width:48px;color:var(--accent)}
+.comp .lib{flex:1}
+.chips{display:flex;gap:4px}
+.chips button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:3px 10px;font-size:12px;cursor:pointer;color:var(--muted)}
+.chips button.on.s1{background:var(--e1);border-color:var(--e1);color:#fff}
+.chips button.on.s2{background:var(--e2);border-color:var(--e2);color:#fff}
+.chips button.on.s3{background:var(--e3);border-color:var(--e3);color:#fff}
+/* Suivi timeline */
+.tl{position:relative;padding-left:22px}
+.tl:before{content:"";position:absolute;left:6px;top:4px;bottom:4px;width:2px;background:var(--line)}
+.tli{position:relative;padding:0 0 16px}
+.tli:before{content:"";position:absolute;left:-21px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--card);border:3px solid var(--accent)}
+.tli .meta{font-size:12px;color:var(--muted);display:flex;gap:8px;align-items:center}
+.tli .txt{margin-top:3px;white-space:pre-wrap}
+.tag{font-size:11px;padding:1px 8px;border-radius:999px;background:var(--chip);color:var(--txt);font-weight:600}
+/* Éditeur */
+.ed{display:grid;grid-template-columns:270px 1fr;gap:18px;align-items:start}
+@media(max-width:900px){.ed{grid-template-columns:1fr}}
+.doclist .di{padding:10px 12px;border-radius:var(--r-sm);cursor:pointer;border:1px solid transparent;margin-bottom:4px}
+.doclist .di:hover{background:var(--hover)}
+.doclist .di.on{background:var(--hover);border-color:var(--accent)}
+.doclist .di b{display:block;font-size:13.5px;font-weight:600}
+.doclist .di span{font-size:11.5px;color:var(--muted)}
+.toolbar{display:flex;flex-wrap:wrap;gap:3px;padding:8px;border:1px solid var(--line);border-bottom:0;border-radius:var(--r-sm) var(--r-sm) 0 0;background:var(--chip);position:sticky;top:69px;z-index:3}
+.toolbar button{border:0;background:none;padding:6px 9px;border-radius:6px;cursor:pointer;font-size:13px;min-width:32px}
+.toolbar button:hover{background:var(--card)}
+.toolbar .sep{width:1px;background:var(--line);margin:4px 4px}
+.paper{min-height:62vh;border:1px solid var(--line);border-radius:0 0 var(--r-sm) var(--r-sm);background:#fff;color:#1d1d1f;padding:42px 52px;outline:none;font-family:Calibri,"Segoe UI",Arial,sans-serif;font-size:15px;line-height:1.55}
+.paper h1{font-size:26px;color:#1f3b63;font-family:inherit;margin:0 0 12px}
+.paper h2{font-size:19px;color:#1f3b63;font-family:inherit;margin:22px 0 8px;border-bottom:2px solid #e3e8ef;padding-bottom:4px}
+.paper h3{font-size:16px;font-family:inherit;margin:16px 0 6px}
+.paper table{border-collapse:collapse;width:100%;margin:10px 0}
+.paper td,.paper th{border:1px solid #b9c2cf;padding:6px 8px;min-width:40px}
+.paper th{background:#eef2f7}
+.paper img{max-width:100%}
+.paper .bx{border-left:5px solid #2f6fb3;background:#eef5fc;padding:10px 14px;margin:12px 0;border-radius:4px}
+.paper .bx.sec{border-color:#d0342c;background:#fdeeee}
+.paper .bx.ret{border-color:#e39a12;background:#fff6e5}
+.docmeta{display:grid;grid-template-columns:1fr 200px 170px;gap:10px;margin-bottom:12px}
+/* Planning */
+.week{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+@media(max-width:1000px){.week{grid-template-columns:repeat(2,1fr)}}
+.day{background:var(--card);border:var(--card-border);border-radius:var(--r);min-height:260px;padding:10px;box-shadow:var(--shadow)}
+.day.today{outline:2px solid var(--accent)}
+.day h4{margin:0 0 8px;font-size:13px;text-transform:capitalize;color:var(--muted);font-weight:600}
+.day h4 b{color:var(--txt);font-size:18px;margin-right:4px}
+.ev{border-left:4px solid var(--c);background:var(--hover);padding:7px 9px;border-radius:6px;margin-bottom:7px;cursor:pointer;font-size:12.5px}
+.ev b{display:block;font-size:12.5px;line-height:1.3}
+.ev{padding:6px 8px;margin-bottom:6px}
+/* Thèmes (aperçu) */
+.thcards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.thc{border:2px solid var(--line);border-radius:var(--r);padding:10px;cursor:pointer;background:var(--card)}
+.thc.on{border-color:var(--accent)}
+.thc .pv{height:90px;border-radius:8px;display:grid;overflow:hidden;margin-bottom:8px}
+/* Modale */
+.ov{position:fixed;inset:0;background:rgba(10,14,20,.45);display:grid;place-items:center;z-index:50;padding:20px}
+.mod{background:var(--card);color:var(--txt);border-radius:var(--r);width:min(560px,100%);max-height:90vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.3);padding:22px}
+.mod h3{font-size:18px;margin-bottom:16px}
+.mod .acts{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#1d232a;color:#fff;padding:10px 18px;border-radius:999px;font-size:13.5px;z-index:60;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+
+/* =========================================================
+   DESIGN — TABLEAU (retenu en v1.1) : moderne, cartes arrondies, barre d'icônes
+   ========================================================= */
+body.th-tableau{
+ --font:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+ --font-title:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+ --title-ls:-.01em;--title-tt:none;
+ --bg:#eef1f7;--card:#fff;--card-border:0;--txt:#1b2233;--muted:#6b7489;--line:#e6e9f0;
+ --accent:#5b4ee6;--accent-txt:#fff;--top-bg:rgba(238,241,247,.9);--hover:#f4f3ff;--chip:#eef0f6;--input-bg:#f8f9fc;
+ --nav-w:92px;--nav-bg:#fff;--nav-txt:#4a5268;--nav-hover:#f1f0ff;--nav-on:#5b4ee6;--nav-on-txt:#fff;
+ --r:18px;--r-sm:11px;--shadow:0 2px 12px rgba(27,34,51,.06);--shadow-sm:0 1px 4px rgba(27,34,51,.12);
+ --ok:#12b886;--danger:#f0475c;--warnc:#f59f00;--warn-bg:#fff3d6;--warn-txt:#7a5200;
+ --cap:#4c6ef5;--bp:#fd7e14;--tp:#12b886;--autre:#868e96;--e1:#f0475c;--e2:#f59f00;--e3:#12b886;
+}
+body.th-tableau .nav{align-items:center;padding:16px 8px;box-shadow:2px 0 14px rgba(27,34,51,.05)}
+body.th-tableau .brand{flex-direction:column;padding:0 0 16px}
+body.th-tableau .brand div{display:none}
+body.th-tableau .brand .logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#5b4ee6,#a855f7);color:#fff}
+body.th-tableau .nav a.lnk{flex-direction:column;gap:4px;font-size:10.5px;padding:10px 4px;width:74px;text-align:center;border-radius:14px}
+body.th-tableau .nav svg{width:22px;height:22px}
+body.th-tableau .navfoot{display:none}
+body.th-tableau .topbar{border-bottom:0}
+body.th-tableau .topbar h1{font-size:24px;font-weight:750}
+body.th-tableau .stat{position:relative;overflow:hidden}
+body.th-tableau .stat:after{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:var(--sc,#5b4ee6);opacity:.1}
+body.th-tableau .stat .bar{background:var(--sc,#5b4ee6)}
+body.th-tableau .stat .n{color:var(--txt)}
+body.th-tableau .btn{border-color:transparent;background:#fff;box-shadow:var(--shadow-sm)}
+body.th-tableau .btn.pri{background:var(--accent)}
+body.th-tableau .seccard{border-top:0}
+body.th-tableau .day{border-radius:16px}
+@media print{.nav,.topbar{display:none}}
+[hidden]{display:none!important}
+.cn{display:inline-grid;place-items:center;min-width:38px;height:38px;border-radius:10px;border:2px solid var(--line);background:#fff;font-weight:700;font-style:normal;cursor:pointer}.cleg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--muted);margin-bottom:6px}.cleg .cn{min-width:26px;height:22px;border-radius:6px;font-size:11px;margin-right:6px;padding:0 4px;cursor:default}.cn.on,.cleg .cn{color:#fff;border-color:transparent}.nN.on,.cleg .nN{background:#5a6478}.n1.on,.cleg .n1{background:#d0342c}.n2.on,.cleg .n2{background:#c2620a}.n3.on,.cleg .n3{background:#2f6fb3}.n4.on,.cleg .n4{background:#0b7a55}.ccfl{display:flex;gap:14px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.ccfl .ct{flex:1;min-width:0}.ccfl ul{margin:4px 0 0;padding-left:18px;font-size:12.5px;color:var(--muted)}.ccfl .code{color:var(--accent)}.cc{display:flex;gap:5px;flex:none}.ccfbar{position:sticky;top:0;z-index:4;display:flex;gap:26px;background:#fff;border-radius:14px;padding:10px 18px;margin-bottom:14px;box-shadow:0 4px 14px rgba(27,34,51,.12)}.cb span{display:block;font-size:11.5px;color:var(--muted)}.cb b{font-size:17px}@media(max-width:760px){.ccfl{flex-direction:column;align-items:stretch}.cc .cn{flex:1}.ccfbar{gap:14px;padding:8px 12px}.cb b{font-size:15px}}.integre .topbar{position:static}
+.crit{margin:3px 0 0;padding-left:17px;font-size:12.5px;color:var(--muted);font-weight:400}
+.tpn{padding:0 12px;white-space:nowrap}
+.mx .grp{border-left:2px solid var(--line);padding:4px 6px;font-size:12px;line-height:1.15;vertical-align:top;text-align:left}.mx .grp b{color:var(--accent);font-size:14px;margin-right:5px}.mx .grp span{display:block;white-space:normal;font-weight:600;font-size:11px}.grpt{font-size:15px;margin:16px 0 4px;padding-top:10px;border-top:1px solid var(--line)}.grpt b{color:var(--accent)}
+.nbd{background:#ffc629;color:#1b2127;border-radius:99px;padding:0 6px;font-size:11px}
+.integre .nav{display:none}.integre #app{grid-template-columns:minmax(0,1fr)}
+#gate{min-height:100vh;display:grid;place-items:center;padding:20px;background:#eef1f7}#gate form{width:min(100%,420px);padding:26px}#gate .err{color:var(--danger);font-weight:600;min-height:1.5em}
+#view .doclist{max-width:100%}.ov .mod{max-height:calc(100vh - 20px);overflow:auto}
+@media(max-width:760px){.demo{flex-wrap:wrap}#app{grid-template-columns:minmax(0,1fr)}.nav{position:static;height:auto;flex-direction:row;flex-wrap:wrap;padding:8px}.nav .brand,.nav .grow,.navfoot{display:none}.nav a.lnk{padding:8px 10px}#view .grid{grid-template-columns:minmax(0,1fr)!important}#view .card{overflow-x:auto}.topbar{position:static;padding:10px 14px}}
+</style>
+</head>
+<body class="th-tableau">
+<div id="app" hidden>
+  <aside class="nav" id="nav"></aside>
+  <main>
+    <header class="topbar">
+      <h1 id="ttl">Tableau de bord</h1>
+      <div class="sp"></div>
+      <div class="savestate" id="savestate" style="background:#fff;padding:6px 12px;border-radius:999px;box-shadow:var(--shadow-sm)"><i></i><span>Enregistré</span></div>
+    </header>
+    <div id="view"></div>
+  </main>
+</div>
+<input type="file" id="fileImport" accept=".json,application/json" hidden>
+<input type="file" id="fileSection" accept=".json,application/json" hidden>
+<input type="file" id="fileIcs" accept=".ics,text/calendar" hidden>
+<input type="file" id="fileImg" accept="image/*" hidden>
+
+<script>
+"use strict";
+/* ==========================================================
+   Éditeur formateur — intégré à La maison du génie climatique
+   Données chiffrées, gardées dans ce navigateur : rien n'est envoyé
+   ========================================================== */
+const VERSION = "4.6.0";
+// accès : code administrateur ou compte formateur ; chaque compte a son propre coffre sur l'appareil
+let ADMIN = false, COMPTE = null; try{ ADMIN = sessionStorage.getItem("agc-ok")==="1"; COMPTE = JSON.parse(localStorage.getItem("agc-compte")||"null"); }catch(e){}
+const FORMATEUR = !ADMIN && COMPTE && COMPTE.role==="formateur";
+const empreinte = t => { let h=5381; for(const c of String(t).trim().toLowerCase()) h=(h*33^c.codePointAt(0))>>>0; return h.toString(36); };
+const KEY = "agc-editeur-coffre" + (FORMATEUR ? "-"+empreinte(COMPTE.mail||COMPTE.nom||"") : "");
+const THEMES = {tableau:"Tableau"};
+const TYPES = ["CAP","BP","TP","Autre"];
+const SUIVI_TYPES = ["Visite en entreprise","Entretien","Appel tuteur","Absence / retard","Comportement","Remarque","Évaluation"];
+const DOC_TYPES = ["Séquence","Séance","Fiche cours","Évaluation","TP / atelier","Autre"];
+const ETATS = ["—","NA","EC","A"]; // 0 non évalué, 1 non acquis, 2 en cours, 3 acquis
+
+const $ = s => document.querySelector(s);
+const uid = () => Math.random().toString(36).slice(2,10);
+const iso = d => { const z = new Date(d.getTime() - d.getTimezoneOffset()*60000); return z.toISOString().slice(0,10); };
+const today = () => iso(new Date());
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fd = s => s ? new Date(s+"T12:00").toLocaleDateString("fr-FR",{day:"2-digit",month:"short",year:"numeric"}) : "—";
+const daysBetween = (a,b) => Math.round((new Date(b+"T12:00") - new Date(a+"T12:00"))/86400000);
+const addDays = (s,n) => { const d = new Date(s+"T12:00"); d.setDate(d.getDate()+n); return iso(d); };
+
+const ICON = {
+ dash:'<path d="M3 13h8V3H3zm10 8h8V11h-8zM3 21h8v-6H3zm10-18v6h8V3z"/>',
+ sec:'<path d="M12 3 1 9l11 6 9-4.9V17h2V9zM5 13.2v4L12 21l7-3.8v-4L12 17z"/>',
+ app:'<path d="M16 11a4 4 0 1 0-4-4 4 4 0 0 0 4 4m-8 0a3 3 0 1 0-3-3 3 3 0 0 0 3 3m0 2c-2.3 0-7 1.2-7 3.5V19h7v-2.5c0-.9.4-2.3 2.6-3.3A11 11 0 0 0 8 13m8 0c-2.7 0-8 1.3-8 4v2h16v-2c0-2.7-5.3-4-8-4"/>',
+ ed:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm-1 7V3.5L18.5 9zM8 13h8v2H8zm0 4h5v2H8z"/>',
+ cal:'<path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m0 16H5V10h14zM7 12h5v5H7z"/>',
+ set:'<path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7 7 0 0 0-1.7-1L15 3h-4l-.4 2.9a7 7 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7 7 0 0 0 1.7 1L11 21h4l.4-2.9a7 7 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 3.5-3.5 3.5 3.5 0 0 1-3.5 3.5"/>',
+ cloche:'<path d="M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2m6-6v-5c0-3.1-1.6-5.6-4.5-6.3V4a1.5 1.5 0 0 0-3 0v.7C7.6 5.4 6 7.9 6 11v5l-2 2v1h16v-1z"/>',
+ plus:'<path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6z"/>',
+ dl:'<path d="M5 20h14v-2H5zM19 9h-4V3H9v6H5l7 7z"/>',
+ up:'<path d="M5 20h14v-2H5zm4-4h6v-6h4l-7-7-7 7h4z"/>',
+ print:'<path d="M19 8H5a3 3 0 0 0-3 3v6h4v4h12v-4h4v-6a3 3 0 0 0-3-3m-3 11H8v-5h8zm3-7a1 1 0 1 1 1-1 1 1 0 0 1-1 1M18 3H6v4h12z"/>'
+};
+const ico = n => `<svg viewBox="0 0 24 24" fill="currentColor">${ICON[n]}</svg>`;
+
+/* ---------------- Mot de passe et chiffrement (AES-256, clé dérivée par PBKDF2) ---------------- */
+const ITER = 600000, VERROU_MIN = 15;
+let CLE = null, SEL = null, ecritures = Promise.resolve(), enAttente = 0, dernierGeste = Date.now();
+const b64 = u => { let s=""; new Uint8Array(u).forEach(x=>s+=String.fromCharCode(x)); return btoa(s); };
+const ub64 = s => Uint8Array.from(atob(s), c=>c.charCodeAt(0));
+async function deriver(mdp, sel){
+  const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(mdp.normalize("NFC")), "PBKDF2", false, ["deriveKey"]);
+  return crypto.subtle.deriveKey({name:"PBKDF2",hash:"SHA-256",salt:sel,iterations:ITER}, k, {name:"AES-GCM",length:256}, false, ["encrypt","decrypt"]);
+}
+async function chiffrer(texte, cle=CLE, sel=SEL){
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const c = await crypto.subtle.encrypt({name:"AES-GCM",iv}, cle, new TextEncoder().encode(texte));
+  return {app:"Editeur Formateur", chiffre:1, sel:b64(sel), iv:b64(iv), c:b64(c)};
+}
+async function dechiffrer(o, cle){ return new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:ub64(o.iv)}, cle, ub64(o.c))); }
+function coffre(){ try{ return JSON.parse(localStorage.getItem(KEY)); }catch(e){ return null; } }
+
+/* ---------------- Nettoyage : ni photo, ni téléphone, ni e-mail, ni date de naissance ---------------- */
+const RE_INIT = /^\p{L}\.( \d+)?$/u;
+const initiale = n => { n=String(n||"").trim(); return RE_INIT.test(n) ? n : n ? n[0].toUpperCase()+"." : ""; };
+const RE_TEL = /(?:\+33\s?|\b0)[1-9](?:[\s.\-]?\d{2}){4}\b/g, RE_MAIL = /[\w.+-]+@[\w-]+\.[\w.-]+/g;
+function nettoyer(d){
+  const aps = (Array.isArray(d.apprentis)?d.apprentis:[]).filter(a=>a && typeof a==="object");
+  const q = x => x.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"), cap = w => w.toLowerCase().replace(/(^|[\s'-])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase());
+  const regles = [];
+  aps.forEach(a=>{ const n=String(a.nom||"").trim(), p=String(a.prenom||"").trim(); if(n.length<2 || RE_INIT.test(n)) return;
+    const v=[...new Set([n,n.toUpperCase(),cap(n)])].map(q).join("|"), court=(p+" "+initiale(n)).trim();
+    if(p) regles.push([new RegExp("(?<!\\p{L})(?:"+q(p)+"\\s+(?:"+v+")|(?:"+v+")\\s+"+q(p)+")(?!\\p{L})","gu"), court]);
+    regles.push([new RegExp("(?<!\\p{L})(?:"+v+")(?!\\p{L})","gu"), court]); });
+  const texte = t => { t=String(t||""); regles.forEach(([r,c])=>{ t=t.replace(r,()=>c); }); return t.replace(RE_TEL,"[numéro retiré]").replace(RE_MAIL,"[e-mail retiré]"); };
+  aps.forEach(a=>{
+    ["photo","tel","email","naissance"].forEach(k=>delete a[k]);
+    a.prenom=String(a.prenom||"").trim(); a.notes=texte(a.notes);
+    a.suivis=(Array.isArray(a.suivis)?a.suivis:[]).map(x=>({...x,date:x.date||today(),texte:texte(x.texte)})); a.evals=a.evals||{};
+    a.nom=initiale(a.nom); a.entreprise=a.entreprise||""; a.tuteur=String(a.tuteur||"").replace(RE_TEL,"").replace(RE_MAIL,"").trim();
+    if(Array.isArray(a.majChamps)) a.majChamps=a.majChamps.filter(k=>!["photo","tel","email","naissance"].includes(k));
+  });
+  (Array.isArray(d.seances)?d.seances:[]).forEach(x=>{ x.titre=texte(x.titre); if(x.notes) x.notes=texte(x.notes); });
+  (Array.isArray(d.documents)?d.documents:[]).forEach(x=>{ x.contenu=regles.reduce((t,[r,c])=>t.replace(r,()=>c), String(x.contenu||"")); });
+  if(d.settings){ delete d.settings.cleIA; delete d.settings.modeleIA; }
+  return d;
+}
+function homonymes(s){ // « Lucas B. » en double dans une section : le second devient « Lucas B. 2 »
+  const vus={}; s.apprentis.forEach(a=>{ const base=a.nom.replace(/ \d+$/,""); let n=a.nom, i=2, k=x=>a.sectionId+"|"+a.prenom.toLowerCase()+"|"+x; while(vus[k(n)]) n=base+" "+i++; vus[k(n)]=1; a.nom=n; });
+}
+
+/* ---------------- Données ---------------- */
+function emptyState(){
+  return { version:1, meta:{creation:new Date().toISOString(), maj:null, export:null, demo:false},
+    settings:{formateur:FORMATEUR ? [COMPTE.nom,COMPTE.prenom].filter(Boolean).join(" ") : "Vandermeersch Christophe", etablissement:"", theme:"tableau"},
+    sections:[], apprentis:[], documents:[], seances:[] };
+}
+function demoState(){
+  const s = emptyState(); s.meta.demo = true;
+  const comp = (arr) => arr.map((l,i)=>({id:uid(), code:"C"+(i+1), libelle:l}));
+  const base = ["Préparer son intervention (exemple)","Réaliser l'installation (exemple)","Contrôler et mettre en service (exemple)","Communiquer avec le client (exemple)","Respecter les règles de sécurité (exemple)"];
+  const cap = {id:uid(), type:"CAP", nom:"CAP MIT — 1re année", annee:"2026-2027", competences:comp(base)};
+  const bp  = {id:uid(), type:"BP",  nom:"BP — 1re année", annee:"2026-2027", competences:comp(base.slice(0,4))};
+  const tp  = {id:uid(), type:"TP",  nom:"TP Plombier chauffagiste — Groupe A", annee:"Session 2027", competences:comp(base.slice(1,5))};
+  s.sections = [cap,bp,tp];
+  appliquerRef(cap,"MIT",true,[]); appliquerRef(bp,"BP",true,[]); appliquerRef(tp,"TPPC",true,[]);
+  const t = today();
+  const mk = (sec,prenom,nom,ent,tut,deb,fin,ev) => {
+    const ap = {id:uid(), sectionId:sec.id, prenom, nom, entreprise:ent, tuteur:tut, debut:deb, fin, notes:"", suivis:[], evals:{}};
+    sec.competences.forEach((c,i)=> ap.evals[c.id] = ev[i%ev.length] ?? 0);
+    return ap;
+  };
+  s.apprentis = [
+    mk(cap,"Lucas","F.","Entreprise exemple 1","M. Tuteur","2026-09-01","2028-08-31",[3,2,1,2,3]),
+    mk(cap,"Inès","B.","Entreprise exemple 2","Mme Tutrice","2026-09-01","2028-08-31",[3,3,2,3,3]),
+    mk(cap,"Yanis","C.","Entreprise exemple 3","M. Tuteur","2026-09-15","2028-08-31",[2,1,0,1,2]),
+    mk(bp,"Emma","F.","Entreprise exemple 4","M. Tuteur","2025-09-01","2027-01-10",[3,3,3,2]),
+    mk(bp,"Noah","E.","Entreprise exemple 5","Mme Tutrice","2025-09-01","2027-06-30",[2,2,1,2]),
+    mk(tp,"Léa","D.","Entreprise exemple 6","M. Tuteur","2026-10-01","2027-06-30",[1,2,0,0]),
+  ];
+  const A = s.apprentis;
+  A[0].suivis.push({id:uid(),date:addDays(t,-12),type:"Visite en entreprise",texte:"Exemple de compte rendu de visite."});
+  A[1].suivis.push({id:uid(),date:addDays(t,-5),type:"Entretien",texte:"Exemple d'entretien individuel."});
+  A[2].suivis.push({id:uid(),date:addDays(t,-80),type:"Appel tuteur",texte:"Exemple d'appel au tuteur."});
+  A[3].suivis.push({id:uid(),date:addDays(t,-20),type:"Remarque",texte:"Exemple de remarque."});
+  A[4].suivis.push({id:uid(),date:addDays(t,-3),type:"Absence / retard",texte:"Exemple : retard de 15 min."});
+  const doc = {id:uid(), sectionId:cap.id, type:"Séquence", titre:"Modèle de fiche séquence", maj:new Date().toISOString(), contenu:TEMPLATES["Séquence"]};
+  s.documents = [doc];
+  const mon = startWeek();
+  s.seances = [
+    {id:uid(), sectionId:cap.id, date:mon, debut:"08:00", fin:"12:00", titre:"Séance exemple — atelier", lieu:"Atelier", docId:doc.id},
+    {id:uid(), sectionId:bp.id, date:addDays(mon,1), debut:"13:30", fin:"17:00", titre:"Séance exemple — cours", lieu:"Salle", docId:""},
+    {id:uid(), sectionId:tp.id, date:addDays(mon,3), debut:"08:00", fin:"12:00", titre:"Séance exemple — TP", lieu:"Atelier", docId:""},
+  ];
+  return s;
+}
+const TEMPLATES = {
+ "Séquence": `<h1>Titre de la séquence</h1><p><b>Section :</b> … &nbsp; <b>Durée :</b> … &nbsp; <b>Période :</b> …</p><h2>Objectif</h2><p>…</p><h2>Prérequis</h2><ul><li>…</li></ul><h2>Compétences visées</h2><ul><li>…</li></ul><h2>Déroulement</h2><table><tr><th>Étape</th><th>Durée</th><th>Activité</th><th>Supports</th></tr><tr><td>1</td><td></td><td></td><td></td></tr><tr><td>2</td><td></td><td></td><td></td></tr></table><h2>Évaluation</h2><p>…</p>`,
+ "Séance": `<h1>Titre de la séance</h1><p><b>Date :</b> … &nbsp; <b>Durée :</b> …</p><h2>Objectif de la séance</h2><p>…</p><h2>Matériel</h2><ul><li>…</li></ul><h2>Déroulement</h2><ol><li>…</li></ol>`,
+ "Fiche cours": `<h1>Titre du cours</h1><h2>1. …</h2><p>…</p><div class="bx ret"><b>À retenir :</b> …</div>`,
+ "Évaluation": `<h1>Évaluation — …</h1><p><b>Nom :</b> ………… &nbsp; <b>Prénom :</b> ………… &nbsp; <b>Date :</b> …………</p><table><tr><th>Critère</th><th>NA</th><th>EC</th><th>A</th></tr><tr><td>…</td><td></td><td></td><td></td></tr></table>`,
+ "TP / atelier": `<h1>TP — …</h1><div class="bx sec"><b>Sécurité :</b> …</div><h2>Matériel</h2><ul><li>…</li></ul><h2>Travail demandé</h2><ol><li>…</li></ol>`,
+ "Autre": `<h1>Nouveau document</h1><p>…</p>`
+};
+
+let S = null, memOnly = false;
+function migrate(s){ // garantit la compatibilité entre versions
+  nettoyer(s); const e = emptyState();
+  s.meta = Object.assign(e.meta, s.meta||{}); s.settings = Object.assign(e.settings, s.settings||{});
+  ["sections","apprentis","documents","seances"].forEach(k=> s[k] = Array.isArray(s[k]) ? s[k] : []);
+  s.apprentis.forEach(a=>{a.suivis=a.suivis||[]; a.evals=a.evals||{};});
+  s.sections.forEach(x=>x.competences=x.competences||[]);
+  if(s.meta.demo) s.sections.forEach(x=>{ const r=devineRef(x)||(x.type==="TP"?"TPPC":""); if(r && !x.ref && x.competences.length && x.competences.every(c=>/\(exemple\)$/.test(c.libelle))) appliquerRef(x,r,true,s.apprentis); });
+  homonymes(s); return s;
+}
+let saveT = null;
+function save(soft){
+  clearTimeout(saveT); saveT = null; if(!S || !CLE) return;
+  const doit = () => { saveT = null; if(!S || !CLE) return; S.meta.maj = new Date().toISOString();
+    const txt = JSON.stringify(S), cle = CLE, sel = SEL; enAttente++;
+    ecritures = ecritures.then(async()=>{ try{ const o = await chiffrer(txt, cle, sel); localStorage.setItem(KEY, JSON.stringify(o)); memOnly=false; setSaved(true); }catch(e){ memOnly = true; setSaved(false); } finally{ enAttente--; } }); };
+  if(soft) saveT = setTimeout(doit, 500); else doit();
+}
+function setSaved(ok){
+  const el = $("#savestate");
+  el.classList.toggle("warn", !ok);
+  el.querySelector("span").textContent = ok ? "Enregistré " + new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}) : "Non enregistré — exportez une sauvegarde";
+}
+const sec = id => S.sections.find(x=>x.id===id);
+const app = id => S.apprentis.find(x=>x.id===id);
+const docu = id => S.documents.find(x=>x.id===id);
+const fullName = a => `${a.prenom} ${a.nom}`;
+const lastSuivi = a => a.suivis.map(x=>x.date).sort().pop() || null;
+function progression(a){ const s = sec(a.sectionId); if(!s||!s.competences.length) return 0;
+  const n = s.competences.filter(c=>a.evals[c.id]===3).length; return Math.round(100*n/s.competences.length); }
+function startWeek(){ const t=today(), k=new Date(t+"T12:00").getDay(); return mondayOf(k===6||k===0 ? addDays(t,2) : t); } // le week-end, on prépare la semaine suivante
+function mondayOf(d){ const x = new Date(d+"T12:00"); const k = (x.getDay()+6)%7; x.setDate(x.getDate()-k); return iso(x); }
+function av(a, n=34){ const st=`width:${n}px;height:${n}px;font-size:${Math.round(n*.38)}px`;
+  return `<span class="av" style="${st}">${esc((a.prenom[0]||"")+(a.nom[0]||"")).toUpperCase()}</span>`; }
+function badge(s){ return s ? `<span class="badge t-${esc(s.type)}">${esc(s.type)}</span>` : ""; }
+
+/* ---------------- Navigation ---------------- */
+let R = {v:"dash", id:null, tab:null};
+const VIEWS = [["dash","Tableau de bord","dash"],["sections","Sections","sec"],["apprentis","Suivi","app"],["editeur","Éditeur","ed"],["planning","Planning","cal"],["demandes","Demandes","cloche"],["params","Paramètres","set"]];
+function go(v,id=null,tab=null){ R = {v,id,tab}; render(); window.scrollTo(0,0); }
+function renderNav(){
+  $("#nav").innerHTML = `<div class="brand"><div class="logo">EF</div><div><b>Éditeur Formateur</b><span>v${VERSION} · chiffré</span></div></div>`
+   + VIEWS.filter(x=>INTEGRE||x[0]!=="demandes").map(([k,l,i])=>`<a class="lnk ${R.v===k||(k==="apprentis"&&["apprenti","grille","fiches","modules"].includes(R.v))?"on":""}" data-go="${k}">${ico(i)}<span>${l}${k==="demandes"&&EXT.demandes?` <b class="nbd">${EXT.demandes}</b>`:""}</span></a>`).join("")
+   + `<div class="grow"></div><a class="lnk" data-act="verrou">🔒<span>Verrouiller</span></a>${self===top?`<a class="lnk" href="../#formateur">←<span>Espace formateur</span></a>`:""}<div class="navfoot">${esc(S.settings.formateur)}<br>${esc(S.settings.etablissement)}</div>`;
+}
+function applyTheme(){ document.body.className = "th-tableau"; }
+function render(){
+  applyTheme(); renderNav();
+  const titles = {dash:"Tableau de bord", sections:"Sections", section:"Section", apprentis:"Suivi des apprentis", apprenti:"Suivi de l'apprenti", grille:"Grille de compétences", ccf:"CCF et titre professionnel", ccfev:"CCF et titre professionnel", fiches:"Fiches A3", modules:"Modules et accès", demandes:"Demandes d'accès", editeur:"Éditeur de documents", planning:"Planning", params:"Paramètres"};
+  $("#ttl").textContent = titles[R.v] || "";
+  if(R.v==="section"||R.v==="apprenti") document.querySelectorAll('.lnk').forEach(a=>a.classList.toggle("on", a.dataset.go === (R.v==="section"?"sections":"apprentis")));
+  const banner = S.meta.demo ? `<div class="demo"><b>Données d'exemple.</b> <span>Remplacez-les par vos sections, apprentis et référentiels.</span><span class="sp"></span><button class="btn sm" data-act="cleardemo">Tout effacer et commencer</button></div>` : "";
+  const exportWarn = (!S.meta.demo && S.apprentis.length && (!S.meta.export || daysBetween(S.meta.export.slice(0,10), today())>7))
+     ? `<div class="demo"><b>Pensez à sauvegarder.</b> <span>${S.meta.export?"Dernière sauvegarde le "+fd(S.meta.export.slice(0,10)):"Aucune sauvegarde exportée pour l'instant"}.</span><span class="sp"></span><button class="btn sm" data-act="export">${ico("dl")} Exporter maintenant</button></div>` : "";
+  const fn = {dash:vDash, sections:vSections, section:vSection, apprentis:vApprentis, apprenti:vApprenti, editeur:vEditeur, planning:vPlanning, params:vParams, grille:vGrille, ccf:vCCF, ccfev:()=>estTP(sec(app(R.id)?.sectionId))?vTPev():vCCFev(), fiches:()=>vZone("fiches"), modules:()=>vZone("modules"), demandes:()=>vZone("demandes")}[R.v] || vDash;
+  $("#view").innerHTML = (VUES_APP[R.v] ? "" : banner + exportWarn) + fn();
+  direZone();
+  if(R.v==="editeur") bindEditor();
+}
+
+/* ---------------- Lien avec l'application (résultats, fiches A3, demandes) ----------------
+   Les données en ligne sont seulement affichées : elles ne sont jamais enregistrées dans l'éditeur. */
+const INTEGRE = self!==top;
+let EXT = {pret:false, err:"", personnes:[], demandes:0, chargeFiches:true, errFiches:""}, versApres = null;
+const cible = () => location.protocol.startsWith("http") ? location.origin : "*";
+const dire = o => { if(INTEGRE) parent.postMessage({ef:1,...o}, cible()); };
+const plat = t => String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim().toLowerCase();
+const personne = a => a.lien ? EXT.personnes.find(p=>empreinte(p.k)===a.lien) : null;
+const relies = () => new Set(S.apprentis.map(a=>a.lien).filter(Boolean));
+const libres = () => { const r=relies(); return EXT.personnes.filter(p=>!r.has(empreinte(p.k))); };
+const ressemble = (a,p) => plat(a.prenom)===plat(p.prenom) && plat(a.nom)[0]===plat(p.nom)[0];
+const VUES_APP = {fiches:"fiches", modules:"suivi", demandes:"demandes"};
+function allerVers(v){ if(v==="verrou"){ verrouiller(""); return; } go(["dash","sections","apprentis","grille","ccf","fiches","modules","editeur","planning","demandes","params"].includes(v)?v:"dash"); }
+const vueMenu = () => !CLE ? "" : ({section:"sections",apprenti:"apprentis",ccfev:"ccf"}[R.v]||R.v);
+if(INTEGRE) document.documentElement.classList.add("integre"); // le menu est dans la colonne de gauche de l'application
+function direZone(){
+  if(!INTEGRE) return; const z = CLE && $("#zoneApp");
+  if(!z){ dire({t:"zone",v:null,vue:vueMenu()}); return; }
+  const r0 = z.getBoundingClientRect(), y = Math.max(0, r0.top+scrollY); z.style.height = Math.max(320, innerHeight-y-14)+"px";
+  const r = z.getBoundingClientRect(); dire({t:"zone", vue:vueMenu(), v:z.dataset.v, x:r.left, y:r.top+scrollY, w:r.width, h:r.height});
+}
+addEventListener("resize",()=>direZone());
+addEventListener("message",e=>{
+  if(!INTEGRE || e.source!==parent || !e.data || e.data.ef!==1) return; const d=e.data;
+  if(location.protocol.startsWith("http") && e.origin!==location.origin) return;
+  if(d.t==="aller"){ if(CLE){ document.querySelectorAll(".ov").forEach(x=>x.remove()); allerVers(d.v); } else if(d.v!=="verrou") versApres=d.v; }
+  if(d.t==="donnees"){ EXT=d.ext; EXT.pret=true; if(!CLE) return;
+    if(["apprentis","apprenti"].includes(R.v) && !["TEXTAREA","INPUT","SELECT"].includes(document.activeElement?.tagName) && !saisieEnCours()) render(); else renderNav(); }
+});
+const saisieEnCours = () => { const t=document.querySelector("#fSuivi textarea"); return !!(t && t.value.trim()) || !!document.querySelector(".ov"); };
+const vZone = v => `<div id="zoneApp" data-v="${VUES_APP[v]}"></div>`;
+let gSec = "";
+/* Référentiels : sous-compétences reprises des fiches A3 de l'application, intitulés principaux des référentiels officiels */
+const REF = {"MIT": {"nom": "CAP MIT", "g": {"C1": "Communiquer", "C2": "Préparer", "C3": "Réaliser", "C4": "Contrôler, mettre en service, maintenir"}, "c": [["C1.1", "Compléter et transmettre des documents"], ["C1.2", "Échanger et rendre compte oralement"], ["C2.1", "Décoder un dossier technique d’installation thermique"], ["C2.2", "Choisir les matériels et les outillages"], ["C2.3", "Déterminer les fournitures nécessaires à la réalisation"], ["C3.1", "Organiser son intervention"], ["C3.2", "Sécuriser son intervention"], ["C3.3", "Réceptionner les approvisionnements"], ["C3.4", "Équiper les appareils"], ["C3.5", "Implanter l’installation thermique"], ["C3.6", "Installer les supports et les appareils"], ["C3.7", "Assembler et raccorder les réseaux"], ["C4.1", "Contrôler le travail réalisé"], ["C4.2", "Réaliser une mise en service"], ["C4.3", "Appliquer une procédure de maintenance préventive"], ["C4.4", "Effectuer une opération de maintenance corrective"]]}, "MIS": {"nom": "CAP MIS", "g": {"C1": "Communiquer", "C2": "Préparer", "C3": "Réaliser", "C4": "Contrôler, mettre en service, maintenir"}, "c": [["C1.1", "Compléter et transmettre des documents"], ["C1.2", "Échanger et rendre compte oralement"], ["C2.1", "Décoder un dossier technique d’installation sanitaire"], ["C2.2", "Choisir les matériels et les outillages"], ["C2.3", "Déterminer les fournitures nécessaires à la réalisation"], ["C3.1", "Organiser son intervention"], ["C3.2", "Sécuriser son intervention"], ["C3.3", "Réceptionner les approvisionnements"], ["C3.4", "Équiper les appareils"], ["C3.5", "Implanter l’installation sanitaire"], ["C3.6", "Installer les supports et les appareils"], ["C3.7", "Assembler et raccorder les réseaux"], ["C4.1", "Contrôler le travail réalisé"], ["C4.2", "Réaliser une mise en service"], ["C4.3", "Appliquer une procédure de maintenance préventive"], ["C4.4", "Effectuer une opération de maintenance corrective"]]}, "BP": {"nom": "BP MIGCS", "g": {"C1": "S’informer", "C2": "Préparer", "C3": "Réaliser, exécuter", "C4": "Optimiser", "C5": "Communiquer"}, "c": [["C1.1", "Collecter et classer des informations"], ["C1.2", "Décoder des documents"], ["C1.3", "Consigner des informations"], ["C2.1", "Organiser son intervention"], ["C2.2", "Inventorier les matériels et matériaux"], ["C2.3", "Choisir l’outillage, les équipements d’intervention et de sécurité"], ["C2.4", "Vérifier les approvisionnements du chantier"], ["C2.5", "Représenter graphiquement tout ou partie d’installation"], ["C3.1", "Traiter les déchets et protéger l’environnement"], ["C3.2", "Organiser et sécuriser le poste de travail"], ["C3.3", "Implanter, tracer, fixer les supports des réseaux fluidiques et équipements"], ["C3.4", "Mettre en œuvre les réseaux fluidiques aux équipements"], ["C3.5", "Raccorder en énergie les équipements"], ["C3.6", "Vérifier la conformité du travail réalisé"], ["C3.7", "Procéder aux opérations préalables à la mise en service"], ["C3.8", "Procéder à la première mise en service, régler les systèmes"], ["C3.9", "Remettre en état de fonctionnement, modifier tout ou partie d’un système"], ["C4.1", "Établir un bilan de performance de tout ou partie d’un système"], ["C4.2", "Améliorer les performances du système"], ["C5.1", "Émettre et recevoir des informations"], ["C5.2", "Échanger des informations"], ["C5.3", "Transmettre les consignes de fonctionnement à l’utilisateur"], ["C5.4", "Transmettre des savoirs"]]}, "TPPC": {"nom": "TP Plombier chauffagiste", "mot": "compétences", "g": {"AT1": "Installation sanitaire de bâtiments résidentiels", "AT2": "Installation de chauffage de bâtiments résidentiels", "CT": "Compétences transversales"}, "c": [["CP1", "Intervenir sur un tronçon d’installation sanitaire"], ["CP2", "Installer un appareil sanitaire"], ["CP3", "Installer un équipement de production d’eau chaude sanitaire"], ["CP4", "Installer un équipement de renouvellement d’air"], ["CP5", "Intervenir sur un tronçon d’installation de chauffage"], ["CP6", "Installer un émetteur de chaleur"], ["CP7", "Installer un équipement de production de chauffage"], ["CT1", "Communiquer"], ["CT2", "Organiser ses actions"], ["CT3", "Respecter des règles et des procédures"]], "grp": {"CP1": "AT1", "CP2": "AT1", "CP3": "AT1", "CP4": "AT1", "CP5": "AT2", "CP6": "AT2", "CP7": "AT2", "CT1": "CT", "CT2": "CT", "CT3": "CT"}, "cr": {"CP1": ["Plans, consignes, avis techniques et normes respectés", "Façonnage, fixation, parcours et pose corrects", "Assemblages cuivre et synthèse étanches", "Sécurité : EPI portés, protections collectives en place", "Chantier propre, déchets triés"], "CP2": ["Plans, consignes, avis techniques et normes respectés", "Quantitatif conforme aux documents techniques", "Assemblages cuivre et synthèse étanches", "Évacuations PVC en pente et étanches", "Aspect soigné : conduites alignées, planes et parallèles, murs propres", "Sécurité : EPI portés, protections collectives en place", "Chantier propre, déchets triés"], "CP3": ["Plans, consignes, avis techniques et normes respectés", "Quantitatif conforme aux documents techniques", "Assemblages cuivre, inox annelé et synthèse étanches", "Évacuations PVC en pente et étanches", "Aspect soigné : conduites alignées, planes et parallèles", "Sécurité : EPI portés, protections collectives en place", "Chantier propre, déchets triés"], "CP4": ["Plans, consignes, avis techniques et normes respectés", "Quantitatif conforme aux documents techniques", "Gaines assemblées et posées selon les règles", "Sécurité : EPI portés, protections collectives en place", "Chantier propre, déchets triés"], "CP5": ["Plans, consignes, avis techniques et normes respectés", "Façonnage, fixation, parcours et pose corrects", "Assemblages cuivre, synthèse et acier noir étanches", "Sécurité : EPI portés, protections collectives en place", "Chantier propre, déchets triés"], "CP6": ["Plans, consignes, avis techniques et normes respectés", "Quantitatif conforme aux documents techniques", "Assemblages cuivre, synthèse et acier noir étanches", "Aspect soigné : conduites alignées, planes et parallèles", "Sécurité : EPI portés, protections collectives en place", "Chantier propre, déchets triés"], "CP7": ["Plans, consignes, avis techniques et normes respectés", "Quantitatif conforme aux documents techniques", "Assemblages cuivre, synthèse et acier noir étanches", "Aspect soigné : conduites alignées, planes et parallèles", "Sécurité : EPI portés, protections collectives en place", "Chantier propre, déchets triés"], "CT1": ["Plans, consignes, avis techniques et normes respectés", "Quantitatif conforme aux documents techniques", "Chantier propre, déchets triés"], "CT2": ["Plans, consignes, avis techniques et normes respectés", "Façonnage, fixation, parcours et pose corrects", "Sécurité : EPI portés, protections collectives en place"], "CT3": ["Plans, consignes, avis techniques et normes respectés", "Sécurité : EPI portés, protections collectives en place", "Aspect soigné : conduites alignées, planes et parallèles"]}}};
+const ordre = (a,b) => a.code.localeCompare(b.code,"fr",{numeric:true});
+function groupes(s){ // [{g:"C1", titre:"Communiquer", l:[compétences]}]
+  const t={}, Rf=REF[s.ref]||{g:{}}, G=Rf.g; s.competences.slice().sort(ordre).forEach(c=>{ const g=Rf.grp?.[c.code] || (c.code.match(/^[A-Za-z]+\d+/)||[c.code])[0]; (t[g]=t[g]||{g,titre:G[g]||"",l:[]}).l.push(c); }); return Object.values(t);
+}
+const detaille = s => !!s.ref || s.competences.some(c=>c.code.includes("."));
+function appliquerRef(s, ref, remplacer, apprentis){
+  if(remplacer){ const ids=s.competences.map(c=>c.id); s.competences=[]; apprentis.filter(a=>a.sectionId===s.id).forEach(a=>ids.forEach(id=>delete a.evals[id])); }
+  REF[ref].c.forEach(([code,libelle])=>{ if(!s.competences.some(c=>c.code.trim().toUpperCase()===code)) s.competences.push({id:uid(),code,libelle}); });
+  s.competences.sort(ordre); s.ref=ref;
+}
+const motC = s => REF[s.ref]?.mot || (detaille(s)?"sous-compétences":"compétences");
+const critH = (s,c) => { const l=REF[s?.ref]?.cr?.[c.code]; return l ? `<ul class="crit">${l.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>` : ""; };
+const devineRef = s => { const n=plat(s.nom).toUpperCase(); return s.ref || (s.type==="TP" && /PLOMB|CHAUFFAG|\bPBC\b|\bITS\b/.test(n) ? "TPPC" : s.type==="BP" ? "BP" : s.type==="CAP" && /\bMIS|SANITAIRE/.test(n) ? "MIS" : s.type==="CAP" && /\bMIT|THERMIQUE/.test(n) ? "MIT" : ""); };
+const refSelect = v => `<label class="f">Référentiel<select class="inp" name="ref"><option value="">— Aucun —</option>${Object.entries(REF).map(([k,r])=>`<option value="${k}" ${v===k?"selected":""}>${r.nom} (${r.c.length} ${r.mot||"sous-compétences"})</option>`).join("")}</select></label>`;
+function mRef(s){
+  const n=s.competences.length, ev=S.apprentis.filter(a=>a.sectionId===s.id && s.competences.some(c=>a.evals[c.id])).length;
+  modal("Reprendre un référentiel", refSelect(devineRef(s))+(n?`<label class="small" style="display:flex;gap:8px;align-items:flex-start;margin-bottom:12px"><input type="checkbox" name="remplacer" ${ev?"":"checked"}><span>Remplacer les ${n} compétence(s) actuelles${ev?`. <b>Attention :</b> ${ev} apprenti(s) ont déjà des évaluations, qui seraient effacées`:""}. Sans cette case, celles qui manquent sont seulement ajoutées.</span></label>`:""),
+   d => { if(!d.ref){ toast("Choisissez un référentiel."); return false; } if(d.remplacer && ev && !confirm(`Effacer les évaluations actuelles de ${ev} apprenti(s) ?`)) return false; appliquerRef(s,d.ref,!!d.remplacer,S.apprentis); toast("Référentiel ajouté."); });
+}
+function matrice(s,aps){
+  if(!aps.length || !s.competences.length) return "";
+  const G=groupes(s), deb=new Set(G.map(x=>x.l[0].id)), bord=c=>deb.has(c.id)?"border-left:2px solid var(--line);padding-left:5px":"", fixe="position:sticky;left:0;background:#fff;z-index:1";
+  return `<table>${detaille(s)?`<tr><th style="${fixe}"></th>${G.map(x=>`<th class="grp" colspan="${x.l.length}" title="${esc(x.g+" "+x.titre)}"><b>${esc(x.g)}</b>${x.titre?`<span>${esc(x.titre)}</span>`:""}</th>`).join("")}<th></th></tr>`:""}
+  <tr><th style="${fixe}"></th>${G.flatMap(x=>x.l).map(c=>`<th title="${esc(c.libelle)}" style="text-align:center;${bord(c)}">${esc(c.code)}</th>`).join("")}<th>Acquis</th></tr>
+  ${aps.map(a=>`<tr><th style="white-space:nowrap;${fixe}"><a class="who" data-go="apprenti" data-id="${a.id}" data-tab="comp" style="cursor:pointer">${av(a,26)}${esc(fullName(a))}</a></th>${G.flatMap(x=>x.l).map(c=>{const e=a.evals[c.id]||0;return `<td style="${bord(c)}"><button class="cell e${e}" data-act="cycle" data-app="${a.id}" data-c="${c.id}" title="${esc(fullName(a))} · ${esc(c.code)} ${esc(c.libelle)}">${ETATS[e]}</button></td>`}).join("")}<td><b>${progression(a)} %</b></td></tr>`).join("")}</table>`;
+}
+const titreGr = x => `<h3 class="grpt"><b>${esc(x.g)}</b> ${esc(x.titre)}</h3>`;
+function grilleCorps(s){
+  const aps = S.apprentis.filter(a=>a.sectionId===s.id).sort((a,b)=>a.prenom.localeCompare(b.prenom)), D=detaille(s);
+  const bRef = `<button class="btn ${D?"":"pri"}" data-act="reprendreref" data-sec="${s.id}">${ico("dl")} ${D?"Changer ou compléter le référentiel":"Reprendre les compétences d'un référentiel"}</button>`;
+  return `<div class="card" style="margin-bottom:18px"><div class="row"><h2 style="margin:0">Grille de compétences</h2><span class="sp"></span>${D?"":bRef}</div>${legend()}<p class="small muted" style="margin:4px 0 10px">Cliquez sur une case pour changer l'évaluation. Les intitulés sont sous la grille, ou en laissant la souris sur un code.</p><div class="mx" style="overflow-x:auto">${matrice(s,aps) || `<div class="empty">${s.competences.length?"Aucun apprenti dans cette section.":"Aucune compétence pour cette section."}</div>`}</div></div>
+   <div class="card"><h2>Compétences de la section${s.ref&&REF[s.ref]?` <span class="small muted">${REF[s.ref].nom}</span>`:""}</h2>${groupes(s).map(x=>(D?titreGr(x):"")+x.l.map(c=>`<div class="comp"><span class="code">${esc(c.code)}</span><span class="lib">${esc(c.libelle)}${critH(s,c)}</span><button class="btn sm" data-act="editcomp" data-sec="${s.id}" data-id="${c.id}">Modifier</button></div>`).join("")).join("") || `<div class="empty">Aucune compétence.</div>`}
+    <div class="row" style="margin-top:12px"><button class="btn" data-act="addcomp" data-sec="${s.id}">${ico("plus")} Ajouter une compétence</button>${D?bRef:""}</div></div>`;
+}
+function vGrille(){
+  if(!S.sections.length) return `<div class="card empty">Créez d'abord une section. <a data-act="newsection" style="cursor:pointer">Nouvelle section</a></div>`;
+  const s = sec(gSec) || S.sections[0]; gSec = s.id; const n=S.apprentis.filter(a=>a.sectionId===s.id).length;
+  return `<div class="head"><label class="f" style="margin:0;flex:1 1 260px;max-width:420px">Section<select class="inp" id="gSec">${S.sections.map(x=>`<option value="${x.id}" ${x.id===s.id?"selected":""}>${esc(x.type)} · ${esc(x.nom)}${x.annee?" · "+esc(x.annee):""}</option>`).join("")}</select></label><span class="sp"></span><span class="muted">${n} apprenti(s) · ${s.competences.length} ${motC(s)}</span></div>`+grilleCorps(s);
+}
+document.addEventListener("change",e=>{ if(e.target.id==="gSec"){ gSec=e.target.value; render(); } });
+function blocLibres(){
+  const l=libres(); if(!INTEGRE || !l.length) return "";
+  return `<details class="card" id="aRelier" style="margin-bottom:14px"><summary style="cursor:pointer"><b>${l.length} apprenti(s) de l'application à relier</b> <span class="small muted">une seule fois par apprenti</span></summary><div class="list" style="margin-top:10px">${l.map(p=>{ const c=S.apprentis.find(a=>!a.lien&&ressemble(a,p));
+    return `<div class="li"><div style="flex:1"><b>${esc(p.prenom)} ${esc(p.nom)}</b><div class="small muted">${esc(p.section||"")}${p.fiches.length?" · fiche A3":""}${p.compte?" · compte":""}</div></div>${c?`<button class="btn sm pri" data-act="relier" data-app="${c.id}" data-k="${empreinte(p.k)}">Relier à ${esc(fullName(c))}</button>`:""}<button class="btn sm" data-act="relierautre" data-k="${empreinte(p.k)}">${c?"Autre choix":"Relier ou ajouter"}</button></div>`; }).join("")}</div></details>`;
+}
+function mRelier(h){
+  const p=EXT.personnes.find(x=>empreinte(x.k)===h); if(!p) return;
+  if(!S.sections.length){ toast("Créez d'abord une section."); return; }
+  const l=S.apprentis.filter(a=>!a.lien).sort((a,b)=>a.prenom.localeCompare(b.prenom));
+  modal(`Relier ${esc(p.prenom)} ${esc(p.nom)}`, `<label class="f">Apprenti de votre suivi<select class="inp" name="id"><option value="">+ L'ajouter (${esc(p.prenom)} ${esc(initiale(p.nom))})</option>${l.map(a=>`<option value="${a.id}" ${ressemble(a,p)?"selected":""}>${esc(fullName(a))} — ${esc(sec(a.sectionId)?.nom||"")}</option>`).join("")}</select></label>${secSelect("").replace("<label class=\"f\">Section","<label class=\"f\">Section (seulement pour un ajout)")}`,
+   d => { let a=app(d.id); if(!a){ a={id:uid(),prenom:p.prenom,nom:initiale(p.nom),sectionId:d.sectionId,entreprise:p.fiches[0]?.entreprise||"",tuteur:"",debut:"",fin:"",notes:"",suivis:[],evals:{}}; S.apprentis.push(a); homonymes(S); } a.lien=h; R={v:"apprenti",id:a.id,tab:"modules"}; });
+}
+function invitation(a){
+  const c=libres().filter(p=>ressemble(a,p));
+  if(!EXT.pret) return `<div class="empty">Chargement des données de l'application…</div>`;
+  if(EXT.err) return `<div class="empty">${esc(EXT.err)}</div>`;
+  return `<p>${esc(fullName(a))} n'est pas encore relié à l'application.</p>`+(c.length?c.map(p=>`<div class="row" style="margin-bottom:8px"><button class="btn pri" data-act="relier" data-app="${a.id}" data-k="${empreinte(p.k)}">Relier à ${esc(p.prenom)} ${esc(p.nom)}</button><span class="small muted">${esc(p.section||"")}</span></div>`).join(""):`<p class="muted small">Aucun compte ni fiche A3 ne correspond à ce prénom et à cette initiale. Il apparaîtra ici dès que l'apprenti aura un compte ou que l'entreprise aura créé sa fiche.</p>`);
+}
+function vModules(a){
+  const p=personne(a); if(!p) return `<div class="card"><h2>Résultats des modules</h2>${a.lien&&EXT.pret&&!EXT.err?`<div class="empty">Le compte relié n'est plus dans l'application.</div>`:invitation(a)}</div>`;
+  const li=(l,v)=>`<div class="li"><div style="flex:1" class="muted">${l}</div><b>${v}</b></div>`;
+  return `<div class="grid g21"><div class="card"><h2>Résultats des modules</h2><div class="list">${p.notes.map(n=>`<div class="li"><div style="flex:1">${esc(n.titre)}</div><b style="color:${n.note/n.sur>=.5?"#0b7a55":"var(--danger)"}">${n.note} / ${n.sur}</b></div>`).join("")||`<div class="empty">Aucune évaluation finale pour l'instant.</div>`}</div></div>
+    <div class="card"><h2>Activité</h2><div class="list">${li("Moyenne",p.moy==null?"—":p.moy.toFixed(1).replace(".",",")+" / 20")}${li("Dernière activité",esc(p.vu))}${li("Accès en cours",esc(p.reste||"non"))}${li("Temps accordé (7 jours)",esc(p.semaine||"aucun"))}</div>
+    <button class="btn sm" style="margin-top:12px" data-act="delier" data-app="${a.id}">Défaire le lien</button></div></div>`;
+}
+function vFicheA3(a){
+  const p=personne(a); if(!p) return `<div class="card"><h2>Fiche A3</h2>${invitation(a)}</div>`;
+  if(EXT.errFiches) return `<div class="card"><h2>Fiche A3</h2><div class="empty">${esc(EXT.errFiches)}</div></div>`;
+  return `<div class="card"><h2>Fiche A3 « Suivi de formation »</h2><p class="small muted">Partagée avec l'entreprise : chaque modification y apparaît aussi, et l'apprenti peut la lire. Vos observations personnelles n'y figurent pas.</p><div class="list">${p.fiches.map(f=>`<div class="li"><div style="flex:1"><b>${esc(f.annee)}</b> · ${esc(f.section)}<div class="small muted">${esc(f.entreprise||"")}${f.maj?" · mise à jour "+esc(f.maj):""}</div></div><button class="btn pri" data-act="ouvrefiche" data-id="${esc(f.id)}">Ouvrir la fiche</button></div>`).join("")||`<div class="empty">${EXT.chargeFiches?"Chargement des fiches…":"Pas encore de fiche : c'est l'entreprise qui la crée."}</div>`}</div></div>`;
+}
+
+/* ---------------- CCF : grilles du contrôle en cours de formation (CAP MIS et CAP MIT) ----------------
+   Critères, poids et calcul repris des classeurs « GRILLES CCF » du formateur. */
+const CCF = {"MIS":{"EP1":[{"c":"C1.1","t":"Compléter et transmettre des documents","p":0.3,"l":[{"c":"C1.1.1","t":"Prendre connaissance d’une consigne, d’un document technique","e":["La consigne, le document et leurs finalités sont compris et respectés. (Document en français et en anglais)"],"p":0.3},{"c":"C1.1.2","t":"Compléter et transmettre un document technique","e":["Le document proposé est complété d'une manière claire et exhaustive. La procédure de transmission est respectée"],"p":0.7}]},{"c":"C2.1","t":"Décoder un dossier technique d’installation sanitaire","p":0.5,"l":[{"c":"C2.1.1","t":"Collecter et ordonner des informations techniques","e":["Les données techniques nécessaires à son intervention sont identifiées.","La collecte des informations nécessaires à l’intervention est complète et exploitable.","Le classement des données est exploitable et respecte les règles de l’entreprise.","Les conditions d’intervention sur site (spécificités du chantier) sont identifiées"],"p":0.3},{"c":"C2.1.2","t":"Schématiser tout ou partie d’une installation, manuellement ou avec un outil numérique","e":["Le schéma ou le croquis de détail permet la réalisation.","Les conventions de représentation sont respectées"],"p":0.4},{"c":"C2.1.3","t":"Repérer, identifier la connectique des schémas électriques d’une installation sanitaire","e":["Les éléments à raccorder, le type et la section des conducteurs sont identifiés"],"p":0.3}]},{"c":"C2.2","t":"Choisir les matériels et les outillages","p":0.2,"l":[{"c":"C2.2.1","t":"Identifier les matériels et outillages nécessaires à la réalisation de son intervention","e":["Les matériels et outillages choisis sont adaptés à l’intervention.","Les règles et limites d’utilisation des matériels et outillages sont respectées.","L'état général des matériels est vérifié."],"p":0.8},{"c":"C2.2.2","t":"Inventorier les EPI adaptés à l’intervention","e":["L’inventaire des EPI est complet et adapté à l’intervention"],"p":0.2}]}],"EP2C":[{"c":"C2.3","t":"Déterminer les fournitures nécessaires à la réalisation","p":0.1,"l":[{"c":"C2.3.1","t":"Repérer et quantifier les fournitures nécessaires à son intervention","e":["La nature et les caractéristiques des fournitures respectent la demande et le descriptif technique.","Les quantités sont conformes aux besoins de l’intervention"],"p":1.0}]},{"c":"C3.1","t":"Organiser son intervention","p":0.1,"l":[{"c":"C3.1.1","t":"Organiser son poste de travail Adapter son poste de travail à l’évolution de la situation réelle","e":["Les spécificités du chantier sont identifiées. Les anomalies techniques sont repérées et signalées.","La co-activité est prise en compte.","Une démarche éco-responsable est mise en œuvre. L’organisation du poste de travail est adaptée à l’avancement des travaux.","Les matériels et outillages approvisionnés permettent la réalisation rationnelle de l’intervention.","L’état des matériels et outillages est vérifié, leur fonctionnement est testé"],"p":1.0}]},{"c":"C3.2","t":"Sécuriser son intervention","p":0.1,"l":[{"c":"C3.2.1","t":"Identifier les dangers propres à son intervention","e":["Les dangers sont identifiés de manière exhaustive"],"p":0.5},{"c":"C3.2.2","t":"Appliquer les mesures de prévention prévues","e":["Une démarche de prévention dans son environnement de travail est mise en œuvre .","L’installation du poste de travail garantit la sécurité et la protection de la santé.","Les protections collectives sont respectées .","Les EPI utilisés sont adaptés à la situation .","Une situation dangereuse persistante est signalée"],"p":0.5}]},{"c":"C3.3","t":"Réceptionner les approvisionnements","p":0.06,"l":[{"c":"C3.3.1","t":"Vérifier la conformité des approvisionnements","e":["Les caractéristiques qualitatives et quantitatives sont vérifiées.","Les écarts sont relevés et transmis"],"p":0.5},{"c":"C3.3.2","t":"Organiser le stockage en sécurité","e":["Le stockage est rationnel, les accès et circulations sont préservés.","Les principes de la prévention des risques liés à l’activité physique (PRAP) sont appliqués.","Les manutentions sont optimisées.","Les outils d’aide à la manutention sont utilisés"],"p":0.5}]},{"c":"C3.4","t":"Équiper les appareils","p":0.15,"l":[{"c":"C3.4.1","t":"Respecter les procédures de montage des équipements","e":["Les appareils sont complètement équipés.","La conformité du montage et sa résistance sont assurées.","L’outillage est adapté au montage à réaliser.","La manutention est assurée en sécurité (PRAP) .","La stabilité de l’appareil est assurée lors de son d’équipement."],"p":0.7},{"c":"C3.4.2","t":"Protéger les appareils équipés","e":["La protection des appareils équipés est assurée.","Le stockage est rationnel et les accès et circulations sont préservés."],"p":0.3}]},{"c":"C3.5","t":"Implanter l’installation sanitaire","p":0.15,"l":[{"c":"C3.5.1","t":"Situer l’installation dans son environnement et identifier la nature des parois","e":["L’environnement de l’installation est clairement identifié.","La nature et le type de parois sont identifiés"],"p":0.35},{"c":"C3.5.2","t":"Repérer les interactions avec les autres corps d’état","e":["Les interfaces sont prises en compte"],"p":0.3},{"c":"C3.5.3","t":"Tracer l’implantation des équipements et réseaux","e":["L’implantation est conforme aux prescriptions techniques, règlementaires et aux règles de l’art.","Les tolérances d’implantation sont respectées"],"p":0.35}]},{"c":"C3.6","t":"Fixer les supports des réseaux","p":0.1,"l":[{"c":"C3.6.1","t":"Fixer les supports des réseaux et des appareils","e":["Le type de fixation est adapté aux parois et à l’élément fixé"],"p":0.5},{"c":"C3.6.2","t":"Installer les appareils","e":["Les règles de pose des appareils et des réseaux sont respectées (fixations, liaison équipotentielle…).","Le matériel et l’outillage sont adaptés aux travaux.","L’aspect esthétique est pris en compte.","Les tolérances sont respectées."],"p":0.5}]},{"c":"C3.7","t":"Réaliser et raccorder des réseaux","p":0.14,"l":[{"c":"C3.7.1","t":"Façonner et assembler les réseaux","e":["Les règles et techniques de façonnage et d’assemblage sont adaptées à la nature des matériaux"],"p":0.4},{"c":"C3.7.2","t":"Positionner et poser des réseaux","e":["Le matériel et l’outillage sont adaptés aux travaux"],"p":0.2},{"c":"C3.7.3","t":"Raccorder les appareils et accessoires. Réaliser le calorifugeage des réseaux","e":["L’aspect esthétique est pris en compte.","Les tolérances sont respectées."],"p":0.4}]},{"c":"C4.1","t":"Contrôler le travail réalisé","p":0.1,"l":[{"c":"","t":"Vérifier la conformité de son travail. Appliquer une procédure d’autocontrôle","e":["Le travail réalisé respecte la demande et le descriptif technique.","Le travail réalisé est conforme aux règlements, normes et règles de l’art.","Les contrôles dimensionnels et géométriques sont effectués.","Les points de contrôles spécifiques sont identifiés (raccords, assemblages, rebouchages, finition, …).","Les défauts de réalisation sont identifiés et traités.","Les fiches d’autocontrôle sont complétées."],"p":1.0}]}],"EP2E":[{"c":"C2.3","t":"Déterminer les fournitures nécessaires à la réalisation","p":0.1,"l":[{"c":"C2.3.1","t":"Repérer et quantifier les fournitures nécessaires à son intervention","e":["La nature et les caractéristiques des fournitures respectent la demande et le descriptif technique.","Les quantités sont conformes aux besoins de l’intervention"],"p":1.0}]},{"c":"C3.1","t":"Organiser son intervention","p":0.1,"l":[{"c":"C3.1.1","t":"Organiser son poste de travail Adapter son poste de travail à l’évolution de la situation réelle","e":["Les spécificités du chantier sont identifiées. Les anomalies techniques sont repérées et signalées.","La co-activité est prise en compte.","Une démarche éco-responsable est mise en œuvre. L’organisation du poste de travail est adaptée à l’avancement des travaux.","Les matériels et outillages approvisionnés permettent la réalisation rationnelle de l’intervention.","L’état des matériels et outillages est vérifié, leur fonctionnement est testé"],"p":1.0}]},{"c":"C3.2","t":"Sécuriser son intervention","p":0.1,"l":[{"c":"C3.2.1","t":"Identifier les dangers propres à son intervention","e":["Les dangers sont identifiés de manière exhaustive"],"p":0.5},{"c":"C3.2.2","t":"Appliquer les mesures de prévention prévues","e":["Une démarche de prévention dans son environnement de travail est mise en œuvre .","L’installation du poste de travail garantit la sécurité et la protection de la santé.","Les protections collectives sont respectées .","Les EPI utilisés sont adaptés à la situation .","Une situation dangereuse persistante est signalée"],"p":0.5}]},{"c":"C3.3","t":"Réceptionner les approvisionnements","p":0.06,"l":[{"c":"C3.3.1","t":"Vérifier la conformité des approvisionnements","e":["Les caractéristiques qualitatives et quantitatives sont vérifiées.","Les écarts sont relevés et transmis"],"p":0.5},{"c":"C3.3.2","t":"Organiser le stockage en sécurité","e":["Le stockage est rationnel, les accès et circulations sont préservés.","Les principes de la prévention des risques liés à l’activité physique (PRAP) sont appliqués.","Les manutentions sont optimisées.","Les outils d’aide à la manutention sont utilisés"],"p":0.5}]},{"c":"C3.4","t":"Équiper les appareils","p":0.15,"l":[{"c":"C3.4.1","t":"Respecter les procédures de montage des équipements","e":["Les appareils sont complètement équipés.","La conformité du montage et sa résistance sont assurées.","L’outillage est adapté au montage à réaliser.","La manutention est assurée en sécurité (PRAP) .","La stabilité de l’appareil est assurée lors de son d’équipement."],"p":0.7},{"c":"C3.4.2","t":"Protéger les appareils équipés","e":["La protection des appareils équipés est assurée.","Le stockage est rationnel et les accès et circulations sont préservés."],"p":0.3}]},{"c":"C3.5","t":"Implanter l’installation sanitaire","p":0.15,"l":[{"c":"C3.5.1","t":"Situer l’installation dans son environnement et identifier la nature des parois","e":["L’environnement de l’installation est clairement identifié.","La nature et le type de parois sont identifiés"],"p":0.35},{"c":"C3.5.2","t":"Repérer les interactions avec les autres corps d’état","e":["Les interfaces sont prises en compte"],"p":0.3},{"c":"C3.5.3","t":"Tracer l’implantation des équipements et réseaux","e":["L’implantation est conforme aux prescriptions techniques, règlementaires et aux règles de l’art.","Les tolérances d’implantation sont respectées"],"p":0.35}]},{"c":"C3.6","t":"Fixer les supports des réseaux","p":0.1,"l":[{"c":"C3.6.1","t":"Fixer les supports des réseaux et des appareils","e":["Le type de fixation est adapté aux parois et à l’élément fixé"],"p":0.5},{"c":"C3.6.2","t":"Installer les appareils","e":["Les règles de pose des appareils et des réseaux sont respectées (fixations, liaison équipotentielle…).","Le matériel et l’outillage sont adaptés aux travaux.","L’aspect esthétique est pris en compte.","Les tolérances sont respectées."],"p":0.5}]},{"c":"C3.7","t":"Réaliser et raccorder des réseaux","p":0.14,"l":[{"c":"C3.7.1","t":"Façonner et assembler les réseaux","e":["Les règles et techniques de façonnage et d’assemblage sont adaptées à la nature des matériaux"],"p":0.4},{"c":"C3.7.2","t":"Positionner et poser des réseaux","e":["Le matériel et l’outillage sont adaptés aux travaux"],"p":0.2},{"c":"C3.7.3","t":"Raccorder les appareils et accessoires. Réaliser le calorifugeage des réseaux","e":["L’aspect esthétique est pris en compte.","Les tolérances sont respectées."],"p":0.4}]},{"c":"C4.1","t":"Contrôler le travail réalisé","p":0.1,"l":[{"c":"","t":"Vérifier la conformité de son travail. Appliquer une procédure d’autocontrôle","e":["Le travail réalisé respecte la demande et le descriptif technique.","Le travail réalisé est conforme aux règlements, normes et règles de l’art.","Les contrôles dimensionnels et géométriques sont effectués.","Les points de contrôles spécifiques sont identifiés (raccords, assemblages, rebouchages, finition, …).","Les défauts de réalisation sont identifiés et traités.","Les fiches d’autocontrôle sont complétées."],"p":1.0}]}],"EP3":[{"c":"C1.2","t":"Échanger et rendre compte oralement","p":0.2,"l":[{"c":"C1.2.1","t":"Rendre compte oralement d’une situation professionnelle - À sa hiérarchie, - À un partenaire professionnel, - À un intervenant du chantier, - Au client ou à l'usager …","e":["L’information transmise est conforme aux règles de l’entreprise.","Le contenu de l’échange (champ lexical, structure…) est adapté à l’interlocuteur.","Le propos est clair, précis et concis"],"p":1.0}]},{"c":"C4.2","t":"Réaliser une mise en service","p":0.3,"l":[{"c":"C4.2.1","t":"Respecter la procédure de mise en service","e":["Les étapes de la procédure sont respectées."],"p":0.33},{"c":"C4.2.2","t":"Vérifier la fonctionnalité de l’installation","e":["Les fonctionnalités sont vérifiés."],"p":0.33},{"c":"C4.2.3","t":"Détecter les dysfonctionnements et les défauts d’étanchéité","e":["Les dysfonctionnements sont repérés et les causes identifiées.","Les défauts d’étanchéité sont repérés et les causes sont identifiées.","Les actions correctives adaptées sont proposées."],"p":0.335}]},{"c":"C4.3","t":"Appliquer une procédure de maintenance préventive","p":0.25,"l":[{"c":"","t":"Respecter la procédure de maintenance préventive","e":["Les étapes de la procédure sont respectées."],"p":0.2},{"c":"","t":"Effectuer l’intervention prévue","e":["L’intervention est conforme à la demande et à la procédure."],"p":0.6},{"c":"","t":"Vérifier la fonctionnalité de l’installation","e":["Les fonctionnalités sont vérifiées."],"p":0.2}]},{"c":"C4.4","t":"Effectuer une opération de maintenance corrective","p":0.25,"l":[{"c":"C4.4.1","t":"Identifier un dysfonctionnement simple d’une installation sanitaire","e":["Un constat exact et argumenté est établi."],"p":0.33},{"c":"C4.4.2","t":"Effectuer un diagnostic dans une situation simple de maintenance corrective d’une installation sanitaire","e":["Une démarche de diagnostic est mise en œuvre.","L’acte de maintenance corrective est identifié"],"p":0.33},{"c":"C4.4.3","t":"Effectuer l’intervention prévue","e":["L’élément défectueux est remplacé ou réparé.","La fonctionnalité de l’installation est vérifiée."],"p":0.34}]}]},"MIT":{"EP1":[{"c":"C1.1","t":"Compléter et transmettre des documents","p":0.3,"l":[{"c":"C1.1.1","t":"Prendre connaissance d’une consigne, d’un document technique","e":["La consigne, le document et leurs finalités sont compris et respectés. (Document en français et en anglais)"],"p":0.3},{"c":"C1.1.2","t":"Compléter et transmettre un document technique","e":["Le document proposé est complété d'une manière claire et exhaustive. La procédure de transmission est respectée"],"p":0.7}]},{"c":"C2.1","t":"Décoder un dossier technique d’installation thermique","p":0.5,"l":[{"c":"C2.1.1","t":"Collecter et ordonner des informations techniques","e":["Les données techniques nécessaires à son intervention sont identifiées.","La collecte des informations nécessaires à l’intervention est complète et exploitable.","Le classement des données est exploitable et respecte les règles de l’entreprise.","Les conditions d’intervention sur site (spécificités du chantier) sont identifiées"],"p":0.3},{"c":"C2.1.2","t":"Schématiser tout ou partie d’une installation, manuellement ou avec un outil numérique","e":["Le schéma ou le croquis de détail permet la réalisation.","Les conventions de représentation sont respectées"],"p":0.4},{"c":"C2.1.3","t":"Repérer, identifier la connectique des schémas électriques d’une installation thermique","e":["Les éléments à raccorder, le type et la section des conducteurs sont identifiés"],"p":0.3}]},{"c":"C2.2","t":"Choisir les matériels et les outillages","p":0.2,"l":[{"c":"C2.2.1","t":"Identifier les matériels et outillages nécessaires à la réalisation de son intervention","e":["Les matériels et outillages choisis sont adaptés à l’intervention.","Les règles et limites d’utilisation des matériels et outillages sont respectées.","L'état général des matériels est vérifié."],"p":0.8},{"c":"C2.2.2","t":"Inventorier les EPI adaptés à l’intervention","e":["L’inventaire des EPI est complet et adapté à l’intervention"],"p":0.2}]}],"EP2C":[{"c":"C2.3","t":"Déterminer les fournitures nécessaires à la réalisation","p":0.1,"l":[{"c":"C2.3.1","t":"Repérer et quantifier les fournitures nécessaires à son intervention","e":["La nature et les caractéristiques des fournitures respectent la demande et le descriptif technique.","Les quantités sont conformes aux besoins de l’intervention"],"p":1.0}]},{"c":"C3.1","t":"Organiser son intervention","p":0.1,"l":[{"c":"C3.1.1","t":"Organiser son poste de travail Adapter son poste de travail à l’évolution de la situation réelle","e":["Les spécificités du chantier sont identifiées. Les anomalies techniques sont repérées et signalées.","La co-activité est prise en compte.","Une démarche éco-responsable est mise en œuvre. L’organisation du poste de travail est adaptée à l’avancement des travaux.","Les matériels et outillages approvisionnés permettent la réalisation rationnelle de l’intervention.","L’état des matériels et outillages est vérifié, leur fonctionnement est testé"],"p":1.0}]},{"c":"C3.2","t":"Sécuriser son intervention","p":0.1,"l":[{"c":"C3.2.1","t":"Identifier les dangers propres à son intervention","e":["Les dangers sont identifiés de manière exhaustive"],"p":0.5},{"c":"C3.2.2","t":"Appliquer les mesures de prévention prévues","e":["Une démarche de prévention dans son environnement de travail est mise en œuvre .","L’installation du poste de travail garantit la sécurité et la protection de la santé.","Les protections collectives sont respectées .","Les EPI utilisés sont adaptés à la situation .","Une situation dangereuse persistante est signalée"],"p":0.5}]},{"c":"C3.3","t":"Réceptionner les approvisionnements","p":0.06,"l":[{"c":"C3.3.1","t":"Vérifier la conformité des approvisionnements","e":["Les caractéristiques qualitatives et quantitatives sont vérifiées.","Les écarts sont relevés et transmis"],"p":0.5},{"c":"C3.3.2","t":"Organiser le stockage en sécurité","e":["Le stockage est rationnel, les accès et circulations sont préservés.","Les principes de la prévention des risques liés à l’activité physique (PRAP) sont appliqués.","Les manutentions sont optimisées.","Les outils d’aide à la manutention sont utilisés"],"p":0.5}]},{"c":"C3.4","t":"Équiper les appareils","p":0.15,"l":[{"c":"C3.4.1","t":"Respecter les procédures de montage des équipements","e":["Les appareils sont complètement équipés.","La conformité du montage et sa résistance sont assurées.","L’outillage est adapté au montage à réaliser.","La manutention est assurée en sécurité (PRAP) .","La stabilité de l’appareil est assurée lors de son d’équipement."],"p":0.7},{"c":"C3.4.2","t":"Protéger les appareils équipés","e":["La protection des appareils équipés est assurée.","Le stockage est rationnel et les accès et circulations sont préservés."],"p":0.3}]},{"c":"C3.5","t":"Implanter l’installation thermique","p":0.15,"l":[{"c":"C3.5.1","t":"Situer l’installation dans son environnement et identifier la nature des parois","e":["L’environnement de l’installation est clairement identifié.","La nature et le type de parois sont identifiés"],"p":0.35},{"c":"C3.5.2","t":"Repérer les interactions avec les autres corps d’état","e":["Les interfaces sont prises en compte"],"p":0.3},{"c":"C3.5.3","t":"Tracer l’implantation des équipements et réseaux","e":["L’implantation est conforme aux prescriptions techniques, règlementaires et aux règles de l’art.","Les tolérances d’implantation sont respectées"],"p":0.35}]},{"c":"C3.6","t":"Installer les supports et les appareils","p":0.1,"l":[{"c":"C3.6.1","t":"Fixer les supports des réseaux et des appareils","e":["Le type de fixation est adapté aux parois et à l’élément fixé"],"p":0.5},{"c":"C3.6.2","t":"Installer les appareils","e":["Les règles de pose des appareils et des réseaux sont respectées (fixations, liaison équipotentielle…).","Le matériel et l’outillage sont adaptés aux travaux.","L’aspect esthétique est pris en compte.","Les tolérances sont respectées."],"p":0.5}]},{"c":"C3.7","t":"Assembler et raccorder des réseaux","p":0.14,"l":[{"c":"C3.7.1","t":"Façonner et assembler les réseaux","e":["Les règles et techniques de façonnage et d’assemblage sont adaptées à la nature des matériaux"],"p":0.4},{"c":"C3.7.2","t":"Positionner et poser des réseaux","e":["Le matériel et l’outillage sont adaptés aux travaux"],"p":0.2},{"c":"C3.7.3","t":"Raccorder les appareils et accessoires. Réaliser le calorifugeage des réseaux","e":["L’aspect esthétique est pris en compte.","Les tolérances sont respectées."],"p":0.4}]},{"c":"C4.1","t":"Contrôler le travail réalisé","p":0.1,"l":[{"c":"","t":"Vérifier la conformité de son travail. Appliquer une procédure d’autocontrôle","e":["Le travail réalisé respecte la demande et le descriptif technique.","Le travail réalisé est conforme aux règlements, normes et règles de l’art.","Les contrôles dimensionnels et géométriques sont effectués.","Les points de contrôles spécifiques sont identifiés (raccords, assemblages, rebouchages, finition, …).","Les défauts de réalisation sont identifiés et traités.","Les fiches d’autocontrôle sont complétées."],"p":1.0}]}],"EP2E":[{"c":"C2.3","t":"Déterminer les fournitures nécessaires à la réalisation","p":0.1,"l":[{"c":"C2.3.1","t":"Repérer et quantifier les fournitures nécessaires à son intervention","e":["La nature et les caractéristiques des fournitures respectent la demande et le descriptif technique.","Les quantités sont conformes aux besoins de l’intervention"],"p":1.0}]},{"c":"C3.1","t":"Organiser son intervention","p":0.1,"l":[{"c":"C3.1.1","t":"Organiser son poste de travail Adapter son poste de travail à l’évolution de la situation réelle","e":["Les spécificités du chantier sont identifiées. Les anomalies techniques sont repérées et signalées.","La co-activité est prise en compte.","Une démarche éco-responsable est mise en œuvre. L’organisation du poste de travail est adaptée à l’avancement des travaux.","Les matériels et outillages approvisionnés permettent la réalisation rationnelle de l’intervention.","L’état des matériels et outillages est vérifié, leur fonctionnement est testé"],"p":1.0}]},{"c":"C3.2","t":"Sécuriser son intervention","p":0.1,"l":[{"c":"C3.2.1","t":"Identifier les dangers propres à son intervention","e":["Les dangers sont identifiés de manière exhaustive"],"p":0.5},{"c":"C3.2.2","t":"Appliquer les mesures de prévention prévues","e":["Une démarche de prévention dans son environnement de travail est mise en œuvre .","L’installation du poste de travail garantit la sécurité et la protection de la santé.","Les protections collectives sont respectées .","Les EPI utilisés sont adaptés à la situation .","Une situation dangereuse persistante est signalée"],"p":0.5}]},{"c":"C3.3","t":"Réceptionner les approvisionnements","p":0.06,"l":[{"c":"C3.3.1","t":"Vérifier la conformité des approvisionnements","e":["Les caractéristiques qualitatives et quantitatives sont vérifiées.","Les écarts sont relevés et transmis"],"p":0.5},{"c":"C3.3.2","t":"Organiser le stockage en sécurité","e":["Le stockage est rationnel, les accès et circulations sont préservés.","Les principes de la prévention des risques liés à l’activité physique (PRAP) sont appliqués.","Les manutentions sont optimisées.","Les outils d’aide à la manutention sont utilisés"],"p":0.5}]},{"c":"C3.4","t":"Équiper les appareils","p":0.15,"l":[{"c":"C3.4.1","t":"Respecter les procédures de montage des équipements","e":["Les appareils sont complètement équipés.","La conformité du montage et sa résistance sont assurées.","L’outillage est adapté au montage à réaliser.","La manutention est assurée en sécurité (PRAP) .","La stabilité de l’appareil est assurée lors de son d’équipement."],"p":0.7},{"c":"C3.4.2","t":"Protéger les appareils équipés","e":["La protection des appareils équipés est assurée.","Le stockage est rationnel et les accès et circulations sont préservés."],"p":0.3}]},{"c":"C3.5","t":"Implanter l’installation thermique","p":0.15,"l":[{"c":"C3.5.1","t":"Situer l’installation dans son environnement et identifier la nature des parois","e":["L’environnement de l’installation est clairement identifié.","La nature et le type de parois sont identifiés"],"p":0.35},{"c":"C3.5.2","t":"Repérer les interactions avec les autres corps d’état","e":["Les interfaces sont prises en compte"],"p":0.3},{"c":"C3.5.3","t":"Tracer l’implantation des équipements et réseaux","e":["L’implantation est conforme aux prescriptions techniques, règlementaires et aux règles de l’art.","Les tolérances d’implantation sont respectées"],"p":0.35}]},{"c":"C3.6","t":"Installer les supports et les appareils","p":0.1,"l":[{"c":"C3.6.1","t":"Fixer les supports des réseaux et des appareils","e":["Le type de fixation est adapté aux parois et à l’élément fixé"],"p":0.5},{"c":"C3.6.2","t":"Installer les appareils","e":["Les règles de pose des appareils et des réseaux sont respectées (fixations, liaison équipotentielle…).","Le matériel et l’outillage sont adaptés aux travaux.","L’aspect esthétique est pris en compte.","Les tolérances sont respectées."],"p":0.5}]},{"c":"C3.7","t":"Réaliser et raccorder des réseaux","p":0.14,"l":[{"c":"C3.7.1","t":"Façonner et assembler les réseaux","e":["Les règles et techniques de façonnage et d’assemblage sont adaptées à la nature des matériaux"],"p":0.4},{"c":"C3.7.2","t":"Positionner et poser des réseaux","e":["Le matériel et l’outillage sont adaptés aux travaux"],"p":0.2},{"c":"C3.7.3","t":"Raccorder les appareils et accessoires. Réaliser le calorifugeage des réseaux","e":["L’aspect esthétique est pris en compte.","Les tolérances sont respectées."],"p":0.4}]},{"c":"C4.1","t":"Contrôler le travail réalisé","p":0.1,"l":[{"c":"","t":"Vérifier la conformité de son travail. Appliquer une procédure d’autocontrôle","e":["Le travail réalisé respecte la demande et le descriptif technique.","Le travail réalisé est conforme aux règlements, normes et règles de l’art.","Les contrôles dimensionnels et géométriques sont effectués.","Les points de contrôles spécifiques sont identifiés (raccords, assemblages, rebouchages, finition, …).","Les défauts de réalisation sont identifiés et traités.","Les fiches d’autocontrôle sont complétées."],"p":1.0}]}],"EP3":[{"c":"C1.2","t":"Échanger et rendre compte oralement","p":0.2,"l":[{"c":"C1.2.1","t":"Rendre compte oralement d’une situation professionnelle - À sa hiérarchie, - À un partenaire professionnel, - À un intervenant du chantier, - Au client ou à l'usager …","e":["L’information transmise est conforme aux règles de l’entreprise.","Le contenu de l’échange (champ lexical, structure…) est adapté à l’interlocuteur.","Le propos est clair, précis et concis"],"p":1.0}]},{"c":"C4.2","t":"Réaliser une mise en service","p":0.3,"l":[{"c":"C4.2.1","t":"Respecter la procédure de mise en service","e":["Les étapes de la procédure sont respectées."],"p":0.33},{"c":"C4.2.2","t":"Vérifier la fonctionnalité de l’installation","e":["Les fonctionnalités sont vérifiés."],"p":0.33},{"c":"C4.2.3","t":"Détecter les dysfonctionnements et les défauts d’étanchéité","e":["Les dysfonctionnements sont repérés et les causes identifiées.","Les défauts d’étanchéité sont repérés et les causes sont identifiées.","Les actions correctives adaptées sont proposées."],"p":0.335}]},{"c":"C4.3","t":"Appliquer une procédure de maintenance préventive","p":0.25,"l":[{"c":"","t":"Respecter la procédure de maintenance préventive","e":["Les étapes de la procédure sont respectées."],"p":0.2},{"c":"","t":"Effectuer l’intervention prévue","e":["L’intervention est conforme à la demande et à la procédure."],"p":0.6},{"c":"","t":"Vérifier la fonctionnalité de l’installation","e":["Les fonctionnalités sont vérifiées."],"p":0.2}]},{"c":"C4.4","t":"Effectuer une opération de maintenance corrective","p":0.25,"l":[{"c":"C4.4.1","t":"Identifier un dysfonctionnement simple d’une installation thermique","e":["Un constat exact et argumenté est établi."],"p":0.4},{"c":"C4.4.2","t":"Effectuer un diagnostic dans une situation simple de maintenance corrective d’une installation thermique","e":["Une démarche de diagnostic est mise en œuvre.","L’acte de maintenance corrective est identifié"],"p":0.4},{"c":"C4.4.3","t":"Effectuer l’intervention prévue","e":["L’élément défectueux est remplacé ou réparé.","La fonctionnalité de l’installation est vérifiée."],"p":0.2}]}]}};
+const EPS = {EP1:{n:"EP1",t:"Étude et préparation d'une intervention",u:"UP1",d:"3 h",co:4,lieu:"Centre"}, EP2C:{n:"EP2 centre",t:"Réalisation d'un ouvrage courant · situation 1 en centre",u:"UP2",d:"15 h",co:8,lieu:"Centre"},
+ EP2E:{n:"EP2 entreprise",t:"Réalisation d'un ouvrage courant · situation 2 en entreprise",u:"UP2",d:"",co:8,lieu:"Entreprise"}, EP3:{n:"EP3",t:"Réalisation de travaux spécifiques",u:"UP3",d:"3 h",co:2,lieu:"Centre"}};
+const NIV = {N:"Non évalué",1:"Compétence non acquise",2:"En cours d'acquisition, non stabilisée",3:"Partiellement acquise",4:"Totalement acquise et transférable"};
+const refCCF = s => { const r=s&&devineRef(s); return CCF[r]?r:""; };
+const enUnAn = s => s.parcours ? s.parcours==="1" : /\bM(IT|IS)C/i.test(s.nom);
+const cleL = (g,i) => g.c+"#"+i;
+const virg = (n,d=2) => n==null ? "—" : n.toFixed(d).replace(/\.?0+$/,"").replace(".",",");
+function calculCCF(G, v){ // même calcul que les classeurs
+  let taux=0, num=0, den=0, faits=0, total=0;
+  G.forEach(g=>{ let r=0, p=0; g.l.forEach((l,i)=>{ total++; const x=v[cleL(g,i)]; if(x) faits++; if(!x||x==="N") return; r+=(x-1)/3*l.p*20; p+=l.p; });
+    taux+=g.p*p; if(p){ num+=r/p*g.p; den+=g.p; } });
+  return {taux, brute: den && taux>=.5-1e-9 ? num/den : null, faits, total, complet:faits===total};
+}
+const demi = n => Math.min(20, Math.round(n*2)/2);
+const ccfDe = (a,ep) => (a.ccf||{})[ep] || {v:{}};
+function noteCCF(a, ep){ const G=CCF[refCCF(sec(a.sectionId))]?.[ep]; if(!G) return null; const c=ccfDe(a,ep), k=calculCCF(G,c.v||{}); return {...k, note: c.note===""||c.note==null ? null : +c.note, commence:k.faits>0}; }
+function bilanCCF(a){ const n=ep=>noteCCF(a,ep)?.note, e1=n("EP1"), c=n("EP2C"), e=n("EP2E"), e3=n("EP3"), e2=c!=null&&e!=null?(c+e)/2:null; return {e1,e2,e3,tot:e1!=null&&e2!=null&&e3!=null?(e1*4+e2*8+e3*2)/14:null}; }
+const manqueCCF = a => Object.keys(EPS).filter(ep=>{ const n=noteCCF(a,ep); return n && n.note==null; }).map(ep=>EPS[ep].n);
+const etatCCF = n => n.note!=null ? `<b>${virg(n.note)} / 20</b>` : n.complet ? `<span class="tag">note à proposer</span>` : n.commence ? `<span class="small">${n.faits} / ${n.total}</span>` : `<span class="muted small">à faire</span>`;
+let cSec = "";
+function vCCF(){
+  const L=S.sections.filter(x=>refCCF(x)||estTP(x));
+  if(!L.length) return `<div class="card empty">Cette page concerne les sections CAP MIT, CAP MIS et TP Plombier chauffagiste. Créez une section avec l'un de ces référentiels. <a data-act="newsection" style="cursor:pointer">Nouvelle section</a></div>`;
+  const s=L.find(x=>x.id===cSec)||L[0]; cSec=s.id; const aps=S.apprentis.filter(a=>a.sectionId===s.id).sort((a,b)=>a.prenom.localeCompare(b.prenom)), un=enUnAn(s), tp=estTP(s);
+  return `<div class="head"><label class="f" style="margin:0;flex:1 1 240px;max-width:380px">Section<select class="inp" id="cSec">${L.map(x=>`<option value="${x.id}" ${x.id===s.id?"selected":""}>${esc(x.nom)}${x.annee?" · "+esc(x.annee):""}</option>`).join("")}</select></label>
+    ${tp?"</div>"+tableTP(s,aps):`<label class="f" style="margin:0;flex:0 1 220px">Parcours<select class="inp" id="cPar" data-sec="${s.id}"><option value="2" ${un?"":"selected"}>CAP en 2 ans</option><option value="1" ${un?"selected":""}>CAP en 1 an (MITC, MISC)</option></select></label></div>
+   <div class="demo"><b>Grilles de fin de parcours.</b><span>${un?"Parcours en 1 an : à remplir à la fin de la 1re année.":"Parcours en 2 ans : à remplir pendant la 2e année."}</span></div>
+   <div class="card" style="overflow-x:auto"><h2>CCF · ${REF[refCCF(s)].nom}</h2><table class="tb"><tr><th>Apprenti</th>${Object.values(EPS).map(e=>`<th>${e.n}</th>`).join("")}<th>Moyenne</th><th></th></tr>
+   ${aps.map(a=>{ const b=bilanCCF(a); return `<tr><td><div class="who">${av(a,26)}<b>${esc(fullName(a))}</b></div></td>${Object.keys(EPS).map(ep=>`<td><button class="btn sm" data-act="ouvreccf" data-app="${a.id}" data-ep="${ep}" aria-label="${esc(fullName(a))} ${EPS[ep].n}">${etatCCF(noteCCF(a,ep))}</button></td>`).join("")}<td><b>${b.tot==null?"—":virg(b.tot)+" / 20"}</b></td><td><button class="btn sm" data-act="printccf" data-app="${a.id}" title="Imprimer les grilles">${ico("print")}</button></td></tr>`; }).join("")||`<tr><td colspan="7" class="empty">Aucun apprenti dans cette section.</td></tr>`}</table>
+   <p class="small muted" style="margin:12px 0 0">Moyenne des épreuves professionnelles : EP1 coefficient 4, EP2 coefficient 8 (moyenne des deux situations), EP3 coefficient 2.</p></div>`}`;
+}
+const barreCCF = (a,ep) => { const k=noteCCF(a,ep);
+  return `<div class="cb"><span>Évaluées</span><b>${k.faits} / ${k.total}</b></div><div class="cb"><span>Taux pondéré</span><b style="${k.complet&&k.taux<.5?"color:var(--danger)":""}">${virg(k.taux*100,1)} %</b></div><div class="cb"><span>Note calculée${k.complet?"":" (provisoire)"}</span><b>${k.brute==null?"—":virg(k.brute)+" / 20"}</b></div>`; };
+function avisCCF(a,ep){ const k=noteCCF(a,ep); if(k.complet && k.taux<.5) return "Moins de 50 % des compétences sont évaluées : pas de note possible."; if(k.note!=null && k.brute!=null && (k.note<Math.floor(k.brute*2)/2 || k.note>k.brute+1+1e-9)) return `La note proposée sort de la règle de la grille : arrondi au demi-point, de + 0 à + 1 point (ici de ${virg(Math.floor(k.brute*2)/2)} à ${virg(Math.min(20,Math.floor((k.brute+1)*2)/2))}).`; if(k.note!=null && !k.complet) return "La grille n'est pas complète : choisissez un niveau ou « Non » sur chaque ligne."; return ""; }
+function vCCFev(){
+  const a=app(R.id), s=a&&sec(a.sectionId), r=refCCF(s), ep=EPS[R.tab]?R.tab:"EP1"; if(!r) return vCCF();
+  const G=CCF[r][ep], c=ccfDe(a,ep), E=EPS[ep], autre=ep==="EP2C"?"EP2E":ep==="EP2E"?"EP2C":"", va=autre?ccfDe(a,autre).v||{}:{};
+  return `<div class="head"><a class="btn sm" data-go="ccf">← CCF</a>${av(a,40)}<h2>${esc(fullName(a))}</h2><span class="muted">${esc(REF[r].nom)}</span><span class="sp"></span><button class="btn sm" data-act="printccf" data-app="${a.id}" data-ep="${ep}">${ico("print")} Imprimer cette grille</button></div>
+   <div class="tabs">${Object.entries(EPS).map(([k,e])=>`<a class="${k===ep?"on":""}" data-go="ccfev" data-id="${a.id}" data-tab="${k}">${e.n}</a>`).join("")}</div>
+   <div class="ccfbar" id="ccfBar">${barreCCF(a,ep)}</div>
+   <div class="card"><h2>${E.n.replace(/ .*/,"")} (${E.u}) · ${esc(E.t)}</h2><div class="cleg">${Object.entries(NIV).map(([k,t])=>`<span><i class="cn n${k}">${k==="N"?"Non":k}</i>${t}</span>`).join("")}</div>
+   ${autre?`<p class="small muted">Évitez d'évaluer deux fois la même compétence : ce qui l'est déjà dans l'autre situation est signalé.</p>`:""}
+   ${G.map(g=>`<h3 class="grpt"><b>${esc(g.c)}</b> ${esc(g.t)} <span class="small muted">${virg(g.p*100)} %</span></h3>${g.l.map((l,i)=>{ const k=cleL(g,i), v=c.v?.[k]; return `<div class="ccfl"><div class="ct"><b>${l.c?`<span class="code">${esc(l.c)}</span> `:""}${esc(l.t)}</b> <span class="small muted">poids ${virg(l.p*100,1)} %</span>${va[k]&&va[k]!=="N"?` <span class="tag">déjà évalué : ${EPS[autre].n.replace("EP2 ","")}</span>`:""}<ul>${l.e.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div><div class="cc" role="group" aria-label="${esc(l.t)}">${["N",1,2,3,4].map(n=>`<button class="cn n${n} ${String(v)===String(n)?"on":""}" data-act="ccfniv" data-app="${a.id}" data-ep="${ep}" data-k="${esc(k)}" data-n="${n}" aria-pressed="${String(v)===String(n)}" title="${NIV[n]}">${n==="N"?"Non":n}</button>`).join("")}</div></div>`; }).join("")}`).join("")}</div>
+   <div class="card" style="margin-top:18px"><h2>Note et appréciation</h2><form id="fCCF" data-app="${a.id}" data-ep="${ep}" onsubmit="return false"><div class="f2">
+     <label class="f">Note sur 20 proposée au jury<span class="row" style="flex-wrap:nowrap"><input class="inp" type="number" name="note" min="0" max="20" step="0.5" value="${esc(c.note??"")}"><button class="btn sm" type="button" data-act="ccfarr" style="white-space:nowrap">Reprendre l'arrondi</button></span></label>
+     <label class="f">Date de l'évaluation<input class="inp" type="date" name="date" value="${esc(c.date||"")}"></label><label class="f">Lieu de l'évaluation<input class="inp" name="lieu" value="${esc(c.lieu??E.lieu)}"></label><label class="f">Correcteurs<input class="inp" name="corr" value="${esc(c.corr||"")}"></label></div>
+     <p class="small" id="ccfAvis" style="color:var(--danger);font-weight:600;min-height:1.3em;margin:0 0 8px">${avisCCF(a,ep)}</p>
+     <label class="f">Appréciation globale<textarea class="inp" name="appre" rows="4">${esc(c.appre||"")}</textarea></label></form>
+     <p class="small muted" style="margin:0">La note proposée, arrondie au demi-point, est décidée par les évaluateurs : la note calculée peut être augmentée de 0 à 1 point selon la réactivité du candidat ou toute autre attitude professionnelle positive.</p></div>`;
+}
+function ccfEcrit(a,ep){ a.ccf=a.ccf||{}; a.ccf[ep]=a.ccf[ep]||{v:{}}; a.ccf[ep].v=a.ccf[ep].v||{}; return a.ccf[ep]; }
+function majBarre(a,ep){ const b=$("#ccfBar"), v=$("#ccfAvis"); if(b) b.innerHTML=barreCCF(a,ep); if(v) v.textContent=avisCCF(a,ep); }
+document.addEventListener("input",e=>{ const f=e.target.closest("#fCCF"); if(!f||!e.target.name) return; const a=app(f.dataset.app), c=ccfEcrit(a,f.dataset.ep); let v=e.target.value;
+  if(e.target.name==="note" && v!==""){ v=Math.max(0,Math.min(20,+v)); if(!isFinite(v)) return; } c[e.target.name]=v; save(true); majBarre(a,f.dataset.ep); });
+document.addEventListener("change",e=>{ if(e.target.id==="cSec"){ cSec=e.target.value; render(); } if(e.target.id==="cPar"){ sec(e.target.dataset.sec).parcours=e.target.value; save(); render(); } });
+const ACT_CCF = {
+  ouvreccf: A=>go("ccfev",A.app,A.ep),
+  ccfniv: (A,b)=>{ const a=app(A.app), c=ccfEcrit(a,A.ep), n=A.n==="N"?"N":+A.n; if(c.v[A.k]===n) delete c.v[A.k]; else c.v[A.k]=n; save(); b.parentNode.querySelectorAll(".cn").forEach(x=>{ const on=c.v[A.k]!==undefined && String(c.v[A.k])===x.dataset.n; x.classList.toggle("on",on); x.setAttribute("aria-pressed",on); }); majBarre(a,A.ep); },
+  ccfarr: ()=>{ const f=$("#fCCF"), a=app(f.dataset.app), k=noteCCF(a,f.dataset.ep); if(k.brute==null||!k.complet){ toast("Complétez d'abord la grille."); return; } f.note.value=demi(k.brute); f.note.dispatchEvent(new Event("input",{bubbles:true})); },
+  printccf: A=>{ const a=app(A.app); doPrint(printCCF(a, A.ep?[A.ep]:Object.keys(EPS))); },
+};
+function printCCF(a, eps){
+  const s=sec(a.sectionId), r=refCCF(s), p=INTEGRE?personne(a):null, vide="……………………", b=bilanCCF(a), T=S.settings, dn=n=>n==null?"":virg(n);
+  const ident=(ep,c)=>`<table class="id"><tr><th>Académie</th><td>${esc(T.academie||"")||vide}</td><th>Nom du candidat</th><td>${p?esc(p.nom.toUpperCase()):vide}</td></tr><tr><th>Établissement</th><td>${esc(T.etablissement||"")||vide}</td><th>Prénom du candidat</th><td>${esc(p?p.prenom:a.prenom)}</td></tr><tr><th>Session</th><td>${a.fin?a.fin.slice(0,4):vide}</td><th>${ep?"Date et lieu":"Section"}</th><td>${ep?`${c.date?fd(c.date):vide} · ${esc(c.lieu??EPS[ep].lieu)}`:esc(s.nom)}</td></tr></table>`;
+  const page=ep=>{ const c=ccfDe(a,ep), k=noteCCF(a,ep), E=EPS[ep]; return `<section><h1>${REF[r].nom} — ${E.n.replace(/ .*/,"")} (${E.u})</h1><p class="st">Contrôle en cours de formation · ${esc(E.t)}</p>${ident(ep,c)}<table class="g"><thead><tr><th>Compétences évaluées</th><th>Critères d'évaluation</th><th>Non</th><th>1</th><th>2</th><th>3</th><th>4</th><th>Poids</th></tr></thead><tbody>${CCF[r][ep].map(g=>`<tr class="gr"><td colspan="7">${esc(g.c)} ${esc(g.t)}</td><td>${virg(g.p*100)} %</td></tr>${g.l.map((l,i)=>{const v=c.v?.[cleL(g,i)];return `<tr><td>${esc(l.c)} ${esc(l.t)}</td><td>${l.e.map(esc).join("<br>")}</td>${["N",1,2,3,4].map(n=>`<td class="x">${String(v)===String(n)?"X":""}</td>`).join("")}<td class="x">${virg(l.p*100,1)} %</td></tr>`}).join("")}`).join("")}</tbody></table>
+    <div class="fin"><p class="st">1 : non acquise · 2 : en cours d'acquisition, non stabilisée · 3 : partiellement acquise · 4 : totalement acquise et transférable</p><table class="id"><tr><th>Taux pondéré évalué</th><td>${virg(k.taux*100,1)} %</td><th>Note calculée</th><td>${dn(k.brute)} / 20</td><th>Note proposée au jury</th><td><b>${dn(k.note)} / 20</b></td></tr></table><p><b>Appréciation globale :</b> ${esc(c.appre||"")||"<br><br>"}</p><table class="id sg"><tr><th>Correcteurs</th><th>Signatures</th><th>Date</th></tr><tr><td>${esc(c.corr||"")}</td><td></td><td></td></tr></table></div></section>`; };
+  const recap=eps.length>1?`<section><h1>${REF[r].nom} — Récapitulatif des CCF</h1>${ident("",{})}<table class="id"><tr><th>Épreuve</th><th>Unité</th><th>Coefficient</th><th>Note sur 20</th><th>Note coefficientée</th></tr>${[["EP1 Étude et préparation d'une intervention","UP1",4,b.e1],["EP2 Réalisation d'un ouvrage courant (moyenne des deux situations)","UP2",8,b.e2],["EP3 Réalisation de travaux spécifiques","UP3",2,b.e3]].map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td><td>${x[2]}</td><td>${dn(x[3])}</td><td>${x[3]==null?"":virg(x[3]*x[2])} / ${x[2]*20}</td></tr>`).join("")}</table></section>`:"";
+  return `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>CCF</title><style>@page{size:A4;margin:11mm}body{font:8.5pt/1.3 Calibri,Arial,sans-serif;color:#111;margin:0}section{break-after:page}section:last-child{break-after:auto}h1{font-size:14pt;margin:0 0 2px}.st{margin:2px 0 6px;color:#444}table{border-collapse:collapse;width:100%;margin:5px 0}td,th{border:1px solid #888;padding:2px 4px;text-align:left;vertical-align:top}th{background:#eee}thead{display:table-header-group}tr{break-inside:avoid}.g td:first-child{width:33%}.x{text-align:center;vertical-align:middle;font-weight:700;min-width:20px}.gr td{background:#dfeaf5;font-weight:700}.fin{break-inside:avoid}.sg tr:last-child td{height:42px}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}</style></head><body>${recap}${eps.map(page).join("")}</body></html>`;
+}
+
+/* ---------------- Titre professionnel Plombier chauffagiste : suivi des évaluations ----------------
+   Épreuves et durées d'après le référentiel d'évaluation TP-00189 (version 10). Il ne prévoit pas de note : aucun barème ici. */
+const TPM = {M:"Mise en situation", E:"Entretien technique", Q:"Questionnaire"};
+const TPE = {CP1:"ME",CP2:"ME",CP3:"MQ",CP4:"EQ",CP5:"ME",CP6:"ME",CP7:"MQ"};
+const TPB = {AT1:{n:"Sanitaire",l:["CP1","CP2","CP3","CP4"]}, AT2:{n:"Chauffage",l:["CP5","CP6","CP7"]}};
+const TPX = [
+  {t:"Titre complet", d:"13 h 10", l:[["Étude de cas, en salle","1 h 30"],["Réalisation chauffage et sanitaire, en atelier","10 h"],["Entretien technique : 10 min devant l'ouvrage, 10 min sur la ventilation ou le solaire","20 min"],["Questionnaire à choix multiple","1 h"],["Entretien final, avec le dossier professionnel","20 min"]]},
+  {t:"CCP sanitaire seul", d:"7 h 50", l:[["Étude de cas, en salle","45 min"],["Réalisation d'une partie de réseau sanitaire","6 h"],["Entretien technique, en deux parties","20 min"],["Questionnaire à choix multiple","45 min"]]},
+  {t:"CCP chauffage seul", d:"7 h 30", l:[["Étude de cas, en salle","45 min"],["Réalisation d'une partie de réseau de chauffage","6 h"],["Entretien technique","15 min"],["Questionnaire à choix multiple","30 min"]]}];
+const TPR = {dp:"Dossier professionnel prêt", epi:"Tenue de travail et EPI prêts", ecf:"Résultats des évaluations en cours de formation réunis"};
+const estTP = s => !!s && devineRef(s)==="TPPC";
+const cpT = k => REF.TPPC.c.find(x=>x[0]===k)[1];
+const tpDe = a => a.tp || {v:{},d:{},o:{},p:{}};
+function etatCP(a,k){ const v=tpDe(a).v||{}, l=REF.TPPC.cr[k], x=l.map((_,i)=>v[k+"#"+i]); return {n:l.length, faits:x.filter(Boolean).length, sat:x.filter(y=>y==="S").length, rev:x.filter(y=>y==="R").length}; }
+const etatBloc = (a,b) => TPB[b].l.map(k=>etatCP(a,k)).reduce((t,e)=>({n:t.n+e.n,faits:t.faits+e.faits,sat:t.sat+e.sat,rev:t.rev+e.rev}),{n:0,faits:0,sat:0,rev:0});
+const manqueTP = a => Object.keys(TPB).filter(b=>{ const e=etatBloc(a,b); return e.faits<e.n; }).map(b=>TPB[b].n.toLowerCase());
+const txtEtat = e => !e.faits ? `<span class="muted small">à faire</span>` : `<b>${e.sat} / ${e.n}</b>${e.rev?` <span class="small" style="color:var(--danger)">${e.rev} à retravailler</span>`:""}`;
+const modTags = k => TPE[k].split("").map(m=>`<span class="tag">${TPM[m]}</span>`).join(" ");
+function tableTP(s,aps){
+  return `<div class="demo"><b>Titre professionnel.</b><span>Suivi des critères par compétence. Le référentiel ne prévoit pas de note : c'est le jury qui décide.</span></div>
+   <div class="card" style="overflow-x:auto"><h2>TP Plombier chauffagiste</h2><table class="tb"><tr><th>Stagiaire</th>${Object.values(TPB).map(b=>`<th>CCP ${b.n.toLowerCase()}</th>`).join("")}<th>Prêt pour la session</th><th></th></tr>
+   ${aps.map(a=>`<tr><td><div class="who">${av(a,26)}<b>${esc(fullName(a))}</b></div></td>${Object.keys(TPB).map(b=>`<td><button class="btn sm" data-act="ouvretp" data-app="${a.id}" data-b="${b}" aria-label="${esc(fullName(a))} ${TPB[b].n}">${txtEtat(etatBloc(a,b))}</button></td>`).join("")}<td><button class="btn sm" data-act="ouvretp" data-app="${a.id}" data-b="EX">${Object.keys(TPR).filter(k=>tpDe(a).p?.[k]).length} / ${Object.keys(TPR).length}</button></td><td><button class="btn sm" data-act="printtp" data-app="${a.id}" title="Imprimer le suivi">${ico("print")}</button></td></tr>`).join("")||`<tr><td colspan="5" class="empty">Aucun stagiaire dans cette section.</td></tr>`}</table></div>`;
+}
+function vTPev(){
+  const a=app(R.id), s=a&&sec(a.sectionId); if(!estTP(s)) return vCCF(); const t=tpDe(a), b=TPB[R.tab]?R.tab:R.tab==="EX"?"EX":"AT1";
+  const tete=`<div class="head"><a class="btn sm" data-go="ccf">← CCF et titre pro</a>${av(a,40)}<h2>${esc(fullName(a))}</h2><span class="muted">TP Plombier chauffagiste</span><span class="sp"></span><button class="btn sm" data-act="printtp" data-app="${a.id}">${ico("print")} Imprimer le suivi</button></div>
+   <div class="tabs">${[...Object.entries(TPB).map(([k,x])=>[k,"CCP "+x.n.toLowerCase()]),["EX","Épreuves du titre"]].map(([k,n])=>`<a class="${k===b?"on":""}" data-go="ccfev" data-id="${a.id}" data-tab="${k}">${n}</a>`).join("")}</div>`;
+  if(b==="EX") return tete+`<div class="card" style="margin-bottom:18px"><h2>Préparation à la session</h2>${Object.entries(TPR).map(([k,n])=>`<label class="li" style="cursor:pointer;align-items:center"><input type="checkbox" data-tpp="${k}" data-app="${a.id}" ${t.p?.[k]?"checked":""}> <span>${n}</span></label>`).join("")}</div>
+   <div class="card" style="margin-bottom:18px"><h2>Quelle compétence, dans quelle épreuve (titre complet)</h2><table class="tb"><tr><th>Compétence</th>${Object.values(TPM).map(x=>`<th>${x}</th>`).join("")}</tr>${Object.keys(TPE).map(k=>`<tr><td><b>${k}</b> ${esc(cpT(k))}</td>${Object.keys(TPM).map(m=>`<td>${TPE[k].includes(m)?"✓":""}</td>`).join("")}</tr>`).join("")}</table></div>
+   <div class="grid g3">${TPX.map(x=>`<div class="card"><h2>${x.t} · ${x.d}</h2><div class="list">${x.l.map(l=>`<div class="li"><div style="flex:1">${esc(l[0])}</div><b style="white-space:nowrap">${l[1]}</b></div>`).join("")}</div></div>`).join("")}</div>`;
+  return tete+`<div class="ccfbar" id="tpBar">${barreTP(a,b)}</div>`+TPB[b].l.map(k=>`<div class="card" style="margin-bottom:16px"><h2 style="margin-bottom:4px"><span style="color:var(--accent)">${k}</span> ${esc(cpT(k))}</h2><p class="small" style="margin:0 0 6px">${modTags(k)}</p>
+   ${REF.TPPC.cr[k].map((c,i)=>{ const id=k+"#"+i, v=t.v?.[id]; return `<div class="ccfl"><div class="ct">${esc(c)}</div><div class="cc" role="group" aria-label="${esc(c)}">${[["R","À retravailler","n1"],["S","Satisfait","n4"]].map(([n,l,cl])=>`<button class="cn tpn ${cl} ${v===n?"on":""}" data-act="tpniv" data-app="${a.id}" data-b="${b}" data-k="${id}" data-n="${n}" aria-pressed="${v===n}">${l}</button>`).join("")}</div></div>`; }).join("")}
+   <div class="f2" style="grid-template-columns:170px 1fr;margin-top:8px"><label class="f">Date<input class="inp" type="date" data-tpd="${k}" data-app="${a.id}" value="${esc(t.d?.[k]||"")}"></label><label class="f">Observation<textarea class="inp" rows="2" data-tpo="${k}" data-app="${a.id}" placeholder="Des faits seulement">${esc(t.o?.[k]||"")}</textarea></label></div></div>`).join("");
+}
+const barreTP = (a,b) => { const e=etatBloc(a,b); return `<div class="cb"><span>Critères vus</span><b>${e.faits} / ${e.n}</b></div><div class="cb"><span>Satisfaits</span><b>${e.sat}</b></div><div class="cb"><span>À retravailler</span><b style="${e.rev?"color:var(--danger)":""}">${e.rev}</b></div>`; };
+function tpEcrit(a){ a.tp=a.tp||{}; ["v","d","o","p"].forEach(k=>a.tp[k]=a.tp[k]||{}); return a.tp; }
+document.addEventListener("input",e=>{ const D=e.target.dataset||{}; if(!(D.tpd||D.tpo||D.tpp)) return; const t=tpEcrit(app(D.app)); if(D.tpd) t.d[D.tpd]=e.target.value; if(D.tpo) t.o[D.tpo]=e.target.value; if(D.tpp) t.p[D.tpp]=e.target.checked; save(true); });
+Object.assign(ACT_CCF,{
+  ouvretp: A=>go("ccfev",A.app,A.b),
+  tpniv: (A,b)=>{ const a=app(A.app), t=tpEcrit(a); if(t.v[A.k]===A.n) delete t.v[A.k]; else t.v[A.k]=A.n; save(); b.parentNode.querySelectorAll(".cn").forEach(x=>{ const on=t.v[A.k]===x.dataset.n; x.classList.toggle("on",on); x.setAttribute("aria-pressed",on); }); $("#tpBar").innerHTML=barreTP(a,A.b); },
+  printtp: A=>{ const a=app(A.app); doPrint(printHTML("Suivi du titre professionnel — "+fullName(a), ficheTP(a))); },
+});
+function ficheTP(a){ const t=tpDe(a); return `<h1>TP Plombier chauffagiste — suivi des évaluations</h1><p><b>${esc(fullName(a))}</b> · ${esc(sec(a.sectionId)?.nom||"")}</p><p>Document de suivi du formateur : il ne remplace pas les documents officiels de la session.</p>${Object.entries(TPB).map(([b,x])=>`<h2>CCP ${x.n.toLowerCase()}</h2>${x.l.map(k=>`<table style="break-inside:avoid"><tr><th>${k} ${esc(cpT(k))}</th><th style="width:110px">${t.d?.[k]?fd(t.d[k]):"Date :"}</th></tr>${REF.TPPC.cr[k].map((c,i)=>`<tr><td>${esc(c)}</td><td>${{S:"Satisfait",R:"À retravailler"}[t.v?.[k+"#"+i]]||"—"}</td></tr>`).join("")}<tr><td colspan="2"><b>Observation :</b> ${esc(t.o?.[k]||"")}</td></tr></table>`).join("")}`).join("")}`; }
+
+/* ---------------- Vues ---------------- */
+function vDash(){
+  const t = today(), in7 = addDays(t,7);
+  const weekSe = S.seances.filter(x=>x.date>=t && x.date<=in7);
+  const alerts = [];
+  S.apprentis.forEach(a=>{
+    const ls = lastSuivi(a);
+    if(!ls) alerts.push(["w",a,"Aucun suivi enregistré"]);
+    else if(daysBetween(ls,t)>60) alerts.push(["w",a,`Pas de suivi depuis ${daysBetween(ls,t)} jours`]);
+    if(a.fin && daysBetween(t,a.fin)>=0 && daysBetween(t,a.fin)<=45) alerts.push(["d",a,`Fin de contrat le ${fd(a.fin)}`]);
+    if(a.fin && refCCF(sec(a.sectionId)) && daysBetween(t,a.fin)>=0 && daysBetween(t,a.fin)<=270){ const m=manqueCCF(a); if(m.length) alerts.push(["w",a,`CCF à compléter avant le ${fd(a.fin)} : ${m.join(", ")}`]); }
+    if(a.fin && estTP(sec(a.sectionId)) && daysBetween(t,a.fin)>=0 && daysBetween(t,a.fin)<=270){ const m=manqueTP(a); if(m.length) alerts.push(["w",a,`Titre pro, critères à voir avant le ${fd(a.fin)} : ${m.join(", ")}`]); }
+    if(a.fin && a.fin<t) alerts.push(["d",a,`Formation terminée le ${fd(a.fin)} : fiche à supprimer`]);
+  });
+  const next = S.seances.filter(x=>x.date>=t).sort((a,b)=>(a.date+a.debut).localeCompare(b.date+b.debut)).slice(0,6);
+  const recent = S.apprentis.flatMap(a=>a.suivis.map(s=>({...s,a}))).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5);
+  const st = (n,l,c) => `<div class="card stat" style="--sc:${c}"><div class="n">${n}</div><div class="l">${l}</div><div class="bar"></div></div>`;
+  return `<div class="grid g4" style="margin-bottom:18px">
+    ${st(S.apprentis.length,"apprentis suivis","#5b4ee6")}${st(S.sections.length,"sections","#4c6ef5")}${st(weekSe.length,"séances dans les 7 jours","#12b886")}${st(S.documents.length,"documents","#fd7e14")}</div>
+   <div class="grid g21">
+    <div class="grid">
+     <div class="card"><h2>Mes sections</h2><div class="grid g3">
+      ${S.sections.map(s=>{const n=S.apprentis.filter(a=>a.sectionId===s.id); const p=n.length?Math.round(n.reduce((x,a)=>x+progression(a),0)/n.length):0;
+        return `<div class="seccard t-${esc(s.type)}" data-go="section" data-id="${s.id}" style="padding:12px;border-radius:var(--r-sm);background:var(--hover)"><div class="row">${badge(s)}<span class="small muted">${esc(s.annee)}</span></div><h3 style="font-size:15px;margin:8px 0">${esc(s.nom)}</h3><div class="small muted">${n.length} apprenti(s) · ${p} % acquis</div><div class="prog" style="margin-top:8px"><b style="width:${p}%"></b></div></div>`}).join("") || `<div class="empty">Aucune section. <a data-act="newsection">Créer une section</a></div>`}
+     </div></div>
+     <div class="card"><h2>Prochaines séances</h2><div class="list">
+      ${next.map(x=>{const s=sec(x.sectionId);return `<div class="li"><div class="dot" style="background:var(--${s?.type?.toLowerCase()||"autre"})"></div><div style="flex:1"><b>${esc(x.titre)}</b><div class="small muted">${fd(x.date)} · ${esc(x.debut)}–${esc(x.fin)} · ${esc(x.lieu||"")}</div></div>${badge(s)}</div>`}).join("") || `<div class="empty">Aucune séance à venir.</div>`}
+     </div></div>
+    </div>
+    <div class="grid" style="align-content:start">
+     <div class="card"><h2>Points de vigilance</h2><div class="list">
+      ${alerts.map(([k,a,m])=>`<div class="li" style="cursor:pointer" data-go="apprenti" data-id="${a.id}"><div class="dot ${k}"></div>${av(a,30)}<div><b>${esc(fullName(a))}</b><div class="small muted">${esc(m)}</div></div></div>`).join("") || `<div class="empty">Rien à signaler.</div>`}
+     </div></div>
+     <div class="card"><h2>Derniers suivis</h2><div class="list">
+      ${recent.map(r=>`<div class="li" style="cursor:pointer" data-go="apprenti" data-id="${r.a.id}">${av(r.a,30)}<div><b>${esc(fullName(r.a))}</b> <span class="tag">${esc(r.type)}</span><div class="small muted">${fd(r.date)}</div></div></div>`).join("") || `<div class="empty">Aucun suivi.</div>`}
+     </div></div>
+    </div>
+   </div>`;
+}
+
+function vSections(){
+  return `<div class="head"><h2>Sections</h2><span class="muted">CAP, BP, TP et autres groupes</span><span class="sp"></span><button class="btn" data-act="importsec">${ico("up")} Importer une section</button><button class="btn pri" data-act="newsection">${ico("plus")} Nouvelle section</button></div>
+   <div class="grid g3">${S.sections.map(s=>{const n=S.apprentis.filter(a=>a.sectionId===s.id);const d=S.documents.filter(x=>x.sectionId===s.id).length;
+    return `<div class="card seccard t-${esc(s.type)}" data-go="section" data-id="${s.id}"><div class="stripe"></div><div class="top">${badge(s)}<span class="small muted">${esc(s.annee)}</span></div><h3>${esc(s.nom)}</h3>
+     <div class="mini"><div><b>${n.length}</b>apprentis</div><div><b>${s.competences.length}</b>compétences</div><div><b>${d}</b>documents</div></div></div>`}).join("") || `<div class="card empty">Créez votre première section (CAP, BP, TP…).</div>`}</div>`;
+}
+
+function vSection(){
+  const s = sec(R.id); if(!s) return vSections();
+  const tab = R.tab || "apprentis";
+  const aps = S.apprentis.filter(a=>a.sectionId===s.id).sort((a,b)=>a.nom.localeCompare(b.nom));
+  let body = "";
+  if(tab==="apprentis"){
+    body = `<div class="row" style="margin-bottom:12px"><span class="sp"></span><button class="btn pri" data-act="newapp" data-sec="${s.id}">${ico("plus")} Ajouter un apprenti</button></div>` + tableApprentis(aps);
+  } else if(tab==="grille"){
+    body = grilleCorps(s);
+  } else {
+    const ds = S.documents.filter(d=>d.sectionId===s.id);
+    body = `<div class="row" style="margin-bottom:12px"><span class="sp"></span><button class="btn pri" data-act="newdoc" data-sec="${s.id}">${ico("plus")} Nouveau document</button></div>
+      <div class="card"><table class="tb"><tr><th>Titre</th><th>Type</th><th>Modifié</th></tr>${ds.map(d=>`<tr class="clk" data-go="editeur" data-id="${d.id}"><td><b>${esc(d.titre)}</b></td><td>${esc(d.type)}</td><td class="muted">${fd(d.maj?.slice(0,10))}</td></tr>`).join("") || `<tr><td colspan="3" class="empty">Aucun document.</td></tr>`}</table></div>`;
+  }
+  return `<div class="head"><a class="btn sm" data-go="sections">← Sections</a>${badge(s)}<h2>${esc(s.nom)}</h2><span class="muted">${esc(s.annee)}</span><span class="sp"></span>
+     <button class="btn sm" data-act="editsection" data-id="${s.id}">Modifier</button><button class="btn sm dng" data-act="delsection" data-id="${s.id}">Supprimer</button></div>
+   <div class="tabs">${[["apprentis",`Apprentis (${aps.length})`],["grille","Grille de compétences"],["docs","Documents"]].map(([k,l])=>`<a class="${tab===k?"on":""}" data-go="section" data-id="${s.id}" data-tab="${k}">${l}</a>`).join("")}</div>${body}`;
+}
+function legend(){ return `<div class="legend"><span><i class="cell e0">—</i>Non évalué</span><span><i class="cell e1">NA</i>Non acquis</span><span><i class="cell e2">EC</i>En cours</span><span><i class="cell e3">A</i>Acquis</span></div>`; }
+function tableApprentis(aps, showSec){
+  const t = today();
+  return `<div class="card" style="padding:6px 12px"><table class="tb"><tr><th>Apprenti</th>${showSec?"<th>Section</th>":""}<th>Entreprise</th><th>Fin de contrat</th><th>Dernier suivi</th><th>Acquis</th></tr>
+   ${aps.map(a=>{const ls=lastSuivi(a);const old=!ls||daysBetween(ls,t)>60;const p=progression(a);const s=sec(a.sectionId);
+     return `<tr class="clk" data-go="apprenti" data-id="${a.id}"><td><div class="who">${av(a)}<span><b>${esc(a.nom.toUpperCase())}</b> ${esc(a.prenom)}</span></div></td>${showSec?`<td>${badge(s)} <span class="small muted">${esc(s?.nom||"")}</span></td>`:""}<td>${esc(a.entreprise)}</td><td>${fd(a.fin)}</td>
+      <td style="color:${old?"var(--danger)":"inherit"}">${ls?fd(ls):"Aucun"}</td><td><div class="row" style="flex-wrap:nowrap"><div class="prog" style="flex:1"><b style="width:${p}%"></b></div><span class="small" style="white-space:nowrap">${p} %</span></div></td></tr>`}).join("") || `<tr><td colspan="6" class="empty">Aucun apprenti.</td></tr>`}</table></div>`;
+}
+let fSec = "", fQ = "";
+function vApprentis(){
+  let aps = S.apprentis.slice().sort((a,b)=>a.nom.localeCompare(b.nom));
+  if(fSec) aps = aps.filter(a=>a.sectionId===fSec);
+  if(fQ){ const q=fQ.toLowerCase(); aps = aps.filter(a=>(fullName(a)+" "+a.entreprise+" "+a.tuteur).toLowerCase().includes(q)); }
+  return blocLibres() + `<div class="head"><h2>Apprentis</h2><span class="sp"></span>
+    <select class="inp" style="width:220px" id="fSec"><option value="">Toutes les sections</option>${S.sections.map(s=>`<option value="${s.id}" ${fSec===s.id?"selected":""}>${esc(s.type)} · ${esc(s.nom)}</option>`).join("")}</select>
+    <input class="inp" id="fQ" placeholder="Rechercher (nom, entreprise, tuteur)…" style="width:260px" value="${esc(fQ)}">
+    <button class="btn pri" data-act="newapp">${ico("plus")} Ajouter</button></div>` + tableApprentis(aps, true);
+}
+function vApprenti(){
+  const a = app(R.id); if(!a) return vApprentis();
+  const s = sec(a.sectionId), tab = R.tab || "suivi";
+  let body = "";
+  if(tab==="suivi"){
+    const ss = a.suivis.slice().sort((x,y)=>y.date.localeCompare(x.date));
+    body = `<div class="grid g21"><div class="card"><h2>Historique du suivi</h2><div class="tl">${ss.map(x=>`<div class="tli"><div class="meta"><b style="color:var(--txt)">${fd(x.date)}</b><span class="tag">${esc(x.type)}</span><span class="sp"></span><a class="small" data-act="delsuivi" data-app="${a.id}" data-id="${x.id}" style="cursor:pointer;color:var(--danger)">supprimer</a></div><div class="txt">${esc(x.texte)}</div></div>`).join("") || `<div class="empty">Aucun suivi pour l'instant.</div>`}</div></div>
+      <div class="card"><h2>Nouveau suivi</h2><form id="fSuivi" data-app="${a.id}">
+       <label class="f">Date<input class="inp" type="date" name="date" value="${today()}" required></label>
+       <label class="f">Type<select class="inp" name="type">${SUIVI_TYPES.map(t=>`<option>${t}</option>`).join("")}</select></label>
+       <label class="f">Compte rendu<textarea class="inp" name="texte" rows="6" placeholder="Des faits seulement : l'apprenti peut demander à lire ce texte. Rien sur la santé ni la famille."></textarea></label>
+       <div class="row"><button class="btn pri" type="submit">${ico("plus")} Enregistrer le suivi</button><button class="btn" type="button" data-act="reformsuivi" title="Propose une formulation professionnelle et factuelle">✨ Reformuler</button></div></form></div></div>`;
+  } else if(tab==="modules"){ body = vModules(a);
+  } else if(tab==="a3"){ body = vFicheA3(a);
+  } else if(tab==="ccf" && estTP(s)){ body = `<div class="card"><h2>Titre professionnel</h2><div class="list">${Object.entries(TPB).map(([k,x])=>`<div class="li"><div style="flex:1"><b>CCP ${x.n.toLowerCase()}</b></div>${txtEtat(etatBloc(a,k))}<button class="btn sm" data-act="ouvretp" data-app="${a.id}" data-b="${k}">Ouvrir</button></div>`).join("")}<div class="li"><div style="flex:1"><b>Épreuves du titre</b></div><button class="btn sm" data-act="ouvretp" data-app="${a.id}" data-b="EX">Ouvrir</button></div></div></div>`;
+  } else if(tab==="ccf"){ body = `<div class="card"><h2>CCF</h2><div class="list">${Object.entries(EPS).map(([k,e])=>`<div class="li"><div style="flex:1"><b>${e.n}</b><div class="small muted">${esc(e.t)}</div></div>${etatCCF(noteCCF(a,k))}<button class="btn sm" data-act="ouvreccf" data-app="${a.id}" data-ep="${k}">Ouvrir</button></div>`).join("")}</div></div>`;
+  } else if(tab==="comp"){
+    body = `<div class="card"><h2>Compétences — ${esc(s?.nom||"")}</h2>${legend()}${(s?groupes(s):[]).map(x=>(detaille(s)?titreGr(x).replace("</h3>",` <span class="small muted">${x.l.filter(c=>a.evals[c.id]===3).length} / ${x.l.length} acquises</span></h3>`):"")+x.l.map(c=>{const e=a.evals[c.id]||0;
+      return `<div class="comp"><span class="code">${esc(c.code)}</span><span class="lib">${esc(c.libelle)}${critH(s,c)}</span><div class="chips">${[1,2,3].map(k=>`<button class="s${k} ${e===k?"on":""}" data-act="seteval" data-app="${a.id}" data-c="${c.id}" data-v="${k}">${ETATS[k]}</button>`).join("")}</div></div>`}).join("")).join("") || `<div class="empty">Aucune compétence définie pour cette section.</div>`}
+      <div class="row" style="margin-top:14px"><span class="muted small">Progression : ${progression(a)} % des compétences acquises</span></div></div>`;
+  } else {
+    const it = (l,v)=>`<div class="li"><div style="width:170px" class="muted">${l}</div><div style="flex:1">${v||"—"}</div></div>`;
+    body = `<div class="card list">${it("Section", s?badge(s)+" "+esc(s.nom):"")}${it("Entreprise",esc(a.entreprise))}${it("Maître d'apprentissage",esc(a.tuteur))}${it("Début de contrat",fd(a.debut))}${it("Fin de contrat",fd(a.fin))}${it("Notes",`<span style="white-space:pre-wrap">${esc(a.notes)}</span>`)}</div>`;
+  }
+  return `<div class="head"><a class="btn sm" data-go="apprentis">← Suivi</a>${av(a,56)}${badge(s)}<h2>${esc(fullName(a))}</h2><span class="muted">${esc(a.entreprise)}</span><span class="sp"></span>
+    <button class="btn sm" data-act="printapp" data-id="${a.id}">${ico("print")} Imprimer la fiche</button><button class="btn sm" data-act="editapp" data-id="${a.id}">Modifier</button><button class="btn sm dng" data-act="delapp" data-id="${a.id}">Supprimer</button></div>
+   <div class="tabs">${[["suivi",`Observations (${a.suivis.length})`],["comp",`Compétences · ${progression(a)} %`],...(INTEGRE?[["modules","Résultats des modules"],["a3","Fiche A3"]]:[]),...(refCCF(s)?[["ccf","CCF"]]:estTP(s)?[["ccf","Titre pro"]]:[]),["infos","Informations"]].map(([k,l])=>`<a class="${tab===k?"on":""}" data-go="apprenti" data-id="${a.id}" data-tab="${k}">${l}</a>`).join("")}</div>${body}`;
+}
+
+let edSec = "";
+function vEditeur(){
+  let ds = S.documents.slice().sort((a,b)=>(b.maj||"").localeCompare(a.maj||""));
+  if(edSec) ds = ds.filter(d=>d.sectionId===edSec);
+  const cur = docu(R.id) || null;
+  const list = `<div class="card doclist" style="padding:12px"><div class="row" style="margin-bottom:10px"><button class="btn pri" style="flex:1;justify-content:center" data-act="newdoc">${ico("plus")} Nouveau document</button></div>
+    <select class="inp" id="edSec" style="margin-bottom:10px"><option value="">Toutes les sections</option>${S.sections.map(s=>`<option value="${s.id}" ${edSec===s.id?"selected":""}>${esc(s.type)} · ${esc(s.nom)}</option>`).join("")}</select>
+    ${ds.map(d=>{const s=sec(d.sectionId);return `<div class="di ${cur&&cur.id===d.id?"on":""}" data-go="editeur" data-id="${d.id}"><b>${esc(d.titre)}</b><span>${s?esc(s.type)+" · ":""}${esc(d.type)} · ${fd(d.maj?.slice(0,10))}</span></div>`}).join("") || `<div class="empty">Aucun document.</div>`}</div>`;
+  if(!cur) return `<div class="ed">${list}<div class="card empty" style="padding:60px">Choisissez un document à gauche ou créez-en un nouveau.<br><br>Modèles disponibles : ${DOC_TYPES.join(", ")}.</div></div>`;
+  const tb = [["bold","<b>G</b>","Gras"],["italic","<i>I</i>","Italique"],["underline","<u>S</u>","Souligné"],"|",["h1","T1","Titre 1"],["h2","T2","Titre 2"],["h3","T3","Titre 3"],["p","¶","Paragraphe"],"|",["insertUnorderedList","• Liste","Liste à puces"],["insertOrderedList","1. Liste","Liste numérotée"],"|",["table","▦ Tableau","Insérer un tableau"],["img","🖼 Image","Insérer une image"],"|",["bx-ret","À retenir","Encadré à retenir"],["bx-sec","⚠ Sécurité","Encadré sécurité"],["bx","ℹ Info","Encadré information"],"|",["undo","↶","Annuler"],["redo","↷","Rétablir"],["removeFormat","⌫ Format","Effacer la mise en forme"]];
+  return `<div class="ed">${list}<div>
+    <div class="docmeta"><input class="inp" id="dTitre" value="${esc(cur.titre)}" placeholder="Titre du document" style="font-weight:600;font-size:16px">
+     <select class="inp" id="dSec"><option value="">— Sans section —</option>${S.sections.map(s=>`<option value="${s.id}" ${cur.sectionId===s.id?"selected":""}>${esc(s.type)} · ${esc(s.nom)}</option>`).join("")}</select>
+     <select class="inp" id="dType">${DOC_TYPES.map(t=>`<option ${cur.type===t?"selected":""}>${t}</option>`).join("")}</select></div>
+    <div class="row" style="margin-bottom:10px"><span class="small muted">Enregistrement automatique</span><span class="sp"></span>
+     <button class="btn sm" data-act="printdoc" data-id="${cur.id}">${ico("print")} Imprimer / PDF</button><button class="btn sm" data-act="exportdoc" data-id="${cur.id}">${ico("dl")} Exporter .html</button>
+     <button class="btn sm" data-act="dupdoc" data-id="${cur.id}">Dupliquer</button><button class="btn sm dng" data-act="deldoc" data-id="${cur.id}">Supprimer</button></div>
+    <div class="toolbar">${tb.map(b=>b==="|"?`<span class="sep"></span>`:`<button type="button" data-cmd="${b[0]}" title="${b[2]}">${b[1]}</button>`).join("")}</div>
+    <div class="paper" id="paper" contenteditable="true" spellcheck="true">${cur.contenu}</div></div></div>`;
+}
+function bindEditor(){
+  const p = $("#paper"); if(!p) return; const d = docu(R.id);
+  const touch = () => { d.maj = new Date().toISOString(); save(true); };
+  p.addEventListener("input", ()=>{ d.contenu = p.innerHTML; touch(); });
+  $("#dTitre").addEventListener("input", e=>{ d.titre = e.target.value || "Sans titre"; touch(); const di=document.querySelector(`.di.on b`); if(di) di.textContent=d.titre; });
+  $("#dSec").addEventListener("change", e=>{ d.sectionId = e.target.value; save(); });
+  $("#dType").addEventListener("change", e=>{ d.type = e.target.value; save(); });
+}
+function edCmd(c){
+  const p = $("#paper"); p.focus();
+  if(["h1","h2","h3","p"].includes(c)) document.execCommand("formatBlock", false, c.toUpperCase());
+  else if(c==="table"){ const r=+prompt("Nombre de lignes ?", "3")||0, k=+prompt("Nombre de colonnes ?", "3")||0; if(!r||!k) return;
+    let h="<table><tr>"+Array.from({length:k},()=>"<th>&nbsp;</th>").join("")+"</tr>"; for(let i=1;i<r;i++) h+="<tr>"+Array.from({length:k},()=>"<td>&nbsp;</td>").join("")+"</tr>"; document.execCommand("insertHTML", false, h+"</table><p><br></p>"); }
+  else if(c==="img"){ $("#fileImg").click(); return; }
+  else if(c.startsWith("bx")){ const cls = c==="bx-ret"?"bx ret":c==="bx-sec"?"bx sec":"bx"; const lab = c==="bx-ret"?"À retenir :":c==="bx-sec"?"Sécurité :":"Information :";
+    const sel = window.getSelection().toString(); document.execCommand("insertHTML", false, `<div class="${cls}"><b>${lab}</b> ${esc(sel)||"…"}</div><p><br></p>`); }
+  else document.execCommand(c, false, null);
+  const d = docu(R.id); d.contenu = p.innerHTML; d.maj = new Date().toISOString(); save(true);
+}
+
+let wk = null;
+function vPlanning(){
+  wk = wk || startWeek();
+  const days = Array.from({length:6},(_,i)=>addDays(wk,i)), t = today();
+  const label = `Semaine du ${fd(wk)}`;
+  return `<div class="head"><h2>Planning</h2><span class="muted">${label}</span><span class="sp"></span>
+    <button class="btn sm" data-act="wk" data-n="-7">← Précédente</button><button class="btn sm" data-act="wk" data-n="0">Cette semaine</button><button class="btn sm" data-act="wk" data-n="7">Suivante →</button>
+    <button class="btn" data-act="icsget" title="Ouvre votre lien NetYParéo : le fichier .ics se télécharge">${ico("dl")} 1. Télécharger NetYParéo</button>
+    <button class="btn" data-act="icsimp" title="Choisir le fichier .ics téléchargé">${ico("up")} 2. Importer le planning</button>
+    <button class="btn pri" data-act="newse">${ico("plus")} Nouvelle séance</button></div>
+   ${S.meta.icsDate?`<p class="small muted" style="margin:-8px 0 14px">Planning NetYParéo importé le ${new Date(S.meta.icsDate).toLocaleString("fr-FR",{dateStyle:"medium",timeStyle:"short"})}. Les séances NetYParéo sont marquées « NetYParéo » ; vos séances ajoutées à la main ne sont jamais modifiées.</p>`:""}
+   ${(()=>{ if(S.seances.some(x=>x.date>=wk&&x.date<=addDays(wk,6))) return "";
+      const nx = S.seances.map(x=>x.date).filter(x=>x>addDays(wk,6)).sort()[0], pv = S.seances.map(x=>x.date).filter(x=>x<wk).sort().pop();
+      if(!nx && !pv) return S.meta.icsDate?"":`<div class="demo"><b>Planning vide.</b><span>Pour afficher votre planning NetYParéo : « 1. Télécharger NetYParéo », puis « 2. Importer le planning ».</span></div>`;
+      return `<div class="demo"><b>Aucune séance cette semaine.</b><span>${nx?`Prochaine séance le ${fd(nx)}.`:""}</span><span class="sp"></span>${nx?`<button class="btn sm" data-act="wkgo" data-d="${nx}">Aller à la prochaine séance →</button>`:""}${pv&&!nx?`<button class="btn sm" data-act="wkgo" data-d="${pv}">← Dernière séance</button>`:""}</div>`; })()}
+   <div class="week">${days.map(d=>{const ev=S.seances.filter(x=>x.date===d).sort((a,b)=>a.debut.localeCompare(b.debut));const dt=new Date(d+"T12:00");
+     return `<div class="day ${d===t?"today":""}"><h4><b>${dt.getDate()}</b>${dt.toLocaleDateString("fr-FR",{weekday:"long"})}</h4>
+      ${ev.map(x=>{const s=sec(x.sectionId);return `<div class="ev t-${esc(s?.type||"Autre")}" data-act="editse" data-id="${x.id}"><b>${esc(x.titre)}</b>${esc(x.debut)}–${esc(x.fin)}${s?" · "+esc(s.nom.split(" — ")[0]):""}${x.source==="netypareo"?` <span class="tag" style="font-size:10px">NetYParéo</span>`:""}${x.lieu?`<br><span class="muted">${esc(x.lieu)}</span>`:""}</div>`}).join("")}
+      <a class="small muted" style="cursor:pointer" data-act="newse" data-date="${d}">+ ajouter</a></div>`}).join("")}</div>`;
+}
+
+function vParams(){
+  const s = S.settings;
+  return `<div class="grid g2">
+   <div class="card"><h2>Formateur</h2><form id="fSet">
+     <label class="f">Nom (pied de page et filigrane des impressions)<input class="inp" name="formateur" value="${esc(s.formateur)}"></label>
+     <label class="f">Académie (grilles de CCF)<input class="inp" name="academie" value="${esc(s.academie||"")}"></label>
+     <label class="f">Établissement (facultatif)<input class="inp" name="etablissement" value="${esc(s.etablissement)}"></label>
+     <label class="f">Lien iCalendar NetYParéo (personnel, gardé seulement sur cet ordinateur)<input class="inp" name="icsUrl" value="${esc(s.icsUrl||"")}" placeholder="https://…/planning/ical/…"></label>
+     <button class="btn pri" type="submit">Enregistrer</button></form></div>
+   <div class="card"><h2>Protection des données</h2>
+     <ul class="small" style="padding-left:18px;margin:0 0 12px"><li>Données chiffrées par votre mot de passe, gardées dans ce navigateur. Cette page ne peut rien envoyer sur Internet.</li>
+     <li>Ni photo, ni téléphone, ni e-mail, ni date de naissance : ils sont retirés à chaque import. Seule l'initiale du nom est gardée.</li>
+     <li>Verrouillage automatique après ${VERROU_MIN} minutes sans activité.</li>
+     <li>La reformulation « ✨ » utilise des règles intégrées, sans IA en ligne.</li></ul>
+     <button class="btn" data-act="chgmdp">Changer le mot de passe</button></div>
+   <div class="card"><h2>Sauvegarde des données</h2>
+     <p class="small muted" style="margin-top:-4px">Si l'historique du navigateur est effacé, vos données partent avec : exportez régulièrement. La sauvegarde est chiffrée avec votre mot de passe actuel. Vous pouvez aussi restaurer une sauvegarde de l'ancien éditeur : elle sera nettoyée.</p>
+     <div class="row"><button class="btn pri" data-act="export">${ico("dl")} Exporter une sauvegarde</button><button class="btn" data-act="import">${ico("up")} Restaurer une sauvegarde</button></div>
+     <div class="row" style="margin-top:10px"><button class="btn" data-act="importsec">${ico("plus")} Importer une section (ajout, sans rien effacer)</button></div>
+     <p class="small muted">Dernière sauvegarde exportée : ${S.meta.export?fd(S.meta.export.slice(0,10)):"jamais"}${memOnly?" · <b style='color:var(--danger)'>Le stockage local est indisponible : exportez avant de fermer !</b>":""}</p>
+     <div class="row" style="margin-top:14px"><button class="btn sm" data-act="loaddemo">Charger les données d'exemple</button><button class="btn sm dng" data-act="wipe">Tout effacer</button></div></div>
+   <div class="card"><h2>Version et mises à jour</h2>
+     <p><b>Version installée : ${VERSION}</b></p>
+     <p class="small muted">L'éditeur se met à jour avec l'application. Vos données restent en place.</p></div>
+  </div>`;
+}
+
+/* ---------------- Modales ---------------- */
+function modal(title, inner, onOk, extra=""){
+  const ov = document.createElement("div"); ov.className = "ov";
+  ov.innerHTML = `<form class="mod"><h3>${title}</h3>${inner}<div class="acts">${extra}<span style="flex:1"></span><button type="button" class="btn" data-x>Annuler</button><button class="btn pri" type="submit">Valider</button></div></form>`;
+  document.body.appendChild(ov);
+  const close = () => ov.remove();
+  ov.querySelector("[data-x]").onclick = close;
+  ov.addEventListener("mousedown", e=>{ if(e.target===ov) close(); });
+  ov.querySelector("form").onsubmit = e => { e.preventDefault(); const data = Object.fromEntries(new FormData(e.target)); if(onOk(data, ov)!==false){ close(); save(); render(); } };
+  const del = ov.querySelector("[data-del]"); if(del) del.onclick = () => { if(confirm("Supprimer définitivement ?")){ extraDel(); close(); save(); render(); } };
+  const f = ov.querySelector("input,select,textarea"); if(f) f.focus();
+  return ov;
+}
+let extraDel = ()=>{};
+const fld = (l,n,v="",type="text",att="") => `<label class="f">${l}<input class="inp" type="${type}" name="${n}" value="${esc(v)}" ${att}></label>`;
+const secSelect = (v,req=true) => `<label class="f">Section<select class="inp" name="sectionId" ${req?"required":""}>${req?"":`<option value="">— Aucune —</option>`}${S.sections.map(s=>`<option value="${s.id}" ${v===s.id?"selected":""}>${esc(s.type)} · ${esc(s.nom)}</option>`).join("")}</select></label>`;
+
+function mSection(s){
+  const n = !s; s = s || {type:"CAP", nom:"", annee:""};
+  modal(n?"Nouvelle section":"Modifier la section", `<label class="f">Type<select class="inp" name="type">${TYPES.map(t=>`<option ${s.type===t?"selected":""}>${t}</option>`).join("")}</select></label>${fld("Nom du groupe","nom",s.nom,"text","required placeholder='ex. CAP MIT — 1re année'")}${fld("Année / session","annee",s.annee,"text","placeholder='ex. 2026-2027'")}${n?refSelect(""):""}`,
+   d => { if(n){ const ref=d.ref; delete d.ref; const x={id:uid(),competences:[],...d}; S.sections.push(x); if(ref) appliquerRef(x,ref,false,[]); R={v:"section",id:x.id,tab:"grille"}; } else Object.assign(s,d); });
+}
+function mApp(a, secId){
+  const n = !a; a = a || {sectionId:secId||fSec||S.sections[0]?.id||"", prenom:"", nom:"", entreprise:"", tuteur:"", debut:"", fin:"", notes:""};
+  if(!S.sections.length){ toast("Créez d'abord une section."); return; }
+  modal(n?"Nouvel apprenti":"Modifier l'apprenti", `<div class="f2">${fld("Prénom","prenom",a.prenom,"text","required")}${fld("Nom (seule l'initiale est gardée)","nom",a.nom,"text","required")}</div>${secSelect(a.sectionId)}
+    <div class="f2">${fld("Entreprise","entreprise",a.entreprise)}${fld("Maître d'apprentissage","tuteur",a.tuteur)}${fld("Début de contrat","debut",a.debut,"date")}${fld("Fin de contrat","fin",a.fin,"date")}</div>
+    <label class="f">Notes<textarea class="inp" name="notes" rows="3">${esc(a.notes)}</textarea></label>`,
+   d => { d.nom = initiale(d.nom);
+     if(n){ const x={id:uid(),suivis:[],evals:{},...d}; S.apprentis.push(x); R={v:"apprenti",id:x.id,tab:"infos"}; } else Object.assign(a,d);
+     homonymes(S); });
+}
+function mComp(s, c){
+  const n = !c; c = c || {code:detaille(s)?"":"C"+(s.competences.length+1), libelle:""};
+  extraDel = () => { s.competences = s.competences.filter(x=>x.id!==c.id); };
+  modal(n?"Nouvelle compétence":"Modifier la compétence", `<div class="f2" style="grid-template-columns:110px 1fr">${fld("Code","code",c.code,"text","required")}${fld("Libellé (référentiel)","libelle",c.libelle,"text","required")}</div>`,
+   d => { if(n) s.competences.push({id:uid(),...d}); else Object.assign(c,d); }, n?"":`<button type="button" class="btn dng" data-del>Supprimer</button>`);
+}
+function mSeance(x, date){
+  const n = !x; x = x || {sectionId:S.sections[0]?.id||"", date:date||today(), debut:"08:00", fin:"12:00", titre:"", lieu:"", docId:""};
+  extraDel = () => { S.seances = S.seances.filter(y=>y.id!==x.id); };
+  modal(n?"Nouvelle séance":"Modifier la séance", `${fld("Intitulé","titre",x.titre,"text","required")}${secSelect(x.sectionId,false)}<div class="f2">${fld("Date","date",x.date,"date","required")}${fld("Lieu","lieu",x.lieu)}${fld("Début","debut",x.debut,"time")}${fld("Fin","fin",x.fin,"time")}</div>
+    <label class="f">Document lié<select class="inp" name="docId"><option value="">— Aucun —</option>${S.documents.map(d=>`<option value="${d.id}" ${x.docId===d.id?"selected":""}>${esc(d.titre)}</option>`).join("")}</select></label>`,
+   d => { if(n) S.seances.push({id:uid(),...d}); else Object.assign(x,d); wk = mondayOf(d.date); },
+   n?"":`<button type="button" class="btn dng" data-del>Supprimer</button>${x.docId?`<button type="button" class="btn" onclick="this.closest('.ov').remove();go('editeur','${x.docId}')">Ouvrir le document</button>`:""}`);
+}
+function mDoc(secId){
+  modal("Nouveau document", `${fld("Titre","titre","","text","required")}${secSelect(secId||edSec||"",false)}<label class="f">Modèle<select class="inp" name="type">${DOC_TYPES.map(t=>`<option>${t}</option>`).join("")}</select></label>`,
+   d => { const x = {id:uid(), titre:d.titre, sectionId:d.sectionId, type:d.type, maj:new Date().toISOString(), contenu:TEMPLATES[d.type]||TEMPLATES.Autre}; S.documents.push(x); R={v:"editeur",id:x.id}; });
+}
+
+/* ---------------- Impression / export ---------------- */
+function printHTML(title, body){
+  const s = S.settings;
+  const html = `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>${esc(title)}</title><style>
+   @page{margin:16mm 16mm 20mm}body{font-family:Calibri,"Segoe UI",Arial,sans-serif;font-size:11.5pt;line-height:1.5;color:#1d1d1f}
+   h1{font-size:20pt;color:#1f3b63;margin:0 0 10px}h2{font-size:14pt;color:#1f3b63;border-bottom:2px solid #e3e8ef;padding-bottom:3px;margin:18px 0 6px}h3{font-size:12pt}
+   table{border-collapse:collapse;width:100%;margin:8px 0}td,th{border:1px solid #b9c2cf;padding:5px 7px;text-align:left;vertical-align:top}th{background:#eef2f7}img{max-width:100%}
+   .bx{border-left:5px solid #2f6fb3;background:#eef5fc;padding:8px 12px;margin:10px 0}.bx.sec{border-color:#d0342c;background:#fdeeee}.bx.ret{border-color:#e39a12;background:#fff6e5}
+   .wm{position:fixed;top:42%;left:-10%;right:-10%;text-align:center;transform:rotate(-30deg);font-size:54pt;font-weight:700;color:rgba(31,59,99,.06);z-index:-1;white-space:nowrap}
+   .ft{position:fixed;bottom:-12mm;left:0;right:0;font-size:8.5pt;color:#777;border-top:1px solid #ddd;padding-top:3px;display:flex;justify-content:space-between}
+   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}</style></head><body>
+   <div class="wm">${esc(s.formateur)}</div>${body}<div class="ft"><span>${esc([s.formateur,s.etablissement].filter(Boolean).join(" — "))}</span><span>${esc(title)}</span></div></body></html>`;
+  return html;
+}
+function doPrint(html){
+  const fr = document.createElement("iframe"); fr.style.cssText = "position:fixed;right:0;bottom:0;width:0;height:0;border:0";
+  document.body.appendChild(fr); fr.contentDocument.open(); fr.contentDocument.write(html); fr.contentDocument.close();
+  setTimeout(()=>{ try{ fr.contentWindow.focus(); fr.contentWindow.print(); }catch(e){ toast("Impression indisponible ici."); } setTimeout(()=>fr.remove(), 2000); }, 300);
+}
+function dl(name, text, type="text/html"){
+  const b = new Blob([text], {type:type+";charset=utf-8"}); const a = document.createElement("a");
+  a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();}, 500);
+}
+const slug = s => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^\w\- ]+/g,"").trim().replace(/\s+/g,"-").slice(0,60) || "document";
+function ficheApprenti(a){
+  const s = sec(a.sectionId);
+  const ss = a.suivis.slice().sort((x,y)=>x.date.localeCompare(y.date));
+  return `<h1>Fiche de suivi — ${esc(fullName(a))}</h1>
+   <table><tr><th>Section</th><td>${esc(s?.type||"")} · ${esc(s?.nom||"")}</td><th>Entreprise</th><td>${esc(a.entreprise)}</td></tr>
+   <tr><th>Maître d'apprentissage</th><td>${esc(a.tuteur)}</td><th>Contrat</th><td>${fd(a.debut)} → ${fd(a.fin)}</td></tr></table>
+   <h2>Compétences (${progression(a)} % acquises)</h2><table><tr><th>Code</th><th>Compétence</th><th>État</th></tr>${(s?.competences||[]).map(c=>`<tr><td>${esc(c.code)}</td><td>${esc(c.libelle)}</td><td>${["Non évalué","Non acquis","En cours","Acquis"][a.evals[c.id]||0]}</td></tr>`).join("")}</table>
+   <h2>Historique du suivi</h2><table><tr><th style="width:90px">Date</th><th style="width:130px">Type</th><th>Compte rendu</th></tr>${ss.map(x=>`<tr><td>${fd(x.date)}</td><td>${esc(x.type)}</td><td style="white-space:pre-wrap">${esc(x.texte)}</td></tr>`).join("")||"<tr><td colspan=3>Aucun suivi</td></tr>"}</table>
+   <p style="margin-top:30px">Signature du formateur : ……………………… &nbsp;&nbsp;&nbsp; Signature du maître d'apprentissage : ………………………</p>`;
+}
+
+/* ---------------- Sauvegarde .json ---------------- */
+async function doExport(){
+  S.meta.export = new Date().toISOString(); save();
+  try{ const o = await chiffrer(JSON.stringify(S)); dl(`sauvegarde-editeur-chiffree-${today()}.json`, JSON.stringify(o), "application/json"); toast("Sauvegarde chiffrée exportée."); }catch(e){ alert("La sauvegarde n'a pas pu être créée."); }
+  render();
+}
+$("#fileImport").addEventListener("change", async e=>{
+  const f = e.target.files[0]; if(!f) return; let j; const brut = await f.text(); e.target.value = "";
+  try{ j = JSON.parse(brut); }catch(x){ alert("Ce fichier n'est pas une sauvegarde valide de l'éditeur."); return; }
+  if(j && j.chiffre){
+    let t = null; try{ t = await dechiffrer(j, CLE); }catch(x){}
+    if(t===null){ const p = await demanderMdp("Mot de passe de cette sauvegarde"); if(p===null) return; try{ t = await dechiffrer(j, await deriver(p, ub64(j.sel))); }catch(x){ alert("Mot de passe incorrect ou fichier abîmé."); return; } }
+    j = JSON.parse(t);
+  }
+  if(j.type==="section"){ mergeSection(j); return; }
+  const d = j.data || j;
+  if(!Array.isArray(d.sections) || !Array.isArray(d.apprentis)){ alert("Ce fichier n'est pas une sauvegarde valide de l'éditeur."); return; }
+  if(!confirm(`Restaurer cette sauvegarde (${d.apprentis.length} apprentis, ${d.sections.length} sections) ? Les données actuelles seront remplacées.`)) return;
+  S = migrate(d); save(); render(); toast("Sauvegarde restaurée et nettoyée.");
+});
+$("#fileImg").addEventListener("change", e=>{
+  const f = e.target.files[0]; if(!f) return; const r = new FileReader();
+  r.onload = () => { // redimensionne pour garder des sauvegardes légères
+    const im = new Image(); im.onload = () => { const m = 1200, k = Math.min(1, m/im.width); const c = document.createElement("canvas"); c.width = im.width*k; c.height = im.height*k;
+      c.getContext("2d").drawImage(im,0,0,c.width,c.height); const url = c.toDataURL(f.type==="image/png"?"image/png":"image/jpeg", .85);
+      $("#paper").focus(); document.execCommand("insertImage", false, url); const d = docu(R.id); d.contenu = $("#paper").innerHTML; save(true); };
+    im.src = r.result; };
+  r.readAsDataURL(f); e.target.value = "";
+});
+
+/* ---------------- Import d'une section (fusion) ---------------- */
+function mergeSection(j, auto){
+  const d = j.data || j; if(!Array.isArray(d.sections) || !Array.isArray(d.apprentis)){ alert("Ce fichier n'est pas une section valide."); return; }
+  nettoyer(d);
+  const noms = d.sections.map(x=>x.nom).join(", ");
+  if(!auto && !confirm(`Ajouter ${d.sections.length>1?"les sections":"la section"} « ${noms} » avec ${d.apprentis.length} apprenti(s) ?\nVos données actuelles sont conservées.`)) return;
+  if(S.meta.demo && (auto || confirm("Les données d'exemple sont encore présentes. Les supprimer avant l'import ? (conseillé)"))){ const st=S.settings; S=emptyState(); S.settings=st; }
+  S.meta.demo = false;
+  let nS=0, nA=0, nD=0, nP=0, nR=0;
+  S.meta.retires = S.meta.retires || [];
+  (d.retirer||[]).forEach(id=>{ if(!S.meta.retires.includes(id)) S.meta.retires.push(id); const n=S.apprentis.length; S.apprentis=S.apprentis.filter(a=>a.id!==id); nR+=n-S.apprentis.length; });
+  d.sections.forEach(x=>{ const ex = S.sections.find(y=>y.id===x.id); if(ex){ if(!ex.competences.length && x.competences?.length) ex.competences = x.competences; }
+    else { S.sections.push({competences:[], ...x}); nS++; } });
+  d.apprentis.forEach(a=>{
+    if(S.meta.retires.includes(a.id)) return; // apprenti sorti des effectifs : jamais réajouté
+    const dup = S.apprentis.find(y=>(a.id && y.id) ? y.id===a.id : (y.sectionId===a.sectionId && y.nom.toUpperCase()===a.nom.toUpperCase() && y.prenom.toLowerCase()===a.prenom.toLowerCase()));
+    if(dup){
+      if((a.rev||1) > (dup.rev||1) && Array.isArray(a.majChamps)){ a.majChamps.forEach(k=>{ if(a[k]===undefined) return; if(k==="notes"){ if(a.notes && !(dup.notes||"").includes(a.notes)) dup.notes = dup.notes ? dup.notes+"\n"+a.notes : a.notes; } else dup[k]=a[k]; }); dup.rev = a.rev; nP++; } // mise à jour livrée
+      else nD++; return; }
+    const x = {debut:"",fin:"",notes:"",tuteur:"",suivis:[],evals:{}, ...a}; delete x.majChamps;
+    S.apprentis.push(x); nA++; });
+  S = migrate(S); save();
+  if(auto) return {nS,nA,nP,nR};
+  R = {v:"section", id:d.sections[0].id, tab:"apprentis"}; render();
+  toast(`${nS} section(s) et ${nA} apprenti(s) ajoutés${nP?` · ${nP} fiche(s) mise(s) à jour`:""}${nD?` · ${nD} déjà présent(s), ignoré(s)`:""}.`);
+}
+$("#fileSection").addEventListener("change", e=>{
+  const f = e.target.files[0]; if(!f) return; const r = new FileReader();
+  r.onload = () => { try{ mergeSection(JSON.parse(r.result)); }catch(err){ alert("Fichier illisible : ce n'est pas un fichier de section de l'Éditeur Formateur."); } };
+  r.readAsText(f); e.target.value = "";
+});
+/* ---------------- Import du planning NetYParéo (.ics) ---------------- */
+function parseICS(txt){
+  const lines = txt.replace(/\r\n/g,"\n").replace(/\n[ \t]/g,"").split("\n"); // dépliage des lignes
+  const evs=[]; let cur=null;
+  const un = v => v.replace(/\\n/gi,"\n").replace(/\\([,;\\])/g,"$1").trim();
+  const dt = (v, prm) => { // renvoie {date:"AAAA-MM-JJ", h:"HH:MM"} en heure locale
+    const m = v.match(/^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2})(\d{2})?(Z)?)?/); if(!m) return null;
+    if(!m[4]) return {date:`${m[1]}-${m[2]}-${m[3]}`, h:"", jour:true};
+    let d = m[7] ? new Date(Date.UTC(+m[1],+m[2]-1,+m[3],+m[4],+m[5])) : new Date(+m[1],+m[2]-1,+m[3],+m[4],+m[5]);
+    return {date: iso(d), h: String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")};
+  };
+  lines.forEach(l=>{
+    if(l==="BEGIN:VEVENT"){ cur={}; return; }
+    if(l==="END:VEVENT"){ if(cur) evs.push(cur); cur=null; return; }
+    if(!cur) return;
+    const i = l.indexOf(":"); if(i<0) return;
+    const [nom, ...prm] = l.slice(0,i).split(";"), val = l.slice(i+1);
+    if(nom==="DTSTART") cur.start = dt(val, prm); else if(nom==="DTEND") cur.end = dt(val, prm);
+    else if(nom==="SUMMARY") cur.titre = un(val); else if(nom==="LOCATION") cur.lieu = un(val);
+    else if(nom==="DESCRIPTION") cur.desc = un(val); else if(nom==="UID") cur.uid = val.trim();
+    else if(nom==="STATUS") cur.status = val.trim();
+  });
+  return evs.filter(e=>e.start && e.status!=="CANCELLED");
+}
+function sectionPour(texte){ // reconnaît le code du groupe (4 caractères au moins) dans l'intitulé
+  const T = (texte||"").toUpperCase();
+  return S.sections.find(x=>{ const code = (x.nom.split(" — ")[0]||"").trim().toUpperCase(); return code.length>=4 && T.includes(code); })?.id || "";
+}
+function importICS(txt){
+  const evs = parseICS(txt);
+  if(!evs.length){ alert("Aucune séance trouvée dans ce fichier. Vérifiez qu'il s'agit bien du fichier .ics de NetYParéo."); return; }
+  const dates = evs.map(e=>e.start.date).sort(), d0 = dates[0], d1 = dates[dates.length-1];
+  const anciens = S.seances.filter(x=>x.source==="netypareo" && x.date>=d0 && x.date<=d1);
+  const liens = Object.fromEntries(anciens.filter(x=>x.uid&&x.docId).map(x=>[x.uid,x.docId])); // on garde les documents liés
+  S.seances = S.seances.filter(x=>!(x.source==="netypareo" && x.date>=d0 && x.date<=d1));
+  let nSec=0;
+  evs.forEach(e=>{
+    const sid = sectionPour([e.titre,e.desc,e.lieu].join(" ")); if(sid) nSec++;
+    S.seances.push({id:uid(), uid:e.uid||"", source:"netypareo", sectionId:sid, date:e.start.date,
+      debut:e.start.h||"08:00", fin:(e.end&&e.end.h)||e.start.h||"17:00", titre:e.titre||"Séance", lieu:e.lieu||"", notes:e.desc||"", docId:liens[e.uid]||""});
+  });
+  S.meta.icsDate = new Date().toISOString(); save();
+  wk = mondayOf(evs.map(e=>e.start.date).filter(d=>d>=today()).sort()[0] || d0); render();
+  toast(`${evs.length} séance(s) NetYParéo importée(s) du ${fd(d0)} au ${fd(d1)} · ${nSec} rattachée(s) à une section.`);
+}
+$("#fileIcs").addEventListener("change", e=>{
+  const f = e.target.files[0]; if(!f) return; const r = new FileReader();
+  r.onload = () => { try{ importICS(r.result); }catch(err){ alert("Fichier illisible : ce n'est pas un fichier iCalendar (.ics)."); } };
+  r.readAsText(f); e.target.value = "";
+});
+/* ---------------- Reformulation professionnelle (hors ligne, par règles) ---------------- */
+// [expression familière ou jugement, formulation factuelle]. L'ordre compte : expressions longues d'abord.
+const REFORMULES = [
+  ["(il|elle) (ne )?fou?t (absolument |strictement )?rien","$1 ne s'implique pas dans le travail demandé"],
+  ["(il|elle) (ne )?fai(t|sait) (absolument |strictement )?rien","$1 ne réalise pas le travail demandé"],
+  ["(il|elle) s'en (foutait|fichait|tapait|battait les couilles)","$1 manifestait un manque d'intérêt"],
+  ["qu'(il|elle) s'en (fout|foutait|fiche|fichait|tape|tapait)","qu'$1 ne se sentait pas concerné par le travail"],
+  ["(il|elle) s'en (fout|fiche|bat les couilles|tape)","$1 manifeste un manque d'intérêt"],
+  ["(il|elle) (a|avait) (pété|petE) (un|les) (câble|cable|plomb)s?","$1 a manifesté un vif énervement"],
+  ["(il|elle) (a|avait) (foutu|mis) (le )?(bordel|bazar|souk)","$1 a perturbé le déroulement de la séance"],
+  ["(il|elle) (a|avait) fait (le|la) (con|conne|clown|guignol|malin|maligne|zouave)","$1 a eu un comportement inadapté"],
+  ["(il|elle) (fait|faisait) (le|la) (con|conne|clown|guignol|malin|maligne|zouave)","$1 adopte un comportement inadapté"],
+  ["(il|elle) m'a (mal parlé|parlé mal|mal répondu|répondu mal)","$1 a tenu des propos irrespectueux envers le formateur"],
+  ["(il|elle) m'a (envoyé|envoyée) (balader|bouler|promener|chier)","$1 a refusé l'échange avec le formateur de manière irrespectueuse"],
+  ["(il|elle) (a|avait) (gueulé|hurlé)","$1 a haussé le ton"],
+  ["(il|elle) (gueule|hurle)","$1 hausse le ton"],
+  ["(il|elle) (a|avait) séché","$1 a eu une absence non justifiée"],
+  ["(il|elle) sèche","$1 est en absence non justifiée"],
+  ["(est|c'est) (un|une) (vrai |vraie )?(con|conne|connard|connasse|abruti|abrutie|idiot|idiote|crétin|crétine|débile|boulet|branleur|glandeur)","a un comportement inadapté"],
+  ["(il|elle) (dort|dormait|roupille|pionce)( en cours| en classe| en séance| en atelier)?","$1 manque de vigilance pendant la séance"],
+  ["(il|elle) (est|était) (toujours |tout le temps |encore )?(sur|scotché(e)? (à|a)) (son )?(portable|téléphone|tel|tél)","$1 utilise son téléphone pendant la séance"],
+  ["(il|elle) (parle|bavarde|cause) (tout le temps|sans arrêt|non stop|sans cesse)","$1 bavarde fréquemment"],
+  ["(il|elle) (est|était) (complètement |totalement |vraiment )?(à la ramasse|largué(e)?|paumé(e)?|à l'ouest|perdu(e)?)","$1 rencontre des difficultés de compréhension"],
+  ["(il|elle) (est|était) (vraiment |très |trop )?(nul|nulle|mauvais|mauvaise)","$1 est en difficulté"],
+  ["(il|elle) (est|était) (vraiment |très |trop )?(fainéant|fainéante|feignant|feignante|flemmard|flemmarde|paresseux|paresseuse)","$1 manque d'investissement"],
+  ["(il|elle) (est|était) (vraiment |très |trop )?(insolent|insolente|malpoli|malpolie|impoli|impolie|irrespectueux|irrespectueuse)","$1 a une attitude irrespectueuse"],
+  ["(il|elle) (est|était) (vraiment |très |trop )?(chiant|chiante|pénible|lourd|lourde|relou|insupportable|infernal|infernale)","$1 a un comportement perturbateur"],
+  ["(il|elle) (est|était) (vraiment |très |trop )?(bordélique|désordonné|désordonnée)","$1 manque d'organisation"],
+  ["(il|elle) (est|était) (vraiment |très |trop )?(lent|lente|mou|molle)","$1 a un rythme de travail insuffisant"],
+  ["(il|elle) (est|était) (vraiment |très |trop )?(bête|con|conne|débile|idiot|idiote|abruti|abrutie|crétin|crétine|teubé|stupide)","$1 rencontre des difficultés"],
+  ["(il|elle) (traîne|traine|traînait|trainait)( les pieds)?","$1 manque de dynamisme"],
+  ["(il|elle) (bosse|bossait|taffe) (bien comme il faut|bien)","$1 travaille de manière sérieuse"],
+  ["(il|elle) (gère|gérait|assure|assurait|cartonne)","$1 maîtrise le travail demandé"],
+  ["à la bourre","en retard"],["(?<!il )faut","il faut"],
+  ["(ça|ca) (ne )?va pas du tout","la situation n'est pas satisfaisante"],
+  ["(c'est|c'était) (nickel|top|génial|super|parfait|impeccable)","le travail est très satisfaisant"],
+  ["(c'est|c'était) (du )?(n'importe quoi|nimp|nul|de la merde|pas terrible|naze|bâclé)","le travail ne répond pas aux attentes"],
+  ["foutre le bordel","perturber la séance"],
+  ["(le|son) (patron|boss|chef)(?= de )","l'employeur"],["(le|ce) (gamin|gosse|gars|mec|môme|jeune)","l'apprenant"],
+  ["(la|cette) (gamine|nana|meuf|môme)","l'apprenante"],
+  ["(les|ces) (gamins|gosses|gars|mecs|mômes)","les apprenants"],
+  ["(son|le) (patron|boss|chef)","son employeur"],
+  ["bosser","travailler"],["bossé","travaillé"],["bossait","travaillait"],["bosse","travaille"],["se mettre au boulot","se mettre au travail"],["boulot","travail"],["taf","travail"],
+  ["bagnole","véhicule"],["fringues","tenue"],["godasses","chaussures"],["pote","camarade"],["potes","camarades"],
+  ["(?<!il )y avait","il y avait"],["(?<!il )y a","il y a"],["vachement","très"],["super bien","très bien"],["trop bien","très bien"],
+];
+const MOTS_A_EVITER = /\b(con|conne|débile|idiot|idiote|abruti|crétin|teubé|bête|nul|nulle|merde|chiant|chiante|relou|feignant|fainéant|flemmard|insupportable|connard|connasse|putain|bordel|fout\w*|gueul\w*|merdique|naze|branl\w*|glandeur|glande\w*)\b/gi;
+
+// 1) Langage oral : hésitations et tics de langage supprimés, contractions rétablies
+const ORAL_SUPPR = ["euh+","heu+","hum+","bah","ben voilà","ben","bon ben","bon","voilà","en fait","du coup","genre","tu vois","vous voyez","tu sais","enfin bref","bref","franchement","carrément","grave","quoi","hein","enfin","alors","donc voilà","on va dire","j'veux dire","je veux dire","style","limite","en gros","comme ça"];
+const ORAL_REMPL = [
+  ["j'?ai pas","je n'ai pas"],["c'?est pas","ce n'est pas"],["c'?était pas","ce n'était pas"],["y'?a pas","il n'y a pas"],["y'?avait pas","il n'y avait pas"],
+  ["(?<!il )y'?a eu","il y a eu"],["(?<!il )y'?avait","il y avait"],["(?<!il )y'?a","il y a"],["t'?as","tu as"],["t'?es","tu es"],["j'?sais pas","je ne sais pas"],["chais pas","je ne sais pas"],
+  ["ch(ui|uis)|j'?suis","je suis"],["ouais","oui"],["nan","non"],["pis","puis"],["(?<!il )faut","il faut"],["(?<!ne )sais pas","ne sait pas"],
+  ["un peu beaucoup","beaucoup"],["trop bien","très bien"],["super bien","très bien"],["vachement","très"],["hyper","très"],["méga","très"],["truc(s)?","élément$1"],["machin","élément"],
+];
+// 3) Le formateur parle à la 1re personne : passage à la 3e personne (rédaction de dossier)
+const PERSONNE = [
+  ["je (lui|leur) ai (dit|expliqué|rappelé|demandé|signalé|fait remarquer|répété)","le formateur $1 a $2"],
+  ["je l'ai (repris|recadré|averti|prévenu|sanctionné|exclu|sorti|envoyé|félicité|encouragé|aidé|appelé|vu|reçu|rencontré)","le formateur l'a $1"],
+  ["je (les|la|le) ai","le formateur $1 a"],
+  ["je n'ai pas","le formateur n'a pas"],["j'ai","le formateur a"],["je suis","le formateur est"],["je vais","le formateur va"],["je dois","le formateur doit"],
+  ["je (pense|trouve|crois|trouve) que?","il apparaît que"],["je (vois|constate|remarque) que?","il est constaté que"],["je souhaite","le formateur souhaite"],["je propose","le formateur propose"],
+  ["(il|elle) m'a (dit|répondu|demandé|expliqué|annoncé|répété)","$1 a $2 au formateur"],["(il|elle) m'a (insulté|menacé|bousculé|ignoré|provoqué|défié)","$1 a $2 le formateur"],["(il|elle) m'a","$1 a, envers le formateur,"],
+  ["avec moi","avec le formateur"],["pour moi","pour le formateur"],["me (dit|répond|demande)","dit au formateur"],
+];
+function appliquer(t, liste, compteur){
+  liste.forEach(([src,rep])=>{ const re=new RegExp("(^|[^\\p{L}'])"+src+"(?=$|[^\\p{L}])","giu");
+    t=t.replace(re,(m,av,...g)=>{ compteur.n++; return av+rep.replace(/\$(\d)/g,(x,i)=>(typeof g[i-1]==="string"?g[i-1]:"")); }); });
+  return t;
+}
+function reformuler(texte, apprenti){
+  const c={n:0}; let t=" "+(texte||"").replace(/[’]/g,"'").replace(/\s+/g," ").trim()+" ";
+  // hésitations
+  ORAL_SUPPR.forEach(w=>{ const re=new RegExp("(^|[\\s,])"+w+"(?=[\\s,.!?]|$)[,]?","giu"); t=t.replace(re,(m,av)=>{ c.n++; return av; }); });
+  t=t.replace(/\b(\p{L}+)( \1\b)+/giu,"$1"); // mots répétés
+  t=appliquer(t, ORAL_REMPL, c);
+  t=appliquer(t, REFORMULES.map(([s,r])=>[s,r]), c);
+  t=appliquer(t, PERSONNE, c);
+  // négations orales : « il fait pas » → « il ne fait pas »
+  t=t.replace(/(^|[^\p{L}])(il|elle|ils|elles|je|on|l'apprenant|le formateur) (?!ne |n')([\p{L}]+) (pas|jamais|rien|plus(?=\s*(?:$|[,.!?]|\s(?:de|du|des|rien|jamais|personne)\b)))(?=$|[^\p{L}])/giu,(m,a,sj,v,neg)=>{ c.n++; return `${a}${sj} ${/^[aeiouyhéèêâîôû]/i.test(v)?"n'":"ne "}${v} ${neg}`; });
+  t=t.replace(/(^|[^\p{L}])ça(?=$|[^\p{L}])/giu,(m,a)=>{ c.n++; return a+"cela"; });
+  // nom de l'apprenti écrit « Prénom NOM », sans « il / elle » redondant juste après
+  (typeof S!=="undefined"?S.apprentis:[]).forEach(a=>{
+    const q=x=>x.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"), seul=S.apprentis.filter(o=>nrm(o.prenom)===nrm(a.prenom)).length===1;
+    const formes=[`${a.prenom} ${a.nom}`,`${a.nom} ${a.prenom}`].concat(a.nom.length>=4?[a.nom]:[]).concat((apprenti===a||(seul&&a.prenom.length>=4))?[a.prenom]:[]).map(q);
+    t=t.replace(new RegExp("(^|[^\\p{L}])("+formes.join("|")+")( (il|elle)(?= ))?(?=$|[^\\p{L}])","giu"),(m,av)=>av+`${a.prenom} ${a.nom.toUpperCase()}`);
+  });
+  // « NOM aujourd'hui il » → « Aujourd'hui, NOM »
+  t=t.replace(/(\p{Lu}[\p{L}-]+ [\p{Lu}][\p{Lu} -]+?) (aujourd'hui|ce matin|cet après-midi|cet aprem|hier|ce jour|tout à l'heure|cette semaine|lundi|mardi|mercredi|jeudi|vendredi)(?: (?:il|elle))? /gu,(m,nom,q)=>`${q}, ${nom} `);
+  t=t.replace(/(^|[^\p{L}])(que|lorsque|puisque) (il|elle|ils|elles|on|un|une)(?=\s)/giu,(m,a,qu,p)=>a+qu.slice(0,-1)+"'"+p);
+  t=t.replace(/(^|[^\p{L}])(de|le|la) ([AEIOUYÉÈ][\p{Ll}]+ [\p{Lu}]{2,})/gu,(m,a,d,n)=>a+(d==="de"?"d'":"l'")+n);
+  // ponctuation : une phrase par idée
+  t=t.replace(/ (et puis|puis|ensuite|par contre|mais aussi|en plus|de plus) /gi,(m,w)=>". "+w[0].toUpperCase()+w.slice(1)+", ").replace(/,\s*,/g,",");
+  t=t.replace(/\s+([,.;:!?])/g,"$1").replace(/([,.;:!?])(?=\p{L})/gu,"$1 ").replace(/\s{2,}/g," ").replace(/^[\s,]+|[\s,]+$/g,"").trim();
+  t=t.replace(/(^|[.!?]\s+)(\p{Ll})/gu,(m,a,l)=>a+l.toUpperCase());
+  if(t && !/[.!?]$/.test(t)) t+=".";
+  const restes=[...new Set((t.match(MOTS_A_EVITER)||[]).map(x=>x.toLowerCase()))];
+  return {texte:t, n:c.n, restes};
+}
+const PREFIXES = {"Comportement":"Comportement observé : ","Absence / retard":"Absence / retard : ","Appel tuteur":"Échange avec le tuteur : ","Visite en entreprise":"Visite en entreprise : ","Entretien":"Entretien individuel : ","Évaluation":"Évaluation : ","Remarque":"Observation : "};
+function redigerCR(texte, type, apprenti){ const r=reformuler(texte, apprenti); const pre=PREFIXES[type]||""; return {...r, texte: pre + (pre? r.texte : r.texte), pre}; }
+function blocReformulation(origine){
+  const r = reformuler(origine);
+  const avert = r.restes.length ? `<p class="small" style="color:var(--danger);margin:4px 0 0">Mots à éviter encore présents : <b>${r.restes.map(esc).join(", ")}</b>. Décrivez plutôt le fait observé (quoi, quand, conséquence, suite donnée).</p>` : "";
+  return {r, html: `<div class="small" style="margin:-6px 0 10px;padding:8px 10px;border-radius:8px;background:var(--hover)">
+    ${r.n ? `✨ <b>Reformulé en ton professionnel</b> (${r.n} expression(s) remplacée(s)). Relisez avant de valider.` : `✨ Aucune expression familière détectée : texte simplement mis en forme.`}
+    <a style="cursor:pointer;margin-left:6px" data-reforig>Revenir au texte dicté</a>
+    <a style="cursor:pointer;margin-left:6px" data-reform>Reformuler à nouveau</a>${avert}</div>`};
+}
+
+const nrm = s => (s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+function toast(m){ const t = document.createElement("div"); t.className = "toast"; t.textContent = m; document.body.appendChild(t); setTimeout(()=>t.remove(), 2600); }
+
+/* ---------------- Événements ---------------- */
+document.addEventListener("click", e=>{
+  const cmd = e.target.closest("[data-cmd]"); if(cmd){ e.preventDefault(); edCmd(cmd.dataset.cmd); return; }
+  const g = e.target.closest("[data-go]"); if(g && !e.target.closest("[data-act]")){ go(g.dataset.go, g.dataset.id||null, g.dataset.tab||null); return; }
+  const b = e.target.closest("[data-act]"); if(!b) return;
+  const A = b.dataset, act = A.act;
+  const acts = {
+    newsection: ()=>mSection(), editsection: ()=>mSection(sec(A.id)),
+    delsection: ()=>{ const s=sec(A.id); const n=S.apprentis.filter(a=>a.sectionId===s.id).length;
+      if(confirm(`Supprimer la section « ${s.nom} »${n?` et ses ${n} apprenti(s)`:""} ?`)){ S.sections=S.sections.filter(x=>x!==s); S.apprentis=S.apprentis.filter(a=>a.sectionId!==s.id); save(); go("sections"); } },
+    newapp: ()=>mApp(null, A.sec), editapp: ()=>mApp(app(A.id)),
+    delapp: ()=>{ const a=app(A.id); if(confirm(`Supprimer ${fullName(a)} et tout son suivi ?`)){ S.apprentis=S.apprentis.filter(x=>x!==a); save(); go("apprentis"); } },
+    reprendreref: ()=>mRef(sec(A.sec)), ...Object.fromEntries(Object.entries(ACT_CCF).map(([k,f])=>[k,()=>f(A,b)])),
+    addcomp: ()=>mComp(sec(A.sec)), editcomp: ()=>{ const s=sec(A.sec); mComp(s, s.competences.find(c=>c.id===A.id)); },
+    cycle: ()=>{ const a=app(A.app); a.evals[A.c]=((a.evals[A.c]||0)+1)%4; save(); render(); },
+    seteval: ()=>{ const a=app(A.app); const v=+A.v; a.evals[A.c] = a.evals[A.c]===v?0:v; save(); render(); },
+    delsuivi: ()=>{ const a=app(A.app); if(confirm("Supprimer ce suivi ?")){ a.suivis=a.suivis.filter(x=>x.id!==A.id); save(); render(); } },
+    printapp: ()=>{ const a=app(A.id); doPrint(printHTML("Fiche de suivi — "+fullName(a), ficheApprenti(a))); },
+    newdoc: ()=>mDoc(A.sec),
+    printdoc: ()=>{ const d=docu(A.id); doPrint(printHTML(d.titre, d.contenu)); },
+    exportdoc: ()=>{ const d=docu(A.id); dl(slug(d.titre)+".html", printHTML(d.titre, d.contenu)); },
+    dupdoc: ()=>{ const d=docu(A.id); const x={...d,id:uid(),titre:d.titre+" (copie)",maj:new Date().toISOString()}; S.documents.push(x); save(); go("editeur",x.id); },
+    deldoc: ()=>{ const d=docu(A.id); if(confirm(`Supprimer le document « ${d.titre} » ?`)){ S.documents=S.documents.filter(x=>x!==d); S.seances.forEach(x=>{if(x.docId===d.id)x.docId="";}); save(); go("editeur"); } },
+    newse: ()=>{ if(!S.sections.length&&!confirm("Aucune section créée. Continuer quand même ?")) return; mSeance(null, A.date); },
+    editse: ()=>mSeance(S.seances.find(x=>x.id===A.id)),
+    icsget: ()=>{ const u=(S.settings.icsUrl||"").trim(); if(!/^https:\/\//.test(u)){ alert("Collez d'abord votre lien iCalendar NetYParéo dans Paramètres > Formateur."); go("params"); return; } window.open(u,"_blank"); toast("Le fichier .ics se télécharge : cliquez ensuite sur « 2. Importer le planning »."); },
+    icsimp: ()=>$("#fileIcs").click(),
+    reformsuivi: ()=>{ const ta=document.querySelector("#fSuivi textarea"); if(!ta.value.trim()){ toast("Écrivez ou dictez d'abord le compte rendu."); return; }
+      const ty=document.querySelector('#fSuivi [name=type]').value; const r=redigerCR(ta.dataset.origine||ta.value, ty, app(document.querySelector('#fSuivi').dataset.app)); ta.dataset.origine=ta.dataset.origine||ta.value; ta.value=r.texte;
+      toast("Reformulé. Relisez avant d'enregistrer."); },
+    wkgo: ()=>{ wk = mondayOf(A.d); render(); },
+    wk: ()=>{ wk = +A.n===0 ? startWeek() : addDays(wk, +A.n); render(); },
+    relier: ()=>{ const a=app(A.app); a.lien=A.k; save(); go("apprenti",a.id,"modules"); toast("Apprenti relié."); }, relierautre: ()=>mRelier(A.k),
+    delier: ()=>{ const a=app(A.app); if(confirm("Défaire le lien avec l'application ? Rien n'est supprimé.")){ delete a.lien; save(); render(); } }, ouvrefiche: ()=>dire({t:"fiche",id:A.id}),
+    verrou: ()=>verrouiller(""),
+    chgmdp: async()=>{ const p=await demanderMdp("Nouveau mot de passe (12 caractères minimum)"); if(p===null) return; if(p.length<12){ alert("Il faut au moins 12 caractères."); return; }
+      const c=await demanderMdp("Confirmer le nouveau mot de passe"); if(c===null) return; if(c!==p){ alert("Les deux mots de passe sont différents."); return; }
+      const sel=crypto.getRandomValues(new Uint8Array(16)), k=await deriver(p,sel); SEL=sel; CLE=k; save(); await ecritures; toast("Mot de passe changé. Exportez une nouvelle sauvegarde."); },
+    export: doExport, import: ()=>$("#fileImport").click(), importsec: ()=>$("#fileSection").click(),
+    cleardemo: ()=>{ if(confirm("Effacer toutes les données d'exemple et commencer avec un éditeur vide ?")){ const st=S.settings; S=emptyState(); S.settings=st; save(); go("sections"); } },
+    loaddemo: ()=>{ if(confirm("Remplacer les données actuelles par les données d'exemple ?")){ const st=S.settings; S=demoState(); S.settings=st; save(); go("dash"); } },
+    wipe: ()=>{ if(confirm("Tout effacer définitivement ? (Exportez d'abord une sauvegarde si besoin.)")){ const st=S.settings; S=emptyState(); S.settings=st; save(); go("dash"); } },
+  };
+  if(acts[act]){ e.preventDefault(); acts[act](); }
+});
+document.addEventListener("submit", e=>{
+  if(e.target.id==="fSuivi"){ e.preventDefault(); const d=Object.fromEntries(new FormData(e.target)); const a=app(e.target.dataset.app);
+    if(!d.texte.trim()){ toast("Saisissez un compte rendu."); return; } a.suivis.push({id:uid(),...d}); save(); render(); toast("Suivi enregistré."); }
+  if(e.target.id==="fSet"){ e.preventDefault(); Object.assign(S.settings, Object.fromEntries(new FormData(e.target))); save(); render(); toast("Paramètres enregistrés."); }
+});
+document.addEventListener("change", e=>{
+  if(e.target.id==="fSec"){ fSec = e.target.value; render(); }
+  if(e.target.id==="edSec"){ edSec = e.target.value; render(); }
+});
+document.addEventListener("input", e=>{
+  if(e.target.id==="fQ"){ fQ = e.target.value; const pos = e.target.selectionStart; render(); const q=$("#fQ"); q.focus(); q.setSelectionRange(pos,pos); }
+});
+document.addEventListener("keydown", e=>{
+  if(!CLE) return;
+  if((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==="s"){ e.preventDefault(); save(); toast("Enregistré."); }
+  if(e.key==="Escape"){ const o=document.querySelector(".ov"); if(o) o.remove(); }
+});
+
+/* ---------------- Démarrage : accès formateur, puis mot de passe ---------------- */
+function ecranMdp(msg=""){
+  const o = coffre(), neuf = !o;
+  $("#app").hidden = true; dire({t:"zone",v:null}); document.querySelectorAll(".ov").forEach(x=>x.remove());
+  let g = $("#gate"); if(!g){ g=document.createElement("div"); g.id="gate"; document.body.appendChild(g); }
+  g.innerHTML = `<form class="card"><h2>${neuf?"Créer le mot de passe de l'éditeur":"Éditeur formateur"}</h2>
+    <p class="small muted">${neuf?"Il chiffre vos données sur cet appareil. Personne ne peut le retrouver : <b>s'il est perdu, les données le sont aussi</b>.":"Saisissez votre mot de passe pour ouvrir vos données."}</p>
+    <label class="f">Mot de passe${neuf?" (12 caractères minimum)":""}<input class="inp" type="password" name="p1" required ${neuf?'minlength="12" autocomplete="new-password"':'autocomplete="current-password"'}></label>
+    ${neuf?'<label class="f">Confirmer le mot de passe<input class="inp" type="password" name="p2" required autocomplete="new-password"></label>':""}
+    <button class="btn pri" type="submit" style="width:100%;justify-content:center">${neuf?"Créer et ouvrir":"Ouvrir"}</button>
+    <p class="err" role="alert">${esc(msg)}</p>${self===top?`<a href="../#formateur">← Retour à l'espace formateur</a>`:""}</form>`;
+  const f=g.querySelector("form"), err=t=>g.querySelector(".err").textContent=t; f.p1.focus({preventScroll:true});
+  f.onsubmit = async e => { e.preventDefault(); const b=f.querySelector("button"), p=f.p1.value;
+    if(neuf && p.length<12){ err("Il faut au moins 12 caractères."); return; }
+    if(neuf && p!==f.p2.value){ err("Les deux mots de passe sont différents."); return; }
+    b.disabled=true; err("Ouverture…");
+    try{
+      if(neuf){ SEL=crypto.getRandomValues(new Uint8Array(16)); CLE=await deriver(p,SEL); S=demoState(); save(); }
+      else { const sel=ub64(o.sel), cle=await deriver(p,sel), t=await dechiffrer(o,cle); SEL=sel; CLE=cle; S=migrate(JSON.parse(t)); }
+    }catch(x){ CLE=null; S=null; b.disabled=false; f.p1.value=""; err(neuf?"Création impossible sur ce navigateur.":"Mot de passe incorrect."); f.p1.focus(); return; }
+    g.remove(); $("#app").hidden=false; dernierGeste=Date.now(); R={v:"dash",id:null,tab:null}; if(versApres){ allerVers(versApres); versApres=null; } else render(); dire({t:"pret"});
+  };
+}
+async function verrouiller(msg){
+  if(!CLE) return;
+  if(saveT){ save(); } await ecritures;
+  CLE=null; S=null; $("#view").innerHTML=""; $("#nav").innerHTML=""; ecranMdp(msg);
+}
+function demanderMdp(titre){ // petite fenêtre qui renvoie le mot de passe saisi, ou null
+  return new Promise(ok=>{ const ov=document.createElement("div"); ov.className="ov";
+    ov.innerHTML=`<form class="mod"><h3>${titre}</h3><label class="f">Mot de passe<input class="inp" type="password" name="p" required autocomplete="off"></label><div class="acts"><span style="flex:1"></span><button type="button" class="btn" data-x>Annuler</button><button class="btn pri" type="submit">Valider</button></div></form>`;
+    document.body.appendChild(ov); const fin=v=>{ ov.remove(); ok(v); };
+    ov.querySelector("[data-x]").onclick=()=>fin(null); ov.querySelector("form").onsubmit=e=>{ e.preventDefault(); fin(e.target.p.value); }; ov.querySelector("input").focus(); });
+}
+["pointerdown","keydown"].forEach(t=>document.addEventListener(t,()=>{ dernierGeste=Date.now(); },true));
+setInterval(()=>{ if(CLE && Date.now()-dernierGeste>VERROU_MIN*60000) verrouiller("Verrouillé après "+VERROU_MIN+" minutes sans activité."); },20000);
+addEventListener("beforeunload",e=>{ if(saveT||enAttente){ if(saveT) save(); e.preventDefault(); } });
+addEventListener("storage",e=>{ if(e.key===KEY && CLE){ clearTimeout(saveT); saveT=null; CLE=null; S=null; $("#view").innerHTML=""; ecranMdp("Les données ont été modifiées dans un autre onglet. Rouvrez l'éditeur ici."); } });
+if(ADMIN||FORMATEUR) ecranMdp(); else location.replace("../#acces");
+</script>
+</body>
+</html>

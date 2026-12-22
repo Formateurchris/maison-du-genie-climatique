@@ -66,7 +66,7 @@ html.agc-fusion .progb{border-radius:0 0 12px 12px;margin-top:0;padding-top:4px}
   <div class="tt">
    <button id="bM" class="burger" aria-label="Menu : tous les modules" aria-expanded="false" aria-controls="menu"><svg class="gouttx" viewBox="0 0 48 60" aria-hidden="true"><defs><linearGradient id="gtG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fb0ff"/><stop offset="1" stop-color="#1565c0"/></linearGradient></defs><path d="M24 2.5C24 2.5 5 23.5 5 38.5a19 19 0 0 0 38 0C43 23.5 24 2.5 24 2.5Z" fill="url(#gtG)" stroke="#0d4f9e" stroke-width="1.5"/><path d="M12.5 15.5c-2.2 3-3.6 5.4-4.4 7.4" stroke="#fff" stroke-opacity=".55" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M15 31.5H33M15 39H33M15 46.5H33" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/></svg></button>
    <div class="marque"><svg class="maison" width="40" height="40" viewBox="2 3 36 34" aria-hidden="true"><path d="M27 12.1V6.8h3.4v8.3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 15.5V32.6a1.6 1.6 0 0 0 1.6 1.6h18.8a1.6 1.6 0 0 0 1.6-1.6V15.5" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M5 19 20 6l15 13" fill="none" stroke="#ffc629" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 24h12" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M16 24v6M20 24v6M24 24v6" stroke-width="2" stroke-linecap="round" stroke="#fff"/><path d="M16 27v3" stroke="#ff5a45" stroke-width="2" stroke-linecap="round"/><path d="M24 27v3" stroke="#6cb8ff" stroke-width="2" stroke-linecap="round"/></svg>
-   <h1>La maison<br>du<br><span class="nw">génie climatique</span></h1></div>
+   <h1>La maison <br>du <br><span class="nw">génie climatique</span></h1></div>
   </div>
   <p class="intro">Tous les modules, simulateurs et jeux de chauffage, de sanitaire et d’électricité au même endroit.</p>
   <div class="hrow">
@@ -170,6 +170,13 @@ a.card:hover{box-shadow:0 0 0 2px var(--teal)}
 .empty{color:var(--mut);padding:20px 0}
 .fhd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0 10px}.fhd h2{font:800 28px/1 "Barlow Condensed",sans-serif;text-transform:uppercase}
 .maj{width:44px;height:44px;border-radius:8px;border:2px solid var(--ink);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+html.vue-form .fnav,html.vue-form #app{display:none!important}html.vue-form main .wrap{position:relative}
+.mlien[data-ed]{min-height:44px}.mlien.msub{min-height:38px;padding-left:36px;font-size:15px}.mlien[aria-current=page]{background:var(--teal);color:#fff}.mlien[aria-current=page] svg{color:#fff}
+html.vue-form.ed-zone #app{display:block!important;position:absolute;overflow:auto;box-sizing:border-box;padding:2px 6px 20px 2px;background:#eef1f7;z-index:2}html.ed-zone .fhd h2{display:none}html.ed-zone .fhd{position:absolute;right:8px;top:0;margin:0}html.ed-zone .fmaj,html.ed-zone .sfi{padding-right:60px;min-height:30px}html.ed-zone #app>.note{display:none}
+#edZone iframe{display:block;width:100%;height:560px;border:0;border-radius:14px;background:#eef1f7}
+html.vue-ed #agc-filigrane,html.vue-ed #agc-lire,html.vue-ed .hero .intro{display:none}@media(min-width:701px){html.vue-ed .hero h1 br{display:none}}html.vue-ed .hero h1{font-size:24px!important;line-height:1.1;text-align:left}html.vue-ed .hero .maison{width:44px!important;height:44px!important}html.vue-ed .hero,html.vue-ed .hero .wrap{padding-top:6px!important;padding-bottom:6px!important;min-height:0!important}html.vue-ed .hero .hrow{margin-top:4px!important}html.vue-ed .fnav{margin-bottom:10px}
+html.vue-ed main .wrap{max-width:none}html.vue-ed main.band{padding-top:10px!important}
+@media(max-width:700px){}
 .fnav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:8px}
 .fnav button{min-height:44px;border:2px solid var(--ink);border-radius:8px;background:var(--card);color:var(--ink);font:700 15px "Barlow Condensed",sans-serif;text-transform:uppercase;cursor:pointer}
 .fnav button[aria-pressed=true]{background:#1b2127;color:#fff}
@@ -260,6 +267,7 @@ a.card:hover{box-shadow:0 0 0 2px var(--teal)}
   <div id="chips" hidden></div>
  </div>
  <div id="app"></div>
+ <div id="edZone" hidden></div>
 </div></main>
 </div>
 
@@ -624,13 +632,15 @@ const VIERGES=[['MIT','CAP Monteur en installations thermiques','CAP-MIT'],['MIS
 function blocVierges(){const ic='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
  return `<section class="fbl fvg" aria-labelledby="fvgT"><h3 id="fvgT">Fiches A3 vierges à imprimer</h3><p class="fvgi">Pour remplir la fiche « Suivi de formation » à la main avec l’entreprise, lors d’une visite, si elle ne peut pas se connecter. Imprimez en A3 paysage, recto verso.</p>${VIERGES.map(([k,l,f])=>{const n='fiches-vierges/Fiche-suivi-A3-'+f+'-vierge';
   return `<div class="fvgl"><span class="fvgs" style="background:${COUL[k]||'#006e76'}">${k==='BP'?'BP':'CAP'}<b>${k==='BP'?'MIGCS':k}</b></span><span class="fvgn">${l}</span><span class="fvgb"><a class="fvgp" href="${n}.pdf" target="_blank" rel="noopener">${ic}<path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><path d="M6 14h12v7H6z"/></svg>Imprimer (PDF)</a><a class="fvgw" href="${n}.docx" download data-vierge="${f}">${ic}<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Word</a></span></div>`}).join('')}</section>`}
-function vueFormateur(){return vueF0()+blocVierges()}
-function vueF0(){const v=ss.get('agc-fvue')||'tableau';
+function vueFormateur(){return vueF0()+(LECTV()&&vueAdmin()!=='fiches'?'':blocVierges())}
+const vueAdmin=()=>{const v=ss.get('agc-fvue')||'tableau';return LECTV()&&v==='tableau'?'editeur':v};
+function vueF0(){const v=vueAdmin();
  if(!FD.data&&!FD.load&&!FD.err)chargeTableau();
- const titre={tableau:'Tableau de bord',suivi:'Suivi des apprentis',demandes:'Demandes d’accès',fiches:'Suivi de formation'}[v]||'Tableau de bord';
+ const titre={editeur:'Éditeur formateur',tableau:'Tableau de bord',suivi:'Suivi des apprentis',demandes:'Demandes d’accès',fiches:'Suivi de formation'}[v]||'Tableau de bord';
  let h=`<div class="fhd"><h2>${titre}</h2><button class="maj" data-maj="1" aria-label="Actualiser"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg></button></div>`;
- h+=`<nav class="fnav" aria-label="Espace admin">${[['tableau','Tableau de bord'],['suivi','Suivi'],['fiches','Fiches'],['demandes','Demandes']].map(([k,l])=>`<button data-vue="${k}" aria-pressed="${k===v}">${l}${k==='demandes'&&FD.data?` <span class="nb">${(FD.data.demandes||[]).filter(d=>d.statut==='attente').length}</span>`:''}</button>`).join('')}</nav>`;
+ h+=`<nav class="fnav" aria-label="Espace admin">${[['tableau','Tableau de bord'],['suivi','Suivi'],['fiches','Fiches'],['demandes','Demandes']].map(([k,l])=>`<button data-vue="${k}" aria-pressed="${k===v||(v==='editeur'&&k==='tableau')}">${l}${k==='demandes'&&FD.data?` <span class="nb">${(FD.data.demandes||[]).filter(d=>d.statut==='attente').length}</span>`:''}</button>`).join('')}</nav>`;
  if(FD.data&&FD.data.exemple)h+='<p class="exm">Exemples fictifs (version test) : rien n’est réel ici.</p>';
+ if(v==='editeur')return h;
  if(v==='fiches')return h+`<div id="sfZone" data-role="${LECTV()?'lecteur':'formateur'}"></div>`;
  if(FD.err)h+=`<p class="ko">${esc(FD.err)}</p>`;
  if(!FD.data){h+=`<p class="empty">${FD.load?'Chargement des données…':''}</p>`;if(v==='suivi')h+='<div id="suivi"></div>';return h}
@@ -676,7 +686,38 @@ function accueilModules(list){
  return h+'</div>';
 }
 function monteSuivi(){const z=document.getElementById('sfZone');if(z&&window.AGC_SUIVI)AGC_SUIVI.zone(z,z.dataset.role,!!z.dataset.apercu)}
-function render(){setTimeout(()=>{try{modePC()}catch(e){}},0);
+// espace Formateur = éditeur : l'application lui envoie les résultats et affiche ses propres pages dans la zone qu'il réserve
+let edZR=null,edSig='',edVue='';
+// menu unique de l'espace Formateur, dans la colonne de gauche
+const ED_MENU=[['dash','Tableau de bord','<path d="M3 13h8V3H3zM13 21h8V11h-8zM13 3v6h8V3zM3 21h8v-6H3z"/>'],['sections','Sections','<path d="M12 4 2 9l10 5 10-5z"/><path d="M6 11.5V17c3.5 2.6 8.5 2.6 12 0v-5.5"/>'],
+ ['apprentis','Suivi des apprentis','<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2 .7 3.2 2.5 3.6 5.2"/>'],['grille','Grille de compétences','<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.5h18M3 14.5h18M9 4v16M15 4v16"/>',1],['ccf','CCF et titre pro','<path d="M12 3l8 3v6c0 4.5-3.4 7.8-8 9-4.6-1.2-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',1],['fiches','Fiches A3','<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/>',1],['modules','Modules et accès','<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',1],
+ ['editeur','Éditeur de documents','<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>'],['planning','Planning','<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'],['demandes','Demandes d’accès','<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/>'],
+ ['params','Paramètres','<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>'],['verrou','Verrouiller l’éditeur','<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>']];
+const edMenu=n=>`<div class="mform"><p class="msous" style="padding-left:0"><span>Espace formateur</span></p>${ED_MENU.filter(x=>x[0]!=='verrou'||edVue).map(([k,l,ic,sous])=>`<button class="mlien${sous?' msub':''}" data-ed="${k}"${edVue===k?' aria-current="page"':''}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg><span style="flex:1">${l}</span>${k==='demandes'&&n?`<span class="nb">${n}</span>`:''}</button>`).join('')}<p class="msous" style="padding-left:0"><span>Modules</span></p></div>`;
+const edF=()=>document.querySelector('#edZone iframe'),edCible=()=>location.protocol.startsWith('http')?location.origin:'*';
+const edDit=o=>{const f=edF();f&&f.contentWindow&&f.contentWindow.postMessage({ef:1,...o},edCible())};
+function edDonnees(force){if(!edF())return;const P={},now=Date.now(),fx=window.AGC_SUIVI?AGC_SUIVI.liste('lecteur'):{liste:[],err:''};
+ const pour=(p,n)=>{const k=nk(p,n);return P[k]=P[k]||{k,prenom:String(p||'').trim(),nom:String(n||'').trim(),section:'',compte:false,moy:null,vu:'—',reste:'',semaine:'',notes:[],fiches:[]}};
+ if(FD.data)apprentis().forEach(a=>{Object.assign(pour(a.prenom,a.nom),{section:SPE[a.spe]||'',compte:!!a.mail||!!a.cree||!!a.derniere,moy:a.moy,vu:depuis(a.activite),reste:a.reste>0?lib(Math.ceil(a.reste/60000)):'',semaine:a.semaine?lib(a.semaine):'',notes:a.notes.map(n=>({titre:String(n.titre||n.m),note:+n.note,sur:+n.sur||20}))})});
+ (fx.liste||[]).forEach(f=>{const p=pour(f.prenom,f.nom);p.section=p.section||SPE[f.spe]||'';p.fiches.push({id:f.id,annee:f.annee,section:SPE[f.spe]||f.spe,entreprise:f.entreprise||'',maj:f.maj?depuis(f.maj):''})});
+ const ext={err:FD.data?'':FD.err||'Chargement des données de l’application…',errFiches:fx.err==='session'?'Reconnectez-vous pour voir les fiches.':fx.err||'',chargeFiches:!fx.liste&&!fx.err,personnes:Object.values(P).sort((a,b)=>a.nom.localeCompare(b.nom,'fr')),demandes:FD.data?(FD.data.demandes||[]).filter(d=>d.statut==='attente').length:0};
+ const s=JSON.stringify(ext);if(!force&&s===edSig)return;edSig=s;edDit({t:'donnees',ext})}
+function edPlace(){const on=mode==='F'&&LECTV()&&edZR&&edZR.v,s=app.style;document.documentElement.classList.toggle('ed-zone',!!on);
+ if(!on){['left','top','width','height'].forEach(k=>s[k]='');return}
+ const z=document.getElementById('edZone');s.left=z.offsetLeft+edZR.x+'px';s.top=z.offsetTop+edZR.y+'px';s.width=edZR.w+'px';s.height=edZR.h+'px'}
+addEventListener('message',e=>{const f=edF();if(!f||e.source!==f.contentWindow||!e.data||e.data.ef!==1)return;if(location.protocol.startsWith('http')&&e.origin!==location.origin)return;const d=e.data;
+ if(d.t==='pret'){if(!FD.data&&!FD.load){FD.err='';chargeTableau()}edDonnees(true)}
+ if(d.t==='fiche'&&LECTV()&&mode==='F')AGC_SUIVI.ouvreLecteur(d.id);
+ if(d.t==='zone'){const nv=typeof d.vue==='string'?d.vue:'';if(nv!==edVue){edVue=nv;drawMenu()}const v=['suivi','fiches','demandes'].includes(d.v)?d.v:'';edZR=v?{v,x:+d.x||0,y:+d.y||0,w:+d.w||0,h:+d.h||0}:null;
+  if(mode==='F'&&LECTV()&&(ss.get('agc-fvue')||'')!==v){ss.set('agc-fvue',v);render();app.scrollTop=0}edPlace()}});
+function versEditeur(v){setMode('F');setTimeout(()=>edDit({t:'aller',v}),30)}
+// l'éditeur reste ouvert dans son cadre quand on change d'onglet : pas de mot de passe à ressaisir
+function monteEditeur(){const z=document.getElementById('edZone'),on=LECTV()&&mode==='F';document.documentElement.classList.toggle('vue-ed',on);document.documentElement.classList.toggle('vue-form',mode==='F'&&LECTV());if(!on){const l=document.querySelector('.tt svg.maison'),t=document.querySelector('.tt h1');if(l&&t)l.style.height=Math.round(t.getBoundingClientRect().height)+'px'}z.hidden=!on;
+ if(!unlocked&&!LECT()){z.innerHTML='';return}if(on&&!z.firstChild){const f=document.createElement('iframe');f.title='Éditeur formateur';f.src='editeur/';z.appendChild(f);scrollTo(0,0)}
+ if(on){hautEditeur();setTimeout(hautEditeur,300);edDonnees()}edPlace()}
+function hautEditeur(){const f=document.querySelector('#edZone iframe');if(!f||f.parentNode.hidden)return;const t=f.getBoundingClientRect().top+scrollY;f.style.height=(innerWidth>700?Math.max(480,innerHeight-t-14):innerHeight-30)+'px'}
+addEventListener('resize',()=>setTimeout(hautEditeur,50));
+function render(){setTimeout(()=>{try{monteEditeur()}catch(e){}},0);setTimeout(()=>{try{modePC()}catch(e){}},0);
  document.getElementById('seg').hidden=!unlocked;document.getElementById('apercu').hidden=!(unlocked&&mode==='A');document.getElementById('apS').value=ss.get('agc-apercu')||'BP';document.getElementById('bA').setAttribute('aria-pressed',mode==='A');document.getElementById('bF').setAttribute('aria-pressed',mode==='F'&&!LECTV());document.getElementById('bL').setAttribute('aria-pressed',mode==='F'&&LECTV());document.getElementById('bE').setAttribute('aria-pressed',mode==='E');
  const CPT=ls.get('agc-compte',null),ENTR=(!unlocked&&CPT&&CPT.role==='entreprise')||(unlocked&&mode==='E');
  document.documentElement.classList.toggle('agc-entreprise',!!ENTR);
@@ -730,7 +771,7 @@ lockF.addEventListener('submit',async e=>{e.preventDefault();const v=lockI.value
  else{lockE.textContent='Code incorrect.';lockI.value='';lockF.classList.remove('shake');void lockF.offsetWidth;lockF.classList.add('shake');lockI.focus()}});
 document.getElementById('lockC').onclick=()=>{lock.hidden=true;if(profForm()&&!unlocked){['agc-profil','agc-compte'].forEach(k=>{try{localStorage.removeItem(k)}catch(x){}})}setMode('A')};
 lock.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('lockC').click()});
-document.getElementById('bA').onclick=()=>go('A');document.getElementById('bF').onclick=()=>{ss.set('agc-vueform','');go('F')};document.getElementById('bL').onclick=()=>{ss.set('agc-vueform','1');go('F')};document.getElementById('bE').onclick=()=>go('E');
+document.getElementById('bA').onclick=()=>go('A');document.getElementById('bF').onclick=()=>{ss.set('agc-vueform','');ss.set('agc-fvue','');go('F')};document.getElementById('bL').onclick=()=>{ss.set('agc-vueform','1');ss.set('agc-fvue','');go('F');versEditeur('dash')};document.getElementById('bE').onclick=()=>go('E');
 addEventListener('hashchange',()=>{const r=location.hash.match(/^#nouveau-mdp=([a-f0-9]{16,64})$/);if(r){jetonReset=r[1];history.replaceState(null,'',location.pathname);askProfil();return}location.hash==='#formateur'?go('F'):location.hash==='#entreprise'&&unlocked?go('E'):setMode('A')});
 if(location.hash==='#acces'&&!unlocked){history.replaceState(null,'','#apprenti');setTimeout(askCode,0)}
 else if(location.hash==='#formateur'||(profForm()&&!unlocked))setTimeout(()=>{if(profForm()&&!unlocked)askCode();else go('F')},0);
@@ -753,7 +794,7 @@ function majTemps(d){if(d)dernierTemps=d;const el=document.getElementById('tps')
  if(!x||!x.texte||mode==='F'||unlocked){el.hidden=true;document.documentElement.classList.remove('tps-ici');return}
  el.hidden=false;el.className='tps'+(x.reste<5*60000?' bas':'');el.innerHTML=`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>reste ${x.texte}`;el.title='Temps d’accès restant';document.documentElement.classList.add('tps-ici')}
 document.addEventListener('agc-temps',e=>majTemps(e.detail));
-function showWho(){const p=ls.get('agc-profil',null);if(LECT()){who.hidden=false;who.innerHTML=`Espace formateur <span>· ${esc(p?p.prenom+' '+p.nom:'')} · consultation</span>`;return}if(unlocked){who.hidden=false;who.innerHTML=mode==='F'?(LECTV()?'Vue formateur <span>· aperçu de l’espace formateur, en consultation</span>':'Espace admin'):mode==='E'?'Vue entreprise <span>· aperçu de l’espace entreprise</span>':'Vue apprenti <span>· aperçu, rien n’est enregistré</span>';return}if(p&&p.entreprise){who.hidden=false;who.innerHTML=`${esc(p.entreprise)} <span>· ${esc(p.prenom)} ${esc(p.nom)}</span>`}else if(p&&!p.formateur){who.hidden=false;who.innerHTML=`${esc(p.prenom)} ${esc(p.nom)} <span>· ${esc(SPE[p.spe]||'')}</span> <span class="tps" id="tps" hidden></span>`;majTemps()}else who.hidden=true}
+function showWho(){const p=ls.get('agc-profil',null);if(LECT()){who.hidden=false;who.innerHTML=`Espace formateur <span>· ${esc(p?p.prenom+' '+p.nom:'')} · consultation</span>`;return}if(unlocked){who.hidden=false;who.innerHTML=mode==='F'?(LECTV()?'Espace formateur':'Espace admin'):mode==='E'?'Vue entreprise <span>· aperçu de l’espace entreprise</span>':'Vue apprenti <span>· aperçu, rien n’est enregistré</span>';return}if(p&&p.entreprise){who.hidden=false;who.innerHTML=`${esc(p.entreprise)} <span>· ${esc(p.prenom)} ${esc(p.nom)}</span>`}else if(p&&!p.formateur){who.hidden=false;who.innerHTML=`${esc(p.prenom)} ${esc(p.nom)} <span>· ${esc(SPE[p.spe]||'')}</span> <span class="tps" id="tps" hidden></span>`;majTemps()}else who.hidden=true}
 /* ---------- Connexion : mail + mot de passe (comptes gardés par le script Google) ---------- */
 const $=id=>document.getElementById(id),cx={etape:'connexion',jeton:'',type:'apprenti'};
 function etape(e){cx.etape=e;$('profE').textContent='';$('profO').textContent='';
@@ -888,7 +929,7 @@ function rubDe(d){const id=idDe(d);for(const r of RUB)if(r[2]&&r[2].includes(id)
 const SFI='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/></svg>';
 function drawMenu(){
  const V=vis(),s=sansA(mQ.value.trim()),p=ls.get('agc-profil',null);
- document.getElementById('mQui').textContent=LECT()?'Espace formateur · consultation':unlocked?(mode==='F'?(LECTV()?'Vue formateur · aperçu':'Espace admin'):'Vue apprenti · '+(SPE[ss.get('agc-apercu')||'BP']||'')):(p?`${p.prenom} ${p.nom} · ${SPE[p.spe]||''}`:'');
+ document.getElementById('mQui').textContent=LECT()?'Espace formateur · consultation':unlocked?(mode==='F'?(LECTV()?'Espace formateur':'Espace admin'):'Vue apprenti · '+(SPE[ss.get('agc-apercu')||'BP']||'')):(p?`${p.prenom} ${p.nom} · ${SPE[p.spe]||''}`:'');
  const tous=D.filter(d=>d.d.some(k=>V.includes(k))&&(mode==='F'||d.c!=='doc'));
  let h='',premier=true;
  rubsVis().forEach(([k,nom])=>{const it=tous.filter(d=>rubDe(d)===k&&(!s||sansA(d.t+' '+d.k).includes(s)));
@@ -897,7 +938,7 @@ function drawMenu(){
     return `<a class="mitem" href="${d.u}"${d.c==='doc'?' target="_blank" rel="noopener"':''}>${tuile(d)}<span style="flex:1">${esc(d.t)}</span>${e&&e.s==='ok'?'<b class="mok" aria-label="terminé">✓</b>':''}</a>`}).join(''):'<p class="mvide">Bientôt disponible.</p>';
   h+=`<details${s||premier?' open':''}><summary><span class="mrub"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${RUB_ICO[k]}</svg>${nom}<small>· ${it.length}</small></span>${CHEV}</summary><div style="padding:4px 0 6px">${liste}</div></details>`;premier=false});
  const nAtt=FD.data?(FD.data.demandes||[]).filter(d=>d.statut==='attente').length:0;
- const fnav=(unlocked||LECT())&&mode==='F'&&!s?`<div class="mform"><p class="msous" style="padding-left:0"><span>${LECTV()?'Espace formateur':'Espace admin'}</span></p>${[['tableau','Tableau de bord','<path d="M3 13h8V3H3zM13 21h8V11h-8zM13 3v6h8V3zM3 21h8v-6H3z"/>'],['suivi','Suivi des apprentis','<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2 .7 3.2 2.5 3.6 5.2"/>'],['fiches','Suivi de formation','<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/>'],['demandes','Demandes d’accès','<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/>']].map(([k,l,ic])=>`<button class="mlien" data-fvue="${k}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg><span style="flex:1">${l}</span>${k==='demandes'&&nAtt?`<span class="nb">${nAtt}</span>`:''}</button>`).join('')}<p class="msous" style="padding-left:0"><span>Modules</span></p></div>`:'';
+ const fnav=LECTV()&&mode==='F'?(s?'':edMenu(nAtt)):(unlocked||LECT())&&mode==='F'&&!s?`<div class="mform"><p class="msous" style="padding-left:0"><span>${LECTV()?'Espace formateur':'Espace admin'}</span></p>${[['tableau','Tableau de bord','<path d="M3 13h8V3H3zM13 21h8V11h-8zM13 3v6h8V3zM3 21h8v-6H3z"/>'],['suivi','Suivi des apprentis','<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2 .7 3.2 2.5 3.6 5.2"/>'],['fiches','Suivi de formation','<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/>'],['demandes','Demandes d’accès','<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/>']].map(([k,l,ic])=>`<button class="mlien" data-fvue="${k}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg><span style="flex:1">${l}</span>${k==='demandes'&&nAtt?`<span class="nb">${nAtt}</span>`:''}</button>`).join('')}<p class="msous" style="padding-left:0"><span>Modules</span></p></div>`:'';
  const pa=ls.get('agc-profil',null),ent=(!unlocked&&pa&&pa.entreprise)||(unlocked&&mode==='E');
  document.getElementById('mQ').hidden=!!ent;document.getElementById('menuT').textContent=ent?'Menu':'Tous les modules';
  if(ent){document.getElementById('mQui').textContent=unlocked?'Vue entreprise · aperçu':`Espace entreprise · ${pa.entreprise}`;mListe.innerHTML=`<button class="mlien" data-msf="1">${SFI}Fiches</button>`;document.getElementById('mEsp').hidden=!unlocked;return}
@@ -915,14 +956,14 @@ function fermeMenu(){menu.hidden=true;bM.setAttribute('aria-expanded','false');d
 bM.onclick=ouvreMenu;document.getElementById('mX').onclick=fermeMenu;document.getElementById('mFond').onclick=fermeMenu;
 menu.addEventListener('keydown',e=>{if(e.key==='Escape')fermeMenu()});
 mQ.addEventListener('input',drawMenu);
-mListe.addEventListener('click',e=>{const m=e.target.closest('[data-msf]');if(m){fermeMenu();const z=document.getElementById('sfZone');z?z.scrollIntoView({behavior:'smooth'}):scrollTo({top:0});return}const b=e.target.closest('[data-fvue]');if(!b)return;ss.set('agc-fvue',b.dataset.fvue);fermeMenu();setMode('F');scrollTo({top:0})});
+mListe.addEventListener('click',e=>{const m=e.target.closest('[data-msf]');if(m){fermeMenu();const z=document.getElementById('sfZone');z?z.scrollIntoView({behavior:'smooth'}):scrollTo({top:0});return}const ed=e.target.closest('[data-ed]');if(ed){fermeMenu();versEditeur(ed.dataset.ed);scrollTo({top:0});return}const b=e.target.closest('[data-fvue]');if(!b)return;ss.set('agc-fvue',b.dataset.fvue);fermeMenu();setMode('F');scrollTo({top:0})});
 document.getElementById('mSortir').onclick=()=>{fermeMenu();deconnecte()};
 document.getElementById('mAcc').onclick=()=>{fermeMenu();scrollTo({top:0,behavior:'smooth'})};
 document.getElementById('mEsp').onclick=()=>{fermeMenu();ss.set('agc-vueform','');go(mode==='F'?'A':'F')};
 
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
 window.agcApi=o=>fetch(SCRIPT_URL,{method:'POST',body:JSON.stringify(o)}).then(r=>r.json());
-if(window.AGC_SUIVI)AGC_SUIVI.init({api:o=>window.agcApi(o),ctx:()=>{const c=ls.get('agc-compte',null)||{};return{compte:c,jeton:c.jeton||'',code:unlocked?(ss.get('agc-code')||''):''}},reconnecte:deconnecte});
+if(window.AGC_SUIVI)AGC_SUIVI.init({api:o=>window.agcApi(o),ctx:()=>{const c=ls.get('agc-compte',null)||{};return{compte:c,jeton:c.jeton||'',code:unlocked?(ss.get('agc-code')||''):''}},reconnecte:deconnecte,surListe:()=>{try{LECTV()&&edDonnees()}catch(e){}}});
 if(LECT())mode='F';
 // compte ouvert avant les jetons de session : une nouvelle connexion est demandée une seule fois
 {const c0=ls.get('agc-compte',null);if(c0&&c0.role!=='admin'&&!c0.jeton&&!unlocked)deconnecte();else{render();askProfil()}}
