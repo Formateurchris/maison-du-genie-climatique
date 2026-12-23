@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Chaudière à condensation animée</title>
+<meta name="claude:search" content="Schéma de principe animé d'une chaudière murale gaz à condensation avec production d'eau chaude. On demande du chauffage ou on ouvre le robinet du lavabo pour voir la priorité sanitaire ; on voit les flammes, le ventilateur, le circulateur, la vanne 3 voies, le vase d'expansion et l'eau bouger. Zooms et repères de la notice cliquables. Animation pédagogique, schéma hydraulique, génie climatique.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c2226);--ink:light-dark(#12282c,#e9f3f2);--field:light-dark(#0d4a52,#083138);--gold:#ffc629;--metal:light-dark(#e3e6e4,#2c474c);--box:light-dark(#f5f3ec,#13313a);--soft:light-dark(#5b6c6e,#a9bdbd)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,Arial,sans-serif;overflow-x:clip}
+h1,h2,button,text{font-family:"Barlow Semi Condensed","Arial Narrow",Arial,sans-serif}
+button{font-size:17px;font-weight:600;min-height:44px;cursor:pointer;border-radius:6px;border:2px solid transparent}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html.emb .rep,html.emb footer,html.emb h1{display:none}html.emb #s{max-height:780px}html.emb body{overflow:hidden}
+</style><script>if(/module/.test(location.hash)||window.parent!==window)document.documentElement.classList.add("emb")</script></head><body>
+<style>
+main{display:grid;grid-template-columns:minmax(0,1fr);background:var(--field)}
+.top,.info{color:#fff;padding:18px 20px}
+h1{font-size:clamp(30px,4vw,42px);line-height:1.05;margin:0 0 16px;font-weight:700;text-wrap:balance}
+.modes{display:grid;gap:8px}
+.modes button,.zoom button,#play{background:#ffffff1c;color:#fff;padding:6px 14px;text-align:left}
+.modes [aria-pressed=true],.zoom [aria-pressed=true]{background:var(--gold);color:#12282c}
+#play{border-color:#ffffff66;background:none;width:100%;margin-top:8px}
+.vase{display:grid;grid-template-columns:1fr 44px 74px 44px;gap:4px 6px;align-items:center;margin-top:12px;font-weight:600}.vase button{background:#ffffff1c;color:#fff;font-size:24px;padding:0}.vase b{text-align:center}.vase p{grid-column:1/-1;margin:0;font-weight:500}
+.stage{background:var(--bg);position:relative}
+#s{aspect-ratio:1505/2310;display:block;width:100%;height:auto;max-height:max(600px,calc(100vh - 64px));margin:auto}
+.zoom{display:flex;flex-wrap:wrap;gap:6px;padding:10px;background:var(--field)}
+.zoom button{padding:6px 12px;flex:1 1 auto;text-align:center}
+#cap{font-size:18px;line-height:1.4;margin:0 0 14px;min-height:7em}
+#cap b{display:block;font:700 23px/1.15 "Barlow Semi Condensed",Arial,sans-serif;color:var(--gold);margin-bottom:4px}
+dl{margin:0}dl div{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #ffffff33;padding:7px 0}
+dd{margin:0;font-weight:600;text-align:right}
+@media(min-width:680px){main{grid-template-columns:minmax(0,1fr) minmax(265px,350px);grid-template-rows:auto 1fr}.stage{grid-row:1/3}.top{grid-column:2}.info{grid-column:2;padding-top:4px}}
+@media(max-width:679px){.modes{grid-template-columns:repeat(2,minmax(0,1fr))}.modes button{padding:6px;text-align:center}.top{padding-bottom:14px}}
+#s text{fill:var(--ink);font-weight:600;font-size:30px}
+#s .big{font-size:50px;font-weight:700}#s .sm{font-size:25px}
+.o{fill:none;stroke:var(--ink);stroke-linecap:butt}.f{fill:none}
+.d{fill:none;stroke:#fff;stroke-linecap:round;stroke-width:7;stroke-dasharray:16 30}
+.dot{fill:none;stroke-linecap:round;stroke-dasharray:0 36}
+.l{stroke:var(--ink);stroke-width:4;fill:var(--metal)}.n{fill:none;stroke:var(--ink);stroke-width:4}.n[stroke=none]{stroke:none}
+#s .p circle{fill:var(--field);stroke:var(--bg);stroke-width:3}#s .p text{fill:#fff;font-size:23px;text-anchor:middle}
+#s .p{cursor:pointer}#s .p.on circle{fill:var(--gold);stroke:var(--ink)}#s .p.on text{fill:#12282c}
+.halo text{paint-order:stroke;stroke:var(--bg);stroke-width:8px;stroke-linejoin:round}
+</style>
+<main>
+<header class="top"><h1>Chaudière à condensation&nbsp;: tout ce qui bouge</h1>
+<div class="modes" id="modes"><button id="bH">Demande de chauffage</button><button id="bT">Ouvrir le robinet</button><button id="bF">Simuler un manque d’eau</button><button id="bO" aria-pressed="false">Simuler une surpression</button></div>
+<button id="play">Pause</button>
+<div class="vase"><span>Air du vase</span><button id="vm" aria-label="Baisser la pression d’air du vase">−</button><b id="vt"></b><button id="vp" aria-label="Augmenter la pression d’air du vase">+</button><p id="vr"></p></div></header>
+<section class="stage">
+<svg id="s" viewBox="30 10 1505 2310" role="img" aria-label="Schéma de principe animé de la chaudière">
+<defs><radialGradient id="glow"><stop offset=".2" stop-color="#ffb02e" stop-opacity=".85"/><stop offset="1" stop-color="#ff6a1a" stop-opacity="0"/></radialGradient>
+<clipPath id="vc"><path d="M1112 580Q1120 560 1155 560Q1190 560 1198 580L1214 720V860L1198 1005Q1190 1025 1155 1025Q1120 1025 1112 1005L1096 860V720Z"/></clipPath></defs>
+<g id="bg"></g><g id="pipes"></g><g id="parts"></g><g id="labels" class="halo"></g><g id="pins"></g>
+</svg>
+<div class="zoom" id="zoom"></div>
+</section>
+<section class="info"><p id="cap" aria-live="off"></p><dl id="st"></dl></section>
+</main>
+<style>
+.rep{max-width:1240px;margin:auto;padding:30px 20px 10px}h2{font-size:28px;line-height:1.1;margin:0 0 6px}
+.rep>p{margin:0 0 14px;color:var(--soft)}
+#leg{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:4px 16px}
+#leg button{background:none;color:var(--ink);text-align:left;display:flex;gap:10px;align-items:center;padding:4px 6px;line-height:1.2}
+#leg i{font-style:normal;flex:none;width:32px;height:32px;border-radius:50%;background:var(--field);color:#fff;display:grid;place-items:center}
+#leg [aria-pressed=true]{border-color:var(--gold)}#leg [aria-pressed=true] i{background:var(--gold);color:#12282c}
+#rep{background:var(--field);color:#fff;border-radius:6px;padding:12px 16px;min-height:3.4em;margin:0 0 14px!important}#rep:empty{display:none}
+footer{padding:20px;text-align:center;font-size:14px;color:var(--soft)}
+</style>
+<section class="rep"><h2>Repères du schéma</h2><p>Touchez un repère : le schéma zoome sur l’organe.</p><p id="rep"></p><div id="leg"></div></section>
+<footer>Auteur : Vandermeersch Christophe. Dessin refait d’après le schéma de principe de la notice, complété par un radiateur, un lavabo, un remplissage avec disconnecteur, un neutraliseur et un réseau de vidange ; mouvements et couleurs amplifiés pour être visibles.</footer>
+<script>{
+const $=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg';
+const add=(g,h)=>$(g).insertAdjacentHTML('beforeend',h);
+// ---------- fond : caisson, conduits, échangeurs
+add('bg',`<rect x="1340" y="14" width="195" height="386" fill="light-dark(#dcedf5,#173a4a)"/><rect x="1290" y="14" width="50" height="386" fill="light-dark(#dba58a,#6e4838)"/><path d="${Array.from({length:12},(_,i)=>`M1290 ${46+i*32}H1340M${1307+(i%2)*17} ${14+i*32}V${46+i*32}`).join('')}" stroke="light-dark(#f3dccf,#8d6552)" stroke-width="3"/><path d="M1290 14V400M1340 14V400" stroke="var(--ink)" stroke-width="4"/>
+<path style="fill:light-dark(#dcf0f9,#163c4a)" d="M182 1030V295H531V182Q531 112 601 110L1370 87V223L681 243.6Q667 244 667 258V295H1251V1030Z"/>
+<path class="n" d="M1370 87L601 110Q531 112 531 182V295H182V1030H1251V295H667V258Q667 244 681 243.6L1370 223"/><path class="n" stroke-width="10" d="M357 291H483M713 291H839" style="stroke-width:9"/>
+<path class="l" d="M1420 115.4L605 139.9Q563 141 563 183V331H388V690H717V331H638V225Q638 215 648 214.6L1420 191.4" style="fill:light-dark(#cfc8c1,#4a4643);stroke-width:8"/>
+<circle class="l" cx="548" cy="503" r="155"/><circle cx="548" cy="503" r="122" fill="var(--bg)"/>
+<rect class="l" x="415" y="1249" width="343" height="117" rx="34"/>`);
+// ---------- tuyauteries : [id, tracé, largeur]
+const pr={dep:'M548 380H235Q213 380 213 402V1290',A1:'M213 1282V1423',A:'M213 1423V1980',by:'M213 1423H1127',E:'M437 2095H446Q467 2095 467 2116V2170Q467 2190 487 2190H1107Q1127 2190 1127 2170V1400',com:'M1127 1355H1180Q1222 1355 1222 1310V1150',ret:'M1222 1060V893H377Q355 893 355 871V647Q355 625 377 625H548',pl1:'M213 1282H440',pl2:'M690 1282H1080Q1127 1282 1127 1320',vs:'M1222 1187H1330Q1358 1187 1358 1160V1015'};
+const w=k=>k=='vs'?20:k=='by'?24:30;let h='';
+for(const k in pr)h+=`<path class="o" d="${pr[k]}" stroke-width="${w(k)}"/>`;
+for(const k in pr)h+=`<path class="f" id="f_${k}" d="${pr[k]}" stroke-width="${w(k)-8}"/>`;
+const pt=a=>[548+122*Math.sin(a),503+122*Math.cos(a)];
+const N=14;h+='<circle class="n" cx="548" cy="503" r="137" style="stroke-width:3"/><circle class="n" cx="548" cy="503" r="107" style="stroke-width:3"/>';
+for(let i=0;i<N;i++){const a=pt(Math.PI*i/N),b=pt(Math.PI*(i+1)/N+.02);h+=`<path class="f" id="c${i}" stroke-width="27" d="M${a}A122 122 0 0 0 ${b}"/>`}
+for(let i=0;i<N;i++){const a=pt(-Math.PI*i/N),b=pt(-Math.PI*(i+1)/N-.02);h+=`<path class="f" id="e${i}" stroke-width="27" d="M${a}A122 122 0 0 1 ${b}"/>`}
+const K=8;for(const r of['p','q'])for(let i=0;i<K;i++)h+=`<path class="f" id="${r}${i}" stroke-width="22" d="M${436+i*32.4} ${r=='p'?1282:1332}h33"/>`;
+const sg=(id,d,W,c)=>`<path class="o" d="${d}" stroke-width="${W}"/><path class="f" id="f_${id}" d="${d}" stroke-width="${W-8}" ${c?`stroke="${c}"`:''}/>`;
+h+=sg('D','M1525 1880H680M803 1880V1365Q803 1332 770 1332H690',28)+sg('B','M440 1332H428Q395 1332 395 1365V1860Q395 1880 415 1880H600',28);
+h+=sg('rem','M812 1570H1117',20,'rgb(47,134,200)');
+h+=sg('pg','M310 375V351',17);
+h+=sg('gas','M600 1640V967H1141V715',24,'#f3d56b')+sg('cond','M446 690V936H330V1470',17,'var(--bg)');
+h+=sg('mix','M1185 690V665Q1185 640 1160 632L575 512',22,'#f7ecd0')+sg('air','M780 775V750Q780 724 806 724H1165',34,'var(--bg)');
+// ---------- réseau de vidange : siphon 12, soupape 10, disconnecteur
+h+=sg('dr','M330 1586V1600H297V1810H58M141 1286V1335Q141 1357 121 1357Q101 1357 101 1335V1330Q101 1310 80 1310Q58 1310 58 1332V2255L1500 2285M965 1646V1740Q965 1762 985 1762Q1005 1762 1005 1740V1732Q1005 1712 1025 1712Q1045 1712 1045 1732V2276M640 2088V2128Q640 2152 664 2152Q688 2152 688 2130Q688 2112 708 2112H725Q745 2112 745 2132V2269',24,'#c9d0cf');
+// ---------- circulation (tirets et bulles)
+const fl={depF:'M548 380H235Q213 380 213 402V1282',AF:'M213 1282V1945',EF:'M467 2130V2170Q467 2190 487 2190H1107Q1127 2190 1127 2170V1355H1180Q1222 1355 1222 1310V1165',plF:'M213 1282H1080Q1127 1282 1127 1310V1355H1180Q1222 1355 1222 1310V1165',retF:'M1222 1040V893H377Q355 893 355 871V647Q355 625 377 625H548A122 122 0 0 0 548 381',DF:'M1515 1880H803V1365Q803 1332 770 1332H428Q395 1332 395 1365V1860Q395 1880 415 1880H600',byF:'M213 1282V1423H1127V1355H1180Q1222 1355 1222 1310V1165',reF:'M1515 1880H803V1570H1127V1360',b1:'M1127 1560V1355H1180Q1222 1355 1222 1310V1165',vsF:'M1222 1187H1330Q1358 1187 1358 1160V1020'};
+const dt={gasF:['M600 1630V967H1141V735',9,'#b98500'],airG:['M1372 58L1378 84V101.7L601 125Q547 127 547 181V296L470 313',12,'#69b4d8'],airF:['M1372 345Q1378 300 1378 228V207.7L681 228.6Q652 229 652 258V300L760 330Q1110 420 800 640Q700 720 720 800Q745 850 780 815V750Q780 724 806 724H1170',12,'#69b4d8'],mixF:['M1185 690V665Q1185 640 1160 632L575 512',8,'#e08a1e'],fu1:['M690 520V345H600V212Q600 180 632 179.5L1484 154L1534 146',19,'#6d6660'],fu2:['M405 560V345H588V200Q588 162 624 161.5L1484 137L1530 112',14,'#8a827b'],drD:['M965 1650V1740Q965 1762 985 1762Q1005 1762 1005 1740V1732Q1005 1712 1025 1712Q1045 1712 1045 1732V2276L1500 2285',10,'#2f86c8'],drS:['M141 1254V1335Q141 1357 121 1357Q101 1357 101 1335V1330Q101 1310 80 1310Q58 1310 58 1332V2255L1500 2285',12,'#2f86c8'],drL:['M640 2088V2128Q640 2152 664 2152Q688 2152 688 2130Q688 2112 708 2112H725Q745 2112 745 2132V2269L1500 2285',10,'#2f86c8'],coB:['M1400 186L648 208.6Q632 210 632 226V336L706 350V680',8,'#1457a0'],coF:['M446 692V936H330V1600H297V1810H58V2255L1500 2285',9,'#2f86c8']};
+for(const k in fl)h+=`<path class="d" id="${k}" d="${fl[k]}"/>`;
+for(const k in dt)h+=`<path class="dot" id="${k}" d="${dt[k][0]}" stroke-width="${dt[k][1]}" stroke="${dt[k][2]}"/>`;
+$('pipes').innerHTML=h;$('coB').setAttribute('style','stroke-dasharray:0 92');$('b1').setAttribute('style','stroke:#bfe9ff;stroke-width:12;stroke-dasharray:0 31');
+// ---------- organes
+const rv=(x,y,s=1)=>`<path class="l" d="M${x-11*s} ${y-20*s}h${22*s}l${-22*s} ${40*s}h${22*s}z"/>`;
+let g='<circle id="gl" cx="548" cy="503" r="106" fill="url(#glow)"/>';
+for(let i=0;i<16;i++)g+=`<g transform="translate(548 503) rotate(${i*22.5})"><g class="fl"><path d="M-10 -30Q-15 -54 0 -84Q15 -54 10 -30Z" fill="#ff7a1c"/><path d="M-7 -30Q-10 -48 2 -68Q11 -48 7 -30Z" fill="#ffd23c"/><path d="M-5 -30Q-6 -40 0 -50Q6 -40 5 -30Z" fill="#2f8fe0"/></g></g>`;
+g+=`<circle class="l" cx="548" cy="503" r="32"/>`+[0,1,2,3,4,5,6].map(i=>`<circle cx="${548+(i?18*Math.cos(i*1.047):0)}" cy="${503+(i?18*Math.sin(i*1.047):0)}" r="4" fill="var(--ink)"/>`).join('');
+g+=`<g transform="translate(548 503)"><g transform="rotate(38)"><path class="n" d="M0 -74V-52L6 -44"/><rect class="l" x="-8" y="-100" width="16" height="28"/></g><g transform="rotate(56)"><path class="n" d="M0 -74V-52L-6 -44"/><rect class="l" x="-8" y="-100" width="16" height="28"/></g><g transform="rotate(236)"><path class="n" d="M0 -74V-42"/><rect class="l" x="-8" y="-100" width="16" height="28"/></g><path id="spark" d="M20 -40L31 -41L27 -32L38 -31L33 -24L41 -22" fill="none" stroke="#fff200" stroke-width="5"/></g>`;
+// condensation : film d'eau en bas du foyer, gouttes sur le serpentin
+g+=`<g id="film"><path d="M390 688V672Q470 672 715 684V688Z" fill="#2f86c8"/></g><path class="dot" id="fiF" d="M705 683L446 680" stroke-width="7" stroke="#d4efff"/><g id="gou">${Array.from({length:26},()=>'<path d="M0 -13C3 -7 8 -3 8 3A8 8 0 0 1 -8 3C-8 -3 -3 -7 0 -13Z" fill="#38a3e8" stroke="#fff" stroke-width="2.5"/>').join('')}</g>`;
+// circulateur
+g+=`<path class="n" d="M117 1266L133 1286M165 1266L149 1286"/><path d="M1494 2264L1524 2286L1494 2306Z" fill="var(--ink)"/><g transform="translate(230 0)"><path class="n" d="M1040 1060Q1086 1040 1086 1070V1105Q1080 1160 1015 1166" /><path class="n" d="M1073 1030V1049"/><g stroke="var(--ink)" stroke-width="3" stroke-linejoin="round" fill="var(--metal)"><path d="M1066 984V976H1062L1067 966H1079L1084 976H1080V984Z"/><rect x="1048" y="983" width="50" height="48" rx="6" style="fill:var(--bg)"/></g><rect id="pw" x="1050" y="996" width="46" height="33" fill="#2f86c8"/><g id="pf"><path d="M1073 1000V985" stroke="var(--ink)" stroke-width="3"/><rect x="1059" y="999" width="28" height="13" rx="4" fill="var(--gold)" stroke="var(--ink)" stroke-width="2.5"/></g><path d="M1073 968V978" stroke="var(--ink)" stroke-width="3"/><g id="pa" fill="#69b4d8">${[0,1,2,3,4].map(()=>'<circle cx="1073" r="4"/>').join('')}</g><circle class="l" cx="992" cy="1103" r="61"/><g id="imp">${[0,1,2,3,4,5,6,7].map(i=>`<path d="M992 1103Q1016 1078 992 1048" transform="rotate(${i*45} 992 1103)" fill="none" stroke="#2f86c8" stroke-width="7"/>`).join('')}</g><path d="M992 1064L1026 1124H958Z" fill="var(--ink)"/><path class="dot" id="b2" d="M1015 1166Q1080 1160 1086 1105V1070Q1086 1050 1073 1047V1026" stroke-width="11" stroke="#69b4d8" style="stroke-dasharray:0 24"/></g>`;
+// ventilateur, silencieux, vanne gaz
+g+=`<g transform="translate(230 0)"><rect class="l" x="985" y="704" width="28" height="34"/><circle class="l" cx="955" cy="721" r="37"/><g id="fan">${[0,1,2,3,4,5].map(i=>`<path d="M955 721Q975 712 971 690Q957 694 955 721" transform="rotate(${i*60} 955 721)" fill="var(--ink)"/>`).join('')}</g><circle cx="955" cy="721" r="6" fill="var(--gold)"/></g>
+<path class="l" d="M764 755L750 770V790L764 805V815H796V805L810 790V770L796 755Z"/><g transform="translate(230 0)"><rect class="l" x="893" y="790" width="38" height="82" rx="6"/><rect class="l" x="931" y="808" width="13" height="22"/><path id="gv" d="M897 831H927" stroke="#d23a2a" stroke-width="9" stroke-linecap="round"/></g>`;
+// sondes, purgeur manuel, soupape, pressostat, mano, filtre, siphon, débitmètre
+g+=`<rect class="l" x="229" y="738" width="15" height="44"/><rect class="l" x="371" y="816" width="15" height="44"/><rect class="l" x="717" y="363" width="16" height="44"/><circle class="l" cx="310" cy="329" r="24" style="fill:var(--bg)"/><path class="n" style="stroke-width:3.5" stroke-linejoin="round" d="M310 307L329 341H291Z"/>
+<path class="n" d="M198 1214H162V1238H198"/><path class="l" d="M126 1250H156L141 1226ZM162 1212V1240L141 1226Z"/><path class="n" id="sp" d="M141 1226V1218L130 1212L152 1204L130 1196L141 1190"/><path id="sf" d="M130 1248H152L141 1231ZM160 1217V1235L146 1226Z" fill="#2f86c8"/>
+<g transform="translate(230 0)"><path class="n" d="M1007 1237H1040M1007 1301H1026"/><rect class="l" x="1040" y="1224" width="25" height="25"/><circle class="l" cx="1066" cy="1301" r="41" style="fill:var(--bg)"/><path d="M1097 1283A36 36 0 0 1 1097 1319" fill="none" stroke="#de3428" stroke-width="7"/>${[0,1,2,3,4].map(i=>{const a=(-120+60*i)*Math.PI/180,x=Math.sin(a),y=-Math.cos(a);return`<path d="M${1066+39*x} ${1301+39*y}L${1066+32*x} ${1301+32*y}" stroke="var(--ink)" stroke-width="3"/><text x="${1066+23*x}" y="${1306+23*y}" text-anchor="middle" style="font-size:14px">${i}</text>`}).join('')}<path id="nd" d="M1066 1308V1273" stroke="#d23a2a" stroke-width="5" stroke-linecap="round"/><circle cx="1066" cy="1301" r="4" fill="var(--ink)"/></g>
+<g transform="translate(230 0)"><path class="l" d="M880 1500H914V1526H880ZM880 1500L914 1526M880 1526L914 1500"/></g><path class="l" d="M306 1458H354V1482H346V1540H337V1590H322V1540H314V1482H306Z"/>
+<rect class="l" x="785" y="1456" width="36" height="50"/><g id="deb">${[0,1,2,3].map(i=>`<path d="M803 1481V1466" transform="rotate(${i*90} 803 1481)" stroke="#2f86c8" stroke-width="6"/>`).join('')}</g>
+<path class="n" d="M694 1435V1450"/>${rv(694,1467,.8)}<rect class="l" x="232" y="1403" width="42" height="40" rx="7"/><rect id="bw" x="234" y="1415" width="38" height="16"/><path id="bv" d="M253 1409V1437" stroke="var(--ink)" stroke-width="9" stroke-linecap="round"/>`;
+// vanne 3 voies
+g+=`<g transform="translate(230 0)"><path class="l" d="M867 1302H927V1412H867Z" /><path id="vf" d="M869 1304H925V1344H940V1366H925V1410H869Z"/><path d="M867 1322H881M913 1322H927M867 1390H881M913 1390H927" stroke="var(--ink)" stroke-width="9"/>
+<path class="d" id="v1" d="M897 1440V1355H960"/><path class="d" id="v2" d="M897 1284V1355H960"/>
+<path d="M897 1250V1316" stroke="var(--ink)" stroke-width="7"/><g id="stem"><path d="M897 1225V1322" stroke="var(--ink)" stroke-width="7"/><rect x="876" y="1312" width="42" height="20" rx="5" fill="var(--gold)" stroke="var(--ink)" stroke-width="4"/></g>
+<path class="l" d="M862 1190H928Q938 1190 938 1200V1240L920 1254H874L852 1240V1200Q852 1190 862 1190Z"/><path id="act" d="M860 1206H930" stroke="var(--gold)" stroke-width="10"/></g>`;
+// vase d'expansion
+g+=`<g transform="translate(230 0)"><g clip-path="url(#vc)"><rect x="1090" y="550" width="130" height="480" fill="light-dark(#f2ead0,#54492a)"/><g id="gaz" fill="light-dark(#b89a45,#e0c878)"></g><path id="eau"/><path id="mem" fill="none" stroke="var(--ink)" stroke-width="8"/></g><path class="n" d="M1112 580Q1120 560 1155 560Q1190 560 1198 580L1214 720V860L1198 1005Q1190 1025 1155 1025Q1120 1025 1112 1005L1096 860V720Z"/><path class="l" d="M1146 550H1164V560H1146Z"/></g>`;
+for(const[x,c,k]of[[213,-1,'#de3428'],[395,-1,'#f58ea0'],[600,-1,'#ffc629'],[803,1,'#7fd6f7'],[1127,-1,'#1b4a97']])g+=`<path d="M${x} 1636H${x+c*37}M${x+c*37} 1621V1649" stroke="var(--ink)" stroke-width="8" stroke-linecap="round"/><path d="M${x-24} 1595H${x+24}L${x-24} 1677H${x+24}Z" fill="${k}" stroke="var(--ink)" stroke-width="5" stroke-linejoin="round"/>`;
+g+=`<defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop id="r1" offset="0"/><stop id="r2" offset="1"/></linearGradient></defs>
+<rect x="255" y="1962" width="182" height="160" rx="10" fill="url(#rg)" stroke="var(--ink)" stroke-width="5"/>${Array.from({length:6},(_,i)=>`<path d="M${280+i*26.5} 1976V2108" stroke="#fff" stroke-opacity=".45" stroke-width="5" stroke-linecap="round"/>`).join('')}
+<g stroke="var(--ink)" stroke-width="3.5" stroke-linejoin="round"><path d="M192 1950H234V1970H192ZM206 1950V1970M220 1950V1970" fill="url(#chh)"/><path d="M232 1974H253V2016H232ZM232 1988H253M232 2002H253" fill="url(#chv)"/><rect x="194" y="1969" width="40" height="52" rx="9" fill="url(#chh)"/><rect x="178" y="1974" width="17" height="42" rx="3" fill="url(#chv)"/><rect id="tw" x="200" y="1979" width="29" height="32" rx="4" stroke-width="2.5"/><g id="tp" stroke-width="2"><path d="M180 1995H203" stroke-width="6"/><rect x="200" y="1982" width="8" height="26" rx="2" fill="#12282c"/></g>
+<path d="M178 1968H112Q92 1968 92 1995Q92 2022 112 2022H178Z" fill="#f7f7f3"/><path d="M112 1979H152M108 1990H152M108 2001H152M112 2012H152" stroke-width="2.5" stroke="#9aa3a3"/><path d="M160 1968V2022" stroke-width="2.5"/><path d="M178 1995H166" stroke="#d23a2a" stroke-width="5"/>
+<path d="M463 2011V1938Q463 1931 470 1931Q477 1931 477 1938V2011A13 13 0 1 1 463 2011Z" fill="var(--bg)"/><circle cx="470" cy="2022" r="8" fill="#de3428" stroke="none"/><path id="th" d="M470 2022V1945" stroke="#de3428" stroke-width="6" stroke-linecap="round"/>
+<path d="M437 2076H453V2114H437ZM437 2089H453M437 2101H453" fill="url(#chv)"/><path d="M449 2112H485V2130H449ZM461 2112V2130M473 2112V2130" fill="url(#chh)"/><path d="M455 2078V2060Q455 2054 461 2054H473Q479 2054 479 2060V2078Z" fill="url(#chh)"/><path d="M455 2068H479" stroke-width="2.5"/><rect x="450" y="2075" width="34" height="40" rx="8" fill="url(#chh)"/></g>
+<path d="M528 2002H752Q748 2090 670 2090H610Q532 2090 528 2002Z" style="fill:var(--bg)"/><path id="cuv" d="M541 2046H739Q722 2088 670 2088H610Q558 2088 541 2046Z"/><path class="n" d="M505 2000H775M528 2002Q532 2090 610 2090H670Q748 2090 752 2002" style="stroke-width:9"/>
+<g id="jet"><path id="je" d="M640 1938V2048" stroke-width="16" fill="none"/><path class="d" id="jeF" d="M640 1938V2048" style="stroke-width:5"/></g>
+<g id="vap" fill="none" stroke="#9aa3a3" stroke-width="5" stroke-linecap="round"><path d="M575 1985q-14 -14 0 -28t0 -28"/><path d="M700 1985q-14 -14 0 -28t0 -28"/><path d="M735 1985q-14 -14 0 -28t0 -28"/></g>
+<g id="rob" style="cursor:pointer"><rect x="550" y="1764" width="180" height="190" fill="transparent"/><defs><linearGradient id="chv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe6e8"/><stop offset=".22" stop-color="#fff"/><stop offset=".55" stop-color="#a9b6ba"/><stop offset=".8" stop-color="#74858a"/><stop offset="1" stop-color="#c3cdd0"/></linearGradient><linearGradient id="chh"><stop offset="0" stop-color="#8d9ca1"/><stop offset=".3" stop-color="#fff"/><stop offset=".65" stop-color="#b4c0c3"/><stop offset="1" stop-color="#6f8085"/></linearGradient></defs>
+<g stroke="var(--ink)" stroke-width="3.5" stroke-linejoin="round"><path d="M617 1900C617 1918 625 1920 625 1938H655C655 1920 663 1918 663 1900Z" fill="url(#chh)"/><rect x="621" y="1936" width="38" height="13" rx="3" fill="url(#chh)"/><path d="M629 1939V1946M636 1939V1946M644 1939V1946M651 1939V1946" stroke-width="2"/>
+<rect x="551" y="1843" width="13" height="74" rx="5" fill="url(#chv)"/><rect x="716" y="1843" width="13" height="74" rx="5" fill="url(#chv)"/><path d="M564 1856H588V1904H564ZM564 1870H588M564 1890H588M692 1856H716V1904H692ZM692 1870H716M692 1890H716" fill="url(#chv)"/>
+<rect x="586" y="1852" width="108" height="56" rx="20" fill="url(#chv)"/><path d="M609 1855Q609 1828 640 1828Q671 1828 671 1855Z" fill="url(#chh)"/></g>
+<circle cx="604" cy="1880" r="6" fill="#de3428" stroke="#fff" stroke-width="2"/><circle cx="676" cy="1880" r="6" fill="#2f86c8" stroke="#fff" stroke-width="2"/>
+<g id="man"><path d="M627 1842Q625 1826 632 1812L633 1778Q633 1768 640 1768Q647 1768 647 1778L648 1812Q655 1826 653 1842Q640 1850 627 1842Z" fill="url(#chh)" stroke="var(--ink)" stroke-width="3.5" stroke-linejoin="round"/><path d="M640 1779V1806" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g></g>`;
+// remplissage chauffage : vannes d'isolement et disconnecteur
+const van=(id,x)=>`<g stroke="var(--ink)" stroke-width="4.5" stroke-linejoin="round"><path d="M${x-28} 2029V2071L${x+28} 2029V2071Z" fill="#7fd6f7"/><path id="${id}h" d="M${x} 2050V2015" stroke-width="10" stroke-linecap="round"/></g>`;
+g+=`<g transform="translate(2015 -480) scale(-1 1)"><g id="rem" style="cursor:pointer"><rect x="925" y="2012" width="255" height="96" fill="transparent"/>${van('w1',1151)}${van('w2',949)}
+<path class="l" d="M1010 2022H1090Q1100 2022 1100 2032V2068Q1100 2078 1090 2078H1064L1058 2094H1042L1036 2078H1010Q1000 2078 1000 2068V2032Q1000 2022 1010 2022Z"/><path d="M1091 2036V2064L1069 2050ZM1031 2036V2064L1009 2050Z" fill="#2f86c8" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/><path d="M1066 2036V2064M1006 2036V2064" stroke="var(--ink)" stroke-width="4"/><circle cx="1050" cy="2032" r="4" fill="var(--ink)"/><circle cx="1085" cy="2029" r="3.5" fill="var(--ink)"/><circle cx="1015" cy="2029" r="3.5" fill="var(--ink)"/></g>
+<path class="n" d="M1026 2106L1042 2126M1074 2106L1058 2126"/></g>`;
+const arr=(id,x,up)=>`<path id="${id}" d="${up?`M${x} 1604l15 38h-9v56l-6 -8l-6 8v-56h-9z`:`M${x} 1704l15 -38h-9v-56l-6 8l-6 -8v56h-9z`}"/>`;
+g+=arr('aA',258,0)+arr('aB',437,0)+arr('aC',648,1)+arr('aD',757,1)+arr('aE',1173,1);
+g+=`<path d="M1250 249L1012 256" stroke="var(--ink)" stroke-width="4"/><path d="M1000 256.5L1018 246V266Z" fill="var(--ink)"/><g transform="translate(0 28) skewY(-1.718)" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"><rect x="1278" y="84" width="12" height="168" rx="4" fill="url(#chv)"/><rect x="1350" y="100" width="58" height="136" fill="url(#chv)"/><path d="M1362 112V224M1373 112V224M1384 112V224M1395 112V224" stroke-width="5" stroke-linecap="round"/><rect x="1340" y="84" width="12" height="168" rx="4" fill="url(#chv)"/><rect x="1406" y="90" width="12" height="156" rx="5" fill="url(#chv)"/><rect x="1418" y="128" width="46" height="80" fill="url(#chv)"/><path d="M1428 142H1456M1428 155H1456M1428 168H1456M1428 181H1456M1428 194H1456" stroke-width="5" stroke-linecap="round"/><rect x="1462" y="118" width="12" height="100" rx="5" fill="url(#chv)"/></g>`;
+// neutraliseur de condensats
+g+=`<path d="M186 1810H234" stroke="var(--ink)" stroke-width="24"/><path d="M186 1810H234" stroke="#c9d0cf" stroke-width="16"/><rect x="82" y="1786" width="106" height="88" rx="8" fill="var(--bg)" stroke="var(--ink)" stroke-width="5"/><rect x="85" y="1804" width="100" height="67" rx="5" fill="light-dark(#bfe2f5,#24566b)"/>${Array.from({length:44},(_,i)=>`<circle cx="${92+(i%11)*8.7}" cy="${1838+Math.floor(i/11)*8.6+(i%2)*3-1}" r="4.6" fill="${['#e9dfc8','#d3c3a0','#f4eee0'][i%3]}" stroke="#8d7d5c" stroke-width="1.2"/>`).join('')}<path d="M112 1789V1846M158 1789V1846" stroke="var(--ink)" stroke-width="4"/><path class="dot" id="coN" d="M188 1810H172V1856H98V1810H82" stroke-width="8" stroke="#1457a0" style="stroke-dasharray:0 23"/><path d="M96 1786V1779H174V1786" fill="var(--metal)" stroke="var(--ink)" stroke-width="4"/>`;
+$('parts').innerHTML=g;
+$('gaz').innerHTML=Array.from({length:22},(_,i)=>`<circle r="5" data-x="${1108+(i*37)%92}" data-y="${(i*.618%1).toFixed(3)}"/>`).join('');
+// ---------- noms
+const T=[[1385,505,'Vase','m'],[1385,535,'d’expansion','m'],[1148,1080,'Circulateur','e'],[1072,1218,'Vanne 3 voies','e'],[428,1202,'Échangeur','s'],[428,1234,'sanitaire','s'],[240,480,'Échangeur','s'],[240,512,'principal','s'],[940,179,'Fumées','m'],[830,274,'Air neuf','s'],[1130,283,'Pente 3 %','m','sm'],[1438,44,'Ventouse','m'],[1438,385,'Dehors','m','sm'],[1242,560,'Ventilateur','e'],[1110,868,'Bloc gaz','e'],[66,1148,'Soupape','s'],[66,1176,'3 bar','s','sm'],[678,1512,'Vidange','m','sm'],[425,1468,'By-pass','s','sm'],[1385,618,'gaz','m','sm'],[1385,643,'neutre','m','sm'],[466,722,'Condensats','s','sm'],[1388,985,'eau','m','sm'],[1346,1294,'Mano','s','sm'],
+[163,1697,'A','m','big'],[346,1697,'B','m','big'],[549,1697,'C','m','big'],[855,1697,'D','m','big'],[1215,1697,'E','m','big'],[190,1735,'Départ','e','sm'],[190,1763,'chauffage','e','sm'],[420,1735,'Eau chaude','s','sm'],[420,1763,'sanitaire','s','sm'],[600,1712,'Gaz','m','sm'],[780,1735,'Eau','e','sm'],[780,1763,'froide','e','sm'],[1150,1735,'Retour','s','sm'],[1150,1763,'chauffage','s','sm'],[1240,1850,'Arrivée eau froide','s','sm'],[258,1945,'Radiateur','s'],[131,1901,'Neutraliseur','m','sm'],[472,1920,'Pièce','m','sm'],[78,2052,'Robinet','s','sm'],[78,2079,'thermostatique','s','sm'],[496,2130,'Té de','s','sm'],[496,2157,'réglage','s','sm'],[768,2050,'Lavabo','s'],[965,1492,'Remplissage','m'],[965,1530,'Disconnecteur','m','sm'],[1488,2256,'Égout','e'],[600,2240,'Réseau de vidange','m','sm']];
+$('labels').innerHTML='<text class="sm" x="236" y="1849" style="fill:light-dark(#b93815,#ff9b73)">pH 4 à 6</text><text class="sm" x="78" y="1929" style="fill:light-dark(#1f7a3a,#6fd894)">pH 7</text><text id="pb" class="sm" x="1346" y="1322"></text><text class="sm" x="1450" y="700" style="font-size:22px">Gaz</text><text id="pv" class="sm" x="1450" y="726" style="font-size:22px"></text><text id="rt" class="sm" x="346" y="2052" text-anchor="middle"></text><text id="tt" class="sm" x="722" y="1800" text-anchor="middle"></text><text class="sm" x="722" y="1827" text-anchor="middle" id="tu"></text>'+T.map(t=>`<text x="${t[0]}" y="${t[1]}" class="${t[4]||''}" text-anchor="${{m:'middle',e:'end',s:'start'}[t[3]]}">${t[2]}</text>`).join('');
+// ---------- repères notice : n°, nom, x, y, explication
+const P=[[2,'Purgeur manuel de l’échangeur principal',259,331,'Il est piqué sur le départ, à la sortie de l’échangeur. On l’ouvre à la main pour évacuer l’air piégé dans l’eau du circuit.'],
+[3,'Échangeur principal',692,664,'La chaleur des flammes et des fumées passe dans l’eau qui parcourt le serpentin.'],
+[4,'Électrode d’ionisation',424,592,'Elle confirme à la carte électronique que la flamme est bien présente. Sans flamme, le gaz est coupé.'],
+[5,'Sonde entrée échangeur principal',413,838,'Elle mesure la température de l’eau de retour.'],
+[6,'Sonde sortie échangeur principal',271,760,'Elle mesure la température de l’eau de départ.'],
+[7,'Silencieux',728,752,'Il atténue le bruit de l’air aspiré par le ventilateur.'],
+[8,'Bloc gaz',1198,846,'Il ouvre et ferme l’arrivée de gaz vers le mélangeur.'],
+[9,'Échangeur sanitaire',757,1372,'L’eau du circuit primaire y chauffe l’eau sanitaire, sans jamais se mélanger avec elle.'],
+[10,'Soupape de sécurité circuit primaire',94,1226,'Elle s’ouvre à 3 bar et évacue de l’eau pour protéger l’installation d’une pression trop forte.'],
+[11,'Filtre chauffage',1175,1513,'Il retient les boues et particules qui reviennent des émetteurs.'],
+[12,'Siphon des condensats',282,1500,'Il évacue les condensats en gardant un bouchon d’eau qui empêche les fumées de sortir.'],
+[13,'Débitmètre sanitaire',755,1481,'Il détecte le puisage : quand on ouvre un robinet, il tourne et la chaudière passe en eau chaude.'],
+[14,'Circulateur',1148,1142,'Il met l’eau du circuit primaire en mouvement, vers l’échangeur principal.'],
+[15,'Vanne distributrice (vanne 3 voies)',1192,1212,'Elle choisit le chemin de l’eau primaire : retour du chauffage, ou échangeur sanitaire.'],
+[16,'Pressostat ON/OFF circuit primaire',1322,1237,'Il autorise le fonctionnement seulement si la pression d’eau est suffisante.'],
+[17,'Ventilateur',1278,722,'Il aspire l’air, le mélange au gaz et pousse le tout vers le brûleur.'],
+[18,'Électrodes d’allumage',662,358,'Elles produisent l’étincelle qui enflamme le mélange air et gaz.'],
+[22,'Purgeur automatique',1262,1004,'Il évacue tout seul l’air du circuit : l’air fait descendre le flotteur, le téton s’ouvre, puis l’eau fait remonter le flotteur qui referme.'],
+[23,'By-pass',255,1376,'Il relie directement le départ au retour. Quand les robinets thermostatiques se ferment, l’eau ne peut presque plus passer dans les radiateurs. Le by-pass s’ouvre alors et garde un débit minimum dans la chaudière : l’échangeur principal ne surchauffe pas et le circulateur ne force pas contre un circuit fermé.'],
+[24,'Vase d’expansion',1470,860,'Il contient un gaz neutre, séparé de l’eau par une membrane. Il absorbe l’augmentation de volume de l’eau quand elle chauffe. Sa pression d’air se contrôle avant le remplissage. En règle générale, la pression d’eau à froid doit être 0,3 bar au-dessus de cette pression d’air.'],
+[25,'Neutraliseur de condensats',171,1864,'Les condensats sont acides : à l’entrée, leur pH est souvent de 4 à 6. Ils traversent des granulés (souvent à base de carbonate de calcium) qui les neutralisent. À la sortie, le pH doit être de 7 avant le rejet à l’égout.']];
+$('pins').innerHTML='<path class="n" style="stroke-width:3" d="M651 373L618 432M441 580L468 557"/>'+P.map(p=>`<g class="p" data-n="${p[0]}"><circle cx="${p[2]}" cy="${p[3]}" r="20"/><text x="${p[2]}" y="${p[3]+8}">${p[0]}</text></g>`).join('');
+$('leg').innerHTML=P.map(p=>`<button data-n="${p[0]}" aria-pressed="false"><i>${p[0]}</i>${p[1]}</button>`).join('');
+// ---------- zoom
+const V=[30,10,1505,2310],R=1.3,box=(x,y,W)=>[x-W/2,y-W*R/2,W,W*R];
+const Z={'Vue entière':V,'Robinet et radiateur':[55,1640,1230,590],'Radiateur':box(290,2050,470),'Remplissage':box(965,1590,430),'Réseau de vidange':[30,1180,1505,1140],'Neutraliseur':box(160,1800,330),'Soupape':box(150,1270,330),'Ventouse':[1090,14,445,390],'Flammes':box(548,503,370),'Condensation':box(548,545,390),'Vanne 3 voies':box(1130,1290,330),'Circulateur':box(1300,1110,460),'Manomètre':box(1320,1295,260),'Purgeur automatique':box(1310,1015,250),'Vase d’expansion':box(1350,840,480)};
+let vb=[...V],goal=V;
+$('zoom').innerHTML=Object.keys(Z).map(k=>`<button data-z="${k}">${k}</button>`).join('');
+const press=(sel,f)=>document.querySelectorAll(sel).forEach(b=>b.setAttribute('aria-pressed',f(b)));
+const setZ=(b,k)=>{goal=b;press('#zoom button',e=>e.dataset.z==k)};setZ(V,'Vue entière');
+$('zoom').onclick=e=>{const k=e.target.dataset.z;if(k){setZ(Z[k],k);pick(0)}};
+function pick(n){const p=P.find(p=>p[0]==n);press('#leg button',e=>e.dataset.n==n);document.querySelectorAll('.p').forEach(e=>e.classList.toggle('on',e.dataset.n==n));
+ $('rep').textContent=p?`${p[0]}. ${p[1]} : ${p[4]}`:'';if(p)setZ(box(p[2],p[3],480),'')}
+$('leg').onclick=e=>{const b=e.target.closest('button');if(b){pick(b.dataset.n);$('s').scrollIntoView({behavior:'smooth',block:'center'})}};
+$('pins').onclick=e=>{const b=e.target.closest('.p');if(b)pick(b.dataset.n)};
+// ---------- simulation
+let mode='off',auto=true,paused=false,tm=0,stop=99,burn=false;
+const S={pump:0,fan:0,fl:0,gas:0,spark:0,v:0,R:.35,O:0,tv:1,B:0,mo:1,F:1,air:0,K:0,T:0,A:0,E:0,P:0,Q:0,X:0},O={};let ai=0,af=0,ad=0,dX=0,clock=0;
+const cyc=[[true,false,48],[true,true,20],[true,false,12],[false,false,10],[false,false,8,'low'],[false,false,20,'fill'],[false,false,16,'over']];let ci=0,ct=0;
+function setMode(m){if(m==mode)return;if(m=='off')stop=0;else if(mode=='off'&&!burn)tm=0;mode=m}
+let fs='ok',tf=99,was=false,dF=0;
+function eau(f){ov=0;fs=f;tf=0;$('bF').textContent={ok:'Simuler un manque d’eau',low:'Ouvrir le remplissage',fill:'Remplissage en cours'}[f];$('bF').setAttribute('aria-pressed',f=='fill')}
+let pa=1; // pression d'air du vase (bar) ; eau à froid = air + 0,3
+const fr=v=>v.toFixed(1).replace('.',','),bar=()=>{const b=.2+(pa+.3-.2)*S.F+.5*S.X;return b+(3-b)*S.O};
+function vase(d){pa=Math.min(1.5,Math.max(.5,Math.round((pa+d)*10)/10));$('vt').textContent=$('pv').textContent=fr(pa)+' bar';$('vr').textContent=`Eau à froid : ${fr(pa)} + 0,3 = ${fr(pa+.3)} bar`}
+$('vm').onclick=()=>vase(-.1);$('vp').onclick=()=>vase(.1);vase(0);
+let ov=0,tO=99;
+function surp(){if(fs=='ok'&&!ov){ov=1;$('bO').setAttribute('aria-pressed',true)}}
+let vo=true,tr=99;
+let heat=false,tap=false,tt=99;
+function dem(h,t){if(t!=tap)tt=0;heat=h;tap=t;setMode(t?'ecs':h?'ch':'off');$('bH').setAttribute('aria-pressed',h);$('bT').setAttribute('aria-pressed',t);$('bT').textContent=t?'Fermer le robinet':'Ouvrir le robinet';$('tt').textContent='Touchez';$('tu').textContent=t?'pour fermer':'pour ouvrir'}
+const act=(h,t)=>{auto=false;paused=false;dem(h,t);btn()};$('bH').onclick=()=>act(!heat,tap);$('bF').onclick=$('rem').onclick=()=>{if(fs=='fill')return;act(heat,tap);eau(fs=='ok'?'low':'fill')};$('bO').onclick=()=>{act(heat,tap);surp()};$('bT').onclick=$('rob').onclick=()=>act(heat,!tap);
+const btn=()=>$('play').textContent=paused?'Reprendre':auto?'Pause':'Lancer la démonstration en boucle';
+$('play').onclick=()=>{if(paused)paused=false;else if(auto)paused=true;else{auto=true;ci=0;ct=0;dem(true,false)}btn()};
+const C=[[47,134,200],[222,52,40]],mix=t=>{t=Math.max(0,Math.min(1,t));return`rgb(${C[0].map((c,i)=>Math.round(c+(C[1][i]-c)*t))})`};
+const to=(k,g,tau,d)=>S[k]+=(g-S[k])*(1-Math.exp(-d/tau));
+function step(d){clock+=d;tt+=d;
+ if(auto){ct+=d;if(ct>cyc[ci][2]){ct=0;ci=(ci+1)%cyc.length;dem(cyc[ci][0],cyc[ci][1]);const x=cyc[ci][3];x=='over'?surp():x&&eau(x)}}
+ tO+=d;if(ov==1){S.O+=.3*d;if(S.O>=1)ov=2}else{S.O=Math.max(0,S.O-(ov==2?.17:.5)*d);if(ov==2&&!S.O){ov=0;tO=0}}if(!ov&&$('bO').getAttribute('aria-pressed')=='true')$('bO').setAttribute('aria-pressed',false);
+ tf+=d;const f0=S.F;if(fs=='low')S.F=Math.max(0,S.F-.35*d);if(fs=='fill'){S.F=Math.min(1,S.F+.16*d);if(S.F>=1)eau('ok')}dF=(S.F-f0)/d;
+ const air=fs=='fill'||fs=='ok'&&tf<13||burn&&S.T>.1&&S.T<.75;to('air',+air,.6,d);
+ const on=mode!='off'&&(fs=='ok'||fs=='low'&&S.F>.35);if(on&&!was&&!burn)tm=0;if(!on&&was)stop=0;was=on;if(on)tm+=d;else stop+=d;
+ const pump=on||(stop<4&&S.T>.1),fan=on?tm>2:(stop<2.5&&S.fan>.1),spark=on&&tm>4.5&&tm<6.6,gas=on&&tm>5.2;burn=on&&tm>6;
+ to('pump',+pump,.5,d);to('fan',+fan,.5,d);to('gas',+gas,.15,d);to('fl',+burn,.25,d);S.spark=spark;
+ to('v',tt<1.5?S.v:mode=='ecs'?1:mode=='ch'?0:S.v,.45,d);
+ tr+=d;to('tv',+vo,.7,d);const cf=S.pump*(1-S.v),ch=cf*S.tv,bp=cf*(1-S.tv);S.bp=bp;S.cf=cf;
+ S.R=ch>.5?Math.min(1,S.R+S.A*.05*d):Math.max(.35,S.R-.04*d);
+ if(vo&&S.R>=1){vo=false;tr=0}else if(!vo&&S.R<=.5){vo=true;tr=0}
+ to('B',bp>.5?S.T:S.E*.6,bp>.5?1:6,d);to('mo',bp>.5?.6:1,1.5,d);
+ const es=S.pump*S.v,draw=mode=='ecs'?1:0;S.ch=ch;S.es=es;S.draw=draw;
+ to('T',+burn,burn?6:13,d);to('A',ch>.5?S.T:0,ch>.5?1.2:22,d);to('E',ch>.5?S.T*.5:0,ch>.5?3:22,d);
+ to('P',es>.5?S.T:0,es>.5?1:22,d);to('Q',draw?S.P*.8:0,draw?1:18,d);
+ const x=S.X;to('X',S.T,2.5,d);dX=(S.X-x)/d;
+ ai+=S.pump*260*d;af+=S.fan*620*d;ad+=draw*330*d;
+ const m=(k,v)=>O[k]=((O[k]||0)-v*d)%4600;
+ m('depF',S.pump*130);m('retF',S.pump*130);m('AF',ch*130);m('EF',ch*130);m('v1',cf*130);m('byF',bp*130);m('plF',es*130);m('v2',es*130);m('DF',draw*130);m('jeF',draw*260);m('vsF',(dX+dF*.3)*700);m('reF',fs=='fill'?150:0);m('b1',S.air*110);m('b2',S.air*70);
+ m('gasF',S.gas*110);m('airF',S.fan*170);m('airG',S.fan*170);m('mixF',S.gas*170);m('fu1',S.fan*150);m('fu2',S.fan*150);m('coF',95);m('coB',55);m('coN',60);m('drD',130);m('drS',190);m('drL',draw*160);m('fiF',60);to('K',burn&&S.T>.12&&bp<.5?1:0,burn?1.5:5,d)}
+const st=(k,p,v)=>$(k).style[p]=v;
+function draw(){
+ for(const k in O)$(k).setAttribute('stroke-dashoffset',O[k].toFixed(1));
+ const op={depF:S.pump,retF:S.pump,AF:S.ch,EF:S.ch,v1:S.cf,byF:S.bp,plF:S.es,v2:S.es,DF:S.draw,reF:fs=='fill'?1:0,b1:S.air*.95,b2:S.air,drS:ov==2?1:0,drL:S.draw,sf:ov==2?1:0,drD:fs=='ok'&&tf>.3&&tf<7?1:0,vsF:Math.min(1,Math.abs(dX+dF*.3)*25),gasF:S.gas,airF:S.fan,airG:S.fan,mixF:S.gas*S.fan,fu1:S.fl*.8,fu2:S.fl*.8,coF:S.K>.5?1:0,coB:S.K>.5?1:0,coN:S.K>.5?1:0,fiF:S.K,film:S.K};
+ for(const k in op)st(k,'opacity',op[k].toFixed(2));
+ const r=(S.E*S.tv+S.B*(1-S.tv))*(1-S.v)+S.P*.5*S.v,c=(k,t)=>$(k).setAttribute('stroke',mix(t));
+ c('f_dep',S.T);c('f_A',S.A);c('f_pg',S.T);c('f_A1',Math.max(S.A,S.B));c('f_by',S.B);$('bw').setAttribute('fill',mix(S.B));$('tw').setAttribute('fill',mix(S.A));$('tp').setAttribute('transform',`translate(${((1-S.tv)*20).toFixed(1)} 0)`);$('bv').setAttribute('transform',`rotate(${(S.bp*78).toFixed(1)} 253 1423)`);$('th').setAttribute('d',`M470 2022V${(2012-S.R*68).toFixed(1)}`);c('f_E',S.E);c('f_com',r);c('f_ret',r);c('f_pl1',S.P);c('f_pl2',S.P*.5);c('f_vs',r*.5);c('f_D',0);c('f_B',S.Q);
+ for(let i=0;i<N;i++){const t=r+(S.T-r)*(i+.5)/N;c('c'+i,t);c('e'+i,t)}
+ for(let i=0;i<K;i++){c('p'+i,S.P*(1-.5*i/K));c('q'+i,S.Q*(1-i/K))}
+ $('r1').setAttribute('stop-color',mix(S.A));$('r2').setAttribute('stop-color',mix(S.E));$('je').setAttribute('stroke',mix(S.Q));$('cuv').setAttribute('fill',mix(S.Q));
+ st('jet','opacity',S.draw);st('cuv','opacity',S.draw);st('vap','opacity',S.draw*Math.max(0,S.Q-.3)*1.6);$('vap').setAttribute('transform',`translate(${3*Math.sin(clock*3)} ${4*Math.sin(clock*2)})`);$('man').setAttribute('transform',`rotate(${S.draw?-38:0} 640 1842)`);
+ const rx=mode=='off'||fs!='ok'?'arrêté':S.v>.5?(heat?'en attente':'arrêté'):vo?'alimenté':'à température';if($('rt').textContent!=rx)$('rt').textContent=rx;
+ $('sp').setAttribute('transform',`translate(0 1226) scale(1 ${ov==2?.6:1}) translate(0 -1226)`);
+ $('vf').setAttribute('fill',mix(r));
+ $('stem').setAttribute('transform',`translate(0 ${(S.v*68).toFixed(1)})`);$('act').setAttribute('transform',`translate(0 ${(S.v*28).toFixed(1)})`);
+ $('imp').setAttribute('transform',`rotate(${ai%360} 992 1103)`);$('fan').setAttribute('transform',`rotate(${af%360} 955 721)`);$('deb').setAttribute('transform',`rotate(${ad%360} 803 1481)`);
+ $('gv').setAttribute('transform',`rotate(${S.gas*90} 912 831)`);$('gv').setAttribute('stroke',S.gas>.5?'#2c9b57':'#d23a2a');
+ $('nd').setAttribute('transform',`rotate(${-120+60*bar()} 1066 1301)`);
+ document.querySelectorAll('.fl').forEach((e,i)=>{const k=S.fl*S.mo*(1+.16*Math.sin(clock*13+i*2.3)+.1*Math.sin(clock*23+i*5));e.setAttribute('transform',`translate(0 ${-30+30*k}) scale(${.6*S.fl+.4*k} ${k}) rotate(${4*Math.sin(clock*9+i*1.7)})`);e.style.opacity=S.fl});
+ // chaque goutte grossit sur le serpentin, glisse, puis tombe dans le film d'eau
+ [...$('gou').children].forEach((e,i)=>{const q=(clock/(5+i%4*.8)+i*.618)%1,sd=i%2?1:-1,a0=.35+(i*.381%1)*1.9;let a=a0,y=0,z=1;
+  if(q<.5)z=.25+q*1.5;else if(q<.88){const u=(q-.5)/.38;a=a0+(.1-a0)*u*u}else{a=.1;y=((q-.88)/.12)**2*28}
+  e.setAttribute('transform',`translate(${548+sd*146*Math.sin(a)} ${503+146*Math.cos(a)+y}) scale(${z})`);e.style.opacity=S.K});
+ st('gl','opacity',S.fl*(.8+.15*Math.sin(clock*11)));st('spark','opacity',S.spark&&Math.sin(clock*45)>-.2?1:0);
+ for(const k of['w1','w2']){$(k+'h').setAttribute('transform',`rotate(${fs=='fill'?90:0} ${k=='w1'?1151:949} 2050)`)}
+ // purgeur : l'air s'accumule, le flotteur descend, le téton s'ouvre, l'air sort, le flotteur remonte
+ {const q=clock/3%1,n=(q<.6?q/.6:q<.85?1-(q-.6)/.25:0)*13*S.air;$('pw').setAttribute('y',1000+n);$('pw').setAttribute('height',29-n);$('pf').setAttribute('transform',`translate(0 ${n.toFixed(1)})`);
+ [...$('pa').children].forEach((e,i)=>{const u=(q-.52-i*.05)/.28,v=u>0&&u<1;e.style.opacity=v?S.air*(1-u*.8):0;if(v){e.setAttribute('cy',962-u*46);e.setAttribute('cx',1073+(i%2?1:-1)*u*(4+i*2));e.setAttribute('r',4+u*3)}})}
+ const y=905+(1-S.F)*55-S.X*150,b=y-28*(S.X-.4)*2;const cv=`M1090 ${y}Q1155 ${b} 1220 ${y}`;$('mem').setAttribute('d',cv);$('eau').setAttribute('d',cv+'V1035H1090Z');$('eau').setAttribute('fill',mix(r*.5));
+ for(const e of $('gaz').children){const q=+e.dataset.y;e.setAttribute('cx',+e.dataset.x+4*Math.sin(clock*2+q*50));e.setAttribute('cy',572+q*(y-600)+4*Math.cos(clock*1.7+q*30))}
+ const ar=(k,o,s)=>{st(k,'fill','var(--ink)');st(k,'opacity',o>.5?1:.2);$(k).setAttribute('transform',`translate(0 ${o>.5?s*8*Math.sin(clock*5):0})`)};
+ ar('aA',S.ch,1);ar('aE',S.ch,-1);ar('aB',S.draw,1);ar('aD',S.draw,-1);ar('aC',S.gas,-1);
+ $('s').setAttribute('viewBox',vb.map(n=>n.toFixed(1)).join(' '));
+ text()}
+let last='';
+function text(){let c;const pt=fr(bar())+' bar';if($('pb').textContent!=pt)$('pb').textContent=pt;
+ if(ov==1)c=['La pression monte trop','Par exemple, le remplissage est resté ouvert ou le vase d’expansion ne joue plus son rôle. Regardez l’aiguille du manomètre.'];
+ else if(ov==2)c=['La soupape de sécurité s’ouvre','La pression atteint 3 bar : la soupape (n° 10) laisse sortir de l’eau. Elle coule dans l’entonnoir, puis vers l’égout, et la pression redescend.'];
+ else if(tO<6)c=['La soupape se referme','La pression est redevenue correcte. Il faut maintenant chercher la cause de la surpression.'];
+ else if(fs=='low')c=['Il manque de l’eau dans le chauffage','La pression baisse au manomètre. Le pressostat (n° 16) empêche la chaudière de fonctionner. Il faut refaire le remplissage.'];
+ else if(fs=='fill')c=['Remplissage du chauffage','Les deux vannes sont ouvertes. L’eau froide, prise juste après la vanne D, traverse le disconnecteur et entre dans le retour, juste après la vanne E. On s’arrête à '+fr(pa+.3)+' bar à froid : 0,3 bar de plus que l’air du vase.'];
+ else if(tf<6)c=['Pression correcte : on referme','Les vannes sont fermées. Le disconnecteur se vide dans l’entonnoir, vers l’égout. Il empêche l’eau du chauffage de revenir dans l’eau potable.'];
+ else if(tf<13)c=['Le purgeur automatique travaille','L’air entré avec l’eau monte dans le purgeur et fait descendre le flotteur. L’air s’échappe par le téton, puis l’eau fait remonter le flotteur, qui referme.'];
+ else if(mode=='off')c=S.pump>.5||S.fan>.5?['Arrêt du brûleur','Le bloc gaz se ferme, les flammes s’éteignent. Le ventilateur puis le circulateur tournent encore un peu.']:S.T>.12?['La chaudière refroidit','L’eau se contracte : la membrane du vase d’expansion redescend.']:['Chaudière à l’arrêt','Eau froide, pas de flamme, rien ne circule.'];
+ else if(tm<2)c=mode=='ecs'?['Un robinet s’ouvre','Le débitmètre sanitaire tourne, la vanne 3 voies bascule et le circulateur démarre.']:['Le circulateur démarre','L’eau du circuit primaire se met en mouvement.'];
+ else if(tm<4.5)c=['Le ventilateur démarre','Il balaie la chambre de combustion avec de l’air neuf avant l’allumage.'];
+ else if(tm<6)c=['Allumage','Les électrodes font l’étincelle, le bloc gaz s’ouvre.'];
+ else if(tm<8.5)c=['La flamme est là','L’électrode d’ionisation la détecte : le brûleur reste en marche.'];
+ else if(tap&&tt<2)c=['On tire de l’eau chaude','Le robinet s’ouvre, l’eau froide entre en D et fait tourner le débitmètre : la chaudière détecte le puisage.'];
+ else if(tap&&heat&&tt<9)c=['Priorité sanitaire','La vanne 3 voies bascule. Toute la chaleur va à l’échangeur sanitaire, le radiateur attend.'];
+ else if(!tap&&heat&&tt<7)c=['Robinet fermé, retour au chauffage','Le débitmètre s’arrête, la vanne 3 voies revient en position chauffage et le radiateur est de nouveau alimenté.'];
+ else if(mode=='ch'&&!vo&&S.cf>.5)c=['La pièce est à température','Le robinet thermostatique se ferme : l’eau ne passe plus dans le radiateur. Le by-pass (n° 23) s’ouvre et l’eau retourne directement à l’échangeur. Le retour est chaud : la chaudière ne condense plus et réduit sa flamme.'];
+ else if(mode=='ch'&&vo&&tr<7)c=['La pièce refroidit','Le robinet thermostatique se rouvre, l’eau repasse dans le radiateur et le by-pass se referme.'];
+ else if(mode=='ch')c=tm<14.5?['L’eau chauffe et se dilate','Son volume augmente : elle repousse la membrane du vase d’expansion et comprime le gaz.']:tm<22?['La condensation dans le foyer','Les fumées touchent le serpentin refroidi par l’eau de retour. Leur vapeur d’eau se condense en gouttes et cède sa chaleur à l’eau. Les condensats partent au siphon, puis au neutraliseur (n° 25).']:['Mode chauffage','L’eau chaude part en A vers le radiateur et revient refroidie en E par la vanne 3 voies.'];
+ else c=['Mode eau chaude sanitaire','L’eau primaire passe dans l’échangeur sanitaire. Elle chauffe l’eau froide entrée en D, qui sort en B vers le lavabo.'];
+ const rows=[['Robinet du lavabo',tap?'ouvert':'fermé'],['Radiateur',$('rt').textContent],['By-pass',S.bp>.5?'ouvert':'fermé'],['Pression chauffage',ov==1?'trop haute':ov==2?'redescend':fs=='ok'?'correcte':fs=='fill'?'remonte':'trop basse'],['Brûleur',S.fl>.5?'allumé':'éteint'],['Condensation',S.K>.5?'oui, gouttes':'non'],['Circulateur',S.pump>.5?'tourne':'arrêté'],['Ventilateur',S.fan>.5?'tourne':'arrêté'],['Vanne 3 voies',S.v>.5?'eau chaude':'chauffage'],['Vase d’expansion',dX+dF*.3>.012?'se remplit':dX+dF*.3<-.012?'se vide':S.X>.5?'stable, eau dilatée':'stable']];
+ const k=c+rows;if(k==last)return;last=k;$('cap').innerHTML=`<b>${c[0]}</b>${c[1]}`;$('st').innerHTML=rows.map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('')}
+dem(true,false);
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){for(let i=0;i<500;i++)step(1/30);paused=true}
+btn();
+// ---------- liaison avec le module de formation
+if(window.parent!==window){const dit=o=>window.parent.postMessage({chaudiere:1,...o},'*');
+ $('pins').addEventListener('click',e=>{const b=e.target.closest('.p');if(b)dit({t:'pin',n:+b.dataset.n})});
+ addEventListener('message',e=>{const d=e.data;if(!d||d.chaudiere!==1||e.source!==window.parent)return;
+  if(d.c==='zoom'&&Z[d.k])setZ(Z[d.k],d.k);
+  if(d.c==='demande'){auto=false;paused=false;dem(!!d.heat,!!d.tap);btn()}
+  if(d.c==='demo'){auto=true;paused=false;ci=0;ct=0;dem(true,false);btn()}
+  if(d.c==='demarre')dit({t:'pret'})});
+ setInterval(()=>dit({t:'etat',e:{heat,tap,fs,ov,brule:burn,K:S.K,v:S.v,bp:S.bp||0,bar:bar(),pa,vo,T:S.T,X:S.X,rad:S.ch||0}}),250);
+ let hh=0;const mes=()=>{const h=Math.ceil(document.querySelector('main').getBoundingClientRect().height);if(h&&Math.abs(h-hh)>2){hh=h;dit({t:'haut',h})}};new ResizeObserver(mes).observe(document.querySelector('main'));mes();dit({t:'pret'})}
+let t0=performance.now();
+(function loop(t){const d=Math.min(.05,Math.max(.001,(t-t0)/1000||.016));t0=t;if(!paused)step(d);vb=vb.map((v,i)=>Math.abs(goal[i]-v)<.3?goal[i]:v+(goal[i]-v)*Math.min(1,d*5));draw();requestAnimationFrame(loop)})(t0);
+}</script></body></html>

@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Produire l'eau chaude sanitaire avec une chaudière murale à condensation</title>
+<meta name="claude:search" content="Module de formation numérique ludique pour apprentis de CAP Monteur en installations sanitaires sur l'eau chaude produite par une chaudière murale à condensation. Une goutte mascotte guide l'apprenti : étiquettes, chasse aux organes et défis sur un schéma animé, disconnecteur, évacuations, calcaire, missions, QCM, évaluation finale de 20 questions et fiche Qualiopi.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--ink:#0d2b36;--bg:#eaf5f7;--card:#fff;--eau:#0b6a85;--cu:#a34a12;--ok:#1c7a4d;--ko:#b3261e;--line:#bcd5dc;--soft:#d9edf2;--mute:#456470;--bx:#fff3e2;--gd:#e0f4e8;--bd:#fbe5e2;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--ink:#e4f1f5;--bg:#0a1d25;--card:#11303b;--eau:#7fd3ea;--cu:#f0ab6c;--ok:#66d9a0;--ko:#ff8f84;--line:#2b525f;--soft:#1b404d;--mute:#a3c0ca;--bx:#33291b;--gd:#153d2e;--bd:#44211e;color-scheme:dark}}
+:root[data-theme=dark]{--ink:#e4f1f5;--bg:#0a1d25;--card:#11303b;--eau:#7fd3ea;--cu:#f0ab6c;--ok:#66d9a0;--ko:#ff8f84;--line:#2b525f;--soft:#1b404d;--mute:#a3c0ca;--bx:#33291b;--gd:#153d2e;--bd:#44211e;color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 "Segoe UI","Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);overflow-x:clip}
+body::before{content:"Auteur : Vandermeersch Christophe";position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-size:min(7vw,3.8rem);font-weight:700;opacity:.05;transform:rotate(-28deg);pointer-events:none;z-index:2;white-space:nowrap}
+header,main,footer{position:relative;z-index:1}
+header{background:#07475a;color:#fff;padding:16px 20px 0}
+h1{font-size:1.45rem;line-height:1.15;margin:0 0 4px}header p{margin:0 0 10px;color:#c3e2ea;font-size:.9rem}
+.hud{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px;font-size:.88rem}.hud .pill{background:#0d6078;border-radius:999px;padding:4px 12px}.hud b{color:#ffd166}
+.badges{display:flex;gap:4px;flex-wrap:wrap}.badges span{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#0d6078;font-size:15px;filter:grayscale(1);opacity:.45;transition:.3s}.badges .on{filter:none;opacity:1;box-shadow:0 0 0 2px #ffd166}
+#nav{display:flex;gap:2px;overflow-x:auto;position:relative}#nav button{flex:1 0 auto;border:0;padding:10px 12px;min-height:44px;background:#0d6078;color:#dff1f6;font:inherit;font-size:.86rem;cursor:pointer;border-radius:6px 6px 0 0}
+#nav button[aria-current=true]{background:var(--bg);color:var(--ink);font-weight:600}#nav .done::after{content:" ✓"}#nav button:disabled{opacity:.45;cursor:not-allowed}
+main{max-width:62rem;margin:0 auto;padding:18px 16px}h2{margin:0 0 8px;color:var(--eau);font-size:1.25rem}h3{margin:22px 0 6px;font-size:1.05rem;color:var(--cu)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:14px}@media(max-width:560px){.panel{padding:14px 12px}}
+.box{border:1px solid var(--cu);background:var(--bx);padding:9px 13px;margin:12px 0;border-radius:6px}
+.formule{font-size:1.05rem;text-align:center;border:2px dashed var(--eau);border-radius:8px;padding:10px;margin:12px 0;background:var(--soft)}
+.masc{display:flex;gap:12px;align-items:flex-start;margin:12px 0}.masc svg{flex:none;width:62px;height:76px}.bulle{background:var(--soft);border-radius:4px 14px 14px;padding:9px 13px;font-size:.96rem}
+.scroll,.sch{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.9rem;margin:8px 0}td,th{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}th{background:var(--soft)}
+.sch svg{display:block;width:100%;min-width:510px;height:auto;border-radius:8px}svg text{font-family:inherit;fill:#0d2b36}
+.q{border-top:1px solid var(--line);padding:12px 0}.qt{font-weight:600;margin:0 0 6px}
+label.opt{display:flex;gap:8px;margin:4px 0;padding:10px 11px;border:1px solid var(--line);border-radius:6px;cursor:pointer}label.good{background:var(--gd);border-color:var(--ok)!important}label.bad{background:var(--bd);border-color:var(--ko)!important}
+.fb{margin:5px 0 0;font-size:.92rem}.fb.good{color:var(--ok)}.fb.bad{color:var(--ko)}
+.go{background:#0b6a85;color:#fff;border:0;border-radius:6px;padding:10px 18px;min-height:44px;font:inherit;font-weight:600;cursor:pointer;margin:4px 6px 0 0}.go:disabled{background:#6c8791;cursor:not-allowed}.go.alt{background:#a34a12}.go.gris{background:#456470}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}.hint{font-size:.88rem;color:var(--mute)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center}@media(max-width:640px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.ctl{display:grid;gap:8px}.ctl label{display:block;font-size:.94rem}input[type=range]{width:100%;height:32px;accent-color:var(--eau)}
+input[type=text],select,textarea{background:var(--card);color:var(--ink);padding:8px;font:inherit;border:1px solid var(--line);border-radius:6px;width:100%;min-height:44px}
+.seg{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}.seg button,.choix button,.chips button{border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:.93rem;padding:8px 12px;min-height:44px;border-radius:6px;cursor:pointer}.seg button[aria-pressed=true],.chips button[aria-pressed=true]{background:#0b6a85;color:#fff;border-color:#0b6a85;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chips button:disabled{opacity:.35}
+.big{font-size:1.5rem;font-weight:700;color:var(--cu)}
+.msg{padding:9px 12px;border-radius:6px;margin:8px 0;font-weight:600}.msg.ok{background:var(--gd);color:var(--ok)}.msg.ko{background:var(--bd);color:var(--ko)}.msg.info{background:var(--soft);font-weight:400}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:10px}.gcard{border:1px solid var(--line);border-radius:8px;padding:11px}.gcard.ok{border-color:var(--ok);background:var(--gd)}.gcard svg{display:block;height:120px;margin:0 auto}
+.choix{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}.choix .ko,.chips .ko{background:var(--bd);border-color:var(--ko)}.choix .oui{background:var(--ok);color:var(--card);font-weight:600}
+.ordre{list-style:none;padding:0;margin:8px 0;display:grid;gap:4px}.ordre li{background:var(--gd);border-radius:6px;padding:7px 11px;font-size:.94rem}
+.mis{border:1px solid var(--line);border-radius:8px;padding:12px;margin:10px 0}.mis .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,15rem) 1.6rem;gap:8px;align-items:center;margin:8px 0;font-size:.95rem}@media(max-width:560px){.mis .row{grid-template-columns:minmax(0,1fr) 1.6rem}.mis .row>span:first-child{grid-column:1/-1}}
+.hb{display:grid;grid-template-columns:7.5rem minmax(0,1fr) 5rem;gap:8px;align-items:center;font-size:.92rem;margin:5px 0}.hb i{display:block;height:20px;background:#1b9cc0;border-radius:4px;min-width:2px;transition:width .2s}.hb span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.flux{fill:none;stroke:#fff;stroke-width:3;stroke-dasharray:8 14;animation:fl 1s linear infinite}@keyframes fl{to{stroke-dashoffset:-22}}
+.vap{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-dasharray:3 13;animation:vp 1.4s linear infinite}@keyframes vp{to{stroke-dashoffset:-16}}
+.pluie{stroke:#1d6fb5;stroke-width:3;stroke-linecap:round;stroke-dasharray:7 13;animation:pl .8s linear infinite}@keyframes pl{to{stroke-dashoffset:-20}}
+.nuage{animation:nu 7s ease-in-out infinite alternate}@keyframes nu{to{transform:translateX(16px)}}
+.bul{animation:bu 1.6s linear infinite}@keyframes bu{from{transform:translateY(0);opacity:1}to{transform:translateY(-34px);opacity:0}}
+.ion{animation:io 3s linear infinite}@keyframes io{to{transform:translateX(150px)}}
+.slot{cursor:pointer}.slot:focus-visible{outline:3px solid #f2b705}
+.pale{opacity:.34}
+.syn{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin:12px 0}.syn section{border:1px solid var(--line);border-radius:8px;padding:12px 14px}.syn h3{margin:0 0 6px}.syn ul,.syn ol{margin:0;padding-left:1.2rem}.syn p{margin:6px 0 0}
+@media(max-width:560px){.sch::after{content:"↔ Fais glisser le dessin pour voir la suite";position:sticky;left:0;display:block;font-size:.84rem;color:var(--mute);padding:4px 0}}
+footer{max-width:62rem;margin:0 auto;padding:4px 20px 30px;font-size:.82rem;color:var(--mute);text-align:center}
+.toast{position:fixed;left:50%;top:18px;transform:translate(-50%,-250%);background:#07303d;color:#fff;padding:10px 18px;border-radius:999px;z-index:50;transition:.35s;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.3)}.toast.on{transform:translate(-50%,0)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+.ani{margin:0 0 14px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#0d4a52}.ani iframe{display:block;width:100%;height:760px;border:0}
+.colle{position:sticky;top:var(--haut,0px);z-index:5;padding:10px 14px;box-shadow:0 6px 14px rgba(0,0,0,.12)}.colle h3{margin:0 0 4px}.colle .hint{margin:4px 0 0}.colle .masc{margin:4px 0}.colle .masc svg{width:40px;height:49px}.colle .msg{margin:4px 0;padding:6px 10px}
+.jau{height:12px;background:var(--soft);border-radius:6px;overflow:hidden}.jau i{display:block;height:100%;background:var(--eau)}.hb i{background:var(--eau)}
+</style></head><body>
+<header><h1>Produire l'eau chaude sanitaire avec une chaudière murale à condensation</h1>
+<p>CAP Monteur en installations sanitaires (MIS) · module numérique ludique · ≈ 2 h 30</p>
+<div class="hud"><span class="pill">XP : <b id="xp">0</b></span><span class="pill" id="rang"></span><div class="badges" id="badges"></div></div>
+<nav id="nav" aria-label="Onglets du module"></nav></header><i class="wm" hidden></i>
+<main id="main"></main>
+<footer>© 2026 Auteur : Vandermeersch Christophe · Module CAP MIS : la chaudière murale à condensation · Reproduction interdite (article L122-4 du Code de la propriété intellectuelle)</footer>
+<div class="toast" id="toast" role="status"></div>
+<script>
+/* ===== Réglage formateur : true = onglets bloqués tant que le précédent n'est pas validé ===== */
+const VERROU=(()=>{try{return sessionStorage.getItem("agc-ok")!=="1"}catch(e){return true}})(); /* bloqué pour les apprentis, libre pour le formateur */
+const ID_APP="chaudiere-ecs"; /* version pour l'application La maison du génie climatique */
+const CLE="chaudiere-condensation-mis";
+const $=i=>document.getElementById(i),fr=(n,d=2)=>n.toLocaleString("fr-FR",{maximumFractionDigits:d});
+let xp=0,G={},F={},essai={};
+let tT;const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tT);tT=setTimeout(()=>t.classList.remove("on"),1900)};
+function hud(){$("xp").textContent=xp;$("rang").textContent="Rang : "+RANGS.find(r=>xp>=r[0])[1];
+$("badges").innerHTML=BADGES.map((b,i)=>`<span class="${ok[i]?"on":""}" title="${NOMS[i]}">${b}</span>`).join("")}
+function gain(n,m){xp+=n;hud();toast((m?m+" · ":"")+"+"+n+" XP");garde()}
+const masc=t=>`<div class="masc">${PERSO}<div class="bulle">${t}</div></div>`;
+const fini=id=>!!G[id]&&G[id].length>0&&G[id].every(Boolean);
+
+/* ===== Mini-jeux réutilisables ===== */
+function cartes(id,L){const z=$(id);if(!G[id]||G[id].length!=L.length)G[id]=L.map(()=>0);
+z.innerHTML=`<div class="cards">${L.map((c,i)=>{const g=G[id][i];return `<div class="gcard ${g?"ok":""}">${c.h}<div class="choix">${c.o.map((o,j)=>`<button data-i="${i}" data-j="${j}" class="${g&&j==c.a?"oui":""}">${o}</button>`).join("")}</div><div class="fb ${g?"good":""}" aria-live="polite">${g?"✓ "+c.e:""}</div></div>`}).join("")}</div><div class="fin">${fini(id)?`<div class="msg ok">Mini-jeu réussi ✓</div>`:""}</div>`;
+z.querySelectorAll("button").forEach(b=>b.onclick=()=>{const i=+b.dataset.i,c=L[i],K=b.closest(".gcard"),f=K.querySelector(".fb");if(G[id][i])return;
+if(+b.dataset.j==c.a){const r=K.querySelector(".ko");G[id][i]=1;K.classList.add("ok");b.classList.add("oui");f.className="fb good";f.textContent="✓ "+c.e;gain(r?5:10);if(fini(id)){z.querySelector(".fin").innerHTML=`<div class="msg ok">Mini-jeu réussi ✓</div>`;gain(20,"Mini-jeu réussi")}}
+else{b.classList.add("ko");f.className="fb bad";f.textContent="Pas tout à fait… relis et réessaie."}})}
+function ordre(id,L,mix){const z=$(id);if(!G[id])G[id]=L.map(()=>0);const d=()=>{const n=G[id].filter(Boolean).length;
+z.innerHTML=`<ol class="ordre">${L.slice(0,n).map((l,i)=>`<li><b>${i+1}. ${l[0]}</b> : ${l[1]}</li>`).join("")}</ol>`+(n==L.length?`<div class="msg ok">Dans le bon ordre ✓</div>`:`<p class="hint">Touche l'étape n° ${n+1}.</p><div class="chips">${mix.filter(k=>k>=n).map(k=>`<button data-k="${k}">${L[k][0]}</button>`).join("")}</div>`);
+z.querySelectorAll("button").forEach(b=>b.onclick=()=>{if(+b.dataset.k==n){G[id][n]=1;gain(z.dataset.r?3:8);delete z.dataset.r;if(fini(id))gain(20,"Bon ordre !");d()}else{b.classList.add("ko");z.dataset.r=1;toast("Pas encore, une autre étape vient avant.")}})};d()}
+function etiq(id,scene,L,mix){const z=$(id);let sel=null;if(!G[id])G[id]=L.map(()=>0);
+const d=()=>{const lab=L.map((l,i)=>G[id][i]?`<g transform="translate(${l.x},${l.y})"><rect x="${-l.n.length*4.6-8}" y="-15" width="${l.n.length*9.2+16}" height="29" rx="14" fill="#fff" stroke="#1c7a4d" stroke-width="2.5"/><text y="5" text-anchor="middle" font-size="15" font-weight="700">${l.n}</text></g>`:`<g class="slot" data-i="${i}" tabindex="0" role="button" aria-label="Emplacement ${i+1}" transform="translate(${l.x},${l.y})"><circle r="21" fill="#ffd166" stroke="#07303d" stroke-width="3"/><text y="7" text-anchor="middle" font-size="20" font-weight="700">?</text></g>`).join("");
+const sl=glisse(z);z.innerHTML=`<div class="chips">${mix.map(k=>`<button data-k="${k}" aria-pressed="${sel==k}" ${G[id][k]?"disabled":""}>${L[k].n}</button>`).join("")}</div><div class="sch">${scene(lab)}</div><div class="et" aria-live="polite">${fini(id)?`<div class="msg ok">Toutes les étiquettes sont en place ✓</div>`:`<p class="hint">Choisis une étiquette, puis touche le « ? » où elle va.</p>`}</div>`;z.querySelector(".sch").scrollLeft=sl;
+z.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{sel=+b.dataset.k;d()});
+z.querySelectorAll(".slot").forEach(g=>{const t=()=>{const i=+g.dataset.i,m=z.querySelector(".et");if(sel==null){m.innerHTML=`<div class="msg info">Choisis d'abord une étiquette au-dessus du dessin.</div>`;return}
+if(sel==i){G[id][i]=1;const e=L[i].e;sel=null;gain(z.dataset.r?5:10);delete z.dataset.r;d();z.querySelector(".et").insertAdjacentHTML("afterbegin",`<div class="msg ok" style="font-weight:400">${e}</div>`);if(fini(id))gain(20,"Paysage complété")}else{z.dataset.r=1;m.innerHTML=`<div class="msg ko">« ${L[sel].n} » ne va pas ici. Observe le sens de l'eau.</div>`}};g.onclick=t;g.onkeydown=e=>{if(e.key==" "||e.key=="Enter"){e.preventDefault();t()}}})};d()}
+function defis(id,L,etat){const z=$(id);if(!G[id])G[id]=L.map(()=>0);const d=e=>{const n=G[id].findIndex(v=>!v);z.innerHTML=(e||"")+(n<0?`<div class="msg ok">Les ${L.length} défis sont réussis ✓</div>`:masc(`<b>Défi ${n+1} sur ${L.length}.</b> ${L[n].t}`)+`<button class="go alt">C'est réglé !</button><div aria-live="polite"></div>`);
+const b=z.querySelector(".go");if(b)b.onclick=()=>{const k=L[n],s=etat();if(k.ok(s)){G[id][n]=1;d(`<div class="msg ok">${k.e}</div>`);gain(15,"Défi réussi")}else z.lastChild.innerHTML=`<div class="msg ko">${k.k(s)}</div>`}};d()}
+function missions(id,MIS){const z=$(id);if(!G[id])G[id]=MIS.map(()=>0);const vu={};
+z.innerHTML=MIS.map((m,i)=>`<div class="mis"><b><span id="${id}t${i}">${G[id][i]?"✅":"🚨"}</span> ${m.t}</b><p style="margin:4px 0">${m.d}</p>${m.k.map((k,j)=>`<div class="row"><span>${k.l}</span>${k.o?`<select id="${id}${i}_${j}" aria-label="${k.l}"><option value="">Choisir…</option>${k.o.map(o=>`<option>${o}</option>`).join("")}</select>`:`<input type="text" inputmode="decimal" autocomplete="off" id="${id}${i}_${j}" aria-label="${k.l}">`}<span id="${id}s${i}_${j}"></span></div>`).join("")}<button class="go alt" data-i="${i}">Vérifier</button><button class="go gris" data-s="${i}">Voir la correction</button><div id="${id}r${i}" aria-live="polite"></div></div>`).join("");
+z.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{const i=+b.dataset.i,m=MIS[i],R=$(id+"r"+i);let all=true;m.k.forEach((k,j)=>{const v=$(`${id}${i}_${j}`).value,g=k.o?v==k.a:Math.abs(parseFloat(v.replace(/[\s\u202f]/g,"").replace(",","."))-k.a)<=(k.tol||.01);$(`${id}s${i}_${j}`).textContent=g?"✅":"❌";if(!g)all=false});
+R.innerHTML=all?`<div class="msg ok">Mission accomplie !</div><p>${m.b}</p>`:`<div class="msg ko">Presque : corrige les lignes marquées ❌.</div>`;
+if(all&&!G[id][i]){if(vu[i])R.innerHTML+=`<p class="hint">Correction déjà vue : la mission ne compte pas cette fois. Essaie une autre mission, ou celle-ci en rouvrant l'onglet.</p>`;else{G[id][i]=1;$(id+"t"+i).textContent="✅";gain(50,"Mission réussie")}}});
+z.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{const i=+b.dataset.s;vu[i]=1;MIS[i].k.forEach((k,j)=>{$(`${id}s${i}_${j}`).textContent="";$(`${id}${i}_${j}`).value=""});$(id+"r"+i).innerHTML=`<div class="msg info"><b>Correction.</b> ${MIS[i].b}</div>`})}
+const glisse=z=>{const e=z.querySelector(".sch");return e?e.scrollLeft:0};
+/* Explorateur d'étapes : boutons + texte + dessin */
+function explore(id,L,draw){const z=$(id);let c=0;const d=()=>{const sl=glisse(z);z.innerHTML=`<div class="seg">${L.map((l,i)=>`<button data-i="${i}" aria-pressed="${i==c}">${i+1}. ${l[0]}</button>`).join("")}</div><div class="sch">${draw(c)}</div><div class="msg info" aria-live="polite"><b>${L[c][0]}.</b> ${L[c][1]}</div>`;z.querySelector(".sch").scrollLeft=sl;z.querySelectorAll("button").forEach(b=>b.onclick=()=>{c=+b.dataset.i;d();z.querySelector(`[data-i="${c}"]`).focus({preventScroll:true})})};d()}
+
+/* ===== Questions : la bonne réponse est écrite en premier, l'ordre affiché est mélangé (toujours le même) ===== */
+const Q=(q,bon,faux,e,c)=>{let h=7;for(const x of q)h=(h*31+x.charCodeAt(0))%9973;const o=[...faux],a=h%(faux.length+1);o.splice(a,0,bon);return{q,o,a,e,c}};
+const K=(h,bon,faux,e)=>{const q=Q(h,bon,faux,e);return{h:`<p style="margin:0">${h}</p>`,o:q.o,a:q.a,e}};
+
+/* ===== Animation de la chaudière (animation.html) ===== */
+let AN={},cadre=null,surPin=null;const anim=(zoom,o={})=>`<div class="ani"><iframe id="ani" src="animation.html#module" title="Animation de la chaudière murale à condensation" data-zoom="${zoom||""}" data-o='${JSON.stringify(o)}' scrolling="no"></iframe></div>`;
+const ordreAnim=o=>cadre&&cadre.contentWindow&&cadre.contentWindow.postMessage({chaudiere:1,...o},"*");
+addEventListener("message",e=>{const d=e.data,f=$("ani");if(!d||d.chaudiere!==1||!f||e.source!==f.contentWindow)return;cadre=f;
+if(d.t=="etat")AN=d.e;if(d.t=="haut")f.style.height=d.h+"px";if(d.t=="pin"&&surPin)surPin(d.n);
+if(d.t=="pret"&&!f.dataset.fait){f.dataset.fait=1;const o=JSON.parse(f.dataset.o);if(f.dataset.zoom)ordreAnim({c:"zoom",k:f.dataset.zoom});if(o.libre)ordreAnim({c:"demande",heat:!!o.heat,tap:!!o.tap})}});
+/* Chasse aux organes : l'apprenti touche le bon numéro sur l'animation */
+function chasse(id,L){const z=$(id);if(!G[id])G[id]=L.map(()=>0);const d=m=>{const n=G[id].findIndex(v=>!v);
+z.innerHTML=(m||"")+(n<0?`<div class="msg ok">Chasse terminée : ${L.length} organes trouvés ✓</div>`:masc(`<b>Indice ${n+1} sur ${L.length}.</b> ${L[n].t}`)+`<p class="hint">Touche la bonne pastille numérotée sur l'animation, juste en dessous.</p>`)};setTimeout(()=>ordreAnim({c:"zoom",k:"Vue entière"}),600);
+surPin=k=>{const n=G[id].findIndex(v=>!v);if(n<0)return;const c=L[n];if(k==c.n){G[id][n]=1;gain(z.dataset.r?5:10);delete z.dataset.r;d(`<div class="msg ok">Trouvé, n° ${c.n} : ${c.e}</div>`);if(fini(id))gain(20,"Chasse terminée")}else{z.dataset.r=1;d(`<div class="msg ko">Le n° ${k}, ce n'est pas lui. Relis l'indice.</div>`)}setTimeout(()=>ordreAnim({c:"zoom",k:"Vue entière"}),1300)};d()}
+/* Consigne collée en haut pendant qu'on manipule l'animation */
+const duo=(titre,id,zoom,o,info)=>`<div class="duo"><div class="panel colle"><h3>${titre}</h3>${info?`<p class="hint">${info}</p>`:""}<div id="${id}"></div></div>${anim(zoom,o)}</div>`;
+const etatA=()=>AN;
+
+const refTable=L=>`<div class="scroll"><table><tr><th>Compétence</th><th>Dans ce module</th></tr>${L.map(l=>`<tr><td><b>${l[0]}</b> ${REF[l[0]]}</td><td>${l[1]}</td></tr>`).join("")}</table></div>`;
+const savTable=L=>`<div class="scroll"><table><tr><th>Savoir associé</th><th>Onglets</th></tr>${L.map(l=>`<tr><td><b>${l[0]}</b> ${l[1]}</td><td>${l[2]}</td></tr>`).join("")}</table></div>`;
+const regles=`<h3>Comment ça marche ?</h3><ul><li><b>Formatif</b> : des jeux et un QCM dans chaque onglet. <b>Suivant</b> s'active quand tout est juste.</li><li><b>XP et badges</b> : une bonne réponse du premier coup rapporte davantage.</li><li><b>Sommatif</b> : évaluation finale de 20 questions, 1 point par question, en une seule tentative.</li></ul>`;
+const synthese=L=>`<div class="syn">${L.map(l=>`<section><h3>${l[0]}</h3>${l[1]}</section>`).join("")}</div>`;
+function qualiopi(o){TABS.push({t:TABS.length+1+". Qualiopi",info:1,h:()=>`<div class="panel"><h2>Fiche de synthèse de l'action de formation</h2>
+<div class="scroll"><table>${[["Intitulé",o.titre],["Public",o.public],["Prérequis",o.pre],["Durée",o.duree],["Compétences",Object.keys(REF).join(", ")],["Savoirs associés",o.sav],["Modalités pédagogiques","Animation interactive, chasse aux organes, mini-jeux, défis, missions chantier, QCM corrigés"],["Évaluation","Positionnement (onglet 1), formatif à chaque onglet, évaluation sommative de 20 questions"],["Accessibilité","Contacter le référent handicap de l'établissement pour toute adaptation"]].map(l=>`<tr><th>${l[0]}</th><td>${l[1]}</td></tr>`).join("")}</table></div>
+<h3>Repères Qualiopi</h3><div class="scroll"><table><tr><th>Critère / indicateur</th><th>Dans ce module</th></tr>
+<tr><td>1 – Information du public (ind. 1 à 3)</td><td>Objectifs, prérequis, durée et modalités annoncés dès l'onglet 1</td></tr><tr><td>2 – Objectifs opérationnels et évaluables (ind. 4 à 8)</td><td>Objectifs « tu sauras », lien avec le référentiel, positionnement sur les prérequis</td></tr><tr><td>3 – Adaptation et suivi (ind. 9 à 12)</td><td>Parcours progressif, explication après chaque bonne réponse, retour possible sur les onglets</td></tr><tr><td>3 – Évaluation des acquis (ind. 11)</td><td>Formatif par onglet, missions, évaluation sommative</td></tr><tr><td>7 – Appréciations et réclamations (ind. 30 à 32)</td><td>Questionnaire de satisfaction et fiche formateur ci-dessous</td></tr></table></div>
+<p class="hint">Repères indicatifs : à confronter au guide de lecture du référentiel national qualité en vigueur et aux procédures de ton organisme.</p>
+<h3>Ton avis sur le module (1 = pas du tout, 5 = tout à fait)</h3><div class="ctl">${o.avis.map((t,i)=>`<label>${t}<select class="sat" id="sat${i}"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></label>`).join("")}<label>Commentaire libre<textarea id="satc" rows="3" placeholder="Ce que tu as aimé, ce qui t'a gêné…"></textarea></label></div>
+<p><button class="go" id="satb">Calculer ma note de satisfaction</button></p><div id="sato"></div>
+<h3>Fiche formateur – observations terrain</h3><div class="ctl"><label>Points de vigilance observés en atelier ou sur chantier<textarea id="fo1" rows="3" placeholder="${o.vigi}"></textarea></label><label>Actions correctives prévues<textarea id="fo2" rows="2"></textarea></label></div>
+<p class="hint">Les réponses restent dans ce navigateur : elles ne sont pas transmises au formateur.</p></div>`,
+init(){$("satb").onclick=()=>{const v=[...document.querySelectorAll(".sat")].map(s=>+s.value);$("sato").innerHTML=`<div class="msg ok">Moyenne : ${fr(v.reduce((a,b)=>a+b,0)/v.length,1)} / 5</div>`}}})}
+const secu=`<div class="box"><b>Consigne de sécurité.</b> Toute intervention sur le gaz, l'électricité ou la combustion se fait avec ton formateur ou ton maître d'apprentissage. Ici, tu peux tout casser : c'est une animation.</div>`;
+
+const TABS=[];
+const REF={"C1.2":"Échanger et rendre compte oralement","C2.1":"Décoder un dossier technique d'installation sanitaire","C3.7":"Assembler et raccorder les réseaux","C4.1":"Contrôler le travail réalisé","C4.3":"Appliquer une procédure de maintenance préventive"};
+const BADGES=["🎯","🔎","🚿","🥇","🛡️","🕳️","🧂","🧰","📘","🏆","📋"],NOMS=["Prêt à mousser","Lecteur de schéma","Maître du robinet","Priorité absolue","Gardien de l'eau potable","Prince du siphon","Terreur du calcaire","Sauveur de douches","Synthèse en poche","Évaluation terminée","Fiche lue"];
+const RANGS=[[950,"Maître de l'eau chaude"],[620,"Chef de salle de bains"],[320,"Compagnon mitigeur"],[110,"Apprenti robinet"],[0,"Eau froide"]];
+const MOTS=["Bravo ! Grâce à toi, personne ne finira sa douche en criant.","Bon travail ! Regarde les compétences où il manque des points et refais les onglets concernés.","L'eau est encore un peu tiède… Reprends la fiche synthèse, puis les défis sur l'animation. Ça va chauffer !"];
+const PERSO=`<svg viewBox="0 0 80 98" aria-hidden="true"><path d="M40 14C52 36 70 48 70 68A30 28 0 0 1 10 68C10 48 28 36 40 14Z" fill="#26a9d0" stroke="#07475a" stroke-width="3"/><path d="M20 66q2-12 9-19" fill="none" stroke="#bfeaf6" stroke-width="5" stroke-linecap="round"/><path d="M16 38Q18 12 40 12T64 38Z" fill="#ffc83d" stroke="#07475a" stroke-width="3"/><path d="M10 38H70" stroke="#07475a" stroke-width="6" stroke-linecap="round"/><circle cx="31" cy="60" r="7" fill="#fff"/><circle cx="50" cy="60" r="7" fill="#fff"/><circle cx="33" cy="61" r="3.4" fill="#07303d"/><circle cx="48" cy="61" r="3.4" fill="#07303d"/><path d="M29 76Q40 87 52 75" fill="none" stroke="#07303d" stroke-width="3.5" stroke-linecap="round"/></svg>`;
+
+/* ===== 1 ===== */
+TABS.push({t:"1. Mission",h:()=>`<div class="panel"><h2>Ta mission</h2>
+${masc("Salut, c'est <b>Plouf</b> ! J'entre froid, je ressors chaud, et entre les deux il se passe des choses incroyables dans une boîte accrochée au mur. Aujourd'hui, on suit l'eau du lavabo de l'arrivée jusqu'à l'égout. Garde tes chaussettes au sec.")}
+<p>À la fin du module, tu sauras :</p><ul><li>reconnaître les cinq raccordements d'une chaudière murale ;</li><li>expliquer comment l'eau chaude est produite dès qu'on ouvre un robinet ;</li><li>expliquer la priorité sanitaire à un client ;</li><li>placer le disconnecteur et protéger l'eau potable ;</li><li>raccorder les évacuations : condensats, soupape, disconnecteur, lavabo ;</li><li>repérer les effets du calcaire.</li></ul>
+<h3>Lien avec le référentiel du CAP MIS</h3>${refTable([["C1.2","Expliquer simplement à un client (onglets 4 et 8)"],["C2.1","Lire le schéma et suivre les réseaux (onglets 2, 3 et 5)"],["C3.7","Raccorder l'eau froide, le remplissage et les évacuations (onglets 2, 5 et 6)"],["C4.1","Contrôler les raccordements et l'écoulement (onglets 6 et 8)"],["C4.3","Entretenir : calcaire, neutraliseur (onglets 6 et 7)"]])}
+${savTable([["S9.2","Les caractéristiques hydrauliques","5, 8"],["S9.7","Le traitement de l'eau","7"],["S11.1","Les types de réseaux","2, 3, 5"],["S12.1","Les réseaux d'évacuation","6"],["S13.3","Le traitement de l'eau (systèmes)","7"],["S2.3","La démarche éco-responsable","6"]])}${regles}${secu}</div>`,
+q:[Q("Sur un mitigeur, l'eau chaude arrive en général :","à gauche",["à droite","par le plafond"],"Chaud à gauche, froid à droite."),
+Q("Le siphon d'un lavabo sert à :","empêcher les mauvaises odeurs de remonter",["chauffer l'eau","ranger les bagues perdues"],"Le bouchon d'eau fait barrage. Pour les bagues, c'est un bonus."),
+Q("L'eau du circuit de chauffage est :","non potable",["potable","pétillante"],"Elle tourne en boucle dans les radiateurs : on ne la boit pas !"),
+Q("Une eau de pH 5 est :","acide",["neutre","basique"],"En dessous de 7, l'eau est acide.")]});
+
+/* ===== 2 ===== */
+const barre=lab=>`<svg viewBox="0 0 760 330" role="img" aria-label="Chaudière murale et ses cinq raccordements"><rect width="760" height="330" fill="#f6fbfc"/><rect x="90" y="14" width="580" height="120" rx="14" fill="#fff" stroke="#07303d" stroke-width="4"/><text x="380" y="66" text-anchor="middle" font-size="24" font-weight="700">Chaudière murale</text><text x="380" y="94" text-anchor="middle" font-size="15">vue de face, dans l'ordre du schéma</text>${[["A",150,"#de3428",1],["B",265,"#f58ea0",1],["C",380,"#ffc629",0],["D",495,"#7fd6f7",0],["E",610,"#1b4a97",0]].map(([l,x,c,bas])=>`<path d="M${x} 134V262" stroke="#07303d" stroke-width="22"/><path d="M${x} 134V262" stroke="${c}" stroke-width="14"/><path d="M${x} 150V250" class="flux" ${bas?"":'style="animation-direction:reverse"'}/><text x="${x-34}" y="170" text-anchor="middle" font-size="26" font-weight="700">${l}</text>`).join("")}${lab}</svg>`;
+TABS.push({t:"2. Les cinq tuyaux",h:()=>`<div class="panel"><h2>A, B, C, D, E : qui est qui ?</h2><p>Sous une chaudière murale, cinq raccordements se suivent. Observe l'animation, puis pars à la chasse aux organes et place les étiquettes.</p></div>${duo("Mini-jeu : la chasse aux organes","ch","Vue entière")}
+<div class="panel"><h3>Mini-jeu : place les étiquettes</h3><div id="et"></div></div>`,
+init(){etiq("et",barre,[{n:"Départ chauffage",x:150,y:290,e:"A : l'eau chaude part vers les radiateurs."},{n:"Eau chaude",x:272,y:250,e:"B : l'eau chaude sanitaire part vers les robinets."},{n:"Gaz",x:380,y:290,e:"C : le gaz alimente le brûleur."},{n:"Eau froide",x:495,y:250,e:"D : l'eau froide du réseau entre dans la chaudière."},{n:"Retour chauffage",x:610,y:290,e:"E : l'eau revient refroidie des radiateurs."}],[3,0,4,1,2]);
+chasse("ch",[{n:13,t:"Quand tu ouvres le robinet, c'est moi qui tourne et qui préviens la chaudière.",e:"le débitmètre sanitaire."},{n:9,t:"Chez moi, l'eau du chauffage réchauffe l'eau du lavabo, sans jamais la toucher.",e:"l'échangeur sanitaire."},{n:15,t:"Je bascule d'un côté ou de l'autre : radiateur ou douche ?",e:"la vanne 3 voies."},{n:12,t:"Je garde un bouchon d'eau pour retenir les fumées et je laisse filer les gouttes.",e:"le siphon des condensats."},{n:25,t:"On m'envoie de l'eau acide, je la rends neutre. De rien.",e:"le neutraliseur."},{n:10,t:"Je m'ouvre à 3 bar, et j'aime bien avoir un entonnoir en dessous.",e:"la soupape de sécurité."}])},gate:()=>fini("et")&&fini("ch"),
+q:[Q("L'eau froide du réseau entre dans la chaudière en :","D",["A","B"],"D comme… débit : juste après, il y a le débitmètre."),
+Q("L'eau chaude du lavabo sort de la chaudière en :","B",["E","C"],"B : sortie eau chaude sanitaire."),
+Q("Les tuyaux A et E appartiennent au réseau :","de chauffage",["d'eau potable","d'évacuation"],"A départ, E retour.")]});
+
+/* ===== 3 ===== */
+TABS.push({t:"3. J'ouvre le robinet !",h:()=>`<div class="panel"><h2>De l'eau chaude à la demande</h2>
+${masc("Pas de gros ballon ici : je chauffe au passage, en direct. Ouvre le robinet et regarde ce que ça déclenche. Tout ça pour te laver les mains !")}
+<p>L'eau du chauffage et l'eau sanitaire se croisent dans l'<b>échangeur sanitaire</b>. La chaleur passe à travers la paroi, mais <b>les deux eaux ne se mélangent jamais</b>.</p></div>${duo("Défis sur l'animation","d1","Robinet et radiateur",{libre:1})}
+<div class="panel"><h3>Mini-jeu : remets l'histoire dans l'ordre</h3><div id="o1"></div></div>`,
+init(){defis("d1",[{t:"Ouvre le robinet du lavabo, chauffage coupé.",ok:s=>s.tap&&!s.heat,e:"L'eau froide entre en D et fait tourner le débitmètre.",k:s=>s.heat?"Coupe la demande de chauffage.":"Touche le robinet ou le bouton « Ouvrir le robinet »."},{t:"Attends que le brûleur s'allume pour toi.",ok:s=>s.tap&&s.brule,e:"La chaudière s'est mise en marche toute seule, juste pour ton lavabo.",k:()=>"Laisse le robinet ouvert quelques secondes."},{t:"Referme le robinet. La chaudière doit s'arrêter.",ok:s=>!s.tap&&!s.brule&&!s.heat,e:"Plus de puisage, plus de flamme.",k:()=>"Ferme le robinet et attends un instant."}],etatA);
+ordre("o1",[["Le client ouvre le robinet","l'eau se met à couler"],["Le débitmètre tourne","l'eau froide entre en D, la chaudière détecte le puisage"],["La vanne 3 voies bascule","l'eau du chauffage est envoyée vers l'échangeur sanitaire"],["Le brûleur chauffe","l'eau du circuit primaire monte en température"],["La chaleur traverse l'échangeur","sans mélange entre les deux eaux"],["L'eau chaude sort en B","et arrive au lavabo"]],[4,1,5,0,3,2])},gate:()=>fini("d1")&&fini("o1"),
+q:[Q("Qu'est-ce qui prévient la chaudière qu'on tire de l'eau chaude ?","Le débitmètre sanitaire",["La ventouse","Le voisin qui crie"],"Il tourne dès que l'eau circule."),
+Q("Dans l'échangeur sanitaire, l'eau du chauffage et l'eau du lavabo :","échangent leur chaleur sans se mélanger",["se mélangent moitié-moitié","se saluent et repartent"],"Une paroi les sépare toujours."),
+Q("Au tout début du puisage, l'eau est encore froide parce que :","la chaudière doit s'allumer et l'eau du tuyau doit s'évacuer",["le robinet est timide","la vanne E est ouverte"],"Il faut quelques secondes pour que l'eau chaude arrive.")]});
+
+/* ===== 4 ===== */
+TABS.push({t:"4. La priorité sanitaire",h:()=>`<div class="panel"><h2>La douche d'abord !</h2>
+<p>Quand on demande en même temps du chauffage et de l'eau chaude, la chaudière donne la <b>priorité à l'eau chaude sanitaire</b>. Le radiateur attend, puis le chauffage reprend dès que le robinet se ferme.</p>
+${masc("Entre un radiateur qui attend cinq minutes et un client en shampoing sous l'eau froide, le choix est vite fait.")}</div>${duo("Défis sur l'animation","d2","Vue entière",{libre:1,heat:1})}
+<div class="panel"><h3>Mini-jeu : réponds au client</h3><p class="hint">C1.2 : explique simplement, sans jargon et sans te moquer.</p><div id="c2"></div></div>`,
+init(){defis("d2",[{t:"Chauffage en marche, ouvre le robinet et attends que le radiateur se mette en attente.",ok:s=>s.heat&&s.tap&&s.v>.5,e:"La vanne 3 voies a basculé : toute la chaleur va à l'eau du lavabo.",k:s=>!s.heat?"Active d'abord la demande de chauffage.":!s.tap?"Ouvre le robinet.":"La vanne est en train de basculer, attends un peu."},{t:"Rends la chaleur au radiateur.",ok:s=>s.heat&&!s.tap&&s.v<.5,e:"Robinet fermé : le radiateur est de nouveau alimenté.",k:s=>s.tap?"Ferme le robinet.":"Laisse la vanne revenir, chauffage demandé."}],etatA);
+cartes("c2",[K("« Mes radiateurs refroidissent quand mon fils prend sa douche ! »","« C'est normal, l'eau chaude est prioritaire, ils repartent après »",["« Changez de fils »","« Il faut purger la douche »"],"Une phrase claire, et le client est rassuré."),K("« Pourquoi l'eau met du temps à devenir chaude ? »","« La chaudière s'allume et l'eau du tuyau doit d'abord partir »",["« Parce que »","« C'est la faute du gaz neutre »"],"Plus le tuyau est long, plus on attend."),K("« L'eau du radiateur peut-elle aller dans mon lavabo ? »","« Non, les deux circuits sont séparés »",["« Seulement le dimanche »","« Oui, mais filtrée »"],"L'échangeur sépare les eaux, le disconnecteur protège le réseau.")])},gate:()=>fini("d2")&&fini("c2"),
+q:[Q("Pendant un puisage d'eau chaude, le radiateur :","attend",["chauffe deux fois plus","se vide dans le lavabo"],"C'est la priorité sanitaire."),
+Q("Quel organe réalise ce changement de direction ?","La vanne 3 voies",["Le té de réglage","La soupape"],"Elle aiguille l'eau du circuit primaire.")]});
+
+/* ===== 5 ===== */
+TABS.push({t:"5. Protéger l'eau potable",h:()=>`<div class="panel"><h2>Le disconnecteur, garde du corps de l'eau</h2>
+<p>Pour remplir le chauffage, on prend de l'eau potable. Problème : l'eau du chauffage ne doit <b>jamais</b> revenir dans le réseau. On place donc un <b>disconnecteur</b> entre les deux, avec une vanne de chaque côté.</p>
+<div class="formule">Sur cette chaudière murale : piquage juste après la vanne d'eau froide <b>D</b>, arrivée juste après la vanne de retour <b>E</b>.</div>
+${masc("Tu boirais l'eau qui a passé l'hiver dans un radiateur ? Non ? Alors on n'oublie pas le disconnecteur.")}
+<h3>Mini-jeu : construis la ligne de remplissage</h3><div id="o2"></div></div>${duo("Défis sur l'animation","d3","Remplissage",{libre:1},"Pression d'eau à froid = pression d'air du vase + 0,3 bar.")}
+<div class="panel"><h3>Mini-jeu : quelle eau dans quel réseau ?</h3><div id="c3"></div></div>`,
+init(){ordre("o2",[["Vanne d'entrée eau froide D","l'eau potable arrive"],["Première vanne","pour isoler le disconnecteur"],["Disconnecteur","il interdit le retour d'eau"],["Deuxième vanne","on la referme après le remplissage"],["Retour chauffage, après la vanne E","l'eau entre dans le circuit"]],[2,4,1,0,3]);
+defis("d3",[{t:"Simule un manque d'eau et attends que la pression soit trop basse.",ok:s=>s.fs=="low"&&s.bar<1,e:"L'aiguille est descendue : la chaudière refuse de démarrer.",k:()=>"Touche « Simuler un manque d'eau » et attends."},{t:"Remplis l'installation jusqu'à la bonne pression.",ok:s=>s.fs=="ok",e:"Bonne pression, vannes refermées. Le disconnecteur se vide dans son entonnoir.",k:()=>"Ouvre le remplissage et attends la fin."}],etatA);
+cartes("c3",[K("L'eau qui coule au lavabo","Eau potable",["Eau de chauffage","Eau usée"],"Elle reste potable tant qu'elle n'est pas tombée dans la vasque."),K("L'eau qui tourne dans le radiateur","Eau de chauffage",["Eau potable","Eau minérale"],"Circuit fermé, non potable."),K("L'eau qui sort du neutraliseur","Eau à évacuer",["Eau potable","Eau de chauffage"],"Neutre ne veut pas dire potable !")])},gate:()=>fini("o2")&&fini("d3")&&fini("c3"),
+q:[Q("Le disconnecteur sert à :","empêcher l'eau du chauffage de revenir dans le réseau d'eau potable",["augmenter la pression du robinet","chauffer l'eau"],"Il protège tout le monde, même les voisins."),
+Q("Après le remplissage, les deux vannes doivent être :","fermées",["ouvertes","supprimées"],"Sinon la pression monte et la soupape coule."),
+Q("L'air du vase est à 1,0 bar. On remplit à froid jusqu'à :","1,3 bar",["3 bar","0,7 bar"],"1,0 + 0,3 = 1,3 bar.")]});
+
+/* ===== 6 ===== */
+TABS.push({t:"6. Tout à l'égout ?",h:()=>`<div class="panel"><h2>Le réseau de vidange</h2>
+<p>Quatre eaux partent à l'égout : les <b>condensats</b>, la <b>soupape</b>, le <b>disconnecteur</b> et le <b>lavabo</b>. Mais pas toutes par le même chemin.</p>
+<ul><li>Les <b>condensats</b> sont acides (pH 4 à 6) : siphon, puis <b>neutraliseur</b> (pH 7), puis réseau.</li><li>La <b>soupape</b> et le <b>disconnecteur</b> coulent dans un <b>entonnoir</b>, avec un espace d'air, puis un siphon.</li><li>Le <b>lavabo</b> a son propre siphon.</li></ul>
+${masc("L'entonnoir, c'est mon moment préféré : on voit l'eau couler, et elle ne peut pas remonter. Simple et génial.")}</div>${duo("Défis sur l'animation","d4","Vue entière",{libre:1})}
+<div class="panel"><h3>Mini-jeu : par où ça passe ?</h3><div id="c4"></div><h3>Mini-jeu : le trajet des condensats</h3><div id="o3"></div></div>`,
+init(){defis("d4",[{t:"Fais couler l'eau du lavabo jusqu'à l'égout.",ok:s=>s.tap,e:"Vasque, siphon, réseau de vidange : bien raccordé.",k:()=>"Ouvre le robinet."},{t:"Fais couler la soupape et valide pendant qu'elle crache.",ok:s=>s.ov==2,e:"L'eau tombe dans l'entonnoir : on la voit, c'est voulu.",k:s=>s.ov==1?"Pas encore à 3 bar, patience.":"Touche « Simuler une surpression » et clique quand l'eau coule."},{t:"Fais apparaître les condensats dans le neutraliseur.",ok:s=>s.K>.5,e:"Les gouttes traversent les granulés avant de partir.",k:()=>"Il faut une flamme : demande du chauffage ou ouvre le robinet, puis attends."}],etatA);
+cartes("c4",[K("L'eau de la soupape","Entonnoir, siphon, égout",["Neutraliseur, robinet","Directement au sol"],"Elle n'est pas acide : pas besoin de neutraliseur."),K("Les condensats","Siphon, neutraliseur, égout",["Lavabo, douche","Vase d'expansion"],"Acides, donc neutralisés."),K("Pourquoi un espace d'air au-dessus de l'entonnoir ?","Pour voir l'écoulement et empêcher tout retour",["Pour laisser passer les oiseaux","Par manque de tuyau"],"Pas de contact, pas de retour d'eau sale."),K("Pourquoi un siphon sous l'entonnoir ?","Pour bloquer les odeurs",["Pour chauffer l'eau","Pour mesurer le pH"],"Même principe que sous le lavabo.")]);
+ordre("o3",[["Foyer de la chaudière","la vapeur des fumées devient goutte"],["Siphon des condensats","il retient les fumées"],["Neutraliseur","le pH remonte à 7"],["Réseau de vidange","direction l'égout"]],[1,3,0,2])},gate:()=>fini("d4")&&fini("c4")&&fini("o3"),
+q:[Q("Pourquoi neutraliser les condensats ?","Parce qu'ils sont acides",["Parce qu'ils sont trop chauds","Parce qu'ils sont trop salés"],"C'est aussi un geste éco-responsable."),
+Q("Quel pH attends-tu à la sortie du neutraliseur ?","7",["4","1"],"7, c'est neutre."),
+Q("Sous la soupape, l'eau doit tomber :","dans un entonnoir, avec un espace d'air",["dans un tuyau relié à l'eau potable","sur la moquette"],"Et la moquette dit merci.")]});
+
+/* ===== 7 ===== */
+TABS.push({t:"7. L'ennemi calcaire",h:()=>`<div class="panel"><h2>Quand l'échangeur attrape du tartre</h2>
+<p>Plus l'eau est <b>chaude</b>, plus le calcaire se dépose. Dans une chaudière murale, l'<b>échangeur sanitaire</b> est donc en première ligne : ses passages se bouchent peu à peu, le débit baisse et l'eau est moins chaude.</p>
+<div class="formule">1 °f = 10 mg de calcaire par litre · au-dessus de <b>15 °f</b>, l'eau est entartrante</div>
+${masc("Je suis une goutte pleine de caractère… et parfois pleine de calcaire. Désolé pour ton échangeur.")}
+<h3>Simulateur : règle la dureté de l'eau</h3><div class="ctl"><label>Dureté : <b id="thv"></b><input type="range" id="thr" min="0" max="45" value="28"></label></div><div id="tho" aria-live="polite"></div>
+<h3>Mini-jeu : l'enquête du robinet</h3><div id="c5"></div></div>`,
+init(){const d=()=>{const t=+$("thr").value,x=t>15,b=x?Math.min(26,(t-15)*.9):0;$("thv").textContent=t+" °f";$("tho").innerHTML=`<svg viewBox="0 0 640 120" style="width:100%;height:auto" role="img" aria-label="Passage de l'eau dans l'échangeur"><rect width="640" height="120" rx="10" fill="#e8f3f6"/><rect x="20" y="24" width="600" height="72" fill="#f58ea0"/><path d="M20 60H620" class="flux" stroke-width="5"/>${b?`<path d="M20 24H620V${24+b}${Array.from({length:12},(_,i)=>`Q${595-i*50} ${24+b*1.25} ${570-i*50} ${24+b*(i%2?1:.75)}`).join("")}Z M20 96H620V${96-b}${Array.from({length:12},(_,i)=>`Q${595-i*50} ${96-b*1.25} ${570-i*50} ${96-b*(i%2?.75:1)}`).join("")}Z" fill="#d9cfb8" stroke="#8d7d5c" stroke-width="2"/>`:""}<path d="M20 24H620M20 96H620" stroke="#07303d" stroke-width="5"/></svg><div class="msg ${x?"ko":"ok"}">${t*10} mg de calcaire par litre : ${x?"eau entartrante, le passage se rétrécit avec le temps.":"eau peu entartrante, le passage reste dégagé."}</div><p class="hint">Dessin de principe : la vitesse réelle du dépôt dépend de l'eau, de la température et de l'usage.</p>`};$("thr").oninput=d;d();
+cartes("c5",[K("Peu de débit d'eau chaude <b>à tous les robinets</b>, l'eau froide va bien.","Échangeur sanitaire entartré",["Mousseur du lavabo","Égout bouché"],"Tous les points d'eau chaude sont touchés : on regarde du côté de la chaudière."),K("Peu de débit <b>à un seul robinet</b>, en chaud comme en froid.","Mousseur ou robinet encrassé",["Échangeur principal percé","Ventouse trop courte"],"Un seul robinet touché : on commence par lui."),K("Quel appareil réduit la dureté de l'eau ?","L'adoucisseur",["Le neutraliseur","Le disconnecteur"],"Le neutraliseur s'occupe des condensats, pas de l'eau du robinet.")])},gate:()=>fini("c5"),
+q:[Q("Le calcaire se dépose surtout quand l'eau est :","chaude",["froide","gazeuse"],"D'où l'importance de surveiller l'échangeur sanitaire."),
+Q("Une eau à 22 °f contient par litre :","220 mg de calcaire",["22 mg de calcaire","2,2 mg de calcaire"],"22 × 10 = 220 mg."),
+Q("Neutraliseur et adoucisseur :","n'ont pas le même rôle",["sont deux noms du même appareil","se branchent sur le gaz"],"L'un traite les condensats, l'autre l'eau du réseau.")]});
+
+/* ===== 8 ===== */
+TABS.push({t:"8. Missions chantier",h:()=>`<div class="panel"><h2>On t'appelle au secours !</h2>${masc("Quatre clients, quatre histoires d'eau. Réussis les <b>quatre missions</b> pour valider l'onglet.")}<div id="mi"></div></div>`,
+init(){missions("mi",[
+{t:"La douche tiède de M. Frisquet",d:"Eau du réseau : 32 °f. Le débit d'eau chaude baisse partout dans la maison.",k:[{l:"Calcaire par litre (mg)",a:320},{l:"L'eau est…",o:["Entartrante","Peu entartrante","Potable seulement la nuit"],a:"Entartrante"},{l:"Première piste",o:["Échangeur sanitaire entartré","Ventouse bouchée","Té de réglage fermé"],a:"Échangeur sanitaire entartré"}],b:"32 × 10 = 320 mg/L, bien au-dessus de 15 °f. L'échangeur sanitaire est le premier suspect."},
+{t:"Le remplissage de Mme Bulle",d:"Tu mesures 1,1 bar d'air dans le vase, installation froide.",k:[{l:"Pression d'eau à froid (bar)",a:1.4},{l:"Entre D et E, il faut absolument…",o:["Un disconnecteur","Un mitigeur","Un compteur gaz"],a:"Un disconnecteur"},{l:"À la fin, les vannes sont…",o:["Fermées","Ouvertes"],a:"Fermées"}],b:"1,1 + 0,3 = 1,4 bar. Le remplissage passe par un disconnecteur et on referme les deux vannes."},
+{t:"L'évacuation bricolée",d:"Un bricoleur a relié le tuyau des condensats directement au réseau, sans neutraliseur. Tu mesures un pH de 4.",k:[{l:"pH à obtenir avant l'égout",a:7},{l:"L'eau mesurée est…",o:["Acide","Neutre","Basique"],a:"Acide"},{l:"Tu poses le neutraliseur…",o:["Après le siphon des condensats","Sous le lavabo","Sur l'eau froide"],a:"Après le siphon des condensats"}],b:"pH 4 : acide. On ajoute un neutraliseur entre le siphon des condensats et le réseau pour rejeter une eau à pH 7."},
+{t:"Le contrôle final",d:"Tu as raccordé une chaudière murale. Tu vérifies ton travail avant de partir.",k:[{l:"La sortie B doit alimenter…",o:["Les robinets d'eau chaude","Les radiateurs","L'égout"],a:"Les robinets d'eau chaude"},{l:"La soupape coule dans…",o:["Un entonnoir avec espace d'air","Le tuyau d'eau froide","Un seau, pour toujours"],a:"Un entonnoir avec espace d'air"},{l:"Pour tester l'eau chaude, tu…",o:["Ouvres un robinet et observes la chaudière","Ouvres la soupape","Attends l'hiver"],a:"Ouvres un robinet et observes la chaudière"}],b:"B va aux robinets, la soupape s'écoule dans un entonnoir, et on ouvre un robinet pour vérifier que la chaudière détecte le puisage."}])},gate:()=>fini("mi"),
+q:[Q("Tu rends compte à ton chef. La phrase la plus utile est :","« Eau à 32 °f, débit faible sur toute l'eau chaude, je pense à l'échangeur »",["« L'eau est bizarre »","« Le client râle »"],"Mesure, constat, hypothèse."),
+Q("Avant de quitter le client, tu lui expliques :","ce que tu as fait et comment surveiller l'installation",["comment refaire ton travail","rien, tu es pressé"],"Un client informé est un client content.")]});
+
+/* ===== 9 ===== */
+TABS.push({t:"9. Fiche synthèse",info:1,h:()=>`<div class="panel"><h2>L'essentiel à retenir</h2>${synthese([
+["Les cinq raccordements","<ul><li><b>A</b> : départ chauffage</li><li><b>B</b> : eau chaude sanitaire</li><li><b>C</b> : gaz</li><li><b>D</b> : eau froide</li><li><b>E</b> : retour chauffage</li></ul>"],
+["L'eau chaude à la demande","<ol><li>Ouverture du robinet</li><li>Débitmètre</li><li>Vanne 3 voies</li><li>Brûleur</li><li>Échangeur sanitaire</li><li>Sortie en B</li></ol>"],
+["Priorité sanitaire","<p>L'eau chaude passe avant le chauffage. Le radiateur attend, puis repart.</p>"],
+["Eau potable","<ul><li>Deux circuits séparés par l'échangeur.</li><li>Remplissage entre D et E : vanne, disconnecteur, vanne.</li><li>Eau à froid = air du vase + 0,3 bar.</li></ul>"],
+["Évacuations","<ul><li>Condensats : siphon, neutraliseur (pH 4 à 6 vers 7), égout.</li><li>Soupape et disconnecteur : entonnoir, espace d'air, siphon.</li><li>Lavabo : siphon.</li></ul>"],
+["Calcaire","<ul><li>1 °f = 10 mg par litre.</li><li>Entartrante au-dessus de 15 °f.</li><li>Débit faible sur toute l'eau chaude : penser à l'échangeur sanitaire.</li></ul>"]])}
+<p class="hint">Relis cette fiche avant l'évaluation : pendant les 20 questions, elle ne sera plus sous tes yeux.</p></div>`});
+
+const EVAL=[
+Q("L'eau froide du réseau entre dans la chaudière par le raccordement :","D",["B","A"],"","C2.1"),
+Q("Le raccordement B correspond à :","la sortie d'eau chaude sanitaire",["l'arrivée du gaz","le retour chauffage"],"","C2.1"),
+Q("L'organe qui détecte l'ouverture d'un robinet d'eau chaude est :","le débitmètre sanitaire",["le manomètre","le by-pass"],"","C2.1"),
+Q("La chaleur passe de l'eau du chauffage à l'eau du lavabo dans :","l'échangeur sanitaire",["le vase d'expansion","le neutraliseur"],"","C2.1"),
+Q("Quel est l'ordre correct quand on ouvre le robinet ?","Débitmètre, vanne 3 voies, brûleur, eau chaude",["Eau chaude, brûleur, débitmètre, vanne 3 voies","Brûleur, eau chaude, vanne 3 voies, débitmètre"],"","C2.1"),
+Q("Le remplissage du chauffage se raccorde :","juste après la vanne d'eau froide D",["sur la sortie d'eau chaude B","sur le conduit de fumée"],"","C3.7"),
+Q("Sur la ligne de remplissage, l'ordre est :","vanne, disconnecteur, vanne",["disconnecteur, soupape, lavabo","vanne, neutraliseur, vanne"],"","C3.7"),
+Q("Le disconnecteur empêche :","l'eau du chauffage de revenir dans l'eau potable",["l'eau chaude d'arriver au lavabo","les fumées de sortir"],"","C3.7"),
+Q("L'eau de la soupape de sécurité s'écoule :","dans un entonnoir avec espace d'air, puis un siphon",["dans le neutraliseur, puis le robinet","dans l'arrivée d'eau froide"],"","C3.7"),
+Q("Le neutraliseur se place :","entre le siphon des condensats et le réseau de vidange",["entre le compteur et le robinet","avant le brûleur"],"","C3.7"),
+Q("L'air du vase est à 0,9 bar. Tu contrôles que la pression d'eau à froid est de :","1,2 bar",["0,6 bar","3 bar"],"","C4.1"),
+Q("Pour vérifier la production d'eau chaude, tu :","ouvres un robinet et observes l'allumage",["ouvres la soupape","fermes la vanne D"],"","C4.1"),
+Q("Une fois le remplissage terminé, les deux vannes sont :","fermées",["ouvertes","l'une ouverte, l'autre fermée"],"","C4.1"),
+Q("Le siphon des condensats sert à :","évacuer l'eau sans laisser passer les fumées",["filtrer l'eau potable","régler la température"],"","C4.1"),
+Q("Une eau à 25 °f contient :","250 mg de calcaire par litre",["25 mg de calcaire par litre","2 500 mg de calcaire par litre"],"","C4.3"),
+Q("Débit faible sur toute l'eau chaude, eau froide normale. Tu penses à :","l'échangeur sanitaire entartré",["un seul mousseur bouché","la pente de la ventouse"],"","C4.3"),
+Q("À la sortie du neutraliseur, tu relèves un pH de 5. Tu dois :","contrôler et renouveler les granulés",["ne rien faire, c'est neutre","ajouter du calcaire dans le lavabo"],"","C4.3"),
+Q("Le client dit : « le radiateur refroidit quand je me douche ». Tu réponds :","« c'est la priorité à l'eau chaude, il repart après »",["« il faut remplacer le radiateur »","« fermez le gaz pendant la douche »"],"","C1.2"),
+Q("Le client demande si l'eau des radiateurs arrive au lavabo. Tu réponds :","« non, les deux circuits sont séparés »",["« oui, c'est la même eau »","« seulement l'hiver »"],"","C1.2"),
+Q("Pour rendre compte à ton responsable, tu donnes :","tes mesures et ce que tu as observé",["l'avis du voisin","seulement l'heure de ton départ"],"","C1.2")];
+TABS.push({t:"10. Évaluation finale",final:1,h:()=>`<section class="panel"><h2>Évaluation finale</h2></section>`});
+qualiopi({titre:"Produire l'eau chaude sanitaire avec une chaudière murale à condensation",public:"Apprentis de CAP Monteur en installations sanitaires (MIS)",pre:"Eau chaude et eau froide sur un mitigeur, rôle d'un siphon, notion de pH",duree:"≈ 2 h 30 (formation numérique, à ton rythme)",sav:"S2.3, S9.2, S9.7, S11.1, S12.1, S13.3",avis:["Les objectifs étaient clairs","Le côté ludique (Plouf, XP, missions) m'a motivé","L'animation m'a aidé à comprendre","Je me sens capable d'expliquer la production d'eau chaude à un client"],vigi:"Ex. : confusion entre neutraliseur et adoucisseur, entre eau de chauffage et eau potable…"});
+
+/* ===== Navigation et QCM ===== */
+let cur=0;const ok=TABS.map(()=>false),onglets=[],nav=$("nav"),main=$("main"),bloque=i=>VERROU&&i>0&&!ok[i-1];
+function drawNav(){if(!onglets.length)TABS.forEach((t,i)=>{const b=document.createElement("button");b.textContent=t.t;b.onclick=()=>{cur=i;render()};nav.appendChild(b);onglets.push(b)});
+onglets.forEach((b,i)=>{b.setAttribute("aria-current",i==cur);b.className=ok[i]?"done":"";b.disabled=bloque(i)&&i!=cur});const ev=$("agc-evtab");if(ev)ev.disabled=onglets[FIN].disabled;nav.scrollLeft=onglets[cur].offsetLeft-20;hud();garde()}
+function valide(i){if(!ok[i]){ok[i]=true;gain(30,"Badge « "+NOMS[i]+" »")}drawNav()}
+function render(){const T=TABS[cur];drawNav();let h=T.h();if(T.q)h+=`<div class="panel"><h2>${cur?"QCM formatif":"Positionnement : tes prérequis"}</h2>`+T.q.map((q,i)=>`<div class="q"><p class="qt">${i+1}. ${q.q}</p>${q.o.map((o,j)=>`<label class="opt"><input type="radio" name="q${i}" value="${j}"> <span>${o}</span></label>`).join("")}<div class="fb" id="fb${i}"></div></div>`).join("")+`<div class="bar"><button class="go" id="val">Valider mes réponses</button><span id="score" class="hint" aria-live="polite"></span><button class="go" id="next" ${ok[cur]?"":"disabled"}>Suivant</button></div></div>`;
+surPin=null;cadre=null;AN={};main.innerHTML=h;window.scrollTo(0,0);if(T.init)T.init();Object.keys(F).forEach(k=>{const e=$(k);if(e)e.value=F[k]});
+const suite=on=>{if(cur<TABS.length-1){main.insertAdjacentHTML("beforeend",`<div class="bar" style="justify-content:flex-end;margin:0 0 14px"><button class="go" id="suite" ${on?"":"disabled"}>${T.final?"Suivant : Qualiopi →":"Suivant →"}</button></div>`);$("suite").onclick=()=>{const h=document.querySelector("#hab-bas .s:not(.fin)");if(h){h.click();return}const e=$("agc-evtab");if(TABS[cur+1].final&&e&&!e.disabled){e.click();return}cur++;render()}}};if(T.info){suite(true);valide(cur);return}if(T.final){suite(ok[cur]);return}
+$("next").onclick=()=>{cur++;render()};
+$("val").onclick=()=>{let n=0;T.q.forEach((q,i)=>{const s=document.querySelector(`input[name=q${i}]:checked`),f=$("fb"+i),k=cur+"-"+i;document.querySelectorAll(`input[name=q${i}]`).forEach(r=>r.parentNode.classList.remove("good","bad"));
+if(!s){f.className="fb bad";f.textContent="Sans réponse.";return}
+if(+s.value==q.a){n++;s.parentNode.classList.add("good");f.className="fb good";f.textContent="✓ "+q.e;if(!essai[k])gain(10);essai[k]="ok"}else{s.parentNode.classList.add("bad");f.className="fb bad";f.textContent="✗ Pas tout à fait… relis l'onglet et réessaie.";essai[k]="x"}});
+const g=!T.gate||T.gate(),sc=$("score");if(n==T.q.length&&g){sc.innerHTML=`<b style="color:var(--ok)">Onglet validé ✓</b>`;valide(cur);$("next").disabled=false}else sc.textContent=n==T.q.length?"QCM juste ! Termine aussi les jeux de l'onglet, puis valide à nouveau.":`${n}/${T.q.length} bonnes réponses : corrige pour valider l'onglet.`}}
+main.addEventListener("input",e=>{const t=e.target;if(t.id&&/^(SELECT|TEXTAREA)$/.test(t.tagName)||t.type=="text"){F[t.id]=t.value;garde()}});
+/* Évaluation commune de l'application (suivi.js) : une seule tentative */
+const FIN=TABS.findIndex(t=>t.final);
+document.addEventListener("click",e=>{const s=e.target.closest&&e.target.closest("#hab-bas .s:not(.fin),#hab-top [data-i]");if(!s)return;const seg=[...document.querySelectorAll("#hab-top .seg span")],i=s.dataset.i!==undefined?+s.dataset.i:seg.findIndex(x=>x.classList.contains("c"))+1,b=[...nav.querySelectorAll("button")].filter(x=>x.style.display!="none")[i];
+if(b&&b.disabled){e.stopPropagation();e.preventDefault();toast(i>FIN?"Termine d'abord l'évaluation finale.":"Termine d'abord les jeux et le QCM de l'étape.")}},true);
+setInterval(()=>{if(ok[FIN]||!pret)return;try{const e=JSON.parse(localStorage.getItem("agc-eval:"+ID_APP)||"null");if(e&&e.fini){ok[FIN]=true;gain(e.note*5+30,"Évaluation terminée");drawNav();if(cur==FIN&&$("suite"))$("suite").disabled=false}}catch(x){}},800);
+/* ===== Sauvegarde sur cet appareil ===== */
+const etat=()=>({cur,xp,G,F,essai,ok});let pret=false;
+function garde(){if(pret)try{localStorage.setItem(CLE,JSON.stringify(etat()))}catch(e){}}
+function start(d){if(!(d&&d.ok))try{d=JSON.parse(localStorage.getItem(CLE)||"null")}catch(e){d=null}if(d&&d.ok&&d.ok.length==TABS.length){cur=d.cur||0;xp=d.xp||0;G=d.G||{};F=d.F||{};essai=d.essai||{};d.ok.forEach((v,i)=>ok[i]=v)}if(bloque(cur))cur=0;render();pret=true;garde()}
+setInterval(()=>{const t=$("hab-top");document.documentElement.style.setProperty("--haut",(t?t.offsetHeight:0)+"px")},500);
+const hot=window.claude&&window.claude.hot;if(hot&&hot.snapshot)hot.snapshot(etat);if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data);
+</script><style>.toast{top:auto;bottom:110px;z-index:2147483640;transform:translate(-50%,0);opacity:0;visibility:hidden;width:max-content;max-width:90vw;text-align:center}.toast.on{opacity:1;visibility:visible}header p,h1{display:none}header{padding-top:10px}@media(max-width:640px){.colle .hint{display:none}.colle h3{font-size:.9rem}}</style><a href="../../" id="agc-home" aria-label="Retour à l'accueil" style="position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:2147483647;display:flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;background:rgba(27,33,39,.88);color:#fff;font:600 14px/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.3)">&#8592; Accueil</a><script src="../../timer.js"></script><script src="../../lecture.js"></script><script src="../../suivi.js"></script>
+<script src="../../activite.js"></script></body></html>
