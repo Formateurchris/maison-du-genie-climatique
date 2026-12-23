@@ -1,5 +1,5 @@
 // La maison du génie climatique – mise en cache pour l'usage hors connexion
-const VERSION = 'maison-20261223-cycle-eau-verrou';
+const VERSION = 'maison-20261223-modules-mis-m01-m04';
 const PRECACHE = [
 "./",
 "./activite.js",
@@ -80,6 +80,14 @@ const PRECACHE = [
 "./m/circulateur/",
 "./m/coudes-90/agc-data.js",
 "./m/coudes-90/",
+"./m/qui-fait-quoi-mis/agc-data.js",
+"./m/qui-fait-quoi-mis/",
+"./m/risques-metier-mis/agc-data.js",
+"./m/risques-metier-mis/",
+"./m/epi-mis/agc-data.js",
+"./m/epi-mis/",
+"./m/tri-dechets-mis/agc-data.js",
+"./m/tri-dechets-mis/",
 "./m/cycle-eau/agc-data.js",
 "./m/cycle-eau/",
 "./m/dimensionner-sanitaire/agc-data.js",
