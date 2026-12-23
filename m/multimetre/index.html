@@ -300,7 +300,7 @@ textarea,input[type=text],input[type=date]{width:100%;font:16px Barlow;padding:1
 const AUT="Auteur : Vandermeersch Christophe";
 document.getElementById("wm").innerHTML=Array(40).fill("<span>"+AUT+"</span>").join("");
 const panels=[...document.querySelectorAll("section[role=tabpanel]")];
-const valid=new Set();let unlocked=false,cur=0;
+const valid=new Set();let unlocked=true,cur=0;
 const tabs=document.getElementById("tabs");
 function canOpen(i){return unlocked||i===0||valid.has(i-1)}
 function drawTabs(){tabs.innerHTML=panels.map((p,i)=>`<button role="tab" id="t${i}" aria-controls="p${i}" aria-selected="${i===cur}" ${canOpen(i)?"":"disabled"}>${i+1}. ${p.dataset.t}${valid.has(i)?'<span class="ck">✓</span>':""}</button>`).join("");

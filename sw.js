@@ -1,5 +1,5 @@
 // La maison du génie climatique – mise en cache pour l'usage hors connexion
-const VERSION = 'maison-20261222-question1-calculer';
+const VERSION = 'maison-20261223-cycle-eau-verrou';
 const PRECACHE = [
 "./",
 "./activite.js",
@@ -80,6 +80,8 @@ const PRECACHE = [
 "./m/circulateur/",
 "./m/coudes-90/agc-data.js",
 "./m/coudes-90/",
+"./m/cycle-eau/agc-data.js",
+"./m/cycle-eau/",
 "./m/dimensionner-sanitaire/agc-data.js",
 "./m/dimensionner-sanitaire/",
 "./m/epi/agc-data.js",

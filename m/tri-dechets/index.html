@@ -273,12 +273,12 @@ const wm=$('wm');wm.innerHTML=Array.from({length:9},(_,i)=>`<div style="top:${i*
 
 function evalOpen(){return [1,2,3,4,5].every(i=>done.has(i))}
 function drawTabs(){
- $('tabs').innerHTML=TABS.map((t,i)=>`<button role="tab" id="t${i}" aria-controls="p${i}" aria-selected="${i===cur}" class="${done.has(i)?'done':''}" ${i===6&&!evalOpen()?'disabled title="Termine les onglets 2 à 6"':''}>${i+1}. ${t}</button>`).join('');
+ $('tabs').innerHTML=TABS.map((t,i)=>`<button role="tab" id="t${i}" aria-controls="p${i}" aria-selected="${i===cur}" class="${done.has(i)?'done':''}" >${i+1}. ${t}</button>`).join('');
  document.querySelectorAll('section[role=tabpanel]').forEach((s,i)=>s.classList.toggle('on',i===cur));
  const n=$('next');n.hidden=cur===7;n.disabled=!done.has(cur)||(cur===5&&!evalOpen());
  $('nexthint').textContent=cur===7?'':done.has(cur)?'Onglet validé':'Termine l’onglet pour passer à la suite';
 }
-function go(i){if(i===6&&!evalOpen())return;cur=i;drawTabs();scrollTo({top:0,behavior:'smooth'})}
+function go(i){cur=i;drawTabs();scrollTo({top:0,behavior:'smooth'})}
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled)go(+b.id.slice(1))});
 $('next').addEventListener('click',()=>{if(cur<7)go(cur+1)});
 function validate(i){if(!done.has(i)){done.add(i);drawTabs()}}

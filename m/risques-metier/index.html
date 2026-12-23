@@ -306,7 +306,7 @@ ${SAT.map((t,i)=>'<div class="q"><p>'+t+'</p><div class="scale">'+[1,2,3,4].map(
 /* ---------- Rendu ---------- */
 const main=document.getElementById('main'),tabs=document.getElementById('tabs');
 function render(){
- tabs.innerHTML=TABS.map((t,i)=>'<button role="tab" data-t="'+i+'" aria-selected="'+(S.tab===i)+'" class="'+(tabOk(t.k)&&t.k!=='qualiopi'?'ok':'')+'" '+(t.k==='eval'&&!evalOpen()?'disabled title="Valide d\'abord les onglets 1 à 8"':'')+'>'+t.t+'</button>').join('');
+ tabs.innerHTML=TABS.map((t,i)=>'<button role="tab" data-t="'+i+'" aria-selected="'+(S.tab===i)+'" class="'+(tabOk(t.k)&&t.k!=='qualiopi'?'ok':'')+'" '+''+'>'+t.t+'</button>').join('');
  const k=TABS[S.tab].k;main.innerHTML=P[k]()+nextBar(k)+foot;save();
 }
 function go(i){S.tab=i;render();scrollTo({top:document.querySelector('header').offsetHeight-60,behavior:'smooth'})}

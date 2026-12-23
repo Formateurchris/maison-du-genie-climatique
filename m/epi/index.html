@@ -246,7 +246,7 @@ const ready={}; // tab index -> fn returning true when tab is complete
 
 /* ---- Onglets ---- */
 function drawTabs(){
-  $('tabs').innerHTML=TABS.map((t,i)=>`<button role="tab" aria-selected="${i===cur}" ${i>S.reach?'disabled':''} class="${S.done.includes(i)?'done':''}" data-i="${i}">${i+1}. ${t}</button>`).join('');
+  $('tabs').innerHTML=TABS.map((t,i)=>`<button role="tab" aria-selected="${i===cur}"  class="${S.done.includes(i)?'done':''}" data-i="${i}">${i+1}. ${t}</button>`).join('');
 }
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled)show(+b.dataset.i)});
 function show(i){cur=i;document.querySelectorAll('section[role=tabpanel]').forEach((s,k)=>s.classList.toggle('on',k===i));drawTabs();check();window.scrollTo({top:0})}

@@ -16,7 +16,8 @@
     '#hab-top .tt{flex:1;min-width:0;font:800 19px/1.05 "Barlow Condensed",system-ui,sans-serif;text-transform:uppercase;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}' +
     '#hab-top .l2{display:flex;justify-content:space-between;font:700 14px system-ui,sans-serif;margin:10px 0 6px}#hab-top .l2 b{color:#ffc629}' +
     '#hab-top .seg{display:flex;gap:4px}#hab-top .seg span{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.3);cursor:pointer}' +
-    '#hab-top .seg span.f{background:#ffc629}#hab-top .seg span.c{background:#fff}' +
+    '#hab-top .seg span.f{background:#ffc629}#hab-top .seg span.c{background:#fff}#hab-top .seg span.x{opacity:.45;cursor:not-allowed}#hab-bas .s.x{background:#5b6670}#unl,#unlock{display:none!important}' +
+    '#hab-mot{position:fixed;left:14px;right:14px;bottom:148px;z-index:2147483645;background:#1b2127;color:#fff;border:2px solid #ffc629;border-radius:12px;padding:12px 16px;font:600 15px/1.35 system-ui,sans-serif;text-align:center;opacity:0;visibility:hidden;transition:.2s;max-width:560px;margin:0 auto}#hab-mot.on{opacity:1;visibility:visible}' +
     '#hab-top .nom{margin-top:8px;font:800 20px/1.1 "Barlow Condensed",system-ui,sans-serif;text-transform:uppercase;color:#fff}' +
     '#hab-top .ring{width:52px;height:52px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center}' +
     '#hab-top .ring span{width:40px;height:40px;border-radius:50%;background:#006e76;display:flex;align-items:center;justify-content:center;font:800 15px "Barlow Condensed",system-ui,sans-serif}' +
@@ -63,8 +64,57 @@
   }
   function vus() { try { return JSON.parse(localStorage.getItem(cleVu) || '[]'); } catch (e) { return []; } }
   function marque(i) { var v = vus(); if (v.indexOf(i) < 0) { v.push(i); try { localStorage.setItem(cleVu, JSON.stringify(v)); } catch (e) {} } }
+  /* ---------- verrou des étapes (apprentis) ----------
+     Une étape s'ouvre quand toutes les précédentes sont validées ; les étapes validées sont
+     gardées sur l'appareil. Le formateur (code saisi) passe partout. Une fois l'évaluation
+     finale faite, tout le module reste ouvert. Pour tout débloquer : VERROU = false. */
+  var VERROU = true;
+  var LIBRES = { 'atelier-photovoltaique': [0], 'atelier-cablage': [6, 7, 8], 'coudes-90': [1] };   // étapes de lecture ou de contrôle : il suffit de les avoir ouvertes
+  var clePas = 'agc-pas:' + mod;
+  function formateur() { try { return sessionStorage.getItem('agc-ok') === '1'; } catch (e) { return false; } }
+  function lit(k) { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { return {}; } }
+  function estEval(b) { var t = b.textContent; return b.id === 'agc-evtab' || (/[ÉéE]valuation/.test(t) && !/positionnement|formative|satisfaction|qualiopi/i.test(t)); }
+  function estSynthese(b) { return /syn-tab/.test(b.id + ' ' + b.className) || /📌/.test(b.textContent); }
+  function valide(b) { return /(^|\s)(done|ok|v)(\s|$)/.test(b.className) || /[✓✔]/.test(b.textContent); }
+  // note les étapes validées, puis renvoie le numéro de la première étape qui manque (ou -1)
+  function manque(E, jusqua) {
+    if (!VERROU || formateur()) return -1;
+    var P = lit(clePas);
+    if (lit('agc-eval:' + mod).fini) {              // module terminé : tout reste ouvert, même si le formateur redonne une tentative
+      if (!P._fini) { P._fini = 1; try { localStorage.setItem(clePas, JSON.stringify(P)); } catch (e) {} }
+      return -1;
+    }
+    if (P._fini) return -1;
+    var neuf = false, ici = indexOn(E), res = -1, lib = LIBRES[mod] || [];
+    for (var k = 0; k < E.length; k++) {
+      var n = nomDe(E[k]);
+      if (estEval(E[k])) { if (res < 0 && k < jusqua) res = k; break; }
+      if (!P[n] && (res < 0) && (estSynthese(E[k]) || lib.indexOf(k) >= 0 ? (k === ici) : valide(E[k]))) { P[n] = 1; neuf = true; }
+      if (!P[n] && res < 0) res = k;
+    }
+    if (neuf) { try { localStorage.setItem(clePas, JSON.stringify(P)); } catch (e) {} }
+    return res >= 0 && res < jusqua ? res : -1;
+  }
+  var mot = document.createElement('div'); mot.id = 'hab-mot'; mot.setAttribute('role', 'status'); var motT = 0;
+  function dis(t) { if (!mot.isConnected) document.body.appendChild(mot); mot.textContent = t; mot.className = 'on'; clearTimeout(motT); motT = setTimeout(function () { mot.className = ''; }, 3500); }
+  function refus(E, k) { dis(estEval(E[k]) ? '🔒 Passe d’abord l’évaluation finale.' : '🔒 Termine d’abord « ' + nomDe(E[k]) + ' » : questions et activités de l’étape.'); }
+  // si le module ouvre lui-même une étape encore fermée, on revient à la première étape à finir
+  function garde(E) {
+    var o = indexOn(E);
+    if (o < 0) { var n = nav(), cache = n && items(n).filter(function (b) { return b.dataset && b.dataset.agcMasque && actif(b); })[0]; if (cache) o = E.findIndex(estEval); }
+    if (o < 1) return E;
+    var k = manque(E, o); if (k < 0) return E;
+    dernier = -1; onApres = -2; E[k].click(); refus(E, k); return etapes();
+  }
+  // demandé par suivi.js avant d'ouvrir l'évaluation finale
+  window.agcVerrou = function () { var E = etapes(), v = E.findIndex(estEval); if (v < 0) return false; var k = manque(E, v); if (k < 0) return false; refus(E, k); return true; };
+
   function va(i) {
     var E = etapes(); if (!E[i]) return;
+    var k = manque(E, i); if (k >= 0) { refus(E, k); return; }
+    if (E[i].disabled) { dis('🔒 Termine d’abord cette étape.'); return; }
+    if (estEval(E[i]) && window.agcEval) { marque(courant(E)); marque(i); window.agcEval(); dernier = i; onApres = indexOn(etapes()); maj(); return; }
+    if (estSynthese(E[i]) || (LIBRES[mod] || []).indexOf(i) >= 0) { var P = lit(clePas); P[nomDe(E[i])] = 1; try { localStorage.setItem(clePas, JSON.stringify(P)); } catch (e) {} }
     marque(courant(E)); E[i].click(); dernier = i; onApres = indexOn(etapes()); marque(i);
     setTimeout(function () { onApres = indexOn(etapes()); window.scrollTo({ top: 0, behavior: 'smooth' }); maj(); }, 60);
   }
@@ -79,13 +129,14 @@
   function pose(el, h) { if (el && el._h !== h) { el._h = h; el.innerHTML = h; } }
   function maj() {
     var E = etapes(), n = E.length; if (!n) return;
+    E = garde(E); n = E.length; var bute = manque(E, n), ferme = function (i) { return bute >= 0 && i > bute; };
     var c = courant(E), v = vus(), fait = v.filter(function (x) { return x < n; }).length;
     var home = '<a class="ic mai" href="../../" aria-label="Retour à l’accueil">' + (mode === 'A' ? SVG('<path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/>') : SVG('<path d="M15 6l-6 6 6 6"/>')) + '</a>';
     if (mode === 'A') {
-      var seg = E.map(function (b, i) { return '<span data-i="' + i + '" class="' + (i === c ? 'c' : (v.indexOf(i) >= 0 ? 'f' : '')) + '" title="' + nomDe(b).replace(/"/g, '') + '"></span>'; }).join('');
+      var seg = E.map(function (b, i) { return '<span data-i="' + i + '" class="' + (i === c ? 'c' : (ferme(i) ? 'x' : v.indexOf(i) >= 0 ? 'f' : '')) + '" title="' + nomDe(b).replace(/"/g, '') + '"></span>'; }).join('');
       pose(top, '<div class="l1">' + home + '<div class="tt">' + titre + '</div></div>' +
         '<div class="l2"><span>Étape ' + (c + 1) + ' sur ' + n + '</span><b>' + Math.round(100 * (c + 1) / n) + ' %</b></div><div class="seg">' + seg + '</div><div class="nom">' + nomDe(E[c]) + '</div>');
-      pose(bas, '<button class="p"' + (c === 0 ? ' disabled' : '') + '>← Préc.</button>' + (c === n - 1 ? '<button class="s fin">Terminer le module ✓</button>' : '<button class="s">Étape suivante →</button>'));
+      pose(bas, '<button class="p"' + (c === 0 ? ' disabled' : '') + '>← Préc.</button>' + (c === n - 1 ? '<button class="s fin">Terminer le module ✓</button>' : (ferme(c + 1) ? '<button class="s x" aria-disabled="true">🔒 Étape suivante</button>' : '<button class="s">Étape suivante →</button>')));
     } else {
       var pc = Math.round(100 * fait / n);
       pose(top, '<div class="l1">' + home + '<div class="tt">' + titre + '</div><div class="ring" style="background:conic-gradient(#ffc629 0 ' + pc + '%,rgba(255,255,255,.25) ' + pc + '% 100%)"><span>' + fait + '/' + n + '</span></div></div>');

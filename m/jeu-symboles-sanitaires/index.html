@@ -244,7 +244,7 @@ const distract=(id,n)=>shuf(IDS.filter(x=>!fam(id).includes(x))).reduce((r,x)=>{
 
 /* ---------- Onglets / progression ---------- */
 const TITLES=['Accueil','1. Mémo','2. Qui suis-je ?','3. Le schéma','4. Chrono','5. Évaluation'];
-const done=[true,false,false,false,false,false];let cur=0,unlock=false,pts=0;
+const done=[true,false,false,false,false,false];let cur=0,unlock=(function(){try{return sessionStorage.getItem('agc-ok')==='1'}catch(e){return false}})(),pts=0;
 const tabs=document.getElementById('tabs');
 const legal=`<footer class="legal">© 2026 ${AUT} — Reproduction interdite (article L122-4 du Code de la propriété intellectuelle).</footer>`;
 document.querySelectorAll('section').forEach(s=>s.insertAdjacentHTML('beforeend',legal));
@@ -252,9 +252,10 @@ function drawTabs(){tabs.innerHTML=TITLES.map((t,i)=>`<button role="tab" aria-se
 function go(i){cur=i;document.querySelectorAll('section').forEach(s=>s.hidden=+s.dataset.t!==i);drawTabs();window.scrollTo({top:0,behavior:'smooth'});if(i===3)drawSchema()}
 tabs.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b&&!b.disabled)go(+b.dataset.go)});
 document.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.next+1)));
-function validate(i,msg){done[i]=true;const b=document.querySelector(`[data-next="${i}"]`);if(b)b.disabled=false;const m=document.getElementById('msg'+i);if(m)m.textContent=msg;drawTabs()}
+function validate(i,msg){done[i]=true;try{localStorage.setItem('agc-jeu:symboles-sanitaires',JSON.stringify(done))}catch(e){}const b=document.querySelector(`[data-next="${i}"]`);if(b)b.disabled=false;const m=document.getElementById('msg'+i);if(m)m.textContent=msg;drawTabs()}
 function addPts(n){pts+=n;document.getElementById('pts').textContent=pts}
-const fm=document.createElement('button');fm.className='formateur';fm.textContent='Mode formateur : débloquer tous les onglets';
+try{(JSON.parse(localStorage.getItem('agc-jeu:symboles-sanitaires'))||[]).forEach((v,i)=>{if(v&&i>0){done[i]=true;const b=document.querySelector(`[data-next="${i}"]`);if(b)b.disabled=false}})}catch(e){}
+const fm=document.createElement('button');fm.hidden=!unlock;if(fm.hidden)fm.style.display='none';fm.className='formateur';fm.textContent='Mode formateur : débloquer tous les onglets';
 fm.onclick=()=>{unlock=!unlock;fm.textContent=unlock?'Mode formateur actif (cliquer pour re-bloquer)':'Mode formateur : débloquer tous les onglets';drawTabs()};
 document.querySelector('main').appendChild(fm);
 

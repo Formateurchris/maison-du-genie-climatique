@@ -171,7 +171,9 @@
 
     var box = null;
     function ferme() { if (box) { box.remove(); box = null; document.documentElement.style.overflow = ''; } }
+    window.agcEval = ouvre;
     function ouvre() {
+      if (window.agcVerrou && window.agcVerrou()) return;   // étapes précédentes pas toutes validées
       ferme(); document.documentElement.style.overflow = 'hidden';
       box = document.createElement('div'); box.id = 'agc-eval'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
       document.body.appendChild(box);

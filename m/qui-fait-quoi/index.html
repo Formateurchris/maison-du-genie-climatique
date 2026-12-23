@@ -288,7 +288,7 @@ const done=new Set();let cur=0;
 const evalOpen=()=>[0,1,2,3,4,5,6].every(i=>done.has(i));
 function drawTabs(){
  $('#tabs').innerHTML=TABS.map((t,i)=>{
-  const lock=i===7&&!evalOpen();
+  const lock=false;
   return `<button role="tab" id="t${i}" aria-selected="${i===cur}" ${lock?'disabled':''} data-i="${i}">${i+1}. ${t}<span class="st">${done.has(i)?'✓':lock?'🔒':''}</span></button>`}).join('');
 }
 function show(i){

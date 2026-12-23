@@ -225,12 +225,13 @@ ${im('p5_04',360,145,80,75)}${im('p5_04',520,145,80,75)}${im('p2_11',290,40,60,6
 
 /* onglets */
 const TABS=['Mission','Catalogue','Quiz décalé','Mémory','Chrono','Mon permis'];
-const done=[true,false,false,false,false,false];
-function nav(){ $('#nav').innerHTML=TABS.map((t,i)=>`<button role="tab" id="tab${i}" aria-selected="${!$('#t'+i).hidden}" data-t="${i}">${t}${done[i]&&i>0&&i<5?'<span class="tick">✓</span>':''}</button>`).join('') }
+const done=[true,false,false,false,false,false],FORMATEUR=(function(){try{return sessionStorage.getItem('agc-ok')==='1'}catch(e){return false}})();
+function nav(){ $('#nav').innerHTML=TABS.map((t,i)=>`<button role="tab" id="tab${i}" aria-selected="${!$('#t'+i).hidden}" ${i>1&&!done[i-1]&&!FORMATEUR?'disabled style="opacity:.4;cursor:not-allowed" title="Termine d’abord l’étape précédente"':''} data-t="${i}">${t}${done[i]&&i>0&&i<5?'<span class="tick">✓</span>':''}</button>`).join('') }
 function show(i){for(let k=0;k<6;k++)$('#t'+k).hidden=k!==i;nav();if(i===5)bilan();window.scrollTo({top:0,behavior:'smooth'})}
-$('#nav').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)show(+b.dataset.t)});
+$('#nav').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b&&!b.disabled)show(+b.dataset.t)});
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>show(+b.dataset.go)));
-function validate(i,msg){done[i]=true;$('#b'+i).disabled=false;$('#n'+i).textContent=msg;nav()}
+function validate(i,msg){done[i]=true;try{localStorage.setItem('agc-jeu:symboles-chauffage',JSON.stringify(done))}catch(e){}$('#b'+i).disabled=false;$('#n'+i).textContent=msg;nav()}
+try{(JSON.parse(localStorage.getItem('agc-jeu:symboles-chauffage'))||[]).forEach((v,i)=>{if(v&&i>0&&i<5){done[i]=true;$('#b'+i).disabled=false;$('#n'+i).textContent='Étape déjà validée.'}})}catch(e){}
 nav();
 
 /* catalogue */

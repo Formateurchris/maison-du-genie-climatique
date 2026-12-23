@@ -255,7 +255,7 @@ nav button{padding:8px 10px;font-size:14px}}
 {
 const TABS=CFG.tabs;
 const REQ=CFG.req;
-const flags={};let cur=0,unlocked=false;
+const flags={};let cur=0,unlocked=true;
 const SC={api:null,n:0,done:0,
 find(w){let t=0;try{while(w&&!w.API&&w.parent&&w.parent!==w&&t<10){w=w.parent;t++}return w&&w.API||null}catch(e){return null}},
 init(){this.api=this.find(window)||(window.opener?this.find(window.opener):null);if(!this.api)return;

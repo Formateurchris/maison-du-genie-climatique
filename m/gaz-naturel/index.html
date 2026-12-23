@@ -340,7 +340,7 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const secs=$$('main section');let unlocked=1,curTab='t1',posDone=false,evalDone=false;
 const GATES=[()=>posDone,()=>$('#readOk').checked,()=>done.q3,()=>done.q4,()=>done.q5,()=>done.q6,()=>done.q7];
 const allDone=()=>GATES.every(g=>g());
-function isOpen(n){return n<=7||(n===8&&allDone())||(n===9&&evalDone)}
+function isOpen(n){return true} // le verrou est géré par l'application (activite.js)
 function drawTabs(cur){cur=cur||curTab;curTab=cur;$('#tabs').innerHTML=secs.map((s,i)=>{const n=i+1,o=isOpen(n),ok=n<=7&&GATES[i]();return `<button role="tab" aria-selected="${s.id===cur}" class="${o?'':'lock'}" data-id="${s.id}" ${o?'':`disabled title="${n===8?'Termine tous les onglets 1 à 7 pour débloquer l\'évaluation':'Passe l\'évaluation finale'}"`}>${o?(ok?'✔ ':''):'🔒 '}${s.dataset.t}</button>`}).join('');}
 function show(id){secs.forEach(s=>s.hidden=s.id!==id);drawTabs(id);window.scrollTo({top:0});}
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled)show(b.dataset.id)});

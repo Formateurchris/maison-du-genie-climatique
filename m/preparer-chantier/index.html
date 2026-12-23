@@ -388,7 +388,7 @@ nav button{padding:8px 10px;font-size:14px}}
 {
 const TABS=["Accueil","1. Dossier","2. Organiser","3. Quantifier","4. Équipements","5. Approvisionner","6. Représenter","7. Évaluation","8. Qualiopi"];
 const REQ=[["q0"],["m1","q1"],["o2","gantt","q2"],["n3","q3"],["m4","o4","q4"],["m5","m5b","q5"],["n6","q6"],["sum"],[]];
-const flags={};let cur=0,unlocked=false;
+const flags={};let cur=0,unlocked=true;
 const done=i=>REQ[i].every(k=>flags[k]);
 const reach=i=>unlocked||i===0||done(i-1)&&reach(i-1);
 const $=id=>document.getElementById(id);

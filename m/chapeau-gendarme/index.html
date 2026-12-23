@@ -283,7 +283,7 @@ $('ago').onclick=()=>{const r=AV.map((a,k)=>{const c=document.querySelector('inp
 /* ---------- validation des onglets ---------- */
 const VAL={t7:()=>posDone,t0:()=>$('vck').checked,t1:()=>document.querySelectorAll('#ck input:checked').length===CK.length,t2:()=>FQ.every((_,k)=>fok[k]),t3:()=>simOk,t4:()=>quizOK,t5:()=>theory!==null,t6:()=>true};
 const HINT={t7:'terminer le positionnement (bonnes réponses)',t0:'regarder la vidéo et cocher la case',t1:'cocher les 6 critères de l’auto-évaluation',t2:'réussir les 8 points de contrôle (bonnes réponses)',t3:'réaliser un chapeau réussi dans le simulateur',t4:'répondre correctement aux 10 questions',t5:'terminer le test théorique',t6:''};
-function gate(){TABS.forEach((x,i)=>{const id=x[1],el=$('nb'+id);if(!el)return;const ok=VAL[id](),nx=TABS[i+1];
+function gate(){TABS.forEach((x,i)=>{const id=x[1],el=$('nb'+id);if(!el)return;const ok=VAL[id](),nx=TABS[i+1];if(ok&&i<6)tb.children[i].classList.add('done');
  el.innerHTML='<div class="card" style="text-align:center"><div class="sm" style="margin-bottom:8px">'+(ok?'✅ Onglet validé':'À faire pour valider : '+HINT[id])+'</div><button class="main" id="nx'+id+'"'+(ok?'':' disabled')+'>'+(nx?'Suivant : '+nx[0]+' →':'Parcours terminé ✔')+'</button></div>';
  if(ok&&nx)$('nx'+id).onclick=()=>{showTab(i+1);window.scrollTo(0,0)}})}
 $('vck').onchange=gate;$('vid').onended=()=>{$('vck').checked=true;gate()};$('ck').addEventListener('change',gate);gate();

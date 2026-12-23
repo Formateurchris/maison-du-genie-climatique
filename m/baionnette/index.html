@@ -138,7 +138,7 @@ var Q={2:[["Combien d’angles comporte une baïonnette ?",["Trois","Deux, égau
 ["À quoi sert une baïonnette ?",["Rejoindre l’axe d’un autre tube ou, le plus souvent, l’axe de raccordement d’un appareil mis en place","Réduire le diamètre","Raccorder deux tubes bout à bout"],0],
 ["Contrôle final : que vérifie-t-on ?",["La couleur du tube","Uniquement la longueur","L’écartement E, le parallélisme et la planéité"],2]]};
 var QD={},SD=0,ok={},cur=0,nav=document.getElementById("nav");
-function lock(i){return i>0&&i<5&&!ok[i-1]}
+function lock(i){return false} // le verrou est géré par l'application (activite.js)
 function draw(){nav.innerHTML="";T.forEach(function(t,i){var b=document.createElement("button");b.textContent=(i+1)+". "+t;b.disabled=lock(i);b.className=(i==cur?"on ":"")+(ok[i]?"v":"");b.onclick=function(){go(i)};nav.appendChild(b)});
 document.querySelectorAll(".nx").forEach(function(b){b.disabled=!ok[+b.dataset.n-1]});if(window.SC)SC.save()}
 function go(i){cur=i;document.querySelectorAll("main section").forEach(function(s,k){s.className=k==i?"on":""});draw();scrollTo(0,0)}

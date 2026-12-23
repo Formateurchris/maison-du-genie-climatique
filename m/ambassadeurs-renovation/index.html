@@ -318,7 +318,7 @@ const FOOT=`<div class="foot">© 2026 ${AUTH} — Reproduction interdite (articl
 document.querySelectorAll('main section').forEach(s=>s.insertAdjacentHTML('beforeend',FOOT));
 
 const TABS=['Accueil','Acculturer','Comprendre','Outiller','Simulateur','Évaluation','Qualiopi'];
-const unlocked=[true,false,false,false,false,false,false];
+const unlocked=[true,true,true,true,true,true,true]; // le verrou est géré par l'application (activite.js)
 const done=new Set();
 const nav=document.getElementById('tabs');
 function drawTabs(cur){nav.innerHTML=TABS.map((t,i)=>`<button role="tab" aria-selected="${i===cur}" ${unlocked[i]?'':'disabled'} class="${done.has(i)?'done':''}" data-t="${i}"><span class="n">${i}</span>${t}</button>`).join('')}
