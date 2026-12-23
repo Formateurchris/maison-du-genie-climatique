@@ -1,5 +1,5 @@
 // La maison du génie climatique – mise en cache pour l'usage hors connexion
-const VERSION = 'maison-20261223-modules-mis-m01-m04';
+const VERSION = 'maison-20261223-chaudiere-condensation';
 const PRECACHE = [
 "./",
 "./activite.js",
@@ -30,6 +30,7 @@ const PRECACHE = [
 "./m/adoucisseur/",
 "./m/ambassadeurs-renovation/agc-data.js",
 "./m/ambassadeurs-renovation/",
+"./m/anim-chaudiere-condensation/",
 "./m/anim-chauffage/",
 "./m/anim-circulateur/",
 "./m/anim-solaire/",
