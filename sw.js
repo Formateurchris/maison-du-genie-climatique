@@ -1,5 +1,5 @@
 // La maison du génie climatique – mise en cache pour l'usage hors connexion
-const VERSION = 'maison-20261223-modules-chaudiere';
+const VERSION = 'maison-20261223-module-wc';
 const PRECACHE = [
 "./",
 "./activite.js",
@@ -135,7 +135,9 @@ const PRECACHE = [
 "./m/tri-dechets/agc-data.js",
 "./m/tri-dechets/",
 "./m/vmc/agc-data.js",
-"./m/vmc/"
+"./m/vmc/",
+"./m/wc/agc-data.js",
+"./m/wc/"
 ];
 self.addEventListener('notificationclick', e => {
   e.notification.close();
