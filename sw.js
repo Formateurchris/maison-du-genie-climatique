@@ -1,5 +1,5 @@
 // La maison du génie climatique – mise en cache pour l'usage hors connexion
-const VERSION = 'maison-20261223-module-plancher';
+const VERSION = 'maison-20261224-module-chauffe-eau';
 const PRECACHE = [
 "./",
 "./activite.js",
@@ -139,7 +139,9 @@ const PRECACHE = [
 "./m/wc/agc-data.js",
 "./m/wc/",
 "./m/plancher-chauffant/agc-data.js",
-"./m/plancher-chauffant/"
+"./m/plancher-chauffant/",
+"./m/chauffe-eau-electrique/agc-data.js",
+"./m/chauffe-eau-electrique/"
 ];
 self.addEventListener('notificationclick', e => {
   e.notification.close();
